@@ -16,7 +16,7 @@ jobs:
     name: Build macOS (Native Swift)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -30,7 +30,7 @@ jobs:
           cd dist
           ditto -c -k --sequesterRsrc --keepParent "Nova Vanguard.app" NovaVanguard-macOS.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NovaVanguard-macOS
           path: dist/NovaVanguard-macOS.zip
@@ -39,7 +39,7 @@ jobs:
     name: Build Linux x64 (Native GTK3 + WebKit2GTK)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -58,7 +58,7 @@ jobs:
           cd dist
           tar -czf NovaVanguard-Linux-x64.tar.gz NovaVanguard-Linux-x64
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NovaVanguard-Linux-x64
           path: dist/NovaVanguard-Linux-x64.tar.gz
@@ -67,12 +67,12 @@ jobs:
     name: Build Windows x64 (Native .NET 8 + WebView2)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup .NET 8 SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "8.0.x"
 
@@ -84,7 +84,7 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path dist\NovaVanguard-Windows-x64 -DestinationPath dist\NovaVanguard-Windows-x64.zip -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NovaVanguard-Windows-x64
           path: dist/NovaVanguard-Windows-x64.zip
@@ -92,22 +92,21 @@ jobs:
   release:
     name: Publish Cross-Platform GitHub Release
     needs: [build-macos, build-linux, build-windows]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: always() && startsWith(github.ref, 'refs/tags/v') && (needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-windows.result == 'success')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true
 
-      - name: Create GitHub Release
+      - name: Publish / Update GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          name: "Nova Vanguard ${{ github.ref_name }}"
           generate_release_notes: true
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
           files: |
-            release-assets/NovaVanguard-macOS.zip
-            release-assets/NovaVanguard-Linux-x64.tar.gz
-            release-assets/NovaVanguard-Windows-x64.zip
+            release-assets/*
