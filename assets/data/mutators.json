@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hyper_swarm",
+    "name": "HYPER SWARM",
+    "desc": "2x Enemy reinforcements & +35% enemy speed. Reward: 2x Starlight \u2726!"
+  },
+  {
+    "id": "glass_odyssey",
+    "name": "GLASS ODYSSEY",
+    "desc": "You deal 2.2x Damage, enemies fire 1.4x faster, Max HP capped at 2!"
+  },
+  {
+    "id": "elite_crisis",
+    "name": "ELITE CRISIS",
+    "desc": "40% of all enemies spawn as armored Elites with special affixes!"
+  },
+  {
+    "id": "synergy_chaos",
+    "name": "SYNERGY OVERLOAD",
+    "desc": "Start with 2 random extra Weapons, but Bosses have +50% HP!"
+  },
+  {
+    "id": "bullet_blitz",
+    "name": "BULLET BLITZ",
+    "desc": "Enemy projectiles move 35% faster, but Grazes charge Skills 3x faster!"
+  }
+]

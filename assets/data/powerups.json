@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "pulse",
+    "name": "Pulse Blasters",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u26a1",
+    "color": "#38e8ff",
+    "desc": "Rapid precision laser bolts. Scales bolt count & speed per level.",
+    "fx": {
+      "weapon": "pulse"
+    }
+  },
+  {
+    "id": "shotgun",
+    "name": "Scatter Shotgun",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udca5",
+    "color": "#ff9922",
+    "desc": "Devastating fan of high-impact plasma pellets.",
+    "fx": {
+      "weapon": "shotgun"
+    }
+  },
+  {
+    "id": "railgun",
+    "name": "Hyper Railgun",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2551",
+    "color": "#ff44ee",
+    "desc": "Piercing vertical rail beam that slices through entire columns.",
+    "fx": {
+      "weapon": "railgun"
+    }
+  },
+  {
+    "id": "missiles",
+    "name": "Swarm Missiles",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\ud83d\ude80",
+    "color": "#44ff66",
+    "desc": "Auto-locking micro-missiles that hunt down diving threats.",
+    "fx": {
+      "weapon": "missiles"
+    }
+  },
+  {
+    "id": "tesla",
+    "name": "Arc Tesla Coil",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u03df",
+    "color": "#ffe44d",
+    "desc": "Electric bolts that chain lightning across nearby enemies.",
+    "fx": {
+      "weapon": "tesla"
+    }
+  },
+  {
+    "id": "sawblade",
+    "name": "Plasma Sawblades",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u273a",
+    "color": "#ff66aa",
+    "desc": "Spinning piercing buzzsaws that boomerang back through waves!",
+    "fx": {
+      "weapon": "sawblade"
+    }
+  },
+  {
+    "id": "cryo",
+    "name": "Cryo Shards",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2744",
+    "color": "#66f0ff",
+    "desc": "Frost needles that CHILL & slow enemies by 45%.",
+    "fx": {
+      "weapon": "cryo"
+    }
+  },
+  {
+    "id": "napalm",
+    "name": "Napalm Mortar",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udd25",
+    "color": "#ff5500",
+    "desc": "Explosive shells that ignite foes & leave burning lava pools.",
+    "fx": {
+      "weapon": "napalm"
+    }
+  },
+  {
+    "id": "vortex",
+    "name": "Vortex Cannon",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u25ce",
+    "color": "#a855ff",
+    "desc": "Slow gravity black holes that pull & crush nearby enemies!",
+    "fx": {
+      "weapon": "vortex"
+    }
+  },
+  {
+    "id": "chakram",
+    "name": "Ricochet Chakram",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u25c8",
+    "color": "#00ffd5",
+    "desc": "Razor energy discs that bounce off arena walls up to 5 times.",
+    "fx": {
+      "weapon": "chakram"
+    }
+  },
+  {
+    "id": "flak",
+    "name": "Orbital Flak",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2733",
+    "color": "#ffaa33",
+    "desc": "Shells burst mid-air into high-speed radial shrapnel clusters.",
+    "fx": {
+      "weapon": "flak"
+    }
+  },
+  {
+    "id": "wingmen",
+    "name": "Twin Wing Lasers",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u22ce",
+    "color": "#55aaff",
+    "desc": "Angled wingtip emitters that sweep both flanks continuously.",
+    "fx": {
+      "weapon": "wingmen"
+    }
+  },
+  {
+    "id": "acid",
+    "name": "Corrosive Acid",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2623",
+    "color": "#7dff2b",
+    "desc": "Toxic stream that MELTS enemy armor (+40% dmg taken + Acid DoT!).",
+    "fx": {
+      "weapon": "acid"
+    }
+  },
+  {
+    "id": "boomerang",
+    "name": "Photon Scythes",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u263d",
+    "color": "#ff44aa",
+    "desc": "Wide curving twin crescent blades that sweep the arena & return!",
+    "fx": {
+      "weapon": "boomerang"
+    }
+  },
+  {
+    "id": "orbital_saws",
+    "name": "Orbiting Rip-Saws",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2699",
+    "color": "#ff8833",
+    "desc": "Permanent spinning saws orbiting your ship\u2014shred divers & bullets!",
+    "fx": {
+      "weapon": "orbital_saws"
+    }
+  },
+  {
+    "id": "cluster",
+    "name": "Cluster Bomblets",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udca3",
+    "color": "#ff5544",
+    "desc": "Heavy warhead that bursts on hit into 6 explosive mini-bomblets!",
+    "fx": {
+      "weapon": "cluster"
+    }
+  },
+  {
+    "id": "prism_beam",
+    "name": "Refracting Prism",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u25b3",
+    "color": "#00ffdd",
+    "desc": "Crystal laser that SPLITS into 3 angled rainbow beams on every hit!",
+    "fx": {
+      "weapon": "prism_beam"
+    }
+  },
+  {
+    "id": "meteor",
+    "name": "Starfall Meteors",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2604",
+    "color": "#ffbb44",
+    "desc": "Summons diagonal cosmic meteors from above with huge splash impact!",
+    "fx": {
+      "weapon": "meteor"
+    }
+  },
+  {
+    "id": "chain_gun",
+    "name": "Tether Chain Gun",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u26d3",
+    "color": "#ff9944",
+    "desc": "Harpoons link nearby enemies together\u2014damage & death echo across the chain!",
+    "fx": {
+      "weapon": "chain_gun"
+    }
+  },
+  {
+    "id": "necro_orb",
+    "name": "Wraith Siphon",
+    "category": "WEAPON",
+    "rarity": "COMMON",
+    "icon": "\u2620",
+    "color": "#7dffaa",
+    "desc": "Spectral orbs that harvest souls & raise allied Ghost Fighters on kill!",
+    "fx": {
+      "weapon": "necro_orb"
+    }
+  },
+  {
+    "id": "mut_split",
+    "name": "Forking Split",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#38e8ff",
+    "desc": "Non-piercing bolts split into 2 mini-bolts on impact!",
+    "fx": {
+      "splitOnHit": 1
+    }
+  },
+  {
+    "id": "mut_ricochet",
+    "name": "Ricochet Coating",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#00ffd5",
+    "desc": "All standard & spread shots bounce off arena walls once!",
+    "fx": {
+      "wallBounce": 1
+    }
+  },
+  {
+    "id": "mut_execute",
+    "name": "Guillotine Rounds",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff1a3c",
+    "desc": "Instantly EXECUTES non-boss enemies below 20% HP!",
+    "fx": {
+      "executePct": 0.2
+    }
+  },
+  {
+    "id": "mut_giant",
+    "name": "Heavy Caliber",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#ff9922",
+    "desc": "+28% Damage & wider projectile hitboxes (-8% fire rate).",
+    "fx": {
+      "dmg": 0.28,
+      "rof": -0.08,
+      "bulletScale": 0.25
+    }
+  },
+  {
+    "id": "mut_hypervel",
+    "name": "Rail Velocity",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#38e8ff",
+    "desc": "+35% Projectile Speed & +12% Crit Chance.",
+    "fx": {
+      "projSpd": 0.35,
+      "crit": 0.12
+    }
+  },
+  {
+    "id": "mut_vamp_shot",
+    "name": "Siphon Rounds",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#44ff66",
+    "desc": "Every 30 kills heals +1 Shield (or +1 HP every 95 kills!).",
+    "fx": {
+      "siphonKills": 30
+    }
+  },
+  {
+    "id": "mut_grav_shot",
+    "name": "Gravity Rounds",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "Hits gently pull nearby enemies together for AoE combos!",
+    "fx": {
+      "pullOnHit": 1
+    }
+  },
+  {
+    "id": "mut_chain_mod",
+    "name": "Tether Barbs",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff9944",
+    "desc": "22% chance on ANY hit to Chain-Tether enemy to its neighbor!",
+    "fx": {
+      "chainChance": 0.22
+    }
+  },
+  {
+    "id": "mut_frost_tip",
+    "name": "Frostbite Tips",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#66f0ff",
+    "desc": "25% chance on ANY hit to Chill enemy (-45% speed).",
+    "fx": {
+      "chillChance": 0.25
+    }
+  },
+  {
+    "id": "mut_napalm_tip",
+    "name": "Incendiary Tips",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#ff5500",
+    "desc": "30% chance on ANY hit to Ignite enemy (Burn DoT).",
+    "fx": {
+      "burnChance": 0.3
+    }
+  },
+  {
+    "id": "mut_acid_tip",
+    "name": "Venom Tips",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#7dff2b",
+    "desc": "25% chance on ANY hit to Apply Acid Melt (+40% dmg taken).",
+    "fx": {
+      "acidChance": 0.25
+    }
+  },
+  {
+    "id": "mut_homing_fin",
+    "name": "Seeker Fins",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#44ff66",
+    "desc": "Standard & Cryo bolts curve softly toward nearby targets!",
+    "fx": {
+      "softHoming": 1
+    }
+  },
+  {
+    "id": "mut_backfire",
+    "name": "Tailgun Turret",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#55aaff",
+    "desc": "Fires 2 rear/flank defensive lasers every volley!",
+    "fx": {
+      "tailgun": 1
+    }
+  },
+  {
+    "id": "mut_sidewinder",
+    "name": "Sidewinder Pods",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffaa33",
+    "desc": "Launches horizontal sweeping bolts across the screen!",
+    "fx": {
+      "sidewinder": 1
+    }
+  },
+  {
+    "id": "mut_bulleteat",
+    "name": "Nullifier Rounds",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#00ffdd",
+    "desc": "Heavy/Laser/Saw shots have 35% chance to erase enemy bullets!",
+    "fx": {
+      "bulletEat": 0.35
+    }
+  },
+  {
+    "id": "mut_overcrit",
+    "name": "Super-Crit Matrix",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff44ee",
+    "desc": "Crit Chance above 100% triggers 4x ULTRA-CRITS! (+15% Crit).",
+    "fx": {
+      "crit": 0.15,
+      "critDmg": 0.6
+    }
+  },
+  {
+    "id": "mut_bossbane",
+    "name": "Titan Slayer",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "+45% Damage specifically against Bosses & Boss Turrets!",
+    "fx": {
+      "bossDmg": 0.45
+    }
+  },
+  {
+    "id": "mut_elitehunt",
+    "name": "Elite Hunter",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#ff44aa",
+    "desc": "+55% Damage vs Elite enemies & Elites drop 2x Starlight!",
+    "fx": {
+      "eliteDmg": 0.55
+    }
+  },
+  {
+    "id": "mut_shdbreak",
+    "name": "Shield Disruptor",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#38e8ff",
+    "desc": "Ignores Aegis shields & deals +60% damage to armored enemies!",
+    "fx": {
+      "armorPierce": 1
+    }
+  },
+  {
+    "id": "mut_doubletap",
+    "name": "Double-Tap Chamber",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "20% chance for any shot to fire a staggered second burst!",
+    "fx": {
+      "echo": 0.2
+    }
+  },
+  {
+    "id": "mut_nova_crit",
+    "name": "Volatile Crits",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff3355",
+    "desc": "Critical hits unleash a mini-explosion damaging nearby foes!",
+    "fx": {
+      "critNova": 1
+    }
+  },
+  {
+    "id": "mut_kill_volt",
+    "name": "Static Detonator",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "Killing an enemy arcs Chain Lightning to 2 nearby foes!",
+    "fx": {
+      "killVolt": 2
+    }
+  },
+  {
+    "id": "mut_kill_acid",
+    "name": "Plague Burst",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#7dff2b",
+    "desc": "Killing an enemy splatters a brief Acid Melt puddle!",
+    "fx": {
+      "killAcid": 1
+    }
+  },
+  {
+    "id": "mut_kill_ghost",
+    "name": "Soul Harvester",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#7dffaa",
+    "desc": "20% chance on ANY kill to raise a ghostly Ally Fighter!",
+    "fx": {
+      "killGhost": 0.2
+    }
+  },
+  {
+    "id": "mut_graze_mis",
+    "name": "Counter-Missiles",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#44ff66",
+    "desc": "Near-missing enemy bullets auto-launches 2 Homing Missiles!",
+    "fx": {
+      "grazeMissile": 1
+    }
+  },
+  {
+    "id": "mut_graze_volt",
+    "name": "Static Dodge",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "Near-missing enemy bullets zaps nearest foe with Lightning!",
+    "fx": {
+      "grazeVolt": 1
+    }
+  },
+  {
+    "id": "mut_combo_las",
+    "name": "Combo Rail-Surge",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff44ee",
+    "desc": "Every 10-hit combo fires a free Hyper Railgun beam!",
+    "fx": {
+      "comboLaser": 1
+    }
+  },
+  {
+    "id": "mut_skill_met",
+    "name": "Astral Conduit",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffbb44",
+    "desc": "Using your [E] Class Skill also rains 4 Starfall Meteors!",
+    "fx": {
+      "skillMeteor": 4
+    }
+  },
+  {
+    "id": "mut_skill_nov",
+    "name": "Shockwave Mastery",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff1a3c",
+    "desc": "Using your [E] Class Skill erases nearby enemy bullets!",
+    "fx": {
+      "skillClear": 1
+    }
+  },
+  {
+    "id": "mut_shd_time",
+    "name": "Reflex Capacitor",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "Taking a shield/hull hit triggers 2.5s Time Slow!",
+    "fx": {
+      "hitSlow": 2.5
+    }
+  },
+  {
+    "id": "mut_shd_nova",
+    "name": "Retaliation Core",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#ff5500",
+    "desc": "Losing a shield blasts a 200px shockwave around your ship!",
+    "fx": {
+      "hitNova": 1
+    }
+  },
+  {
+    "id": "mut_spiral",
+    "name": "Helix Modulator",
+    "category": "MUTATION",
+    "rarity": "COMMON",
+    "icon": "\u2726",
+    "color": "#00ffdd",
+    "desc": "+1 Extra projectile & +15% Fire Rate on all weapons!",
+    "fx": {
+      "extraProj": 1,
+      "rof": 0.15
+    }
+  },
+  {
+    "id": "nk_glass",
+    "name": "Cursed: Glass Fury",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2623",
+    "color": "#ff1a3c",
+    "desc": "+75% ALL Damage, but Max HP is reduced by 1!",
+    "fx": {
+      "dmg": 0.75,
+      "maxHp": -1
+    }
+  },
+  {
+    "id": "nk_bloodpact",
+    "name": "Cursed: Blood Pact",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2623",
+    "color": "#ff0055",
+    "desc": "+50% Fire Rate & +40% Crit, but Shield duration halved!",
+    "fx": {
+      "rof": 0.5,
+      "crit": 0.4,
+      "shdDur": -0.45
+    }
+  },
+  {
+    "id": "nk_swarm",
+    "name": "Cursed: Swarm Lure",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2623",
+    "color": "#a855ff",
+    "desc": "+35% MORE Enemies spawn, but +80% Starlight \u2726 & +30% Damage!",
+    "fx": {
+      "spawnRate": 0.35,
+      "credit": 0.8,
+      "dmg": 0.3
+    }
+  },
+  {
+    "id": "nk_titan_wt",
+    "name": "Cursed: Lead Armor",
+    "category": "CURSED",
+    "rarity": "RARE",
+    "icon": "\u2623",
+    "color": "#ffd447",
+    "desc": "+2 Max HP & +3 Shields immediately, but -16% Move Speed!",
+    "fx": {
+      "maxHp": 2,
+      "addShield": 3,
+      "speed": -0.16
+    }
+  },
+  {
+    "id": "nk_hyperspd",
+    "name": "Cursed: Overdrive",
+    "category": "CURSED",
+    "rarity": "RARE",
+    "icon": "\u2623",
+    "color": "#38e8ff",
+    "desc": "+45% Move Speed & +35% Fire Rate, but slightly larger hitbox!",
+    "fx": {
+      "speed": 0.45,
+      "rof": 0.35,
+      "hitbox": 2
+    }
+  },
+  {
+    "id": "nk_greed_abyss",
+    "name": "Cursed: Void Greed",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2623",
+    "color": "#00ffdd",
+    "desc": "+100% Starlight \u2726 earned, but enemies move 18% faster!",
+    "fx": {
+      "credit": 1.0,
+      "enemySpd": 0.18
+    }
+  },
+  {
+    "id": "nk_chaos_dice",
+    "name": "Cursed: Chaos Dice",
+    "category": "CURSED",
+    "rarity": "RARE",
+    "icon": "\u2623",
+    "color": "#ff44ee",
+    "desc": "Shots randomly deal 0.5x to 3.5x damage + 20% random status!",
+    "fx": {
+      "chaosDmg": 1
+    }
+  },
+  {
+    "id": "nk_aura_frost",
+    "name": "Aura: Cryo Halo",
+    "category": "AURA",
+    "rarity": "RARE",
+    "icon": "\u25ce",
+    "color": "#66f0ff",
+    "desc": "A 150px freezing aura around your ship chills divers & slows fire!",
+    "fx": {
+      "frostAura": 150
+    }
+  },
+  {
+    "id": "nk_aura_burn",
+    "name": "Aura: Solar Corona",
+    "category": "AURA",
+    "rarity": "RARE",
+    "icon": "\u25ce",
+    "color": "#ff5500",
+    "desc": "A 135px burning halo scorches any enemy diving close!",
+    "fx": {
+      "burnAura": 135
+    }
+  },
+  {
+    "id": "nk_aura_volt",
+    "name": "Aura: Tesla Field",
+    "category": "AURA",
+    "rarity": "EPIC",
+    "icon": "\u25ce",
+    "color": "#ffe44d",
+    "desc": "Periodically zaps the closest enemy every 0.85s automatically!",
+    "fx": {
+      "voltAura": 1
+    }
+  },
+  {
+    "id": "nk_aura_necro",
+    "name": "Aura: Soul Tether",
+    "category": "AURA",
+    "rarity": "RARE",
+    "icon": "\u25ce",
+    "color": "#7dffaa",
+    "desc": "Your Ghost Allies & Drones deal +60% Damage & move faster!",
+    "fx": {
+      "minionDmg": 0.6
+    }
+  },
+  {
+    "id": "nk_momentum",
+    "name": "Kinetic Momentum",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "Moving continuously ramps up to +40% Fire Rate!",
+    "fx": {
+      "kinetic": 1
+    }
+  },
+  {
+    "id": "nk_standstill",
+    "name": "Siege Focus",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ffd447",
+    "desc": "Holding steady ramps up to +55% Weapon Damage!",
+    "fx": {
+      "siege": 1
+    }
+  },
+  {
+    "id": "nk_adrenaline",
+    "name": "Adrenaline Core",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ff3355",
+    "desc": "When at 1 HP, gain +80% Damage & +40% Speed!",
+    "fx": {
+      "adrenaline": 1
+    }
+  },
+  {
+    "id": "nk_secondwind",
+    "name": "Phoenix Protocol",
+    "category": "PERK",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#ffaa33",
+    "desc": "Once per run, survive lethal damage with a full Nova Blast!",
+    "fx": {
+      "revive": 1
+    }
+  },
+  {
+    "id": "nk_fortress",
+    "name": "Fortress Plating",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#33bbff",
+    "desc": "+1 Max HP & +2 Shield charges immediately!",
+    "fx": {
+      "maxHp": 1,
+      "addShield": 2
+    }
+  },
+  {
+    "id": "nk_regen_shd",
+    "name": "Capacitor Shield",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "Automatically regenerates +1 Shield every 14 seconds!",
+    "fx": {
+      "shdRegen": 14
+    }
+  },
+  {
+    "id": "nk_cd_haste",
+    "name": "Neural Accelerator",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#a855ff",
+    "desc": "-25% Active Class Skill [E] cooldown!",
+    "fx": {
+      "skillCdr": 0.25
+    }
+  },
+  {
+    "id": "nk_combo_god",
+    "name": "Flow State",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ffe44d",
+    "desc": "Combo timer lasts 2x longer & Combo grants +2% Crit per hit!",
+    "fx": {
+      "comboFlow": 1
+    }
+  },
+  {
+    "id": "nk_rich_dmg",
+    "name": "Gilded Munitions",
+    "category": "PERK",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "+1% All Damage for every 100 Starlight you hold (up to +85%)!",
+    "fx": {
+      "richDmg": 1
+    }
+  },
+  {
+    "id": "nk_nova_pack",
+    "name": "Warhead Stockpile",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ff1a3c",
+    "desc": "+2 Nova Bombs immediately & Nova deals +60% Boss damage!",
+    "fx": {
+      "addNova": 2,
+      "novaDmg": 0.6
+    }
+  },
+  {
+    "id": "nk_drone_over",
+    "name": "Drone Swarms",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#00ffd5",
+    "desc": "+2 Permanent Orbital Drones that shoot & block bullets!",
+    "fx": {
+      "drones": 2
+    }
+  },
+  {
+    "id": "nk_turret_net",
+    "name": "Auto-Turret Drop",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "Automatically deploys a free plasma turret every 16 seconds!",
+    "fx": {
+      "autoTurret": 16
+    }
+  },
+  {
+    "id": "nk_elem_tri",
+    "name": "Elemental Mastery",
+    "category": "PERK",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#ff44ee",
+    "desc": "Enemies with 2+ statuses (Burn/Chill/Acid) take +80% Damage!",
+    "fx": {
+      "elemMaster": 0.8
+    }
+  },
+  {
+    "id": "nk_saw_lord",
+    "name": "Bladesmith",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ff66aa",
+    "desc": "Sawblades, Scythes, Rip-Saws & Chakrams +45% dmg & +25% size!",
+    "fx": {
+      "bladeDmg": 0.45
+    }
+  },
+  {
+    "id": "nk_area_king",
+    "name": "Cataclysmic Blast",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ff7700",
+    "desc": "+35% Explosion, Fire Pool & Vortex Radius!",
+    "fx": {
+      "area": 0.35
+    }
+  },
+  {
+    "id": "nk_draft_arch",
+    "name": "Draft Architect",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ffe44d",
+    "desc": "+3 Draft Rerolls & +2 Banish charges immediately!",
+    "fx": {
+      "rerolls": 3,
+      "banishes": 2
+    }
+  },
+  {
+    "id": "nk_bounty_pro",
+    "name": "Headhunter",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "+40% Starlight \u2726 earned from all sources!",
+    "fx": {
+      "credit": 0.4
+    }
+  },
+  {
+    "id": "nk_thorns",
+    "name": "Plasma Thorns",
+    "category": "PERK",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ff4477",
+    "desc": "Ramming enemies deals massive damage & grants brief invuln!",
+    "fx": {
+      "thorns": 1
+    }
+  },
+  {
+    "id": "nk_tiny_box",
+    "name": "Phase Micro-Hull",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "Shrinks your ship hitbox by 30% for insane bullet-hell dodging!",
+    "fx": {
+      "hitbox": -3
+    }
+  },
+  {
+    "id": "nk_chain_king",
+    "name": "Warden's Grasp",
+    "category": "PERK",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ff9944",
+    "desc": "Plasma Chains link +2 extra enemies & echo +40% more damage!",
+    "fx": {
+      "chainExtra": 2
+    }
+  },
+  {
+    "id": "nk_necro_lord",
+    "name": "Lich Sovereign",
+    "category": "PERK",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#7dffaa",
+    "desc": "Max Ghost Allies +5 & every 12 kills raises a Giant Ghost!",
+    "fx": {
+      "ghostCap": 5
+    }
+  },
+  {
+    "id": "st_dmg1",
+    "name": "Plasma Core I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ff5522",
+    "desc": "+20% All Weapon Damage.",
+    "fx": {
+      "dmg": 0.2
+    }
+  },
+  {
+    "id": "st_dmg2",
+    "name": "Plasma Core II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ff3355",
+    "desc": "+35% All Weapon Damage.",
+    "fx": {
+      "dmg": 0.35
+    }
+  },
+  {
+    "id": "st_rof1",
+    "name": "Rapid Loader I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ffe44d",
+    "desc": "+20% Fire Rate across all weapons.",
+    "fx": {
+      "rof": 0.2
+    }
+  },
+  {
+    "id": "st_rof2",
+    "name": "Rapid Loader II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ffaa22",
+    "desc": "+34% Fire Rate across all weapons.",
+    "fx": {
+      "rof": 0.34
+    }
+  },
+  {
+    "id": "st_crit1",
+    "name": "Optic Sight I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ff44ee",
+    "desc": "+15% Crit Chance & +25% Crit Damage.",
+    "fx": {
+      "crit": 0.15,
+      "critDmg": 0.25
+    }
+  },
+  {
+    "id": "st_crit2",
+    "name": "Optic Sight II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#ff00aa",
+    "desc": "+24% Crit Chance & +45% Crit Damage.",
+    "fx": {
+      "crit": 0.24,
+      "critDmg": 0.45
+    }
+  },
+  {
+    "id": "st_spd1",
+    "name": "Ion Thrusters I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "+16% Ship Move Speed.",
+    "fx": {
+      "speed": 0.16
+    }
+  },
+  {
+    "id": "st_spd2",
+    "name": "Ion Thrusters II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "+26% Ship Move Speed & +15% Graze radius.",
+    "fx": {
+      "speed": 0.26
+    }
+  },
+  {
+    "id": "st_prc1",
+    "name": "Tungsten Tips I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#55aaff",
+    "desc": "+1 Pierce on all piercing-eligible shots.",
+    "fx": {
+      "pierce": 1
+    }
+  },
+  {
+    "id": "st_prc2",
+    "name": "Tungsten Tips II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "+2 Pierce on all piercing-eligible shots.",
+    "fx": {
+      "pierce": 2
+    }
+  },
+  {
+    "id": "st_dot1",
+    "name": "Catalyst Fuel I",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#7dff2b",
+    "desc": "+40% Burn & Acid Damage over time.",
+    "fx": {
+      "dot": 0.4
+    }
+  },
+  {
+    "id": "st_dot2",
+    "name": "Catalyst Fuel II",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#a8ff33",
+    "desc": "+75% Burn & Acid Damage over time.",
+    "fx": {
+      "dot": 0.75
+    }
+  },
+  {
+    "id": "st_shd1",
+    "name": "Nano Barrier",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#33bbff",
+    "desc": "Instantly restores +2 Plasma Shields.",
+    "fx": {
+      "addShield": 2
+    }
+  },
+  {
+    "id": "st_hp1",
+    "name": "Titanium Hull",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u25b2",
+    "color": "#44ff66",
+    "desc": "+1 Max HP & heals +1 HP immediately!",
+    "fx": {
+      "maxHp": 1,
+      "heal": 1
+    }
+  },
+  {
+    "id": "st_dual",
+    "name": "Wingman Beacon",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#38e8ff",
+    "desc": "Immediately activates DUAL FIGHTER twin ships!",
+    "fx": {
+      "dualNow": 1
+    }
+  },
+  {
+    "id": "st_cdr",
+    "name": "Quantum Coils",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#a855ff",
+    "desc": "-18% Active Skill [E] Cooldown & +10% Fire Rate.",
+    "fx": {
+      "skillCdr": 0.18,
+      "rof": 0.1
+    }
+  },
+  {
+    "id": "st_chain",
+    "name": "Arc Amplifier",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#ffe44d",
+    "desc": "+2 Chain Lightning Jumps & +20% Electric Damage.",
+    "fx": {
+      "chainJump": 2,
+      "dmg": 0.1
+    }
+  },
+  {
+    "id": "st_proj",
+    "name": "Twin Chamber",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "+1 Extra Projectile on Pulse, Cryo, Acid & Chakram!",
+    "fx": {
+      "extraProj": 1
+    }
+  },
+  {
+    "id": "st_lucky",
+    "name": "Starlight Charm",
+    "category": "STAT",
+    "rarity": "COMMON",
+    "icon": "\u25b2",
+    "color": "#00ffdd",
+    "desc": "+30% Starlight \u2726 earned & +1 Free Draft Reroll.",
+    "fx": {
+      "credit": 0.3,
+      "rerolls": 1
+    }
+  },
+  {
+    "id": "st_omni",
+    "name": "Omega Catalyst",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u25b2",
+    "color": "#ffe44d",
+    "desc": "+15% Damage, +15% Fire Rate, +15% Speed, +15% Crit!",
+    "fx": {
+      "dmg": 0.15,
+      "rof": 0.15,
+      "speed": 0.15,
+      "crit": 0.15
+    }
+  }
+]

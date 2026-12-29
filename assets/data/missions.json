@@ -1,0 +1,98 @@
+[
+  {
+    "id": "first_clear",
+    "title": "First Sortie",
+    "desc": "Clear Stage 1 in any mode.",
+    "goal": 1,
+    "stat": "maxStageCleared",
+    "reward": 150
+  },
+  {
+    "id": "synergy_1",
+    "title": "Mad Scientist",
+    "desc": "Unlock your first Synergy Evolution.",
+    "goal": 1,
+    "stat": "synergiesBuilt",
+    "reward": 350
+  },
+  {
+    "id": "synergy_5",
+    "title": "Architect of War",
+    "desc": "Unlock 5 Synergy Evolutions total.",
+    "goal": 5,
+    "stat": "synergiesBuilt",
+    "reward": 750
+  },
+  {
+    "id": "elites_25",
+    "title": "Elite Slayer",
+    "desc": "Destroy 25 Elite monsters across galaxies.",
+    "goal": 25,
+    "stat": "elitesKilled",
+    "reward": 400
+  },
+  {
+    "id": "kills_300",
+    "title": "Swarm Hunter",
+    "desc": "Destroy 300 alien monsters total.",
+    "goal": 300,
+    "stat": "totalKills",
+    "reward": 300
+  },
+  {
+    "id": "kills_1500",
+    "title": "Galaxy Purger",
+    "desc": "Destroy 1,500 alien monsters total.",
+    "goal": 1500,
+    "stat": "totalKills",
+    "reward": 800
+  },
+  {
+    "id": "combo_30",
+    "title": "Chain Reaction",
+    "desc": "Reach a 30-hit Combo in a single run.",
+    "goal": 30,
+    "stat": "bestCombo",
+    "reward": 320
+  },
+  {
+    "id": "boss_5",
+    "title": "Dreadnought Bane",
+    "desc": "Defeat 5 Multi-Phase Bosses total.",
+    "goal": 5,
+    "stat": "totalBossKills",
+    "reward": 600
+  },
+  {
+    "id": "boss_15",
+    "title": "Godslayer",
+    "desc": "Defeat 15 Multi-Phase Bosses total.",
+    "goal": 15,
+    "stat": "totalBossKills",
+    "reward": 1400
+  },
+  {
+    "id": "bounties_5",
+    "title": "Bounty Hunter",
+    "desc": "Complete 5 Infinite Procedural Bounties.",
+    "goal": 5,
+    "stat": "bountiesDone",
+    "reward": 500
+  },
+  {
+    "id": "ace_boss",
+    "title": "Ace Certification",
+    "desc": "Defeat a Boss on ACE or NIGHTMARE difficulty.",
+    "goal": 1,
+    "stat": "aceBossClears",
+    "reward": 850
+  },
+  {
+    "id": "stylist",
+    "title": "Hangar Collector",
+    "desc": "Own 5 cosmetics in the Hangar.",
+    "goal": 5,
+    "stat": "ownedCosmetics",
+    "reward": 600
+  }
+]

@@ -1,0 +1,544 @@
+[
+  {
+    "id": "overclock",
+    "name": "Overclock Barrel",
+    "rarity": "COMMON",
+    "color": "#ffe44d",
+    "desc": "+18% Fire Rate across ALL weapons.",
+    "fx": {
+      "rof": 0.18
+    }
+  },
+  {
+    "id": "multishot",
+    "name": "Split Prism",
+    "rarity": "RARE",
+    "color": "#38e8ff",
+    "desc": "+1 Extra projectile on Pulse, Cryo, Acid, Chakram & Flak!",
+    "fx": {
+      "extraProj": 1
+    }
+  },
+  {
+    "id": "crit_lens",
+    "name": "Targeting Lens",
+    "rarity": "COMMON",
+    "color": "#ff44ee",
+    "desc": "+16% Crit Chance & +40% Crit Damage.",
+    "fx": {
+      "crit": 0.16,
+      "critDmg": 0.4
+    }
+  },
+  {
+    "id": "pyrite",
+    "name": "Pyrite Warheads",
+    "rarity": "COMMON",
+    "color": "#ff5500",
+    "desc": "+22% Damage & all shots ignite Burn DoT.",
+    "fx": {
+      "dmg": 0.22,
+      "burnChance": 1.0
+    }
+  },
+  {
+    "id": "cryo_core",
+    "name": "Sub-Zero Core",
+    "rarity": "RARE",
+    "color": "#66f0ff",
+    "desc": "Chilled enemies take +40% bonus damage from all sources.",
+    "fx": {
+      "chillBonus": 0.4
+    }
+  },
+  {
+    "id": "capacitor",
+    "name": "Chain Capacitor",
+    "rarity": "RARE",
+    "color": "#ffe44d",
+    "desc": "Lightning chains jump +2 extra targets & +25% dmg.",
+    "fx": {
+      "chainJump": 2,
+      "dmg": 0.12
+    }
+  },
+  {
+    "id": "vampiric",
+    "name": "Nanite Hull",
+    "rarity": "EPIC",
+    "color": "#44ff66",
+    "desc": "Restores +1 Shield every 26 kills.",
+    "fx": {
+      "siphonKills": 26
+    }
+  },
+  {
+    "id": "drone_bay",
+    "name": "Drone Bay",
+    "rarity": "RARE",
+    "color": "#00ffd5",
+    "desc": "+1 Permanent Orbital Drone that shoots & blocks bullets!",
+    "fx": {
+      "drones": 1
+    }
+  },
+  {
+    "id": "echo",
+    "name": "Echo Chamber",
+    "rarity": "EPIC",
+    "color": "#a855ff",
+    "desc": "28% chance for any weapon volley to DOUBLE-CAST!",
+    "fx": {
+      "echo": 0.28
+    }
+  },
+  {
+    "id": "magnet_c",
+    "name": "Gravity Coil",
+    "rarity": "COMMON",
+    "color": "#00ffdd",
+    "desc": "+30% Starlight \u2726 earned & +15% Area size.",
+    "fx": {
+      "credit": 0.3,
+      "area": 0.15
+    }
+  },
+  {
+    "id": "glass",
+    "name": "Glass Reactor",
+    "rarity": "EPIC",
+    "color": "#ff1a3c",
+    "desc": "+55% ALL Damage! High-octane glass-cannon core.",
+    "fx": {
+      "dmg": 0.55
+    }
+  },
+  {
+    "id": "graze_dyn",
+    "name": "Graze Dynamo",
+    "rarity": "RARE",
+    "color": "#38e8ff",
+    "desc": "Near-missing bullets grants +8\u2726 & cuts [E] Skill CD.",
+    "fx": {
+      "grazeBonus": 1
+    }
+  },
+  {
+    "id": "greed",
+    "name": "Starlight Greed",
+    "rarity": "RARE",
+    "color": "#00ffdd",
+    "desc": "+45% Starlight \u2726 earned on every kill & boss!",
+    "fx": {
+      "credit": 0.45
+    }
+  },
+  {
+    "id": "shield_b",
+    "name": "Aegis Battery",
+    "rarity": "COMMON",
+    "color": "#33bbff",
+    "desc": "+2 Plasma Shield charges immediately!",
+    "fx": {
+      "addShield": 2
+    }
+  },
+  {
+    "id": "area_amp",
+    "name": "Blast Amplifier",
+    "rarity": "COMMON",
+    "color": "#ffaa33",
+    "desc": "+30% Blast Radius on Napalm, Meteors, Cluster & Vortex!",
+    "fx": {
+      "area": 0.3
+    }
+  },
+  {
+    "id": "status_amp",
+    "name": "Plague Catalyst",
+    "rarity": "RARE",
+    "color": "#7dff2b",
+    "desc": "Burn, Acid & Chill deal +55% DoT & last longer!",
+    "fx": {
+      "dot": 0.55
+    }
+  },
+  {
+    "id": "pierce_mod",
+    "name": "Phase Rounds",
+    "rarity": "RARE",
+    "color": "#55aaff",
+    "desc": "+1 Pierce on Pulse, Shotgun, Cryo, Acid & Wing Lasers!",
+    "fx": {
+      "pierce": 1
+    }
+  },
+  {
+    "id": "lucky_dice",
+    "name": "Quantum Dice",
+    "rarity": "EPIC",
+    "color": "#ffe44d",
+    "desc": "+2 Draft Rerolls, +1 Banish & +15% Crit Chance!",
+    "fx": {
+      "rerolls": 2,
+      "banishes": 1,
+      "crit": 0.15
+    }
+  },
+  {
+    "id": "soul_urn",
+    "name": "Soul Urn",
+    "rarity": "RARE",
+    "color": "#7dffaa",
+    "desc": "18% chance on ANY kill to summon a Ghost Ally Fighter!",
+    "fx": {
+      "killGhost": 0.18
+    }
+  },
+  {
+    "id": "iron_chains",
+    "name": "Warden Shackles",
+    "rarity": "RARE",
+    "color": "#ff9944",
+    "desc": "Tether Chains deal +45% shared damage & link +1 enemy!",
+    "fx": {
+      "chainExtra": 1,
+      "dmg": 0.12
+    }
+  },
+  {
+    "id": "boss_crown",
+    "name": "Regicide Crown",
+    "rarity": "EPIC",
+    "color": "#ffd447",
+    "desc": "+50% Damage to Bosses & Bosses drop +40% Starlight!",
+    "fx": {
+      "bossDmg": 0.5,
+      "credit": 0.2
+    }
+  },
+  {
+    "id": "chrono_watch",
+    "name": "Pocket Hourglass",
+    "rarity": "RARE",
+    "color": "#a855ff",
+    "desc": "-22% Active Skill [E] cooldown & Time Slow lasts longer!",
+    "fx": {
+      "skillCdr": 0.22
+    }
+  },
+  {
+    "id": "acid_flask",
+    "name": "Bubbling Flask",
+    "rarity": "COMMON",
+    "color": "#7dff2b",
+    "desc": "35% chance on hit to apply Corrosive Acid Melt!",
+    "fx": {
+      "acidChance": 0.35
+    }
+  },
+  {
+    "id": "frost_ring",
+    "name": "Glacial Ring",
+    "rarity": "COMMON",
+    "color": "#66f0ff",
+    "desc": "35% chance on hit to Chill enemy (-45% speed)!",
+    "fx": {
+      "chillChance": 0.35
+    }
+  },
+  {
+    "id": "spark_plug",
+    "name": "Tesla Sparkplug",
+    "rarity": "COMMON",
+    "color": "#ffe44d",
+    "desc": "Kills arc Chain Lightning to 2 nearby enemies!",
+    "fx": {
+      "killVolt": 2
+    }
+  },
+  {
+    "id": "vortex_lens",
+    "name": "Singularity Lens",
+    "rarity": "EPIC",
+    "color": "#a855ff",
+    "desc": "Hits pull enemies together + 25% bigger Vortex/Blast!",
+    "fx": {
+      "pullOnHit": 1,
+      "area": 0.25
+    }
+  },
+  {
+    "id": "blood_chalice",
+    "name": "Crimson Chalice",
+    "rarity": "EPIC",
+    "color": "#ff1a3c",
+    "desc": "+1 Max HP, +1 HP heal, & +25% Damage!",
+    "fx": {
+      "maxHp": 1,
+      "heal": 1,
+      "dmg": 0.25
+    }
+  },
+  {
+    "id": "mirror_shard",
+    "name": "Mirror Shard",
+    "rarity": "EPIC",
+    "color": "#00ffdd",
+    "desc": "+1 Extra Projectile & 15% Double-Cast chance!",
+    "fx": {
+      "extraProj": 1,
+      "echo": 0.15
+    }
+  },
+  {
+    "id": "saw_grease",
+    "name": "Plasma Whetstone",
+    "rarity": "COMMON",
+    "color": "#ff66aa",
+    "desc": "+35% Damage on all Sawblade, Scythe & Chakram weapons!",
+    "fx": {
+      "bladeDmg": 0.35
+    }
+  },
+  {
+    "id": "turret_chip",
+    "name": "Turret AI Chip",
+    "rarity": "RARE",
+    "color": "#00ffd5",
+    "desc": "Auto-deploys a friendly plasma turret every 18s!",
+    "fx": {
+      "autoTurret": 18
+    }
+  },
+  {
+    "id": "nova_prism",
+    "name": "Nova Core",
+    "rarity": "RARE",
+    "color": "#ff3355",
+    "desc": "+1 Nova Bomb & Nova Bombs deal +80% Boss damage!",
+    "fx": {
+      "addNova": 1,
+      "novaDmg": 0.8
+    }
+  },
+  {
+    "id": "phoenix_fth",
+    "name": "Solar Feather",
+    "rarity": "EPIC",
+    "color": "#ffaa33",
+    "desc": "Revive once on fatal hit with a massive Nova Shockwave!",
+    "fx": {
+      "revive": 1
+    }
+  },
+  {
+    "id": "micro_thr",
+    "name": "Zero-G Thrusters",
+    "rarity": "COMMON",
+    "color": "#38e8ff",
+    "desc": "+20% Move Speed & -2px smaller dodge hitbox!",
+    "fx": {
+      "speed": 0.2,
+      "hitbox": -2
+    }
+  },
+  {
+    "id": "sniper_scope",
+    "name": "Assassin Scope",
+    "rarity": "RARE",
+    "color": "#38e8ff",
+    "desc": "Executes non-boss enemies below 16% HP & +12% Crit!",
+    "fx": {
+      "executePct": 0.16,
+      "crit": 0.12
+    }
+  },
+  {
+    "id": "prism_heart",
+    "name": "Prismatic Heart",
+    "rarity": "EPIC",
+    "color": "#ff44ee",
+    "desc": "Crits unleash an AoE energy burst & +12% Crit!",
+    "fx": {
+      "critNova": 1,
+      "crit": 0.12
+    }
+  },
+  {
+    "id": "void_orb",
+    "name": "Nullifier Orb",
+    "rarity": "EPIC",
+    "color": "#00ffdd",
+    "desc": "30% chance for heavy shots to erase enemy bullets!",
+    "fx": {
+      "bulletEat": 0.3
+    }
+  },
+  {
+    "id": "shield_gen",
+    "name": "Kinetic Generator",
+    "rarity": "RARE",
+    "color": "#33bbff",
+    "desc": "Regenerates +1 Shield automatically every 16 seconds!",
+    "fx": {
+      "shdRegen": 16
+    }
+  },
+  {
+    "id": "combo_belt",
+    "name": "Infinite Belt",
+    "rarity": "COMMON",
+    "color": "#ffe44d",
+    "desc": "Combo lasts 2x longer & +12% Fire Rate!",
+    "fx": {
+      "comboFlow": 1,
+      "rof": 0.12
+    }
+  },
+  {
+    "id": "gold_bullion",
+    "name": "Starlight Bullion",
+    "rarity": "RARE",
+    "color": "#00ffdd",
+    "desc": "+1% Damage per 100 Starlight held (up to +75%)!",
+    "fx": {
+      "richDmg": 1
+    }
+  },
+  {
+    "id": "elite_badge",
+    "name": "Inquisitor Crest",
+    "rarity": "COMMON",
+    "color": "#ff44aa",
+    "desc": "+50% Damage vs Elite enemies!",
+    "fx": {
+      "eliteDmg": 0.5
+    }
+  },
+  {
+    "id": "armor_drill",
+    "name": "Armor Piercer",
+    "rarity": "COMMON",
+    "color": "#38e8ff",
+    "desc": "Ignores Aegis shields & +1 Pierce on all shots!",
+    "fx": {
+      "armorPierce": 1,
+      "pierce": 1
+    }
+  },
+  {
+    "id": "meteor_stone",
+    "name": "Falling Star",
+    "rarity": "RARE",
+    "color": "#ffbb44",
+    "desc": "Using [E] Skill rains 3 free Starfall Meteors!",
+    "fx": {
+      "skillMeteor": 3
+    }
+  },
+  {
+    "id": "emp_coil",
+    "name": "EMP Discharge",
+    "rarity": "RARE",
+    "color": "#ffe44d",
+    "desc": "Losing a shield blasts a 200px shockwave & slows time!",
+    "fx": {
+      "hitNova": 1,
+      "hitSlow": 1.8
+    }
+  },
+  {
+    "id": "graze_pod",
+    "name": "Vengeful Pod",
+    "rarity": "RARE",
+    "color": "#44ff66",
+    "desc": "Near-missing enemy bullets launches 2 Homing Missiles!",
+    "fx": {
+      "grazeMissile": 1
+    }
+  },
+  {
+    "id": "wing_module",
+    "name": "Twin Wing Module",
+    "rarity": "COMMON",
+    "color": "#55aaff",
+    "desc": "Adds 2 rear/flank defensive lasers to every volley!",
+    "fx": {
+      "tailgun": 1
+    }
+  },
+  {
+    "id": "side_blaster",
+    "name": "Sidewinder Core",
+    "rarity": "RARE",
+    "color": "#ffaa33",
+    "desc": "Adds horizontal sweeping bolts to your volleys!",
+    "fx": {
+      "sidewinder": 1
+    }
+  },
+  {
+    "id": "bounce_gel",
+    "name": "Ricochet Matrix",
+    "rarity": "RARE",
+    "color": "#00ffd5",
+    "desc": "All standard & spread shots bounce off arena walls!",
+    "fx": {
+      "wallBounce": 1
+    }
+  },
+  {
+    "id": "split_lens",
+    "name": "Fractal Crystal",
+    "rarity": "EPIC",
+    "color": "#38e8ff",
+    "desc": "Non-piercing bolts split into 2 mini-bolts on hit!",
+    "fx": {
+      "splitOnHit": 1
+    }
+  },
+  {
+    "id": "frost_halo",
+    "name": "Winter Crown",
+    "rarity": "RARE",
+    "color": "#66f0ff",
+    "desc": "Projects a 140px freezing halo that chills close enemies!",
+    "fx": {
+      "frostAura": 140
+    }
+  },
+  {
+    "id": "solar_halo",
+    "name": "Corona Mantle",
+    "rarity": "RARE",
+    "color": "#ff5500",
+    "desc": "Projects a 130px burning halo that scorches diving foes!",
+    "fx": {
+      "burnAura": 130
+    }
+  },
+  {
+    "id": "bolt_crown",
+    "name": "Storm Crown",
+    "rarity": "EPIC",
+    "color": "#ffe44d",
+    "desc": "Auto-zaps the nearest enemy with lightning every 0.9s!",
+    "fx": {
+      "voltAura": 1
+    }
+  },
+  {
+    "id": "omni_relic",
+    "name": "Aether Monolith",
+    "rarity": "EPIC",
+    "color": "#ffe44d",
+    "desc": "+20% Damage, +20% Fire Rate, +15% Crit, +1 Shield!",
+    "fx": {
+      "dmg": 0.2,
+      "rof": 0.2,
+      "crit": 0.15,
+      "addShield": 1
+    }
+  }
+]

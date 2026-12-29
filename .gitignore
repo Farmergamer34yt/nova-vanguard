@@ -1,0 +1,14 @@
+# Build outputs
+dist/
+host/windows/bin/
+host/windows/obj/
+
+# macOS / Windows / Linux OS clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Local logs & personal saves
+*.log
+save.json

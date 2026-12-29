@@ -1,0 +1,215 @@
+window.NV_STORAGE = (() => {
+  const LS_KEY = 'nova_vanguard_v6_save';
+  const isHttpBridge = () => window.__BRIDGE__ === 'http';
+
+  const BOUNTY_TEMPLATES = [
+    { kind: 'kills',   title: 'Purge Monsters',    base: 45,  reward: 140, stat: 'totalKills' },
+    { kind: 'elites',  title: 'Hunt Elites',       base: 8,   reward: 200, stat: 'elitesKilled' },
+    { kind: 'bosses',  title: 'Slay Bosses',       base: 2,   reward: 280, stat: 'totalBossKills' },
+    { kind: 'synergy', title: 'Forge Synergies',   base: 1,   reward: 240, stat: 'synergiesBuilt' },
+    { kind: 'stages',  title: 'Clear Sectors',     base: 4,   reward: 180, stat: 'stagesClearedTotal' },
+    { kind: 'credits', title: 'Harvest Starlight', base: 400, reward: 160, stat: 'lifetimeCredits' }
+  ];
+
+  function defaultSave() {
+    return {
+      version: 6,
+      credits: 200,
+      lifetimeCredits: 200,
+      xp: 0,
+      highScore: 0,
+      maxStage: 1,
+      mode: 'ODYSSEY',
+      startGalaxy: 'acid',
+      difficulty: 'VETERAN',
+      dailyMutator: false,
+      pureMode: false,
+      ownedClasses: ['vanguard'],
+      equippedClass: 'vanguard',
+      classMastery: {},
+      ownedVehicles: ['interceptor'],
+      equippedVehicle: 'interceptor',
+      owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
+      equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
+      skillNodes: {},
+      discovered: { powerups: [], relics: [], synergies: [], bosses: [] },
+      bounties: [],
+      stats: {
+        maxStageCleared: 0, stagesClearedTotal: 0, totalKills: 0, elitesKilled: 0,
+        bestCombo: 0, totalBossKills: 0, aceBossClears: 0, lifetimeCredits: 200,
+        ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
+      },
+      claimedMissions: [],
+      settings: {
+        masterVol: 1.0, bgmVol: 0.45, sfxVol: 0.85,
+        sfxMuted: false, bgmMuted: false,
+        gfxMode: 0, shakeMult: 1.0, crtOn: true, showFps: false, showPopups: true
+      }
+    };
+  }
+
+  function mergeDeep(base, incoming) {
+    if (!incoming || typeof incoming !== 'object') return base;
+    for (const k of Object.keys(base)) {
+      if (incoming[k] === undefined) continue;
+      if (Array.isArray(base[k])) base[k] = Array.isArray(incoming[k]) ? incoming[k] : base[k];
+      else if (base[k] && typeof base[k] === 'object') base[k] = mergeDeep(base[k], incoming[k]);
+      else base[k] = incoming[k];
+    }
+    return base;
+  }
+
+  let data = defaultSave();
+
+  function rollBounty(tierSeed) {
+    const t = BOUNTY_TEMPLATES[Math.floor(Math.random() * BOUNTY_TEMPLATES.length)];
+    const scale = 1 + Math.min(6, Math.floor((data.stats.bountiesDone || 0) / 3)) * 0.35;
+    const goalDelta = Math.max(1, Math.round(t.base * scale));
+    const reward = Math.round(t.reward * (1 + (scale - 1) * 0.75));
+    const startVal = data.stats[t.stat] || 0;
+    return {
+      uid: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 9999) + '_' + tierSeed,
+      title: `${t.title} (${goalDelta})`,
+      desc: `Progress +${goalDelta} toward ${t.title.toLowerCase()}.`,
+      stat: t.stat, startVal, goalDelta, reward
+    };
+  }
+
+  function ensureBounties() {
+    while (data.bounties.length < 3) data.bounties.push(rollBounty(data.bounties.length));
+  }
+
+  function load() {
+    let raw = null;
+    if (window.__NATIVE_SAVE_B64__) {
+      try {
+        const bin = atob(window.__NATIVE_SAVE_B64__);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        raw = new TextDecoder().decode(bytes);
+      } catch (_) {}
+    }
+    if (!raw) { try { raw = localStorage.getItem(LS_KEY); } catch (_) {} }
+    if (raw) { try { data = mergeDeep(defaultSave(), JSON.parse(raw)); } catch (_) {} }
+    if (!data.owned.skins.includes('default')) data.owned.skins.unshift('default');
+    ensureBounties();
+    recomputeDerived();
+    return data;
+  }
+
+  function recomputeDerived() {
+    data.stats.ownedCosmetics =
+      Math.max(0, data.owned.skins.filter(x => x !== 'default' && x !== 'mk1').length) +
+      Math.max(0, data.owned.lasers.length - 1) +
+      Math.max(0, data.owned.trails.length - 1) +
+      Math.max(0, data.owned.explosions.length - 1);
+    data.stats.lifetimeCredits = Math.max(data.stats.lifetimeCredits || 0, data.lifetimeCredits || 0);
+  }
+
+  function save() {
+    recomputeDerived();
+    const json = JSON.stringify(data, null, 2);
+    try { localStorage.setItem(LS_KEY, json); } catch (_) {}
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeSave) {
+      try { window.webkit.messageHandlers.nativeSave.postMessage(json); } catch (_) {}
+    } else if (isHttpBridge()) {
+      try { fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json }).catch(() => {}); } catch (_) {}
+    }
+  }
+
+  function resetAll() {
+    data = defaultSave();
+    ensureBounties();
+    try { localStorage.removeItem(LS_KEY); } catch (_) {}
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeAudio) {
+      try { window.webkit.messageHandlers.nativeAudio.postMessage({ cmd: 'resetSave' }); } catch (_) {}
+    } else if (isHttpBridge()) {
+      try { fetch('/api/reset', { method: 'POST' }).catch(() => {}); } catch (_) {}
+    }
+    save();
+  }
+
+  function getRankInfo(xpVal = data.xp) {
+    const ranks = window.NV_CONFIG.RANKS;
+    let idx = 0;
+    for (let i = 0; i < ranks.length; i++) if (xpVal >= ranks[i].xp) idx = i;
+    const cur = ranks[idx], next = ranks[idx + 1] || null;
+    const pct = next ? Math.min(100, ((xpVal - cur.xp) / (next.xp - cur.xp)) * 100) : 100;
+    return { rankNum: idx + 1, name: cur.name, xp: xpVal, nextXp: next ? next.xp : cur.xp, pct };
+  }
+
+  function getClassMastery(classId) {
+    const xp = data.classMastery[classId] || 0;
+    const lv = Math.min(10, 1 + Math.floor(Math.sqrt(xp / 180)));
+    return { lv, xp, bonusPct: (lv - 1) * 4 };
+  }
+
+  function addClassXp(classId, amount) {
+    data.classMastery[classId] = (data.classMastery[classId] || 0) + Math.max(0, Math.round(amount));
+  }
+
+  function addCredits(amount) {
+    if (amount <= 0) return;
+    data.credits += amount; data.lifetimeCredits += amount;
+    data.stats.lifetimeCredits = data.lifetimeCredits;
+  }
+
+  function addXp(amount) {
+    const before = getRankInfo().rankNum;
+    data.xp += Math.max(0, Math.round(amount));
+    const after = getRankInfo().rankNum;
+    let rankUpBonus = 0;
+    if (after > before) {
+      for (let r = before; r < after; r++) rankUpBonus += window.NV_CONFIG.RANKS[r].bonus || 0;
+      if (rankUpBonus > 0) { data.credits += rankUpBonus; data.lifetimeCredits += rankUpBonus; }
+    }
+    save();
+    return { leveledUp: after > before, newRank: getRankInfo(), bonusCredits: rankUpBonus };
+  }
+
+  function discover(cat, id) {
+    if (!data.discovered[cat]) data.discovered[cat] = [];
+    if (!data.discovered[cat].includes(id)) data.discovered[cat].push(id);
+  }
+
+  function claimBounty(uid) {
+    const idx = data.bounties.findIndex(b => b.uid === uid);
+    if (idx < 0) return 0;
+    const b = data.bounties[idx];
+    const prog = (data.stats[b.stat] || 0) - b.startVal;
+    if (prog < b.goalDelta) return 0;
+    addCredits(b.reward);
+    data.stats.bountiesDone = (data.stats.bountiesDone || 0) + 1;
+    data.bounties[idx] = rollBounty(idx);
+    save();
+    return b.reward;
+  }
+
+  function getClaimableCount() {
+    let n = 0;
+    for (const b of data.bounties) if (((data.stats[b.stat] || 0) - b.startVal) >= b.goalDelta) n++;
+    for (const m of window.NV_CONFIG.MISSIONS) {
+      if (!data.claimedMissions.includes(m.id) && (data.stats[m.stat] || 0) >= m.goal) n++;
+    }
+    return n;
+  }
+
+  function getSkillTreeBonuses() {
+    const out = {};
+    if (data.pureMode) return out;
+    for (const br of (window.NV_CONFIG.SKILL_TREE.branches || [])) {
+      for (const nd of br.nodes) {
+        const rk = data.skillNodes[nd.id] || 0;
+        if (rk <= 0 || !nd.fx) continue;
+        for (const [k, v] of Object.entries(nd.fx)) out[k] = (out[k] || 0) + v * rk;
+      }
+    }
+    return out;
+  }
+
+  load();
+  return {
+    get: () => data, save, resetAll, getRankInfo, getClassMastery, addClassXp,
+    addCredits, addXp, discover, claimBounty, getClaimableCount, getSkillTreeBonuses
+  };
+})();

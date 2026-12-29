@@ -1,0 +1,257 @@
+{
+  "skins": [
+    {
+      "id": "default",
+      "name": "Vehicle Default",
+      "cost": 0,
+      "sprite": "AUTO",
+      "desc": "Uses your selected Vehicle's signature chassis hull."
+    },
+    {
+      "id": "mk1",
+      "name": "MK-I Classic",
+      "cost": 0,
+      "sprite": "ships/mk1",
+      "desc": "Classic white, crimson & cyan arcade hull."
+    },
+    {
+      "id": "viper",
+      "name": "Crimson Viper",
+      "cost": 350,
+      "sprite": "ships/viper",
+      "desc": "Aggressive swept-blade blood-red interceptor."
+    },
+    {
+      "id": "neon",
+      "name": "Cyber Synth",
+      "cost": 600,
+      "sprite": "ships/neon",
+      "desc": "Outrun magenta & electric cyan holo-frame."
+    },
+    {
+      "id": "sovereign",
+      "name": "Solar Sovereign",
+      "cost": 900,
+      "sprite": "ships/sovereign",
+      "desc": "Royal gilded obsidian heavy star-wing."
+    },
+    {
+      "id": "mantis",
+      "name": "Emerald Mantis",
+      "cost": 1200,
+      "sprite": "ships/mantis",
+      "desc": "Captured bio-tech stealth razor fighter."
+    },
+    {
+      "id": "valkyrie",
+      "name": "Frost Valkyrie",
+      "cost": 1500,
+      "sprite": "ships/valkyrie",
+      "desc": "Crystalline glacial interceptor with ice trim."
+    },
+    {
+      "id": "phantom",
+      "name": "Void Phantom",
+      "cost": 2100,
+      "sprite": "ships/phantom",
+      "desc": "Spectral obsidian stealth craft with violet core."
+    },
+    {
+      "id": "omega",
+      "name": "Celestial Omega",
+      "cost": 3200,
+      "sprite": "ships/omega",
+      "minRank": 6,
+      "prismatic": true,
+      "desc": "Legendary flagship with animated prism aura."
+    }
+  ],
+  "lasers": [
+    {
+      "id": "crimson",
+      "name": "Standard Crimson",
+      "cost": 0,
+      "outer": "#ff305c",
+      "inner": "#ffffff",
+      "glow": "glowRed",
+      "desc": "Classic arcade red & white pulse bolts."
+    },
+    {
+      "id": "cyan",
+      "name": "Plasma Cyan",
+      "cost": 300,
+      "outer": "#38e8ff",
+      "inner": "#ffffff",
+      "glow": "glowCyan",
+      "desc": "Crisp high-voltage blue-cyan plasma darts."
+    },
+    {
+      "id": "magenta",
+      "name": "Synth Magenta",
+      "cost": 480,
+      "outer": "#ff44ee",
+      "inner": "#ffe0fc",
+      "glow": "glowMagenta",
+      "desc": "Vibrant neon laser bolts with pink bloom."
+    },
+    {
+      "id": "solar",
+      "name": "Solar Flare",
+      "cost": 680,
+      "outer": "#ff9922",
+      "inner": "#fff7b2",
+      "glow": "glowAmber",
+      "desc": "Blazing molten gold sunfire rounds."
+    },
+    {
+      "id": "toxic",
+      "name": "Bio Emerald",
+      "cost": 900,
+      "outer": "#44ff66",
+      "inner": "#e6ffea",
+      "glow": "glowLime",
+      "desc": "Radioactive lime disruptor bolts."
+    },
+    {
+      "id": "prism",
+      "name": "Prismatic Beam",
+      "cost": 1600,
+      "outer": "PRISM",
+      "inner": "#ffffff",
+      "glow": "glowCyan",
+      "desc": "Cycles smoothly across the full rainbow spectrum!"
+    }
+  ],
+  "trails": [
+    {
+      "id": "amber",
+      "name": "Classic Amber",
+      "cost": 0,
+      "colors": [
+        "#ff9922",
+        "#ffe44d"
+      ],
+      "desc": "Warm orange-gold retro thruster sparks."
+    },
+    {
+      "id": "ion",
+      "name": "Ion Blue",
+      "cost": 280,
+      "colors": [
+        "#38e8ff",
+        "#80f4ff",
+        "#ffffff"
+      ],
+      "desc": "Clean cyan plasma afterburner stream."
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura Blossom",
+      "cost": 480,
+      "colors": [
+        "#ff44ee",
+        "#ff85c0",
+        "#ffffff"
+      ],
+      "desc": "Soft neon pink & rose exhaust petals."
+    },
+    {
+      "id": "venom",
+      "name": "Venom Reactor",
+      "cost": 650,
+      "colors": [
+        "#2de370",
+        "#b4ff44"
+      ],
+      "desc": "Bright emerald-lime ion flare."
+    },
+    {
+      "id": "void",
+      "name": "Void Lightning",
+      "cost": 1050,
+      "colors": [
+        "#a855ff",
+        "#d8a8ff",
+        "#ffffff"
+      ],
+      "desc": "Crackling violet & white dark-matter wake."
+    },
+    {
+      "id": "stardust",
+      "name": "Stardust Prism",
+      "cost": 1550,
+      "colors": [
+        "#38e8ff",
+        "#ff44ee",
+        "#ffe44d",
+        "#44ff66",
+        "#ffffff"
+      ],
+      "desc": "Multicolor sparkling cosmic star-trail!"
+    }
+  ],
+  "explosions": [
+    {
+      "id": "classic",
+      "name": "Arcade Sparks",
+      "cost": 0,
+      "style": "classic",
+      "colors": null,
+      "desc": "Punchy pixel burst explosions."
+    },
+    {
+      "id": "confetti",
+      "name": "Cyber Confetti",
+      "cost": 420,
+      "style": "confetti",
+      "colors": [
+        "#38e8ff",
+        "#ff44ee",
+        "#ffe44d",
+        "#44ff66",
+        "#ff305c",
+        "#ffffff"
+      ],
+      "desc": "Festive neon-rainbow pixel party bursts!"
+    },
+    {
+      "id": "shock",
+      "name": "Neon Shockwave",
+      "cost": 780,
+      "style": "shock",
+      "colors": [
+        "#38e8ff",
+        "#ff44ee",
+        "#ffffff"
+      ],
+      "desc": "Every kill emits crisp double cyan/pink rings."
+    },
+    {
+      "id": "void",
+      "name": "Void Implosion",
+      "cost": 1250,
+      "style": "void",
+      "colors": [
+        "#a855ff",
+        "#6b21ff",
+        "#38e8ff",
+        "#ffffff"
+      ],
+      "desc": "Dark violet singularity burst with white flash."
+    },
+    {
+      "id": "nova",
+      "name": "Supernova Prism",
+      "cost": 1850,
+      "style": "nova",
+      "colors": [
+        "#ffe44d",
+        "#ff9922",
+        "#38e8ff",
+        "#ff44ee",
+        "#ffffff"
+      ],
+      "desc": "Radiant golden-prism ring + starburst shower!"
+    }
+  ]
+}

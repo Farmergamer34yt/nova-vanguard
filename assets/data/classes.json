@@ -1,0 +1,178 @@
+[
+  {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "cost": 0,
+    "color": "#38e8ff",
+    "startWeapon": "pulse",
+    "activeName": "Overdrive Surge",
+    "activeCd": 13,
+    "passive": "+15% Damage. Gains +1 Shield every 2 stages.",
+    "activeDesc": "4s fire-rate surge + brief invulnerability."
+  },
+  {
+    "id": "pyromancer",
+    "name": "Pyromancer",
+    "cost": 300,
+    "color": "#ff6622",
+    "startWeapon": "napalm",
+    "activeName": "Solar Eruption",
+    "activeCd": 12,
+    "passive": "All hits ignite foes. Burning enemies explode on death!",
+    "activeDesc": "Launches 8 homing solar fireballs."
+  },
+  {
+    "id": "technomancer",
+    "name": "Technomancer",
+    "cost": 420,
+    "color": "#00ffd5",
+    "startWeapon": "flak",
+    "activeName": "Deploy Turret",
+    "activeCd": 14,
+    "passive": "Starts with +1 Drone. Drones & Turrets deal +45% dmg.",
+    "activeDesc": "Deploys an autonomous plasma turret for 9.5s."
+  },
+  {
+    "id": "voltrunner",
+    "name": "Volt Runner",
+    "cost": 540,
+    "color": "#ffe44d",
+    "startWeapon": "tesla",
+    "activeName": "EMP Blink",
+    "activeCd": 10,
+    "passive": "+20% Speed. Every 4th shot arcs Chain Lightning to 3 foes.",
+    "activeDesc": "EMP wave clears nearby bullets & zaps 6 foes!"
+  },
+  {
+    "id": "alchemist",
+    "name": "Plague Alchemist",
+    "cost": 660,
+    "color": "#7dff2b",
+    "startWeapon": "acid",
+    "activeName": "Bio-Miasma",
+    "activeCd": 12,
+    "passive": "Acid/Burn/Chill spread to nearby foes on death! +30% DoT.",
+    "activeDesc": "Corrosive wave dissolves bullets & melts enemy armor!"
+  },
+  {
+    "id": "chrono",
+    "name": "Chrono Phantom",
+    "cost": 780,
+    "color": "#a855ff",
+    "startWeapon": "cryo",
+    "activeName": "Stasis Field",
+    "activeCd": 15,
+    "passive": "22% Crit Chance. Near-miss Grazes grant +6\u2726 & skill CDR.",
+    "activeDesc": "Slows all enemies & bullets to 20% speed for 4.2s."
+  },
+  {
+    "id": "bladedancer",
+    "name": "Blade Dancer",
+    "cost": 900,
+    "color": "#ff44aa",
+    "startWeapon": "boomerang",
+    "activeName": "Tempest Ring",
+    "activeCd": 11,
+    "passive": "+15% Speed. Blades/Saws/Chakrams +35% dmg & +2 pierce!",
+    "activeDesc": "Unleashes 10 razor plasma blades in a 360\u00b0 cyclone!"
+  },
+  {
+    "id": "astromancer",
+    "name": "Astromancer",
+    "cost": 1020,
+    "color": "#ffaa33",
+    "startWeapon": "meteor",
+    "activeName": "Meteor Shower",
+    "activeCd": 13,
+    "passive": "+25% Blast Area. Auto-calls a free Starfall Meteor every 4.5s!",
+    "activeDesc": "Rains 12 cosmic meteors across the entire fleet!"
+  },
+  {
+    "id": "architect",
+    "name": "Prism Architect",
+    "cost": 1150,
+    "color": "#00ffdd",
+    "startWeapon": "prism_beam",
+    "activeName": "Prism Overclock",
+    "activeCd": 12,
+    "passive": "+1 Reroll, +25% Starlight \u2726, Laser/Prism weapons +30% dmg.",
+    "activeDesc": "Fires a blinding 5-beam refracting prismatic fan!"
+  },
+  {
+    "id": "berserker",
+    "name": "Berserker",
+    "cost": 1280,
+    "color": "#ff1a3c",
+    "startWeapon": "shotgun",
+    "activeName": "Bloodlust Nova",
+    "activeCd": 14,
+    "passive": "Up to +85% Damage scaling with Combo! 22 kills restores 1 Shield.",
+    "activeDesc": "Crimson shockwave + 4.5s double-damage rampage."
+  },
+  {
+    "id": "necromancer",
+    "name": "Void Necromancer",
+    "cost": 1400,
+    "color": "#7dffaa",
+    "startWeapon": "necro_orb",
+    "activeName": "Army of the Void",
+    "activeCd": 13,
+    "passive": "Slain enemies have 38% chance to rise as Ghost Fighters that attack!",
+    "activeDesc": "Instantly resurrects 6 spectral ghost fighters!"
+  },
+  {
+    "id": "chainwarden",
+    "name": "Chain Warden",
+    "cost": 1520,
+    "color": "#ff9944",
+    "startWeapon": "chain_gun",
+    "activeName": "Chain Singularity",
+    "activeCd": 13,
+    "passive": "Tethers foes with plasma chains: shared dmg + explodes whole chain!",
+    "activeDesc": "Links ALL nearby enemies in a lethal explosive plasma chain!"
+  },
+  {
+    "id": "behemoth",
+    "name": "Titan Behemoth",
+    "cost": 1650,
+    "color": "#ffd447",
+    "startWeapon": "cluster",
+    "activeName": "Fortress Slam",
+    "activeCd": 14,
+    "passive": "GIANT 1.45x hull! +4 Max HP, +2 Shields, slow, crushes foes on ram!",
+    "activeDesc": "4s unbreakable Fortress Aura that vaporizes bullets & rams!"
+  },
+  {
+    "id": "gambler",
+    "name": "Wild Gambler",
+    "cost": 1750,
+    "color": "#ff44ee",
+    "startWeapon": "pulse",
+    "activeName": "Loaded Dice",
+    "activeCd": 11,
+    "passive": "Every shot rolls dice: 5x JACKPOT crits or random bonus weapon fire!",
+    "activeDesc": "5s Jackpot Frenzy: 100% Crit + bonus Starlight on every kill!"
+  },
+  {
+    "id": "assassin",
+    "name": "Rail Assassin",
+    "cost": 1900,
+    "color": "#38e8ff",
+    "startWeapon": "railgun",
+    "activeName": "Mark for Death",
+    "activeCd": 12,
+    "passive": "+100% Damage vs Bosses & Elites! Executes foes below 18% HP.",
+    "activeDesc": "Marks strongest target for 3x damage & blasts a Sniper Lance!"
+  },
+  {
+    "id": "mirrortwin",
+    "name": "Mirror Twin",
+    "cost": 2200,
+    "color": "#00ffdd",
+    "startWeapon": "wingmen",
+    "activeName": "Tri-Mirror",
+    "activeCd": 14,
+    "passive": "Permanent synced Hologram Clone on the opposite side copies fire!",
+    "activeDesc": "Spawns 2 extra clones for 5.5s of QUAD-SHIP firepower!"
+  }
+]

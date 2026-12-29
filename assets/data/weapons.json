@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pulse",
+    "name": "Pulse Blasters",
+    "icon": "\u26a1",
+    "color": "#38e8ff",
+    "desc": "Rapid precision laser bolts. Scales bolt count & speed per level."
+  },
+  {
+    "id": "shotgun",
+    "name": "Scatter Shotgun",
+    "icon": "\ud83d\udca5",
+    "color": "#ff9922",
+    "desc": "Devastating fan of high-impact plasma pellets."
+  },
+  {
+    "id": "railgun",
+    "name": "Hyper Railgun",
+    "icon": "\u2551",
+    "color": "#ff44ee",
+    "desc": "Piercing vertical rail beam that slices through entire columns."
+  },
+  {
+    "id": "missiles",
+    "name": "Swarm Missiles",
+    "icon": "\ud83d\ude80",
+    "color": "#44ff66",
+    "desc": "Auto-locking micro-missiles that hunt down diving threats."
+  },
+  {
+    "id": "tesla",
+    "name": "Arc Tesla Coil",
+    "icon": "\u03df",
+    "color": "#ffe44d",
+    "desc": "Electric bolts that chain lightning across nearby enemies."
+  },
+  {
+    "id": "sawblade",
+    "name": "Plasma Sawblades",
+    "icon": "\u273a",
+    "color": "#ff66aa",
+    "desc": "Spinning piercing buzzsaws that boomerang back through waves!"
+  },
+  {
+    "id": "cryo",
+    "name": "Cryo Shards",
+    "icon": "\u2744",
+    "color": "#66f0ff",
+    "desc": "Frost needles that CHILL & slow enemies by 45%."
+  },
+  {
+    "id": "napalm",
+    "name": "Napalm Mortar",
+    "icon": "\ud83d\udd25",
+    "color": "#ff5500",
+    "desc": "Explosive shells that ignite foes & leave burning lava pools."
+  },
+  {
+    "id": "vortex",
+    "name": "Vortex Cannon",
+    "icon": "\u25ce",
+    "color": "#a855ff",
+    "desc": "Slow gravity black holes that pull & crush nearby enemies!"
+  },
+  {
+    "id": "chakram",
+    "name": "Ricochet Chakram",
+    "icon": "\u25c8",
+    "color": "#00ffd5",
+    "desc": "Razor energy discs that bounce off arena walls up to 5 times."
+  },
+  {
+    "id": "flak",
+    "name": "Orbital Flak",
+    "icon": "\u2733",
+    "color": "#ffaa33",
+    "desc": "Shells burst mid-air into high-speed radial shrapnel clusters."
+  },
+  {
+    "id": "wingmen",
+    "name": "Twin Wing Lasers",
+    "icon": "\u22ce",
+    "color": "#55aaff",
+    "desc": "Angled wingtip emitters that sweep both flanks continuously."
+  },
+  {
+    "id": "acid",
+    "name": "Corrosive Acid",
+    "icon": "\u2623",
+    "color": "#7dff2b",
+    "desc": "Toxic stream that MELTS enemy armor (+40% dmg taken + Acid DoT!)."
+  },
+  {
+    "id": "boomerang",
+    "name": "Photon Scythes",
+    "icon": "\u263d",
+    "color": "#ff44aa",
+    "desc": "Wide curving twin crescent blades that sweep the arena & return!"
+  },
+  {
+    "id": "orbital_saws",
+    "name": "Orbiting Rip-Saws",
+    "icon": "\u2699",
+    "color": "#ff8833",
+    "desc": "Permanent spinning saws orbiting your ship\u2014shred divers & bullets!"
+  },
+  {
+    "id": "cluster",
+    "name": "Cluster Bomblets",
+    "icon": "\ud83d\udca3",
+    "color": "#ff5544",
+    "desc": "Heavy warhead that bursts on hit into 6 explosive mini-bomblets!"
+  },
+  {
+    "id": "prism_beam",
+    "name": "Refracting Prism",
+    "icon": "\u25b3",
+    "color": "#00ffdd",
+    "desc": "Crystal laser that SPLITS into 3 angled rainbow beams on every hit!"
+  },
+  {
+    "id": "meteor",
+    "name": "Starfall Meteors",
+    "icon": "\u2604",
+    "color": "#ffbb44",
+    "desc": "Summons diagonal cosmic meteors from above with huge splash impact!"
+  },
+  {
+    "id": "chain_gun",
+    "name": "Tether Chain Gun",
+    "icon": "\u26d3",
+    "color": "#ff9944",
+    "desc": "Harpoons link nearby enemies together\u2014damage & death echo across the chain!"
+  },
+  {
+    "id": "necro_orb",
+    "name": "Wraith Siphon",
+    "icon": "\u2620",
+    "color": "#7dffaa",
+    "desc": "Spectral orbs that harvest souls & raise allied Ghost Fighters on kill!"
+  }
+]

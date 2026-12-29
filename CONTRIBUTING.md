@@ -1,0 +1,25 @@
+# Contributing to Nova Vanguard
+
+Thank you for wanting to contribute to **Nova Vanguard**!
+
+## Ways to Contribute
+1. **Gameplay & Balance:** Tune `assets/data/*.json` (classes, vehicles, weapons, relics, synergies, galaxies, bosses) or add new power-up effects in `src/js/engine.js` & `src/js/roguelike.js`.
+2. **Art & Audio Packs:** Submit replacement pixel sprites (`assets/sprites/`), custom chiptune/synthwave BGM (`assets/audio/bgm/`), or SFX (`assets/audio/sfx/`).
+3. **Platform Hosts:** Improve `host/macos/AppHost.swift`, `host/linux/main.cpp`, or `host/windows/Program.cs`.
+4. **Documentation:** Expand guides inside `docs/`.
+
+## Local Development Workflow
+```bash
+# macOS / Linux
+./build.sh
+make run
+
+# Windows (PowerShell)
+.\scripts\build-windows.ps1
+.\dist\NovaVanguard-Windows-x64\NovaVanguard.exe
+```
+
+## Pull Request Checklist
+- Keep hot-loop rendering zero-allocation (`bPool`, `ebPool`, `particles`, `rings`).
+- Never introduce `backdrop-filter`, `ctx.filter`, or `ctx.save()`/`ctx.restore()` inside the per-frame draw loop.
+- Test on at least one native host before opening a PR.

@@ -1,0 +1,8 @@
+Drop your own custom files into the matching subfolders here!
+Any file in assets/custom/ AUTOMATICALLY overrides the default game asset.
+Press Cmd+R inside the app (or click Reload in Settings) to hot-reload live!
+
+- assets/custom/audio/sfx/  (.wav, .mp3, .m4a, .aiff, .caf)
+- assets/custom/audio/bgm/  (bgm_menu, bgm_shop, bgm_bonus, bgm_gal_*, bgm_boss_1..10)
+- assets/custom/sprites/{ships,enemies,bosses}/ (.png, .webp, .jpg)
+- assets/custom/data/       (13 JSON tables: classes, vehicles, powerups, relics, synergies, galaxies, bosses, skilltree, cosmetics, etc.)

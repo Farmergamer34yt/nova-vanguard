@@ -1,0 +1,98 @@
+[
+  {
+    "id": "acid",
+    "name": "VERDANT OOZE",
+    "subtitle": "Corrosive Slime Sector",
+    "bg": "#04130a",
+    "neb1": "30,190,70",
+    "neb2": "130,240,40",
+    "accent": "#7dff2b",
+    "bgm": "bgm_gal_acid",
+    "particle": "bubbles",
+    "enemies": [
+      "acid_blob",
+      "acid_spitter",
+      "acid_hulk"
+    ]
+  },
+  {
+    "id": "forge",
+    "name": "CRIMSON FORGE",
+    "subtitle": "Volcanic Ember Nebula",
+    "bg": "#140507",
+    "neb1": "220,50,35",
+    "neb2": "255,140,30",
+    "accent": "#ff6622",
+    "bgm": "bgm_gal_forge",
+    "particle": "embers",
+    "enemies": [
+      "magma_core",
+      "cinder_wasp",
+      "forge_guard"
+    ]
+  },
+  {
+    "id": "cryo",
+    "name": "CRYON EXPANSE",
+    "subtitle": "Sub-Zero Glacial Void",
+    "bg": "#040d1a",
+    "neb1": "30,150,255",
+    "neb2": "130,235,255",
+    "accent": "#66f0ff",
+    "bgm": "bgm_gal_cryo",
+    "particle": "snow",
+    "enemies": [
+      "frost_wraith",
+      "glacier_bug",
+      "hail_prism"
+    ]
+  },
+  {
+    "id": "cyber",
+    "name": "NEON CYBERGRID",
+    "subtitle": "Rogue Synthwave Matrix",
+    "bg": "#0a0418",
+    "neb1": "220,30,200",
+    "neb2": "0,235,220",
+    "accent": "#ff00cc",
+    "bgm": "bgm_gal_cyber",
+    "particle": "grid",
+    "enemies": [
+      "cyber_wall",
+      "glitch_dart",
+      "data_turret"
+    ]
+  },
+  {
+    "id": "void",
+    "name": "ABYSSAL RIFT",
+    "subtitle": "Eldritch Singularity",
+    "bg": "#080314",
+    "neb1": "120,30,230",
+    "neb2": "220,20,120",
+    "accent": "#a855ff",
+    "bgm": "bgm_gal_void",
+    "particle": "spores",
+    "enemies": [
+      "void_eye",
+      "void_leech",
+      "rift_weaver"
+    ]
+  },
+  {
+    "id": "citadel",
+    "name": "CELESTIAL CITADEL",
+    "subtitle": "Radiant Solar Sanctum",
+    "bg": "#120e05",
+    "neb1": "255,200,50",
+    "neb2": "80,210,255",
+    "accent": "#ffe44d",
+    "bgm": "bgm_gal_citadel",
+    "particle": "rays",
+    "enemies": [
+      "seraph_lance",
+      "aegis_paladin",
+      "solar_cherub"
+    ]
+  }
+]

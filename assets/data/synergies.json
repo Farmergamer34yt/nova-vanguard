@@ -1,0 +1,202 @@
+[
+  {
+    "id": "stormbringer",
+    "name": "STORMBRINGER",
+    "req": [
+      "tesla",
+      "cryo"
+    ],
+    "color": "#66f0ff",
+    "desc": "Chilled enemies shatter into 5-way Chain Lightning bursts on hit!"
+  },
+  {
+    "id": "hellfire",
+    "name": "HELLFIRE BARRAGE",
+    "req": [
+      "missiles",
+      "napalm"
+    ],
+    "color": "#ff5500",
+    "desc": "Every Homing Missile detonates into a blazing Napalm fire pool!"
+  },
+  {
+    "id": "singularity",
+    "name": "SINGULARITY BEAM",
+    "req": [
+      "railgun",
+      "vortex"
+    ],
+    "color": "#d066ff",
+    "desc": "Railgun fires hyper-wide Gravity Beams that pull & disintegrate foes!"
+  },
+  {
+    "id": "bladestorm",
+    "name": "BLADE STORM",
+    "req": [
+      "sawblade",
+      "chakram"
+    ],
+    "color": "#ff44ee",
+    "desc": "Giant flaming buzzsaws bounce across walls shredding whole waves!"
+  },
+  {
+    "id": "prism_wall",
+    "name": "PRISM NOVA WALL",
+    "req": [
+      "shotgun",
+      "wingmen"
+    ],
+    "color": "#38e8ff",
+    "desc": "Unleashes a devastating 11-bolt prismatic spread wall!"
+  },
+  {
+    "id": "flak_matrix",
+    "name": "FLAK DRONE MATRIX",
+    "req": [
+      "flak",
+      "drone_bay"
+    ],
+    "color": "#00ffd5",
+    "desc": "All Orbital Drones fire explosive Flak shrapnel volleys!"
+  },
+  {
+    "id": "chrono_shatter",
+    "name": "ABSOLUTE ZERO",
+    "req": [
+      "cryo",
+      "crit_lens"
+    ],
+    "color": "#88ffff",
+    "desc": "Crits on Chilled foes deal 3.5x damage & ice-shatter AoE!"
+  },
+  {
+    "id": "star_overdrive",
+    "name": "STARLIGHT SURGE",
+    "req": [
+      "greed",
+      "magnet_c"
+    ],
+    "color": "#00ffdd",
+    "desc": "Every kill fires a homing Star-Bolt & boosts Fire Rate by +45%!"
+  },
+  {
+    "id": "thermo_echo",
+    "name": "THERMONUCLEAR",
+    "req": [
+      "napalm",
+      "echo"
+    ],
+    "color": "#ff3322",
+    "desc": "Napalm shells trigger massive double-shockwave mini-Novas!"
+  },
+  {
+    "id": "arc_pulse",
+    "name": "PHANTOM VOLT",
+    "req": [
+      "pulse",
+      "tesla"
+    ],
+    "color": "#ffe44d",
+    "desc": "Every Pulse Blaster bolt forks crackling electric arcs on hit!"
+  },
+  {
+    "id": "acid_rain",
+    "name": "ACID RAIN",
+    "req": [
+      "acid",
+      "meteor"
+    ],
+    "color": "#7dff2b",
+    "desc": "Every Starfall Meteor leaves a huge corrosive acid-fire crater!"
+  },
+  {
+    "id": "phantom_reaper",
+    "name": "PHANTOM REAPER",
+    "req": [
+      "boomerang",
+      "orbital_saws"
+    ],
+    "color": "#ff44aa",
+    "desc": "Giant spectral Rip-Saws orbit & periodically launch crescent waves!"
+  },
+  {
+    "id": "prism_cataclysm",
+    "name": "PRISM CATACLYSM",
+    "req": [
+      "prism_beam",
+      "railgun"
+    ],
+    "color": "#00ffdd",
+    "desc": "Hyper Railgun refracts into 5 rainbow beams on EVERY target pierced!"
+  },
+  {
+    "id": "cluster_nova",
+    "name": "CLUSTER INFERNO",
+    "req": [
+      "cluster",
+      "napalm"
+    ],
+    "color": "#ff6622",
+    "desc": "Cluster bomblets each erupt into blazing lava pools across the wave!"
+  },
+  {
+    "id": "plague_storm",
+    "name": "PLAGUE STORM",
+    "req": [
+      "acid",
+      "tesla"
+    ],
+    "color": "#a8ff33",
+    "desc": "Chain lightning infects every jumped foe with Corrosive Acid Melt!"
+  },
+  {
+    "id": "meteor_vortex",
+    "name": "COSMIC COLLAPSE",
+    "req": [
+      "meteor",
+      "vortex"
+    ],
+    "color": "#cc66ff",
+    "desc": "Vortex black holes call down Starfall Meteors onto trapped foes!"
+  },
+  {
+    "id": "soul_chains",
+    "name": "SOUL SHACKLES",
+    "req": [
+      "chain_gun",
+      "necro_orb"
+    ],
+    "color": "#7dffaa",
+    "desc": "Killing ANY chained enemy resurrects EVERY linked enemy as Ghost Allies!"
+  },
+  {
+    "id": "volt_chains",
+    "name": "LIGHTNING BIND",
+    "req": [
+      "chain_gun",
+      "tesla"
+    ],
+    "color": "#ffe44d",
+    "desc": "Plasma Chains surge with constant high-voltage arc damage every 0.3s!"
+  },
+  {
+    "id": "plague_legion",
+    "name": "PLAGUE LEGION",
+    "req": [
+      "necro_orb",
+      "acid"
+    ],
+    "color": "#7dff2b",
+    "desc": "Ghost Allies explode into corrosive Acid pools on impact!"
+  },
+  {
+    "id": "cluster_prism",
+    "name": "STARBURST MATRIX",
+    "req": [
+      "cluster",
+      "prism_beam"
+    ],
+    "color": "#00ffdd",
+    "desc": "Cluster bomblets refract into 12-way rainbow laser bursts!"
+  }
+]

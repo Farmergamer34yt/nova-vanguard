@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA VANGUARD // GALACTIC ODYSSEY</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app-shell">
+  <div id="stage-wrap">
+    <div id="bezel">
+      <canvas id="game" width="540" height="720"></canvas>
+      <div id="crt-overlay"></div>
+
+      <!-- SILENT CORNER STARLIGHT TICK HUD PULSE -->
+      <div id="corner-starlight" class="corner-starlight hidden">
+        <span class="cs-star">✦</span><span id="cs-val">0</span>
+        <span id="cs-delta" class="cs-delta"></span>
+      </div>
+
+      <!-- MAIN OVERLAY LAYER -->
+      <div id="menu-overlay" class="overlay visible">
+
+        <!-- 1. BOOT / LOADING SCREEN -->
+        <div id="screen-boot" class="screen active">
+          <div class="boot-center">
+            <div class="boot-emblem">✦</div>
+            <div class="logo-main">NOVA VANGUARD</div>
+            <div class="logo-sub">G A L A C T I C &nbsp; O D Y S S E Y</div>
+            <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
+            <div class="boot-status" id="boot-status">Initializing Starlight Engine...</div>
+          </div>
+        </div>
+
+        <!-- 2. CLEAN TITLE / HOME SCREEN -->
+        <div id="screen-home" class="screen">
+          <div class="top-pilot-bar">
+            <div class="pilot-badge">
+              <span class="rank-pill" id="home-rank">RANK 1 • CADET</span>
+              <div class="xp-bar-wrap"><div class="xp-bar-fill" id="home-xp-fill"></div></div>
+            </div>
+            <div class="top-right-group">
+              <div class="currency-pill" title="Starlight Credits">
+                <span class="star-icon">✦</span><span id="home-credits">0</span>
+              </div>
+              <button class="btn-icon" id="btn-open-settings" title="Settings & Audio">⚙</button>
+            </div>
+          </div>
+
+          <div class="hero-title">
+            <div class="logo-main">NOVA VANGUARD</div>
+            <div class="logo-sub">G A L A C T I C &nbsp; O D Y S S E Y</div>
+          </div>
+
+          <div class="ship-showcase">
+            <canvas id="preview-canvas" width="120" height="84"></canvas>
+            <div class="showcase-meta">
+              <div class="showcase-name" id="home-ship-name">VANGUARD • MK-I INTERCEPTOR</div>
+              <div class="showcase-sub" id="home-loadout-sub">Mastery Lv.1 • Active [E]: Overdrive Surge</div>
+              <div class="showcase-cos" id="home-cos-sub">6 Galaxies • 10 Bosses • 104 Power-Ups • 52 Relics</div>
+            </div>
+          </div>
+
+          <div class="home-actions">
+            <button class="btn-launch" id="btn-open-play">▶ PLAY MISSION</button>
+            <div class="sub-nav-row two-col">
+              <button class="btn-nav" id="btn-open-hangar">⚔ HANGAR &amp; CLASSES<span class="badge-dot" id="badge-hangar"></span></button>
+              <button class="btn-nav" id="btn-open-tree">✦ SKILL TREE<span class="badge-dot" id="badge-tree"></span></button>
+              <button class="btn-nav" id="btn-open-missions">★ BOUNTIES<span class="badge-count" id="badge-missions"></span></button>
+              <button class="btn-nav" id="btn-open-codex">📖 CODEX</button>
+            </div>
+          </div>
+
+          <div class="home-footer">
+            <span>BEST: <b id="home-best">0</b></span>
+            <span>BOSSES: <b id="home-bosses">0</b></span>
+            <span>SYNERGIES: <b id="home-syn">0</b></span>
+            <span>BOUNTIES: <b id="home-bounties">0</b></span>
+          </div>
+        </div>
+
+        <!-- 3. MISSION LAUNCHPAD (MODE / DIFFICULTY / GALAXY / DAILY MUTATOR) -->
+        <div id="screen-play" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">▶ MISSION LAUNCHPAD</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="scroll-list">
+            <div class="panel-box">
+              <div class="section-label">GAME MODE</div>
+              <div class="mode-grid" id="mode-grid"></div>
+              <div class="diff-desc" id="mode-desc"></div>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">STARTING GALAXY (6 WORLDS)</div>
+              <div class="galaxy-grid" id="galaxy-grid"></div>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">DIFFICULTY TIER</div>
+              <div class="diff-grid" id="diff-grid"></div>
+              <div class="diff-desc" id="diff-desc"></div>
+            </div>
+            <div class="panel-box mutator-box">
+              <label class="mutator-row">
+                <input type="checkbox" id="chk-daily-mutator">
+                <div>
+                  <div class="mut-title">⚡ DAILY MUTATOR (2x ✦): <span id="daily-mut-name">HYPER SWARM</span></div>
+                  <div class="mut-desc" id="daily-mut-desc"></div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <button class="btn-launch" id="btn-launch" style="margin-top:8px;">🚀 DEPLOY INTO GALAXY</button>
+        </div>
+
+        <!-- 4. HANGAR (16 CLASSES + 18 VEHICLES + COSMETICS) -->
+        <div id="screen-hangar" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">⚔ HANGAR BAY</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="tab-bar" id="hangar-tabs">
+            <button class="tab-btn active" data-htab="classes">CLASSES (16)</button>
+            <button class="tab-btn" data-htab="vehicles">SHIPS (18)</button>
+            <button class="tab-btn" data-htab="skins">SKINS</button>
+            <button class="tab-btn" data-htab="fx">LASERS/FX</button>
+          </div>
+          <div class="scroll-list" id="hangar-body"></div>
+        </div>
+
+        <!-- 5. PILOT CONSTELLATION SKILL TREE (4 BRANCHES + 24 NODES + 4 CAPSTONES) -->
+        <div id="screen-tree" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">✦ CONSTELLATION SKILL TREE</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="tab-bar" id="tree-tabs"></div>
+          <div class="scroll-list" id="tree-nodes"></div>
+        </div>
+
+        <!-- 6. INFINITE BOUNTIES & MILESTONE MISSIONS -->
+        <div id="screen-missions" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">★ INFINITE BOUNTIES</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="tab-bar two-col" id="mission-tabs">
+            <button class="tab-btn active" data-mtab="bounties">∞ ACTIVE CONTRACTS (3)</button>
+            <button class="tab-btn" data-mtab="milestones">🏆 MILESTONES</button>
+          </div>
+          <div class="scroll-list" id="missions-list"></div>
+        </div>
+
+        <!-- 7. CODEX / COMPENDIUM (104 POWER-UPS, 52 RELICS, 20 SYNERGIES, 10 BOSSES) -->
+        <div id="screen-codex" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">📖 GALACTIC CODEX</div>
+            <div class="codex-count" id="codex-count"></div>
+          </div>
+          <div class="tab-bar" id="codex-tabs">
+            <button class="tab-btn active" data-ctab="powerups">POWERS(104)</button>
+            <button class="tab-btn" data-ctab="relics">RELICS(52)</button>
+            <button class="tab-btn" data-ctab="synergies">SYNERGIES</button>
+            <button class="tab-btn" data-ctab="bosses">BOSSES(10)</button>
+          </div>
+          <div class="scroll-list" id="codex-list"></div>
+        </div>
+
+        <!-- 8. FULL SETTINGS MENU -->
+        <div id="screen-settings" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">⚙ GAME SETTINGS</div>
+            <button class="btn-back" id="btn-set-test-audio">🔊 TEST AUDIO</button>
+          </div>
+          <div class="scroll-list" id="settings-body">
+            <div class="panel-box">
+              <div class="section-label">AUDIO MIXER (52 NATIVE TRACKS &amp; SFX)</div>
+              <div class="set-row"><span>Master Volume</span><input type="range" id="rng-master" min="0" max="100" value="100"><b id="lbl-master">100%</b></div>
+              <div class="set-row"><span>Music (BGM)</span><input type="range" id="rng-bgm" min="0" max="100" value="45"><b id="lbl-bgm">45%</b></div>
+              <div class="set-row"><span>Sound FX</span><input type="range" id="rng-sfx" min="0" max="100" value="85"><b id="lbl-sfx">85%</b></div>
+              <div class="set-row"><span>Audio Status</span><b id="lbl-audio-status" style="color:#00ffdd">Ready</b></div>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">PERFORMANCE &amp; GPU RENDERING</div>
+              <div class="set-row">
+                <span>Graphics Tier</span>
+                <select id="sel-gfx" class="set-select">
+                  <option value="0">AUTO (Smart 60+ FPS)</option>
+                  <option value="1">ULTRA GPU (Full Bloom &amp; Atmosphere)</option>
+                  <option value="2">HIGH (Balanced)</option>
+                  <option value="3">MEDIUM (Low-End Boost)</option>
+                  <option value="4">TOASTER (Max FPS / Pure Sprites)</option>
+                </select>
+              </div>
+              <div class="set-row"><span>Screen Shake</span><select id="sel-shake" class="set-select"><option value="1">100%</option><option value="0.5">50%</option><option value="0">OFF</option></select></div>
+              <div class="set-row"><span>CRT Scanlines</span><input type="checkbox" id="chk-crt"></div>
+              <div class="set-row"><span>Show Live FPS &amp; Pools</span><input type="checkbox" id="chk-fps"></div>
+              <div class="set-row"><span>Show Damage/Score Popups</span><input type="checkbox" id="chk-popups"></div>
+              <div class="set-row"><span>Pure Classic Mode (Disable Skill Tree)</span><input type="checkbox" id="chk-pure"></div>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">MODDING &amp; SAVE DATA</div>
+              <div class="set-btn-row">
+                <button class="btn-nav" id="btn-set-mods">📁 OPEN CUSTOM MODS</button>
+                <button class="btn-nav" id="btn-set-reload">↻ HOT-RELOAD ASSETS</button>
+              </div>
+              <div class="save-path-lbl" id="lbl-save-path"></div>
+              <button class="btn-danger" id="btn-reset-save">⚠ RESET ALL PROGRESS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. IN-RUN ROGUELIKE 4-CARD DRAFT (REROLL + BANISH + LIVE VISUAL DEMOS) -->
+        <div id="screen-draft" class="screen">
+          <div class="draft-header">
+            <div class="draft-title" id="draft-title">SECTOR CLEARED // CHOOSE UPGRADE</div>
+            <div class="draft-sub" id="draft-sub">Click a card or press [1] [2] [3] [4]</div>
+          </div>
+          <div class="draft-build-bar" id="draft-build-bar"></div>
+          <div class="draft-cards" id="draft-cards"></div>
+          <div class="draft-footer">
+            <div class="draft-ctrl-row">
+              <button class="btn-reroll" id="btn-draft-reroll">🎲 REROLL</button>
+              <button class="btn-reroll btn-banish-mode" id="btn-draft-banish">🚫 BANISH</button>
+            </div>
+            <span class="draft-hint" id="draft-synergy-hint"></span>
+          </div>
+        </div>
+
+        <!-- 10. IN-RUN INTERMISSION ROUTE MAP / MERCHANT / SHRINE -->
+        <div id="screen-event" class="screen">
+          <div class="draft-header">
+            <div class="draft-title" id="event-title">CHOOSE NEXT JUMP NODE</div>
+            <div class="draft-sub" id="event-sub">Select your route through the galaxy</div>
+          </div>
+          <div class="currency-bar-mid"><span class="star-icon">✦</span> <span class="js-credits">0</span> STARLIGHT &nbsp;•&nbsp; HP: <b id="ev-hp">3/3</b> &nbsp;•&nbsp; SHD: <b id="ev-shd">0</b></div>
+          <div class="scroll-list" id="event-body"></div>
+          <button class="btn-launch" id="btn-event-continue" style="margin-top:8px;display:none;">▶ CONTINUE ODYSSEY</button>
+        </div>
+
+        <!-- 11. GAME OVER / MISSION DEBRIEF -->
+        <div id="screen-gameover" class="screen">
+          <div class="debrief-card">
+            <div class="debrief-title" id="go-title">MISSION ENDED</div>
+            <div class="debrief-stats" id="go-stats"></div>
+            <div class="debrief-build" id="go-build"></div>
+            <div class="debrief-rewards">
+              <div class="reward-box"><div class="reward-lbl">STARLIGHT EARNED</div><div class="reward-val cyan" id="go-credits">+0 ✦</div></div>
+              <div class="reward-box"><div class="reward-lbl">PILOT &amp; CLASS XP</div><div class="reward-val gold" id="go-xp">+0 XP</div></div>
+            </div>
+            <div class="rankup-banner" id="go-rankup"></div>
+            <div class="debrief-btns">
+              <button class="btn-launch" id="btn-retry">↻ DEPLOY AGAIN</button>
+              <div class="sub-nav-row two-col">
+                <button class="btn-nav" id="btn-go-tree">✦ SKILL TREE</button>
+                <button class="btn-nav" id="btn-go-home">⌂ MAIN MENU</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/api/bootstrap.js" onerror="void(0)"></script>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/previews.js"></script>
+<script src="js/roguelike.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
