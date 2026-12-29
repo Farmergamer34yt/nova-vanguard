@@ -218,5 +218,65 @@
     ],
     "color": "#ffd700",
     "desc": "Pierces Boss DPS Armor & deals +85% devastating beam bursts to Bosses!"
+  },
+  {
+    "id": "solar_maelstrom",
+    "name": "SOLAR MAELSTROM",
+    "req": [
+      "solar_whip",
+      "napalm"
+    ],
+    "color": "#ff7700",
+    "desc": "Solar Whip leaves blazing lava curtains across the entire screen!"
+  },
+  {
+    "id": "quantum_collapse",
+    "name": "QUANTUM COLLAPSE",
+    "req": [
+      "quant_mines",
+      "vortex"
+    ],
+    "color": "#b844ff",
+    "desc": "Mines pull enemies inward before detonating in a massive void blast!"
+  },
+  {
+    "id": "orbital_wreck",
+    "name": "TITAN WRECKING BALL",
+    "req": [
+      "grav_flail",
+      "orbital_saws"
+    ],
+    "color": "#38e8ff",
+    "desc": "Giant energized flails & saws erase enemy bullets & smash bosses!"
+  },
+  {
+    "id": "blizzard_barrage",
+    "name": "PERMAFROST STORM",
+    "req": [
+      "cryo_mortar",
+      "cryo"
+    ],
+    "color": "#88f4ff",
+    "desc": "Cryo Howitzer shells shatter into 8 piercing icicles on impact!"
+  },
+  {
+    "id": "armada_ascendant",
+    "name": "ARMADA ASCENDANT",
+    "req": [
+      "drone_bay",
+      "chain_gun"
+    ],
+    "color": "#00ffdd",
+    "desc": "Every Drone & Swarm fighter links enemies with explosive plasma chains!"
+  },
+  {
+    "id": "starforge_omega",
+    "name": "STARFORGE OVERDRIVE",
+    "req": [
+      "solar_whip",
+      "prism_beam"
+    ],
+    "color": "#ffd447",
+    "desc": "Solar Whips refract into dazzling rainbow laser fans every swing!"
   }
 ]

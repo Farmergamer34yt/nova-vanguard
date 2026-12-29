@@ -1,26 +1,28 @@
 window.NV_STORAGE = (() => {
-  const LS_KEY = 'starforge_eclipse_v7_save';
+  const LS_KEY = 'nova_vanguard_v8_save';
   const isHttpBridge = () => window.__BRIDGE__ === 'http';
 
   const BOUNTY_TEMPLATES = [
-    { kind: 'kills',   title: 'Purge Monsters',    base: 50,  reward: 150, stat: 'totalKills' },
-    { kind: 'elites',  title: 'Hunt Elites',       base: 10,  reward: 220, stat: 'elitesKilled' },
-    { kind: 'bosses',  title: 'Slay Bosses',       base: 2,   reward: 300, stat: 'totalBossKills' },
-    { kind: 'synergy', title: 'Forge Synergies',   base: 1,   reward: 260, stat: 'synergiesBuilt' },
-    { kind: 'stages',  title: 'Clear Sectors',     base: 4,   reward: 190, stat: 'stagesClearedTotal' },
-    { kind: 'credits', title: 'Harvest Starlight', base: 450, reward: 175, stat: 'lifetimeCredits' }
+    { kind: 'kills',    title: 'Purge Monsters',     base: 50,  reward: 150, stat: 'totalKills' },
+    { kind: 'elites',   title: 'Hunt Elites',        base: 10,  reward: 220, stat: 'elitesKilled' },
+    { kind: 'bosses',   title: 'Slay Bosses',        base: 2,   reward: 300, stat: 'totalBossKills' },
+    { kind: 'treasure', title: 'Loot Rover Vaults',  base: 4,   reward: 250, stat: 'treasuresCollected' },
+    { kind: 'rover',    title: 'Rover Expeditions',  base: 2,   reward: 280, stat: 'roverClears' },
+    { kind: 'synergy',  title: 'Forge Synergies',    base: 1,   reward: 260, stat: 'synergiesBuilt' },
+    { kind: 'credits',  title: 'Harvest Starlight',  base: 450, reward: 175, stat: 'lifetimeCredits' }
   ];
 
   function defaultSave() {
     return {
-      version: 7,
-      credits: 220,
-      lifetimeCredits: 220,
+      version: 8,
+      credits: 250,
+      lifetimeCredits: 250,
       xp: 0,
       highScore: 0,
       maxStage: 1,
       mode: 'ODYSSEY',
       startGalaxy: 'acid',
+      roverGalaxy: 'acid',
       difficulty: 'VETERAN',
       ascension: 0,
       maxAscension: 0,
@@ -31,9 +33,13 @@ window.NV_STORAGE = (() => {
       classMastery: {},
       ownedVehicles: ['interceptor'],
       equippedVehicle: 'interceptor',
+      ownedRovers: ['pathfinder'],
+      equippedRover: 'pathfinder',
+      ownedTreasures: [],
+      completedStory: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
-      skillNodes: {},
+      skillNodes: { core: 1 },
       unlockedBossRelics: [],
       seenCutscenes: [],
       discovered: { powerups: [], relics: [], synergies: [], bosses: [] },
@@ -41,7 +47,8 @@ window.NV_STORAGE = (() => {
       stats: {
         maxStageCleared: 0, stagesClearedTotal: 0, totalKills: 0, elitesKilled: 0,
         bestCombo: 0, totalBossKills: 0, finalBossKills: 0, bossRelicsUnlocked: 0,
-        aceBossClears: 0, lifetimeCredits: 220, ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
+        roverClears: 0, treasuresCollected: 0, storyChaptersDone: 0,
+        aceBossClears: 0, lifetimeCredits: 250, ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
       },
       claimedMissions: [],
       settings: {
@@ -91,9 +98,10 @@ window.NV_STORAGE = (() => {
         raw = new TextDecoder().decode(bytes);
       } catch (_) {}
     }
-    if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
+    if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('starforge_eclipse_v7_save') || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
     if (raw) { try { data = mergeDeep(defaultSave(), JSON.parse(raw)); } catch (_) {} }
     if (!data.owned.skins.includes('default')) data.owned.skins.unshift('default');
+    data.skillNodes.core = 1;
     ensureBounties();
     recomputeDerived();
     return data;
@@ -106,6 +114,7 @@ window.NV_STORAGE = (() => {
       Math.max(0, data.owned.trails.length - 1) +
       Math.max(0, data.owned.explosions.length - 1);
     data.stats.bossRelicsUnlocked = data.unlockedBossRelics.length;
+    data.stats.storyChaptersDone = data.completedStory.length;
     data.stats.lifetimeCredits = Math.max(data.stats.lifetimeCredits || 0, data.lifetimeCredits || 0);
   }
 
@@ -121,104 +130,68 @@ window.NV_STORAGE = (() => {
   }
 
   function resetAll() {
-    data = defaultSave();
-    ensureBounties();
+    data = defaultSave(); ensureBounties();
     try { localStorage.removeItem(LS_KEY); } catch (_) {}
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeAudio) {
       try { window.webkit.messageHandlers.nativeAudio.postMessage({ cmd: 'resetSave' }); } catch (_) {}
-    } else if (isHttpBridge()) {
-      try { fetch('/api/reset', { method: 'POST' }).catch(() => {}); } catch (_) {}
-    }
+    } else if (isHttpBridge()) { try { fetch('/api/reset', { method: 'POST' }).catch(() => {}); } catch (_) {} }
     save();
   }
 
   function unlockEverythingDebug() {
     const C = window.NV_CONFIG;
-    data.credits += 25000; data.lifetimeCredits += 25000;
-    data.maxAscension = 10;
+    data.credits += 35000; data.lifetimeCredits += 35000; data.maxAscension = 10;
     data.ownedClasses = C.CLASSES.map(c => c.id);
     data.ownedVehicles = C.VEHICLES.map(v => v.id);
+    data.ownedRovers = C.ROVERS.map(r => r.id);
     data.unlockedBossRelics = C.BOSS_RELICS.map(b => b.id);
-    for (const cat of ['skins', 'lasers', 'trails', 'explosions']) {
-      data.owned[cat] = C.COSMETICS[cat].map(i => i.id);
-    }
+    data.ownedTreasures = C.TREASURES.map(t => t.id);
+    for (const cat of ['skins', 'lasers', 'trails', 'explosions']) data.owned[cat] = C.COSMETICS[cat].map(i => i.id);
     save();
   }
 
   function getRankInfo(xpVal = data.xp) {
-    const ranks = window.NV_CONFIG.RANKS;
-    let idx = 0;
+    const ranks = window.NV_CONFIG.RANKS; let idx = 0;
     for (let i = 0; i < ranks.length; i++) if (xpVal >= ranks[i].xp) idx = i;
     const cur = ranks[idx], next = ranks[idx + 1] || null;
-    const pct = next ? Math.min(100, ((xpVal - cur.xp) / (next.xp - cur.xp)) * 100) : 100;
-    return { rankNum: idx + 1, name: cur.name, xp: xpVal, nextXp: next ? next.xp : cur.xp, pct };
+    return { rankNum: idx + 1, name: cur.name, xp: xpVal, nextXp: next ? next.xp : cur.xp, pct: next ? Math.min(100, ((xpVal - cur.xp) / (next.xp - cur.xp)) * 100) : 100 };
   }
-
-  function getClassMastery(classId) {
-    const xp = data.classMastery[classId] || 0;
-    const lv = Math.min(10, 1 + Math.floor(Math.sqrt(xp / 180)));
-    return { lv, xp, bonusPct: (lv - 1) * 4 };
-  }
-
+  function getClassMastery(classId) { const xp = data.classMastery[classId] || 0; const lv = Math.min(10, 1 + Math.floor(Math.sqrt(xp / 180))); return { lv, xp, bonusPct: (lv - 1) * 4 }; }
   function addClassXp(classId, amount) { data.classMastery[classId] = (data.classMastery[classId] || 0) + Math.max(0, Math.round(amount)); }
   function addCredits(amount) { if (amount <= 0) return; data.credits += amount; data.lifetimeCredits += amount; data.stats.lifetimeCredits = data.lifetimeCredits; }
-
   function addXp(amount) {
-    const before = getRankInfo().rankNum;
-    data.xp += Math.max(0, Math.round(amount));
-    const after = getRankInfo().rankNum;
+    const before = getRankInfo().rankNum; data.xp += Math.max(0, Math.round(amount)); const after = getRankInfo().rankNum;
     let rankUpBonus = 0;
     if (after > before) {
       for (let r = before; r < after; r++) rankUpBonus += window.NV_CONFIG.RANKS[r].bonus || 0;
       if (rankUpBonus > 0) { data.credits += rankUpBonus; data.lifetimeCredits += rankUpBonus; }
     }
-    save();
-    return { leveledUp: after > before, newRank: getRankInfo(), bonusCredits: rankUpBonus };
+    save(); return { leveledUp: after > before, newRank: getRankInfo(), bonusCredits: rankUpBonus };
   }
-
-  function unlockBossRelic(brId) {
-    if (!brId) return false;
-    const isNew = !data.unlockedBossRelics.includes(brId);
-    if (isNew) { data.unlockedBossRelics.push(brId); data.stats.bossRelicsUnlocked = data.unlockedBossRelics.length; save(); }
-    return isNew;
-  }
-
-  function discover(cat, id) {
-    if (!data.discovered[cat]) data.discovered[cat] = [];
-    if (!data.discovered[cat].includes(id)) data.discovered[cat].push(id);
-  }
+  function unlockBossRelic(brId) { if (!brId) return false; const n = !data.unlockedBossRelics.includes(brId); if (n) { data.unlockedBossRelics.push(brId); save(); } return n; }
+  function completeStoryMission(mId) { if (!mId || data.completedStory.includes(mId)) return false; data.completedStory.push(mId); save(); return true; }
+  function discover(cat, id) { if (!data.discovered[cat]) data.discovered[cat] = []; if (!data.discovered[cat].includes(id)) data.discovered[cat].push(id); }
 
   function claimBounty(uid) {
-    const idx = data.bounties.findIndex(b => b.uid === uid);
-    if (idx < 0) return 0;
-    const b = data.bounties[idx];
-    if (((data.stats[b.stat] || 0) - b.startVal) < b.goalDelta) return 0;
-    addCredits(b.reward);
-    data.stats.bountiesDone = (data.stats.bountiesDone || 0) + 1;
-    data.bounties[idx] = rollBounty(idx);
-    save();
-    return b.reward;
+    const idx = data.bounties.findIndex(b => b.uid === uid); if (idx < 0) return 0;
+    const b = data.bounties[idx]; if (((data.stats[b.stat] || 0) - b.startVal) < b.goalDelta) return 0;
+    addCredits(b.reward); data.stats.bountiesDone = (data.stats.bountiesDone || 0) + 1;
+    data.bounties[idx] = rollBounty(idx); save(); return b.reward;
   }
 
-  // NEW: CLAIM ALL READY BOUNTIES & MILESTONES IN ONE CLICK!
   function claimAllReady() {
     let totalReward = 0, claimedCount = 0;
     for (let i = 0; i < data.bounties.length; i++) {
       const b = data.bounties[i];
       if (((data.stats[b.stat] || 0) - b.startVal) >= b.goalDelta) {
-        totalReward += b.reward;
-        claimedCount++;
-        addCredits(b.reward);
+        totalReward += b.reward; claimedCount++; addCredits(b.reward);
         data.stats.bountiesDone = (data.stats.bountiesDone || 0) + 1;
         data.bounties[i] = rollBounty(i);
       }
     }
     for (const m of window.NV_CONFIG.MISSIONS) {
       if (!data.claimedMissions.includes(m.id) && (data.stats[m.stat] || 0) >= m.goal) {
-        data.claimedMissions.push(m.id);
-        totalReward += m.reward;
-        claimedCount++;
-        addCredits(m.reward);
+        data.claimedMissions.push(m.id); totalReward += m.reward; claimedCount++; addCredits(m.reward);
       }
     }
     if (claimedCount > 0) save();
@@ -228,21 +201,23 @@ window.NV_STORAGE = (() => {
   function getClaimableInfo() {
     let count = 0, reward = 0;
     for (const b of data.bounties) if (((data.stats[b.stat] || 0) - b.startVal) >= b.goalDelta) { count++; reward += b.reward; }
-    for (const m of window.NV_CONFIG.MISSIONS) {
-      if (!data.claimedMissions.includes(m.id) && (data.stats[m.stat] || 0) >= m.goal) { count++; reward += m.reward; }
-    }
+    for (const m of window.NV_CONFIG.MISSIONS) if (!data.claimedMissions.includes(m.id) && (data.stats[m.stat] || 0) >= m.goal) { count++; reward += m.reward; }
     return { count, reward };
   }
 
+  // Aggregates all 61 Constellation Web Skill Tree Nodes + Permanent Museum Treasure Bonuses!
   function getSkillTreeBonuses() {
     const out = {};
     if (data.pureMode) return out;
-    for (const br of (window.NV_CONFIG.SKILL_TREE.branches || [])) {
-      for (const nd of br.nodes) {
-        const rk = data.skillNodes[nd.id] || 0;
-        if (rk <= 0 || !nd.fx) continue;
-        for (const [k, v] of Object.entries(nd.fx)) out[k] = (out[k] || 0) + v * rk;
-      }
+    const nodes = (window.NV_CONFIG.SKILL_TREE && window.NV_CONFIG.SKILL_TREE.nodes) || [];
+    for (const nd of nodes) {
+      const rk = nd.id === 'core' ? 1 : (data.skillNodes[nd.id] || 0);
+      if (rk <= 0 || !nd.fx) continue;
+      for (const [k, v] of Object.entries(nd.fx)) out[k] = (out[k] || 0) + v * rk;
+    }
+    for (const trId of (data.ownedTreasures || [])) {
+      const tr = (window.NV_CONFIG.TREASURES || []).find(x => x.id === trId);
+      if (tr && tr.fx) for (const [k, v] of Object.entries(tr.fx)) out[k] = (out[k] || 0) + v;
     }
     return out;
   }
@@ -250,7 +225,7 @@ window.NV_STORAGE = (() => {
   load();
   return {
     get: () => data, save, resetAll, unlockEverythingDebug, getRankInfo, getClassMastery, addClassXp,
-    addCredits, addXp, unlockBossRelic, discover, claimBounty, claimAllReady,
+    addCredits, addXp, unlockBossRelic, completeStoryMission, discover, claimBounty, claimAllReady,
     getClaimableInfo, getClaimableCount: () => getClaimableInfo().count, getSkillTreeBonuses
   };
 })();

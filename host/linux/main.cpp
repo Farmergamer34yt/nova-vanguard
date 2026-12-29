@@ -64,7 +64,7 @@ int main(int argc, char* argv[]) {
     }
 
     GtkWidget* window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(window), "STARFORGE: ECLIPSE // NOVA VANGUARD");
+    gtk_window_set_title(GTK_WINDOW(window), "NOVA VANGUARD // PLANETARY DESCENT");
     gtk_window_set_default_size(GTK_WINDOW(window), 670, 900);
     gtk_window_set_position(GTK_WINDOW(window), GTK_WIN_POS_CENTER);
     gtk_widget_set_size_request(window, 500, 660);

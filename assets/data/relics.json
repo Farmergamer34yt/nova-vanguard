@@ -540,5 +540,163 @@
       "crit": 0.15,
       "addShield": 1
     }
+  },
+  {
+    "id": "rel_rover_eng",
+    "name": "Contra Turbo-Core",
+    "rarity": "RARE",
+    "color": "#ff9922",
+    "desc": "+20% Rover Speed, +15% Jump & +20% Rover Damage!",
+    "fx": {
+      "rovSpd": 0.2,
+      "rovJump": 0.15,
+      "rovDmg": 0.2
+    }
+  },
+  {
+    "id": "rel_treasure_map",
+    "name": "Golden Star-Chart",
+    "rarity": "EPIC",
+    "color": "#ffd447",
+    "desc": "+50% Starlight from Rover Treasures & +1 Extra Treasure!",
+    "fx": {
+      "rovLoot": 0.5,
+      "rovExtraTr": 1,
+      "credit": 0.25
+    }
+  },
+  {
+    "id": "rel_whip_coil",
+    "name": "Solar Lash Coil",
+    "rarity": "RARE",
+    "color": "#ffaa22",
+    "desc": "+40% Solar Whip, Flail & Blade Damage!",
+    "fx": {
+      "bladeDmg": 0.4,
+      "area": 0.2
+    }
+  },
+  {
+    "id": "rel_mine_rack",
+    "name": "Quantum Dispenser",
+    "rarity": "RARE",
+    "color": "#a855ff",
+    "desc": "+35% Mine & Cluster Explosion Area + Damage!",
+    "fx": {
+      "area": 0.35,
+      "dmg": 0.18
+    }
+  },
+  {
+    "id": "rel_cryo_how",
+    "name": "Blizzard Chamber",
+    "rarity": "EPIC",
+    "color": "#88f4ff",
+    "desc": "All Cryo hits freeze 50% longer & deal +45% dmg!",
+    "fx": {
+      "chillBonus": 0.45,
+      "chillChance": 0.35
+    }
+  },
+  {
+    "id": "rel_swarm_sig",
+    "name": "Armada Transponder",
+    "rarity": "EPIC",
+    "color": "#00ffdd",
+    "desc": "+2 Drones & +45% Swarm / Ghost / Drone Damage!",
+    "fx": {
+      "drones": 2,
+      "minionDmg": 0.45
+    }
+  },
+  {
+    "id": "rel_titan_gear",
+    "name": "Colossus Gearbox",
+    "rarity": "RARE",
+    "color": "#ffd447",
+    "desc": "+2 Max HP, +2 Shields & +20% Boss Damage!",
+    "fx": {
+      "maxHp": 2,
+      "addShield": 2,
+      "bossDmg": 0.2
+    }
+  },
+  {
+    "id": "rel_glass_eye",
+    "name": "Sniper Monocle",
+    "rarity": "EPIC",
+    "color": "#38e8ff",
+    "desc": "+25% Crit Chance & Execute enemies below 18% HP!",
+    "fx": {
+      "crit": 0.25,
+      "executePct": 0.18
+    }
+  },
+  {
+    "id": "rel_warp_ring",
+    "name": "Phase-Shift Ring",
+    "rarity": "RARE",
+    "color": "#a855ff",
+    "desc": "-25% Skill Cooldown & +40% Invuln window!",
+    "fx": {
+      "skillCdr": 0.25,
+      "invuln": 0.4
+    }
+  },
+  {
+    "id": "rel_chain_coil",
+    "name": "Hyper-Tether Coil",
+    "rarity": "EPIC",
+    "color": "#ff9944",
+    "desc": "+30% Chain-Tether chance & +3 Lightning Jumps!",
+    "fx": {
+      "chainChance": 0.3,
+      "chainJump": 3
+    }
+  },
+  {
+    "id": "rel_plague_orb",
+    "name": "Blight Heart",
+    "rarity": "RARE",
+    "color": "#7dff2b",
+    "desc": "+65% Burn & Acid DoT & Acid bursts on kill!",
+    "fx": {
+      "dot": 0.65,
+      "killAcid": 1
+    }
+  },
+  {
+    "id": "rel_bounty_seal",
+    "name": "Vanguard Seal",
+    "rarity": "RARE",
+    "color": "#00ffdd",
+    "desc": "+45% Starlight \u2726 & +2 Free Draft Rerolls!",
+    "fx": {
+      "credit": 0.45,
+      "rerolls": 2
+    }
+  },
+  {
+    "id": "rel_echo_prism",
+    "name": "Infinity Prism",
+    "rarity": "EPIC",
+    "color": "#ff44ee",
+    "desc": "+22% Double-Cast Echo & +1 Extra Projectile!",
+    "fx": {
+      "echo": 0.22,
+      "extraProj": 1
+    }
+  },
+  {
+    "id": "rel_nova_heart",
+    "name": "Starforge Core",
+    "rarity": "EPIC",
+    "color": "#ffffff",
+    "desc": "+25% All Damage, +25% Fire Rate & +1 Revive!",
+    "fx": {
+      "dmg": 0.25,
+      "rof": 0.25,
+      "revive": 1
+    }
   }
 ]

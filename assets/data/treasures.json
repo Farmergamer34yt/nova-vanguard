@@ -1,0 +1,137 @@
+[
+  {
+    "id": "tr_amber_core",
+    "name": "Verdant Amber Core",
+    "galaxy": "acid",
+    "value": 250,
+    "color": "#7dff2b",
+    "bonus": "+4% All Damage (Space & Rover)",
+    "fx": {
+      "dmg": 0.04
+    }
+  },
+  {
+    "id": "tr_ooze_idol",
+    "name": "Idol of the Hive",
+    "galaxy": "acid",
+    "value": 320,
+    "color": "#2de370",
+    "bonus": "+10% Burn & Acid DoT Damage",
+    "fx": {
+      "dot": 0.1
+    }
+  },
+  {
+    "id": "tr_magma_crown",
+    "name": "Caldera Forge Crown",
+    "galaxy": "forge",
+    "value": 360,
+    "color": "#ff6622",
+    "bonus": "+6% Fire Rate (Space & Rover)",
+    "fx": {
+      "rof": 0.06
+    }
+  },
+  {
+    "id": "tr_ember_heart",
+    "name": "Cinder Reactor Gem",
+    "galaxy": "forge",
+    "value": 420,
+    "color": "#ff3355",
+    "bonus": "+8% Explosion & Blast Radius",
+    "fx": {
+      "area": 0.08
+    }
+  },
+  {
+    "id": "tr_cryo_shard",
+    "name": "Eternal Frost Shard",
+    "galaxy": "cryo",
+    "value": 380,
+    "color": "#66f0ff",
+    "bonus": "+6% Crit Chance (Space & Rover)",
+    "fx": {
+      "crit": 0.06
+    }
+  },
+  {
+    "id": "tr_glacier_key",
+    "name": "Glacial Vault Key",
+    "galaxy": "cryo",
+    "value": 450,
+    "color": "#38e8ff",
+    "bonus": "-6% Active Skill Cooldown",
+    "fx": {
+      "skillCdr": 0.06
+    }
+  },
+  {
+    "id": "tr_cyber_cube",
+    "name": "Neon Tesseract",
+    "galaxy": "cyber",
+    "value": 480,
+    "color": "#ff00cc",
+    "bonus": "+10% Starlight \u2726 Earned Everywhere",
+    "fx": {
+      "credit": 0.1
+    }
+  },
+  {
+    "id": "tr_synth_chip",
+    "name": "Overclocked Matrix",
+    "galaxy": "cyber",
+    "value": 520,
+    "color": "#00ffdd",
+    "bonus": "+6% Ship & Rover Move Speed",
+    "fx": {
+      "speed": 0.06
+    }
+  },
+  {
+    "id": "tr_void_chalice",
+    "name": "Abyssal Void Chalice",
+    "galaxy": "void",
+    "value": 600,
+    "color": "#a855ff",
+    "bonus": "+12% Damage vs Bosses & Elites",
+    "fx": {
+      "bossDmg": 0.12,
+      "eliteDmg": 0.12
+    }
+  },
+  {
+    "id": "tr_rift_eye",
+    "name": "Eye of the Rift",
+    "galaxy": "void",
+    "value": 680,
+    "color": "#d066ff",
+    "bonus": "+1 Free Draft Reroll Every Run",
+    "fx": {
+      "rerolls": 1
+    }
+  },
+  {
+    "id": "tr_solar_tablet",
+    "name": "Solar Codex Tablet",
+    "galaxy": "citadel",
+    "value": 750,
+    "color": "#ffd447",
+    "bonus": "+1 Starting Shield (Space & Rover)",
+    "fx": {
+      "addShield": 1
+    }
+  },
+  {
+    "id": "tr_eclipse_orb",
+    "name": "Eclipse Relic Sphere",
+    "galaxy": "citadel",
+    "value": 1000,
+    "color": "#ffffff",
+    "bonus": "+8% Damage, +8% RoF, +15% Starlight \u2726!",
+    "fx": {
+      "dmg": 0.08,
+      "rof": 0.08,
+      "credit": 0.15
+    }
+  }
+]

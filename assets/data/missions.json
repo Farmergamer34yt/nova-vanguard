@@ -110,5 +110,37 @@
     "goal": 5,
     "stat": "bossRelicsUnlocked",
     "reward": 900
+  },
+  {
+    "id": "rover_1",
+    "title": "Surface Touchdown",
+    "desc": "Complete your first Planetary Rover Expedition.",
+    "goal": 1,
+    "stat": "roverClears",
+    "reward": 300
+  },
+  {
+    "id": "treasure_5",
+    "title": "Relic Hunter",
+    "desc": "Collect 5 Ancient Treasures in Rover Mode.",
+    "goal": 5,
+    "stat": "treasuresCollected",
+    "reward": 500
+  },
+  {
+    "id": "story_6",
+    "title": "Vanguard Hero",
+    "desc": "Complete 6 Story Campaign Chapters.",
+    "goal": 6,
+    "stat": "storyChaptersDone",
+    "reward": 800
+  },
+  {
+    "id": "story_12",
+    "title": "Savior of Aethelgard",
+    "desc": "Complete all 12 Story Campaign Chapters!",
+    "goal": 12,
+    "stat": "storyChaptersDone",
+    "reward": 2500
   }
 ]

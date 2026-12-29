@@ -138,5 +138,33 @@
     "icon": "\u2620",
     "color": "#7dffaa",
     "desc": "Spectral orbs that harvest souls & raise allied Ghost Fighters on kill!"
+  },
+  {
+    "id": "solar_whip",
+    "name": "Solar Plasma Whip",
+    "icon": "\u3030",
+    "color": "#ffaa22",
+    "desc": "Sweeping wide arc of molten plasma that cleaves diving squads!"
+  },
+  {
+    "id": "quant_mines",
+    "name": "Quantum Mines",
+    "icon": "\u2739",
+    "color": "#a855ff",
+    "desc": "Deploys proximity mines that warp-detonate when enemies approach!"
+  },
+  {
+    "id": "grav_flail",
+    "name": "Gravity Flail",
+    "icon": "\u25c9",
+    "color": "#38e8ff",
+    "desc": "Heavy tethered wrecking orb that orbits & smashes whole formations!"
+  },
+  {
+    "id": "cryo_mortar",
+    "name": "Glacial Howitzer",
+    "icon": "\u2746",
+    "color": "#88f4ff",
+    "desc": "Launches cryogenic shells that burst into huge freezing blizzards!"
   }
 ]

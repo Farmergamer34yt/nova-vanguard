@@ -4,11 +4,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="${1:-v7.0.0}"
+VERSION="${1:-v8.0.0}"
 REPO_NAME="${2:-nova-vanguard}"
 
 echo "============================================================"
-echo "  STARFORGE: ECLIPSE — Build & Push Release ($VERSION)"
+echo "  NOVA VANGUARD — Build & Push Release ($VERSION)"
 echo "============================================================"
 
 echo "[1/4] Building native binary locally..."

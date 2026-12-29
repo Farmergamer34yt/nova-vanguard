@@ -127,6 +127,19 @@ internal sealed class LocalGameServer : IDisposable
                 res.Close();
                 return;
             }
+            if (rawPath == "/api/open-url" && req.HttpMethod == "POST")
+            {
+                using var reader = new StreamReader(req.InputStream, Encoding.UTF8);
+                string body = await reader.ReadToEndAsync().ConfigureAwait(false);
+                using var doc = JsonDocument.Parse(body);
+                if (doc.RootElement.TryGetProperty("url", out var uEl))
+                {
+                    string u = uEl.GetString() ?? "";
+                    if (u.StartsWith("https://") || u.StartsWith("http://"))
+                        Process.Start(new ProcessStartInfo(u) { UseShellExecute = true });
+                }
+                res.StatusCode = 200; res.Close(); return;
+            }
             if (rawPath == "/api/open-custom" && req.HttpMethod == "POST")
             {
                 Directory.CreateDirectory(CustomAssetsDir);
@@ -276,7 +289,7 @@ internal sealed class GameForm : Form
 
     public GameForm()
     {
-        Text = "STARFORGE: ECLIPSE // NOVA VANGUARD";
+        Text = "NOVA VANGUARD // PLANETARY DESCENT";
         BackColor = Color.FromArgb(4, 6, 16);
         ClientSize = new Size(670, 900);
         MinimumSize = new Size(500, 660);

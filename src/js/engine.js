@@ -9,6 +9,7 @@
   const ROGUE  = window.NV_ROGUELIKE;
   const BOSSES = window.NV_BOSSES;
   const UI     = window.NV_UI;
+  const ROVER  = window.NV_ROVER;
   const TEX    = SPR.TEX;
 
   const canvas = document.getElementById('game');
@@ -196,7 +197,7 @@
   let diveTimer = 1.1, formFireTimer = 1.3, reinforceTimer = 4.5, endlessBossTimer = 75;
   let shakeTime = 0, shakeMag = 0, flashAlpha = 0, flashColor = '#ffffff', timeScale = 1.0;
 
-  let mode = 'ODYSSEY', dailyMut = null, curGalaxy = CFG.GALAXIES[0], curGalaxyIdx = 0;
+  let mode = 'ODYSSEY', dailyMut = null, curGalaxy = CFG.GALAXIES[0], curGalaxyIdx = 0, activeStoryMission = null;
   let curAscObj = CFG.ASCENSIONS[0];
   let isEliteSector = false, threatLv = 1, bossCounter = 0, eclipseLoop = 0;
   let bossAdaptMult = 1.0; // Grows dynamically based on how quickly you kill bosses!
@@ -224,15 +225,22 @@
   // =========================================================
   // 5. INPUT (INCLUDING F9 DEBUG & CUTSCENE ADVANCE!)
   // =========================================================
-  const keys = {};
+  const keys = {}, justPressed = new Set();
+  const wasJustPressed = (k) => justPressed.has(k);
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'spacebar'].includes(k)) e.preventDefault();
     AUDIO.ensureWebAudio();
     const wasDown = keys[k]; keys[k] = true;
+    if (!wasDown) justPressed.add(k);
 
     if (!wasDown) {
       if (e.key === 'F9') { UI.toggleDebug(); return; }
+      if (e.key === 'F8') { if (ROVER.isActive()) ROVER.setPaused(true); else if (state === 'PLAYING' || state === 'BOSS_PLAY') paused = true; UI.showScreen('bug'); return; }
+      if (ROVER.isActive()) {
+        if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
+        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+      }
       if (CS.isActive()) {
         if (k === ' ' || k === 'enter') CS.advance();
         else if (k === 'escape') CS.finish();
@@ -494,6 +502,36 @@
     } else if (wepId === 'chain_gun') {
       if (!isEcho) AUDIO.playSfx('chain', 0.48);
       for (const o of origins.slice(0, 3)) { spawnBullet(o.x, o.y - 18, 0, -760 * spdM, 1.22 * dmgScale, 'chain', { pierce: 2, chainShot: true, life: 1.6 }); shotsFired++; }
+    } else if (wepId === 'solar_whip') {
+      if (!isEcho) AUDIO.playSfx('scythe', 0.48);
+      const isMael = syns.has('solar_maelstrom'), isOver = syns.has('starforge_omega');
+      for (let k = -2; k <= 2; k++) {
+        spawnBullet(player.x + k * 28, player.y - 24 - Math.abs(k) * 8, k * 95, -520, 1.55 * dmgScale * st.bladeDmgMult, isOver ? 'prism_beam' : 'napalm', {
+          pierce: 4, refracts: isOver ? 2 : 0, hellfire: isMael, life: 0.55
+        });
+      }
+      shotsFired += 3;
+    } else if (wepId === 'quant_mines') {
+      if (!isEcho) AUDIO.playSfx('vortex', 0.44);
+      const isCol = syns.has('quantum_collapse');
+      spawnBullet(player.x + (Math.random() - 0.5) * 32, player.y - 24, 0, -135, 2.5 * dmgScale, isCol ? 'vortex' : 'cluster', {
+        clusterN: 6, life: 3.4, pierce: isCol ? 99 : 0
+      });
+      shotsFired++;
+    } else if (wepId === 'grav_flail') {
+      if (!isEcho) AUDIO.playSfx('saw', 0.46);
+      const isWreck = syns.has('orbital_wreck');
+      spawnBullet(player.x, player.y - 20, (Math.random() < 0.5 ? -1 : 1) * 210, -460, (isWreck ? 2.6 : 1.8) * dmgScale * st.bladeDmgMult, 'bladestorm', {
+        pierce: 12, boomerang: true, bounces: isWreck ? 4 : 1, life: 2.4
+      });
+      shotsFired++;
+    } else if (wepId === 'cryo_mortar') {
+      if (!isEcho) AUDIO.playSfx('cryo', 0.48);
+      const isBliz = syns.has('blizzard_barrage');
+      spawnBullet(player.x, player.y - 18, (Math.random() - 0.5) * 40, -470, 1.9 * dmgScale, 'flak', {
+        chill: true, shrapnel: isBliz ? 8 : 5, life: 0.72
+      });
+      shotsFired++;
     } else if (wepId === 'necro_orb') {
       if (!isEcho) AUDIO.playSfx('necro', 0.46);
       for (const o of origins.slice(0, 3)) { spawnBullet(o.x, o.y - 16, (Math.random() - 0.5) * 40, -560 * spdM, 1.18 * dmgScale, 'necro', { homing: true, necroShot: true, life: 2.2 }); shotsFired++; }
@@ -510,7 +548,7 @@
     const BASE_CD = {
       pulse: 0.17, shotgun: 0.48, railgun: 0.62, missiles: 0.72, tesla: 0.40, sawblade: 0.78,
       cryo: 0.28, napalm: 0.92, vortex: 1.75, chakram: 0.44, flak: 0.54, wingmen: 0.26,
-      acid: 0.24, boomerang: 0.66, cluster: 0.88, prism_beam: 0.34, meteor: 1.05, chain_gun: 0.34, necro_orb: 0.36
+      acid: 0.24, boomerang: 0.66, cluster: 0.88, prism_beam: 0.34, meteor: 1.05, chain_gun: 0.34, necro_orb: 0.36, solar_whip: 0.52, quant_mines: 0.95, grav_flail: 0.85, cryo_mortar: 0.88
     };
     const eff = { ...build.weapons };
     if (player.spreadTimer > 0) eff.shotgun = Math.max(eff.shotgun || 0, 2);
@@ -806,6 +844,13 @@
     const brDef = CFG.BOSS_RELICS.find(x => x.id === defeatedSpec.exclusiveRelic) || null;
 
     const afterCutscene = () => {
+      if (activeStoryMission && activeStoryMission.mode === 'SPACE') {
+        const sm = activeStoryMission; activeStoryMission = null;
+        const firstDone = STORE.completeStoryMission(sm.id);
+        if (firstDone) { STORE.addCredits(sm.reward); STORE.save(); }
+        finishRun(true, firstDone ? sm.reward : 0);
+        return;
+      }
       if (defeatedSpec.isSuperFinal) {
         // SUPER FINAL BOSS DEFEATED: Choice to Claim True Victory OR Enter Endless ECLIPSE LOOP+!
         eclipseLoop++;
@@ -1014,7 +1059,7 @@
     else { if (build.cls.id === 'swarm') initSwarmFleet(5); state = 'PLAYER_DEAD'; stateTimer = 1.5; }
   }
 
-  function finishRun(victory = false) {
+  function finishRun(victory = false, storyReward = 0) {
     state = 'GAME_OVER'; csWrap.classList.add('hidden');
     const d = STORE.get(), prevHigh = d.highScore; if (score > d.highScore) d.highScore = score;
     const xpMult = diffCfg.xpMult * (1 + (cachedStats ? (cachedStats.fx.xpGain || 0) : 0));
@@ -1026,7 +1071,7 @@
     UI.showGameOver({
       victory, score, stage, kills: runKills, maxCombo, adaptMult: bossAdaptMult, bossesSlain: runBosses,
       ascension: curAscObj.lv, ascUnlocked: victory ? d.maxAscension : 0,
-      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build
+      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build, storyReward, isRover: false
     });
   }
 
@@ -1675,7 +1720,46 @@
   }
 
   // DEVELOPER DEBUG API CONNECTED TO UI
+  
+  function launchRoverExpedition(galId = null, storyM = null) {
+    state = 'ROVER'; paused = false;
+    activeStoryMission = storyM || null;
+    csValEl.textContent = STORE.get().credits.toLocaleString();
+    csDeltaEl.textContent = '';
+    csWrap.classList.remove('hidden');
+    ROVER.start({
+      galaxyId: galId || STORE.get().roverGalaxy || 'acid',
+      zone: storyM ? storyM.num : 1,
+      storyMission: storyM,
+      onFinish: (res) => {
+        csWrap.classList.add('hidden');
+        state = 'GAME_OVER';
+        let storyReward = 0;
+        if (res.victory && res.storyMission) {
+          const first = STORE.completeStoryMission(res.storyMission.id);
+          if (first) { storyReward = res.storyMission.reward; STORE.addCredits(storyReward); STORE.save(); }
+        }
+        UI.showGameOver({ ...res, isRover: true, storyReward });
+      }
+    });
+  }
+
+  function launchStoryChapter(m) {
+    if (m.mode === 'ROVER') {
+      launchRoverExpedition(m.galaxy, m);
+    } else {
+      activeStoryMission = m;
+      startNewRun();
+      selectGalaxyByIdx(Math.max(0, CFG.GALAXIES.findIndex(g => g.id === m.galaxy)));
+      if (m.bossIdx !== undefined) {
+        bossCounter = m.bossIdx;
+        startBossStage(m.bossIdx);
+      }
+    }
+  }
+
   const debugApi = {
+    getTelemetry: () => ({ fps: fpsAvg, mode: ROVER.isActive() ? 'ROVER' : mode, stage }),
     getState: () => ({ godMode }),
     toggleGodMode: () => { godMode = !godMode; },
     killAll: () => { for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
@@ -1693,14 +1777,28 @@
     spawnBoss: (idx) => { if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); }
   };
 
-  UI.init(() => startNewRun(), () => applySettings(), debugApi);
+  ROVER.bindMouse(canvas);
+  UI.init(
+    () => { activeStoryMission = null; startNewRun(); },
+    () => launchRoverExpedition(),
+    (m) => launchStoryChapter(m),
+    () => applySettings(),
+    debugApi
+  );
 
   let last = performance.now();
   function loop(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    update(dt);
-    draw();
+    if (ROVER.isActive()) {
+      ROVER.update(dt, keys, wasJustPressed);
+      ROVER.draw(ctx);
+      UI.tickPreview(dt);
+    } else {
+      update(dt);
+      draw();
+    }
+    justPressed.clear();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

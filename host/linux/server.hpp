@@ -320,6 +320,15 @@ private:
             std::error_code ec;
             fs::remove(savePath_, ec);
             sendResponse(fd, 200, "text/plain", "ok");
+        } else if (path == "/api/open-url" && method == "POST") {
+            size_t p1 = body.find("http");
+            if (p1 != std::string::npos) {
+                size_t p2 = body.find('"', p1);
+                std::string u = body.substr(p1, p2 == std::string::npos ? std::string::npos : p2 - p1);
+                std::string cmd = "xdg-open \"" + u + "\" >/dev/null 2>&1 &";
+                (void)std::system(cmd.c_str());
+            }
+            sendResponse(fd, 200, "text/plain", "ok");
         } else if (path == "/api/open-custom" && method == "POST") {
             fs::path cdir = assetsRoot_ / "custom";
             fs::create_directories(cdir);

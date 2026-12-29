@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STARFORGE: ECLIPSE // NOVA VANGUARD</title>
+<title>NOVA VANGUARD // PLANETARY DESCENT</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
       <canvas id="game" width="540" height="720"></canvas>
       <div id="crt-overlay"></div>
 
-      <!-- SILENT CORNER STARLIGHT TICK HUD PULSE -->
+      <!-- SILENT CORNER STARLIGHT COUNTER PULSE -->
       <div id="corner-starlight" class="corner-starlight hidden">
         <span class="cs-star">✦</span><span id="cs-val">0</span>
         <span id="cs-delta" class="cs-delta"></span>
@@ -22,19 +22,19 @@
       <!-- MAIN OVERLAY LAYER -->
       <div id="menu-overlay" class="overlay visible">
 
-        <!-- 1. BOOT / LOADING SCREEN -->
+        <!-- 1. BOOT SCREEN -->
         <div id="screen-boot" class="screen active">
           <div class="boot-center">
             <div class="boot-crest">❖ ✦ ❖</div>
-            <div class="logo-main">STARFORGE</div>
-            <div class="logo-eclipse">E C L I P S E</div>
-            <div class="logo-sub">NOVA VANGUARD // EDITION VII</div>
+            <div class="logo-main">NOVA VANGUARD</div>
+            <div class="logo-eclipse">PLANETARY DESCENT</div>
+            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v8.0</div>
             <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
-            <div class="boot-status" id="boot-status">Awakening Starforge Citadel...</div>
+            <div class="boot-status" id="boot-status">Initializing Orbital &amp; Surface Engines...</div>
           </div>
         </div>
 
-        <!-- 2. RETRO GALAGA x DUNGEON CRAWLER MAIN MENU -->
+        <!-- 2. NOVA VANGUARD WAR ROOM MAIN MENU -->
         <div id="screen-home" class="screen dungeon-home">
           <div class="top-pilot-bar">
             <div class="pilot-badge">
@@ -45,41 +45,39 @@
               <div class="currency-pill" title="Starlight Credits">
                 <span class="star-icon">✦</span><span id="home-credits">0</span>
               </div>
+              <button class="btn-icon" id="btn-open-updater" title="Check for App Updates">⬇<span class="badge-dot" id="badge-update"></span></button>
+              <button class="btn-icon" id="btn-open-bug" title="Report Bug (F8)">🐛</button>
               <button class="btn-icon" id="btn-open-debug-top" title="Debug Sandbox (F9)">🐞</button>
               <button class="btn-icon" id="btn-open-settings" title="Settings &amp; Audio">⚙</button>
             </div>
           </div>
 
           <div class="dungeon-title-frame">
-            <div class="rune-corners">◆ ═══════ THE ECLIPSE WAR ═══════ ◆</div>
-            <div class="logo-main">STARFORGE</div>
-            <div class="logo-eclipse">E C L I P S E</div>
-            <div class="logo-sub">GALACTIC DUNGEON SHOOT-'EM-UP</div>
+            <div class="rune-corners">◆ ══════ NOVA CITADEL ══════ ◆</div>
+            <div class="logo-main">NOVA VANGUARD</div>
+            <div class="logo-eclipse">PLANETARY DESCENT</div>
+            <div class="logo-sub">ORBITAL ROGUELIKE &nbsp;•&nbsp; CONTRA ROVER MODE</div>
           </div>
 
           <div class="pedestal-showcase">
-            <canvas id="preview-canvas" width="124" height="84"></canvas>
+            <canvas id="preview-canvas" width="124" height="82"></canvas>
             <div class="showcase-meta">
               <div class="showcase-name" id="home-ship-name">VANGUARD • MK-I INTERCEPTOR</div>
-              <div class="showcase-sub" id="home-loadout-sub">Mastery Lv.1 • Active [E]: Overdrive Surge</div>
-              <div class="showcase-cos" id="home-cos-sub">11 Bosses • 17 Classes • 18 Ships • 104 Powers</div>
+              <div class="showcase-sub" id="home-loadout-sub">Rover: MK-I Pathfinder • Mastery Lv.1</div>
+              <div class="showcase-cos" id="home-cos-sub">6 Galaxies • 11 Bosses • 140 Powers • 61-Node Web</div>
             </div>
           </div>
 
-          <!-- MYSTERIOUS PLANETARY ROVER NEXT-UPDATE TEASER -->
-          <button class="rover-teaser-bar" id="btn-rover-teaser" title="Decode Classified Transmission">
-            <canvas id="rover-mini-canvas" width="84" height="40"></canvas>
-            <div class="rover-meta">
-              <div class="rover-tag">📡 CLASSIFIED SIGNAL // HUGE NEXT UPDATE</div>
-              <div class="rover-desc">Surface Rover Unit-01 detected on Crater Prime — Click to inspect...</div>
-            </div>
-          </button>
-
+          <!-- PRIMARY DUAL-GAMEPLAY + STORY LAUNCH BUTTONS -->
           <div class="home-actions">
-            <button class="btn-launch dungeon-btn" id="btn-open-play">⚔ ENTER THE ECLIPSE</button>
+            <div class="dual-launch-row">
+              <button class="btn-launch" id="btn-open-play">🚀 ORBITAL ASSAULT</button>
+              <button class="btn-launch btn-rover-launch" id="btn-open-rover">🛞 ROVER MODE</button>
+            </div>
+            <button class="btn-story-bar" id="btn-open-story">📖 STORY CAMPAIGN (12 HYBRID CHAPTERS) &nbsp;<span id="home-story-prog">0/12</span></button>
             <div class="sub-nav-row two-col">
-              <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY &amp; FLEET<span class="badge-dot" id="badge-hangar"></span></button>
-              <button class="btn-nav" id="btn-open-tree">✦ CONSTELLATION TREE<span class="badge-dot" id="badge-tree"></span></button>
+              <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY &amp; ROVERS<span class="badge-dot" id="badge-hangar"></span></button>
+              <button class="btn-nav" id="btn-open-tree">✦ SKILL WEB (61)<span class="badge-dot" id="badge-tree"></span></button>
               <button class="btn-nav" id="btn-open-missions">📜 BOUNTY BOARD<span class="badge-count" id="badge-missions"></span></button>
               <button class="btn-nav" id="btn-open-codex">📖 VAULT &amp; CODEX</button>
             </div>
@@ -87,101 +85,130 @@
 
           <div class="home-footer">
             <span>BEST: <b id="home-best">0</b></span>
-            <span>ASC: <b id="home-asc">0</b></span>
+            <span>TREASURES: <b id="home-tr">0/12</b></span>
             <span>RELICS: <b id="home-br">0/11</b></span>
-            <span>BOSSES: <b id="home-bosses">0</b></span>
+            <span>v8.0.0</span>
           </div>
         </div>
 
-        <!-- 3. MISSION LAUNCHPAD (MODE / ASCENSION / GALAXY / DIFFICULTY / DAILY MUTATOR) -->
+        <!-- 3A. ORBITAL ASSAULT LAUNCHPAD -->
         <div id="screen-play" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title">⚔ WAR ROOM LAUNCHPAD</div>
+            <div class="modal-title">🚀 ORBITAL ASSAULT</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="scroll-list">
+            <div class="panel-box"><div class="section-label">GAME MODE</div><div class="mode-grid" id="mode-grid"></div><div class="diff-desc" id="mode-desc"></div></div>
+            <div class="panel-box">
+              <div class="section-label">ASCENSION PRESTIGE TIER</div>
+              <div class="asc-row"><button class="btn-back" id="btn-asc-prev">◀</button><div class="asc-info"><div class="asc-name" id="asc-name">ASCENSION 0</div><div class="asc-desc" id="asc-desc"></div></div><button class="btn-back" id="btn-asc-next">▶</button></div>
+            </div>
+            <div class="panel-box"><div class="section-label">STARTING GALAXY (6 WORLDS)</div><div class="galaxy-grid" id="galaxy-grid"></div></div>
+            <div class="panel-box"><div class="section-label">DIFFICULTY TIER</div><div class="diff-grid" id="diff-grid"></div><div class="diff-desc" id="diff-desc"></div></div>
+            <div class="panel-box mutator-box"><label class="mutator-row"><input type="checkbox" id="chk-daily-mutator"><div><div class="mut-title">⚡ DAILY MUTATOR (2x ✦): <span id="daily-mut-name"></span></div><div class="mut-desc" id="daily-mut-desc"></div></div></label></div>
+          </div>
+          <button class="btn-launch" id="btn-launch" style="margin-top:8px;">🚀 DEPLOY INTO ORBIT</button>
+        </div>
+
+        <!-- 3B. PLANETARY ROVER EXPEDITION LAUNCHPAD (CONTRA 2D MODE!) -->
+        <div id="screen-rover" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title" style="color:#00ffdd">🛞 PLANETARY DESCENT // ROVER</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
           <div class="scroll-list">
             <div class="panel-box">
-              <div class="section-label">GAME MODE</div>
-              <div class="mode-grid" id="mode-grid"></div>
-              <div class="diff-desc" id="mode-desc"></div>
+              <div class="section-label">SELECT PLANETARY LANDING ZONE (6 BIOMES)</div>
+              <div class="galaxy-grid" id="rover-galaxy-grid"></div>
             </div>
             <div class="panel-box">
-              <div class="section-label">ASCENSION PRESTIGE TIER (DEFEAT ASTRAL ECLIPSE TO UNLOCK!)</div>
-              <div class="asc-row">
-                <button class="btn-back" id="btn-asc-prev">◀</button>
-                <div class="asc-info">
-                  <div class="asc-name" id="asc-name">ASCENSION 0 • STANDARD</div>
-                  <div class="asc-desc" id="asc-desc">Standard Odyssey balance.</div>
-                </div>
-                <button class="btn-back" id="btn-asc-next">▶</button>
+              <div class="section-label">SELECT DEPLOYED ROVER (6 CHASSIS)</div>
+              <div class="scroll-list" id="rover-pick-list" style="max-height:245px;"></div>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">CONTRA SURFACE CONTROLS</div>
+              <div class="diff-desc" style="text-align:left;line-height:1.5;">
+                • <b>A/D or ←/→</b> Drive &amp; Aim &nbsp;• <b>W/↑</b> Jump (Double/Triple Jump!) &amp; Aim Up<br>
+                • <b>SPACE / J / CLICK</b> Fire 8-Way Turret &nbsp;• <b>SHIFT</b> Turbo Dash<br>
+                • <b>E</b> Orbital Artillery Strike &nbsp;• <b>B</b> Mega Mortar &nbsp;• Shoot Flying Pods for <b>[S/L/F/H/T]</b> Weapons!<br>
+                • Collect <b>Golden Chests &amp; Ancient Artifacts</b>, defeat the Surface Warden &amp; Extract!
               </div>
             </div>
-            <div class="panel-box">
-              <div class="section-label">STARTING GALAXY (6 WORLDS)</div>
-              <div class="galaxy-grid" id="galaxy-grid"></div>
-            </div>
-            <div class="panel-box">
-              <div class="section-label">DIFFICULTY TIER</div>
-              <div class="diff-grid" id="diff-grid"></div>
-              <div class="diff-desc" id="diff-desc"></div>
-            </div>
-            <div class="panel-box mutator-box">
-              <label class="mutator-row">
-                <input type="checkbox" id="chk-daily-mutator">
-                <div>
-                  <div class="mut-title">⚡ DAILY MUTATOR (2x ✦): <span id="daily-mut-name">HYPER SWARM</span></div>
-                  <div class="mut-desc" id="daily-mut-desc"></div>
-                </div>
-              </label>
-            </div>
           </div>
-          <button class="btn-launch dungeon-btn" id="btn-launch" style="margin-top:8px;">🚀 LAUNCH INTO THE ECLIPSE</button>
+          <button class="btn-launch btn-rover-launch" id="btn-launch-rover" style="margin-top:8px;">🛞 DROP ROVER TO SURFACE</button>
         </div>
 
-        <!-- 4. HANGAR (17 CLASSES incl. SWARM + 18 VEHICLES + COSMETICS) -->
+        <!-- 3C. 12-CHAPTER HYBRID STORY CAMPAIGN -->
+        <div id="screen-story" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title">📖 THE ECLIPSE CAMPAIGN (12 CHAPTERS)</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="story-banner" id="story-banner">Alternate between Orbital Space Assaults &amp; Planetary Rover Raids to liberate all 6 Galaxies!</div>
+          <div class="scroll-list" id="story-list"></div>
+        </div>
+
+        <!-- 4. ARMORY & FLEET BAY (17 CLASSES, 18 SHIPS, 6 ROVERS, SKINS, FX) -->
         <div id="screen-hangar" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title">🛡 ARMORY &amp; FLEET BAY</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
-          <div class="tab-bar" id="hangar-tabs">
-            <button class="tab-btn active" data-htab="classes">CLASSES(17)</button>
-            <button class="tab-btn" data-htab="vehicles">SHIPS(18)</button>
+          <div class="tab-bar five-col" id="hangar-tabs">
+            <button class="tab-btn active" data-htab="classes">CLASSES</button>
+            <button class="tab-btn" data-htab="vehicles">SHIPS</button>
+            <button class="tab-btn" data-htab="rovers">ROVERS</button>
             <button class="tab-btn" data-htab="skins">SKINS</button>
-            <button class="tab-btn" data-htab="fx">LASERS/FX</button>
+            <button class="tab-btn" data-htab="fx">FX</button>
           </div>
           <div class="scroll-list" id="hangar-body"></div>
         </div>
 
-        <!-- 5. CONSTELLATION SKILL TREE -->
+        <!-- 5. INTERACTIVE 2D CONSTELLATION SKILL WEB (61 NODES • 6 BRANCHES!) -->
         <div id="screen-tree" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title">✦ CONSTELLATION SKILL TREE</div>
+            <div class="modal-title">✦ CONSTELLATION WEB (61 NODES)</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
-          <div class="tab-bar" id="tree-tabs"></div>
-          <div class="scroll-list" id="tree-nodes"></div>
+          <div class="web-stage">
+            <canvas id="skillweb-canvas" width="500" height="445"></canvas>
+            <div class="web-zoom-bar">
+              <button class="btn-back" id="btn-web-zin">+</button>
+              <button class="btn-back" id="btn-web-zout">−</button>
+              <button class="btn-back" id="btn-web-center">⌖</button>
+            </div>
+            <div class="web-drag-hint">Drag to Pan • Scroll to Zoom • Click any Star</div>
+          </div>
+          <div class="web-inspector">
+            <div class="web-insp-body">
+              <div class="web-node-name" id="web-node-name">NOVA VANGUARD CORE</div>
+              <div class="web-node-desc" id="web-node-desc">Click any connected node in the 6-branch Constellation Web to upgrade!</div>
+            </div>
+            <div class="web-insp-act"><button class="item-btn" id="btn-web-buy">UNLOCK</button></div>
+          </div>
         </div>
 
-        <!-- 6. BOUNTY BOARD & MILESTONES (WITH ONE-CLICK CLAIM ALL!) -->
+        <!-- 6. BOUNTY BOARD & MILESTONES -->
         <div id="screen-missions" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title">📜 BOUNTY BOARD</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
-          <button class="btn-claim-all" id="btn-claim-all">★ CLAIM ALL READY REWARDS (+0 ✦)</button>
+          <button class="btn-claim-all" id="btn-claim-all">★ CLAIM ALL READY REWARDS</button>
           <div class="tab-bar two-col" id="mission-tabs">
-            <button class="tab-btn active" data-mtab="bounties">∞ INFINITE CONTRACTS (3)</button>
+            <button class="tab-btn active" data-mtab="bounties">∞ INFINITE CONTRACTS</button>
             <button class="tab-btn" data-mtab="milestones">🏆 MILESTONES</button>
           </div>
           <div class="scroll-list" id="missions-list"></div>
         </div>
 
-        <!-- 7. BOSS VAULT & GALACTIC CODEX -->
+        <!-- 7. VAULT, TREASURE MUSEUM & CODEX -->
         <div id="screen-codex" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
@@ -189,56 +216,49 @@
             <div class="codex-count" id="codex-count"></div>
           </div>
           <div class="tab-bar five-col" id="codex-tabs">
-            <button class="tab-btn active" data-ctab="boss_vault">VAULT(11)</button>
+            <button class="tab-btn active" data-ctab="treasures">TREASURE</button>
+            <button class="tab-btn" data-ctab="boss_vault">TROPHIES</button>
             <button class="tab-btn" data-ctab="powerups">POWERS</button>
             <button class="tab-btn" data-ctab="relics">RELICS</button>
             <button class="tab-btn" data-ctab="synergies">SYNERGY</button>
-            <button class="tab-btn" data-ctab="bosses">BOSSES</button>
           </div>
           <div class="scroll-list" id="codex-list"></div>
         </div>
 
-        <!-- 8. FULL SETTINGS MENU -->
+        <!-- 8. SETTINGS, AUTO-UPDATER & BUG REPORTER -->
         <div id="screen-settings" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title">⚙ GAME SETTINGS</div>
-            <button class="btn-back" id="btn-set-test-audio">🔊 TEST AUDIO</button>
+            <div class="modal-title">⚙ SETTINGS &amp; SYSTEM</div>
+            <button class="btn-back" id="btn-set-test-audio">🔊 TEST</button>
           </div>
-          <div class="scroll-list" id="settings-body">
+          <div class="scroll-list">
             <div class="panel-box">
-              <div class="section-label">AUDIO MIXER (21 FULL SCORES &amp; 37 SFX)</div>
+              <div class="section-label">AUDIO MIXER (23 FULL SCORES &amp; 42 SFX)</div>
               <div class="set-row"><span>Master Volume</span><input type="range" id="rng-master" min="0" max="100" value="100"><b id="lbl-master">100%</b></div>
               <div class="set-row"><span>Music (Full Scores)</span><input type="range" id="rng-bgm" min="0" max="100" value="45"><b id="lbl-bgm">45%</b></div>
               <div class="set-row"><span>Sound FX</span><input type="range" id="rng-sfx" min="0" max="100" value="85"><b id="lbl-sfx">85%</b></div>
               <div class="set-row"><span>Audio Status</span><b id="lbl-audio-status" style="color:#00ffdd">Ready</b></div>
             </div>
             <div class="panel-box">
-              <div class="section-label">PERFORMANCE, VISUALS &amp; STORY</div>
-              <div class="set-row">
-                <span>Graphics Tier</span>
-                <select id="sel-gfx" class="set-select">
-                  <option value="0">AUTO (Smart 60+ FPS)</option>
-                  <option value="1">ULTRA GPU (Full Bloom &amp; Atmosphere)</option>
-                  <option value="2">HIGH (Balanced)</option>
-                  <option value="3">MEDIUM (Low-End Boost)</option>
-                  <option value="4">TOASTER (Max FPS / Pure Sprites)</option>
-                </select>
-              </div>
+              <div class="section-label">PERFORMANCE &amp; VISUALS</div>
+              <div class="set-row"><span>Graphics Tier</span><select id="sel-gfx" class="set-select"><option value="0">AUTO (Smart 60+ FPS)</option><option value="1">ULTRA GPU</option><option value="2">HIGH</option><option value="3">MEDIUM</option><option value="4">TOASTER (Max FPS)</option></select></div>
               <div class="set-row"><span>Screen Shake</span><select id="sel-shake" class="set-select"><option value="1">100%</option><option value="0.5">50%</option><option value="0">OFF</option></select></div>
               <div class="set-row"><span>CRT Scanlines</span><input type="checkbox" id="chk-crt"></div>
               <div class="set-row"><span>Show Live FPS &amp; Pools</span><input type="checkbox" id="chk-fps"></div>
               <div class="set-row"><span>Show Damage/Score Popups</span><input type="checkbox" id="chk-popups"></div>
               <div class="set-row"><span>Auto-Skip Seen Boss Cutscenes</span><input type="checkbox" id="chk-skip-cs"></div>
-              <div class="set-row"><span>Pure Classic Mode (Disable Skill Tree)</span><input type="checkbox" id="chk-pure"></div>
+              <div class="set-row"><span>Pure Classic Mode (Disable Skill Web)</span><input type="checkbox" id="chk-pure"></div>
             </div>
             <div class="panel-box">
-              <div class="section-label">TOOLS, MODDING &amp; SAVE DATA</div>
+              <div class="section-label">UPDATES, BUGS, MODS &amp; SAVE</div>
               <div class="set-btn-row">
-                <button class="btn-nav" id="btn-set-debug">🐞 DEBUG CONSOLE (F9)</button>
+                <button class="btn-nav" id="btn-set-update">⬇ CHECK UPDATES</button>
+                <button class="btn-nav" id="btn-set-bug">🐛 REPORT BUG (F8)</button>
+                <button class="btn-nav" id="btn-set-debug">🐞 DEBUG (F9)</button>
                 <button class="btn-nav" id="btn-set-mods">📁 CUSTOM MODS</button>
               </div>
-              <button class="btn-nav" id="btn-set-reload" style="width:100%;margin-bottom:8px;">↻ HOT-RELOAD CUSTOM ASSETS</button>
+              <button class="btn-nav" id="btn-set-reload" style="width:100%;margin-bottom:7px;">↻ HOT-RELOAD CUSTOM ASSETS</button>
               <div class="save-path-lbl" id="lbl-save-path"></div>
               <button class="btn-danger" id="btn-reset-save">⚠ RESET ALL PROGRESS</button>
             </div>
@@ -247,33 +267,24 @@
 
         <!-- 9. 4-CARD ROGUELIKE DRAFT -->
         <div id="screen-draft" class="screen">
-          <div class="draft-header">
-            <div class="draft-title" id="draft-title">SECTOR CLEARED // CHOOSE UPGRADE</div>
-            <div class="draft-sub" id="draft-sub">Click a card or press [1] [2] [3] [4]</div>
-          </div>
+          <div class="draft-header"><div class="draft-title" id="draft-title">SECTOR CLEARED</div><div class="draft-sub" id="draft-sub">Click or press [1]–[4]</div></div>
           <div class="draft-build-bar" id="draft-build-bar"></div>
           <div class="draft-cards" id="draft-cards"></div>
           <div class="draft-footer">
-            <div class="draft-ctrl-row">
-              <button class="btn-reroll" id="btn-draft-reroll">🎲 REROLL</button>
-              <button class="btn-reroll btn-banish-mode" id="btn-draft-banish">🚫 BANISH</button>
-            </div>
+            <div class="draft-ctrl-row"><button class="btn-reroll" id="btn-draft-reroll">🎲 REROLL</button><button class="btn-reroll btn-banish-mode" id="btn-draft-banish">🚫 BANISH</button></div>
             <span class="draft-hint" id="draft-synergy-hint"></span>
           </div>
         </div>
 
         <!-- 10. INTERMISSION ROUTE / MERCHANT / SHRINE -->
         <div id="screen-event" class="screen">
-          <div class="draft-header">
-            <div class="draft-title" id="event-title">CHOOSE NEXT JUMP NODE</div>
-            <div class="draft-sub" id="event-sub">Select your route through the galaxy</div>
-          </div>
-          <div class="currency-bar-mid"><span class="star-icon">✦</span> <span class="js-credits">0</span> STARLIGHT &nbsp;•&nbsp; HP: <b id="ev-hp">3/3</b> &nbsp;•&nbsp; SHD: <b id="ev-shd">0</b></div>
+          <div class="draft-header"><div class="draft-title" id="event-title">ROUTE</div><div class="draft-sub" id="event-sub"></div></div>
+          <div class="currency-bar-mid"><span class="star-icon">✦</span> <span class="js-credits">0</span> STARLIGHT • HP: <b id="ev-hp">3/3</b> • SHD: <b id="ev-shd">0</b></div>
           <div class="scroll-list" id="event-body"></div>
-          <button class="btn-launch dungeon-btn" id="btn-event-continue" style="margin-top:8px;display:none;">▶ CONTINUE ODYSSEY</button>
+          <button class="btn-launch" id="btn-event-continue" style="margin-top:8px;display:none;">▶ CONTINUE</button>
         </div>
 
-        <!-- 11. MISSION DEBRIEF / VICTORY -->
+        <!-- 11. MISSION DEBRIEF (SHARED BY ORBITAL & ROVER MODES!) -->
         <div id="screen-gameover" class="screen">
           <div class="debrief-card">
             <div class="debrief-title" id="go-title">MISSION ENDED</div>
@@ -281,48 +292,86 @@
             <div class="debrief-build" id="go-build"></div>
             <div class="debrief-rewards">
               <div class="reward-box"><div class="reward-lbl">STARLIGHT EARNED</div><div class="reward-val cyan" id="go-credits">+0 ✦</div></div>
-              <div class="reward-box"><div class="reward-lbl">PILOT &amp; CLASS XP</div><div class="reward-val gold" id="go-xp">+0 XP</div></div>
+              <div class="reward-box"><div class="reward-lbl">PILOT XP GAINED</div><div class="reward-val gold" id="go-xp">+0 XP</div></div>
             </div>
             <div class="rankup-banner" id="go-rankup"></div>
             <div class="debrief-btns">
-              <button class="btn-launch dungeon-btn" id="btn-retry">↻ DEPLOY AGAIN</button>
+              <button class="btn-launch" id="btn-retry">↻ DEPLOY AGAIN</button>
               <div class="sub-nav-row two-col">
-                <button class="btn-nav" id="btn-go-tree">✦ SKILL TREE</button>
+                <button class="btn-nav" id="btn-go-tree">✦ SKILL WEB</button>
                 <button class="btn-nav" id="btn-go-home">⌂ MAIN MENU</button>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- 12. IN-APP BUG REPORTER MODAL (F8) -->
+        <div id="screen-bug" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title" style="color:#ff6680">🐛 REPORT A BUG</div>
+            <span class="loadout-tag">v8.0.0</span>
+          </div>
+          <div class="scroll-list">
+            <div class="panel-box">
+              <div class="section-label">BUG CATEGORY &amp; SUMMARY</div>
+              <select id="bug-cat" class="set-select" style="width:100%;margin-bottom:7px;">
+                <option value="Gameplay">Gameplay / Balance</option>
+                <option value="Rover Mode">Planetary Rover Mode</option>
+                <option value="Space Mode">Orbital Space Mode</option>
+                <option value="Crash">Crash / Freeze</option>
+                <option value="Audio">Audio / Music</option>
+                <option value="UI">UI / Visuals</option>
+              </select>
+              <input id="bug-title" class="text-in" placeholder="Short title (e.g., Rover stuck on high platform)...">
+              <textarea id="bug-desc" class="text-area" placeholder="What happened & steps to reproduce..."></textarea>
+            </div>
+            <div class="panel-box">
+              <div class="section-label">AUTO-ATTACHED DIAGNOSTICS &amp; ERROR LOG</div>
+              <pre id="bug-diag" class="diag-pre"></pre>
+            </div>
+          </div>
+          <div class="set-btn-row" style="margin-top:8px;">
+            <button class="btn-nav" id="btn-bug-copy">📋 COPY REPORT</button>
+            <button class="btn-launch" id="btn-bug-submit" style="padding:10px;font-size:12px;">🚀 OPEN GITHUB ISSUE</button>
+          </div>
+        </div>
+
+        <!-- 13. IN-APP AUTO-UPDATER MODAL -->
+        <div id="screen-updater" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title" style="color:#00ffdd">⬇ NOVA VANGUARD UPDATER</div>
+            <span class="loadout-tag" id="upd-cur-tag">v8.0.0</span>
+          </div>
+          <div class="panel-box" style="margin-bottom:10px;">
+            <div class="section-label">GITHUB RELEASES STATUS</div>
+            <div id="upd-status" style="font-size:13px;font-weight:bold;color:#fff;margin-bottom:6px;">Checking GitHub Releases...</div>
+            <pre id="upd-notes" class="diag-pre" style="max-height:260px;"></pre>
+          </div>
+          <div class="set-btn-row">
+            <button class="btn-nav" id="btn-upd-recheck">↻ CHECK AGAIN</button>
+            <button class="btn-launch" id="btn-upd-install" style="padding:10px;font-size:12px;" disabled>⬇ INSTALL UPDATE</button>
+          </div>
+        </div>
+
       </div>
 
-      <!-- CINEMATIC BOSS INTRO / DEFEAT / ROVER CUTSCENE OVERLAY -->
+      <!-- CINEMATIC CUTSCENE OVERLAY -->
       <div id="cutscene-overlay" class="cutscene-overlay">
-        <div class="cs-letterbox top">
-          <span id="cs-title">INCOMING TRANSMISSION</span>
-          <button class="cs-skip-btn" id="btn-cs-skip">SKIP ⏭</button>
-        </div>
-        <div class="cs-stage">
-          <canvas id="cs-canvas" width="480" height="220"></canvas>
-          <div id="cs-loot-card" class="cs-loot-card"></div>
-        </div>
+        <div class="cs-letterbox top"><span id="cs-title">INCOMING TRANSMISSION</span><button class="cs-skip-btn" id="btn-cs-skip">SKIP ⏭</button></div>
+        <div class="cs-stage"><canvas id="cs-canvas" width="480" height="220"></canvas><div id="cs-loot-card" class="cs-loot-card"></div></div>
         <div class="cs-dialogue">
           <div class="cs-speaker" id="cs-speaker">CMD. VEX</div>
           <div class="cs-text" id="cs-text"></div>
-          <div class="cs-controls">
-            <span class="cs-hint">SPACE / CLICK TO ADVANCE</span>
-            <button class="btn-cs-next" id="btn-cs-next">NEXT ▶</button>
-          </div>
+          <div class="cs-controls"><span class="cs-hint">SPACE / CLICK TO ADVANCE</span><button class="btn-cs-next" id="btn-cs-next">NEXT ▶</button></div>
         </div>
       </div>
 
-      <!-- DEVELOPER DEBUG SANDBOX MENU (TOGGLE WITH F9) -->
+      <!-- DEVELOPER DEBUG SANDBOX (F9) -->
       <div id="debug-overlay" class="debug-overlay">
         <div class="debug-panel">
-          <div class="modal-header">
-            <div class="modal-title" style="color:#ffe44d">🐞 STARFORGE DEBUG SANDBOX (F9)</div>
-            <button class="btn-back" id="btn-dbg-close">✕ CLOSE</button>
-          </div>
+          <div class="modal-header"><div class="modal-title" style="color:#ffe44d">🐞 NOVA VANGUARD DEBUG SANDBOX (F9)</div><button class="btn-back" id="btn-dbg-close">✕ CLOSE</button></div>
           <div class="scroll-list" id="debug-body"></div>
         </div>
       </div>
@@ -335,11 +384,14 @@
 <script src="js/config.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/updater.js"></script>
 <script src="js/sprites.js"></script>
 <script src="js/previews.js"></script>
+<script src="js/skillweb.js"></script>
 <script src="js/cutscenes.js"></script>
 <script src="js/roguelike.js"></script>
 <script src="js/bosses.js"></script>
+<script src="js/rover.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/engine.js"></script>
 </body>

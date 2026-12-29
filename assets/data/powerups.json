@@ -1273,5 +1273,464 @@
       "speed": 0.15,
       "crit": 0.15
     }
+  },
+  {
+    "id": "solar_whip",
+    "name": "Solar Plasma Whip",
+    "category": "WEAPON",
+    "rarity": "RARE",
+    "icon": "\u3030",
+    "color": "#ffaa22",
+    "desc": "Sweeping wide arc of molten plasma that cleaves diving squads!",
+    "fx": {
+      "weapon": "solar_whip"
+    }
+  },
+  {
+    "id": "quant_mines",
+    "name": "Quantum Mines",
+    "category": "WEAPON",
+    "rarity": "RARE",
+    "icon": "\u2739",
+    "color": "#a855ff",
+    "desc": "Deploys proximity mines that warp-detonate when enemies approach!",
+    "fx": {
+      "weapon": "quant_mines"
+    }
+  },
+  {
+    "id": "grav_flail",
+    "name": "Gravity Flail",
+    "category": "WEAPON",
+    "rarity": "RARE",
+    "icon": "\u25c9",
+    "color": "#38e8ff",
+    "desc": "Heavy tethered wrecking orb that orbits & smashes whole formations!",
+    "fx": {
+      "weapon": "grav_flail"
+    }
+  },
+  {
+    "id": "cryo_mortar",
+    "name": "Glacial Howitzer",
+    "category": "WEAPON",
+    "rarity": "RARE",
+    "icon": "\u2746",
+    "color": "#88f4ff",
+    "desc": "Launches cryogenic shells that burst into huge freezing blizzards!",
+    "fx": {
+      "weapon": "cryo_mortar"
+    }
+  },
+  {
+    "id": "p8_rov_spread",
+    "name": "Rover: Spread Overdrive",
+    "category": "ROVER",
+    "rarity": "RARE",
+    "icon": "\ud83d\udede",
+    "color": "#ff9922",
+    "desc": "Rover weapons fire +2 extra spread projectiles!",
+    "fx": {
+      "rovSpread": 2
+    }
+  },
+  {
+    "id": "p8_rov_jet",
+    "name": "Rover: Aero-Jetpack",
+    "category": "ROVER",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udede",
+    "color": "#38e8ff",
+    "desc": "+20% Rover Jump height & +1 Mid-Air Jump!",
+    "fx": {
+      "rovJump": 0.2,
+      "rovAirJump": 1
+    }
+  },
+  {
+    "id": "p8_rov_ram",
+    "name": "Rover: Bulldozer Ram",
+    "category": "ROVER",
+    "rarity": "RARE",
+    "icon": "\ud83d\udede",
+    "color": "#ff3355",
+    "desc": "Dashing through surface enemies instantly crushes them!",
+    "fx": {
+      "rovDashRam": 1
+    }
+  },
+  {
+    "id": "p8_rov_loot",
+    "name": "Rover: Vault Scanner",
+    "category": "ROVER",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udede",
+    "color": "#ffd447",
+    "desc": "+45% Starlight from Treasures & reveals hidden caches!",
+    "fx": {
+      "rovLoot": 0.45
+    }
+  },
+  {
+    "id": "p8_rov_turret",
+    "name": "Rover: Auto-AA Turret",
+    "category": "ROVER",
+    "rarity": "EPIC",
+    "icon": "\ud83d\udede",
+    "color": "#00ffdd",
+    "desc": "Roof turret automatically shoots down airborne drones!",
+    "fx": {
+      "rovAutoAA": 1
+    }
+  },
+  {
+    "id": "p8_rov_laser",
+    "name": "Rover: Siege Rail-Cannon",
+    "category": "ROVER",
+    "rarity": "EPIC",
+    "icon": "\ud83d\udede",
+    "color": "#ff44ee",
+    "desc": "Rover shots pierce bunkers & deal +45% Boss damage!",
+    "fx": {
+      "rovDmg": 0.35,
+      "rovBunker": 0.45
+    }
+  },
+  {
+    "id": "p8_rov_bunker",
+    "name": "Rover: Demolition Shells",
+    "category": "ROVER",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udede",
+    "color": "#ff6622",
+    "desc": "+60% Damage to destructible bunkers & turrets!",
+    "fx": {
+      "rovBunker": 0.6
+    }
+  },
+  {
+    "id": "p8_rov_armor",
+    "name": "Rover: Reactive Plating",
+    "category": "ROVER",
+    "rarity": "COMMON",
+    "icon": "\ud83d\udede",
+    "color": "#44ff66",
+    "desc": "+2 Rover Max HP & heals +2 HP immediately!",
+    "fx": {
+      "rovHp": 2
+    }
+  },
+  {
+    "id": "p8_hyb_twin",
+    "name": "Dual-Ops Capacitor",
+    "category": "HYBRID",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#38e8ff",
+    "desc": "+18% Fire Rate in BOTH Space & Rover modes!",
+    "fx": {
+      "rof": 0.18
+    }
+  },
+  {
+    "id": "p8_hyb_fury",
+    "name": "Twin-Front Fury",
+    "category": "HYBRID",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff4455",
+    "desc": "+22% Damage in BOTH Space & Rover modes!",
+    "fx": {
+      "dmg": 0.22,
+      "rovDmg": 0.22
+    }
+  },
+  {
+    "id": "p8_mut_vamp2",
+    "name": "Crimson Siphon",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff1a3c",
+    "desc": "Every 20 kills restores +1 Shield & boosts Crit by 10%!",
+    "fx": {
+      "siphonKills": 20,
+      "crit": 0.1
+    }
+  },
+  {
+    "id": "p8_mut_chain2",
+    "name": "Superconductor",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "+3 Chain Lightning Jumps & +20% Chain Tether chance!",
+    "fx": {
+      "chainJump": 3,
+      "chainChance": 0.2
+    }
+  },
+  {
+    "id": "p8_mut_mine",
+    "name": "Minefield Trail",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "Moving rapidly drops explosive Quantum Mines behind you!",
+    "fx": {
+      "tailgun": 1,
+      "area": 0.2
+    }
+  },
+  {
+    "id": "p8_mut_pierce3",
+    "name": "Hyper-Penetrator",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#55aaff",
+    "desc": "+2 Pierce & +25% Projectile Velocity on all shots!",
+    "fx": {
+      "pierce": 2,
+      "projSpd": 0.25
+    }
+  },
+  {
+    "id": "p8_mut_nova2",
+    "name": "Chain Supernova",
+    "category": "MUTATION",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff6622",
+    "desc": "Crits erupt in fiery shockwaves & +15% Crit Chance!",
+    "fx": {
+      "critNova": 1,
+      "crit": 0.15
+    }
+  },
+  {
+    "id": "p8_mut_swarm",
+    "name": "Fleet Reinforcer",
+    "category": "MUTATION",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#00ffdd",
+    "desc": "+2 Permanent Drones & +35% Swarm/Ghost/Drone damage!",
+    "fx": {
+      "drones": 2,
+      "minionDmg": 0.35
+    }
+  },
+  {
+    "id": "p8_mut_frost2",
+    "name": "Permafrost Aura",
+    "category": "AURA",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#66f0ff",
+    "desc": "170px Freezing Halo + Chilled foes take +45% bonus dmg!",
+    "fx": {
+      "frostAura": 170,
+      "chillBonus": 0.45
+    }
+  },
+  {
+    "id": "p8_mut_acid2",
+    "name": "Corrosive Storm",
+    "category": "AURA",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#7dff2b",
+    "desc": "Kills erupt in Acid pools & +50% Acid DoT!",
+    "fx": {
+      "killAcid": 1,
+      "dot": 0.5
+    }
+  },
+  {
+    "id": "p8_mut_volt2",
+    "name": "Ion Storm Halo",
+    "category": "AURA",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "Auto-zaps nearest 3 enemies every 0.8s!",
+    "fx": {
+      "voltAura": 1,
+      "chainJump": 2
+    }
+  },
+  {
+    "id": "p8_cur_berserk",
+    "name": "Cursed: Berserk Core",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ff0044",
+    "desc": "+90% Damage when at 1-2 HP, +35% Fire Rate!",
+    "fx": {
+      "dmg": 0.55,
+      "rof": 0.35,
+      "adrenaline": 1
+    }
+  },
+  {
+    "id": "p8_cur_chrono",
+    "name": "Cursed: Time Fracture",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "-35% Active Skill CD & +40% Crit, enemies +15% faster!",
+    "fx": {
+      "skillCdr": 0.35,
+      "crit": 0.4,
+      "enemySpd": 0.15
+    }
+  },
+  {
+    "id": "p8_cur_midas",
+    "name": "Cursed: Midas Engine",
+    "category": "CURSED",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ffd447",
+    "desc": "+120% Starlight \u2726 earned, +30% more enemies spawn!",
+    "fx": {
+      "credit": 1.2,
+      "spawnRate": 0.3
+    }
+  },
+  {
+    "id": "p8_st_shield2",
+    "name": "Aegis Fortress",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#33bbff",
+    "desc": "+3 Plasma Shields immediately & Shield Regen!",
+    "fx": {
+      "addShield": 3,
+      "shdRegen": 1
+    }
+  },
+  {
+    "id": "p8_st_boss2",
+    "name": "Eclipse Hunter",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ffd447",
+    "desc": "+55% Damage specifically against Bosses!",
+    "fx": {
+      "bossDmg": 0.55
+    }
+  },
+  {
+    "id": "p8_st_elite2",
+    "name": "Warlord Bane",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff44aa",
+    "desc": "+60% Damage vs Elites & +25% Starlight!",
+    "fx": {
+      "eliteDmg": 0.6,
+      "credit": 0.25
+    }
+  },
+  {
+    "id": "p8_st_speed3",
+    "name": "Warp Drive",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#00ffdd",
+    "desc": "+30% Move Speed & -2px Dodge Hitbox!",
+    "fx": {
+      "speed": 0.3,
+      "hitbox": -2
+    }
+  },
+  {
+    "id": "p8_st_echo2",
+    "name": "Quantum Echo",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#a855ff",
+    "desc": "+32% Double-Cast Echo chance!",
+    "fx": {
+      "echo": 0.32
+    }
+  },
+  {
+    "id": "p8_st_reroll",
+    "name": "Fate Weaver",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ffe44d",
+    "desc": "+3 Rerolls, +2 Banishes & +10% Crit!",
+    "fx": {
+      "rerolls": 3,
+      "banishes": 2,
+      "crit": 0.1
+    }
+  },
+  {
+    "id": "p8_st_nova3",
+    "name": "Thermobaric Rack",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff3355",
+    "desc": "+2 Nova Bombs & +75% Nova Boss Damage!",
+    "fx": {
+      "addNova": 2,
+      "novaDmg": 0.75
+    }
+  },
+  {
+    "id": "p8_st_blade2",
+    "name": "Reaper Edge",
+    "category": "STAT",
+    "rarity": "RARE",
+    "icon": "\u2726",
+    "color": "#ff44aa",
+    "desc": "+50% Sawblade, Scythe, Chakram & Whip Damage!",
+    "fx": {
+      "bladeDmg": 0.5
+    }
+  },
+  {
+    "id": "p8_st_omni2",
+    "name": "Ascendant Spark",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#ffffff",
+    "desc": "+20% Damage, +20% RoF, +20% Speed, +15% Crit!",
+    "fx": {
+      "dmg": 0.2,
+      "rof": 0.2,
+      "speed": 0.2,
+      "crit": 0.15
+    }
+  },
+  {
+    "id": "p8_st_necro2",
+    "name": "Lich Pact",
+    "category": "STAT",
+    "rarity": "EPIC",
+    "icon": "\u2726",
+    "color": "#7dffaa",
+    "desc": "+25% Ghost Ally raise chance & +4 Max Ghosts!",
+    "fx": {
+      "killGhost": 0.25,
+      "ghostCap": 4
+    }
   }
 ]

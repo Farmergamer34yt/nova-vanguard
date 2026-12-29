@@ -34,7 +34,7 @@ function run(argv) {
       });
     });
     ['sprites', 'custom/sprites'].forEach(function(sr) {
-      ['ships', 'enemies', 'bosses'].forEach(function(sc) {
+      ['ships', 'enemies', 'bosses', 'rovers', 'items'].forEach(function(sc) {
         var sd = rt + '/' + sr + '/' + sc;
         listFiles(sd).forEach(function(fn) {
           var dot = fn.lastIndexOf('.');
@@ -116,6 +116,7 @@ function run(argv) {
               if (webViewRef) webViewRef.evaluateJavaScriptCompletionHandler($("window.__onAudioStatus && window.__onAudioStatus({ok:" + res.ok + ",count:" + Object.keys(audioMap).length + ",host:'" + res.method + "',err:''});"), null);
             } else if (body.cmd === 'openCustom') $.NSWorkspace.sharedWorkspace.openFile($(roots[roots.length - 1] + '/custom'));
             else if (body.cmd === 'resetSave') fm.removeItemAtPathError($(savePath), null);
+            else if (body.cmd === 'openUrl' && body.url) $.NSWorkspace.sharedWorkspace.openURL($.NSURL.URLWithString($(body.url)));
           }
         }
       }

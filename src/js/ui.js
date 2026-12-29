@@ -1,11 +1,13 @@
 window.NV_UI = (() => {
-  const CFG   = window.NV_CONFIG;
-  const STORE = window.NV_STORAGE;
-  const AUDIO = window.NV_AUDIO;
-  const SPR   = window.NV_SPRITES;
-  const PREV  = window.NV_PREVIEWS;
-  const ROGUE = window.NV_ROGUELIKE;
-  const CS    = window.NV_CUTSCENES;
+  const CFG     = window.NV_CONFIG;
+  const STORE   = window.NV_STORAGE;
+  const AUDIO   = window.NV_AUDIO;
+  const UPDATER = window.NV_UPDATER;
+  const SPR     = window.NV_SPRITES;
+  const PREV    = window.NV_PREVIEWS;
+  const WEB     = window.NV_SKILLWEB;
+  const ROGUE   = window.NV_ROGUELIKE;
+  const CS      = window.NV_CUTSCENES;
 
   const overlay = document.getElementById('menu-overlay');
   const dbgOverlay = document.getElementById('debug-overlay');
@@ -13,6 +15,8 @@ window.NV_UI = (() => {
     boot:     document.getElementById('screen-boot'),
     home:     document.getElementById('screen-home'),
     play:     document.getElementById('screen-play'),
+    rover:    document.getElementById('screen-rover'),
+    story:    document.getElementById('screen-story'),
     hangar:   document.getElementById('screen-hangar'),
     tree:     document.getElementById('screen-tree'),
     missions: document.getElementById('screen-missions'),
@@ -20,11 +24,14 @@ window.NV_UI = (() => {
     settings: document.getElementById('screen-settings'),
     draft:    document.getElementById('screen-draft'),
     event:    document.getElementById('screen-event'),
-    gameover: document.getElementById('screen-gameover')
+    gameover: document.getElementById('screen-gameover'),
+    bug:      document.getElementById('screen-bug'),
+    updater:  document.getElementById('screen-updater')
   };
 
-  let curHTab = 'classes', curTreeBr = 'warfare', curMTab = 'bounties', curCTab = 'boss_vault';
-  let onLaunchCb = null, onSettingsChangedCb = null, debugApi = null;
+  let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
+  let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
+  let lastLaunchMode = 'orbital';
   let draftChoices = [], onDraftPickCb = null, onDraftRerollCb = null, onDraftBanishCb = null, banishArmed = false;
   let previewPhase = 0, resetArmed = false;
 
@@ -34,11 +41,15 @@ window.NV_UI = (() => {
     for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === name);
     if (name === 'home') { AUDIO.playBgm('bgm_menu', 1.2); renderHome(); }
     else if (name === 'play') renderPlay();
+    else if (name === 'rover') renderRoverLaunch();
+    else if (name === 'story') renderStory();
     else if (name === 'hangar') renderHangar();
-    else if (name === 'tree') renderTree();
+    else if (name === 'tree') { syncCredits(); WEB.open(); }
     else if (name === 'missions') renderMissions();
     else if (name === 'codex') renderCodex();
     else if (name === 'settings') renderSettings();
+    else if (name === 'bug') renderBugReporter();
+    else if (name === 'updater') renderUpdater();
   }
 
   function hideOverlay() { PREV.clearAll(); overlay.classList.remove('visible'); }
@@ -51,23 +62,32 @@ window.NV_UI = (() => {
 
   function getActiveClass() { const d = STORE.get(); return CFG.CLASSES.find(c => c.id === d.equippedClass) || CFG.CLASSES[0]; }
   function getActiveVehicle() { const d = STORE.get(); return CFG.VEHICLES.find(v => v.id === d.equippedVehicle) || CFG.VEHICLES[0]; }
+  function getActiveRover() { const d = STORE.get(); return CFG.ROVERS.find(r => r.id === d.equippedRover) || CFG.ROVERS[0]; }
 
   function runBootSequence() {
     const bar = document.getElementById('boot-bar'), st = document.getElementById('boot-status');
     const steps = [
-      [25, 'Forging 6 Galaxy Nebulae & Astral Eclipse Titan...'],
-      [55, 'Loading 17 Classes (incl. SWARM), 18 Ships & 104 Powers...'],
-      [82, 'Warming 21 Full Multi-Movement Musical Scores & Crossfader...'],
-      [100, 'CITADEL ONLINE — WELCOME, VANGUARD!']
+      [25, 'Warming Orbital Assault & Contra Rover Engines...'],
+      [55, 'Mapping 61-Node Constellation Web & 140 Power-Ups...'],
+      [82, 'Loading 23 Multi-Movement Scores & 12 Story Chapters...'],
+      [100, 'NOVA VANGUARD v8.0 ONLINE!']
     ];
     let idx = 0;
     function step() {
       const pct = Math.min(100, Math.max(steps[idx][0], Math.round(SPR.getLoadProgress() * 100)));
       bar.style.width = pct + '%'; st.textContent = steps[idx][1]; idx++;
-      if (idx < steps.length) setTimeout(step, 240);
-      else setTimeout(() => showScreen('home'), 220);
+      if (idx < steps.length) setTimeout(step, 220);
+      else {
+        setTimeout(() => {
+          showScreen('home');
+          // Silent background update check on launch!
+          UPDATER.checkForUpdates().then(info => {
+            if (info && info.hasUpdate) document.getElementById('badge-update').classList.add('show');
+          });
+        }, 200);
+      }
     }
-    setTimeout(step, 120);
+    setTimeout(step, 100);
   }
 
   function renderHome() {
@@ -76,57 +96,55 @@ window.NV_UI = (() => {
     document.getElementById('home-rank').textContent = `RANK ${rInfo.rankNum} • ${rInfo.name}`;
     document.getElementById('home-xp-fill').style.width = `${rInfo.pct.toFixed(1)}%`;
 
-    const cls = getActiveClass(), veh = getActiveVehicle(), mast = STORE.getClassMastery(cls.id);
+    const cls = getActiveClass(), veh = getActiveVehicle(), rov = getActiveRover(), mast = STORE.getClassMastery(cls.id);
     document.getElementById('home-ship-name').textContent = `${cls.name.toUpperCase()} • ${veh.name.toUpperCase()}`;
-    document.getElementById('home-loadout-sub').textContent = `Mastery Lv.${mast.lv} (+${mast.bonusPct}%) • [E] ${cls.activeName}`;
-    document.getElementById('home-cos-sub').textContent = `11 Bosses • 17 Classes • 18 Ships • 104 Powers`;
+    document.getElementById('home-loadout-sub').textContent = `Rover: ${rov ? rov.name : 'MK-I Pathfinder'} • Class Mastery Lv.${mast.lv}`;
+    document.getElementById('home-cos-sub').textContent = `6 Galaxies • 11 Bosses • 140 Powers • 61-Node Web`;
+    document.getElementById('home-story-prog').textContent = `${d.completedStory.length}/${CFG.STORY_MISSIONS.length}`;
 
     const claimCount = STORE.getClaimableCount();
     const mBadge = document.getElementById('badge-missions');
     mBadge.textContent = claimCount; mBadge.classList.toggle('show', claimCount > 0);
 
-    const canBuyHangar = CFG.CLASSES.some(c => !d.ownedClasses.includes(c.id) && d.credits >= c.cost)
-                      || CFG.VEHICLES.some(v => !d.ownedVehicles.includes(v.id) && d.credits >= v.cost);
-    document.getElementById('badge-hangar').classList.toggle('show', canBuyHangar);
+    const canBuyH = CFG.CLASSES.some(c => !d.ownedClasses.includes(c.id) && d.credits >= c.cost)
+                 || CFG.VEHICLES.some(v => !d.ownedVehicles.includes(v.id) && d.credits >= v.cost)
+                 || CFG.ROVERS.some(r => !d.ownedRovers.includes(r.id) && d.credits >= r.cost);
+    document.getElementById('badge-hangar').classList.toggle('show', canBuyH);
 
-    let canBuyTree = false;
-    for (const br of CFG.SKILL_TREE.branches) for (const nd of br.nodes) {
-      const rk = d.skillNodes[nd.id] || 0, reqOk = !nd.req || (d.skillNodes[nd.req] || 0) > 0;
-      if (rk < nd.max && reqOk && d.credits >= Math.round(nd.cost * (1 + rk * 0.55))) canBuyTree = true;
-    }
+    const webNodes = (CFG.SKILL_TREE && CFG.SKILL_TREE.nodes) || [];
+    const canBuyTree = webNodes.some(nd => {
+      const rk = nd.id === 'core' ? 1 : (d.skillNodes[nd.id] || 0);
+      const reqOk = !nd.req || nd.req.some(r => r === 'core' || (d.skillNodes[r] || 0) > 0);
+      return rk < nd.max && reqOk && d.credits >= Math.round(nd.cost * (1 + rk * 0.55));
+    });
     document.getElementById('badge-tree').classList.toggle('show', canBuyTree);
 
     document.getElementById('home-best').textContent = d.highScore.toLocaleString();
-    document.getElementById('home-asc').textContent = `${d.ascension}/${d.maxAscension}`;
+    document.getElementById('home-tr').textContent = `${(d.ownedTreasures || []).length}/${CFG.TREASURES.length}`;
     document.getElementById('home-br').textContent = `${d.unlockedBossRelics.length}/${CFG.BOSS_RELICS.length}`;
-    document.getElementById('home-bosses').textContent = d.stats.totalBossKills || 0;
   }
 
   function renderPlay() {
     const d = STORE.get(); syncCredits();
     const mGrid = document.getElementById('mode-grid'); mGrid.innerHTML = '';
     for (const m of CFG.MODES) {
-      const b = document.createElement('button');
-      b.className = 'pick-btn' + (d.mode === m.id ? ' active' : '');
+      const b = document.createElement('button'); b.className = 'pick-btn' + (d.mode === m.id ? ' active' : '');
       b.innerHTML = `<span class="p-name">${m.name}</span><span class="p-sub">${m.sub}</span>`;
       b.onclick = () => { d.mode = m.id; STORE.save(); AUDIO.playSfx('coin', 0.6); renderPlay(); };
       mGrid.appendChild(b);
     }
     document.getElementById('mode-desc').textContent = (CFG.MODES.find(x => x.id === d.mode) || CFG.MODES[0]).desc;
 
-    // Ascension Selector
-    const ascList = CFG.ASCENSIONS;
     d.ascension = Math.max(0, Math.min(d.maxAscension, d.ascension || 0));
-    const curAsc = ascList[d.ascension] || ascList[0];
-    document.getElementById('asc-name').textContent = `ASCENSION ${curAsc.lv} • ${curAsc.name} (MAX UNLOCKED: ${d.maxAscension})`;
+    const curAsc = CFG.ASCENSIONS[d.ascension] || CFG.ASCENSIONS[0];
+    document.getElementById('asc-name').textContent = `ASCENSION ${curAsc.lv} • ${curAsc.name} (MAX: ${d.maxAscension})`;
     document.getElementById('asc-desc').textContent = curAsc.desc;
     document.getElementById('btn-asc-prev').onclick = () => { if (d.ascension > 0) { d.ascension--; STORE.save(); AUDIO.playSfx('coin', 0.55); renderPlay(); } };
     document.getElementById('btn-asc-next').onclick = () => { if (d.ascension < d.maxAscension) { d.ascension++; STORE.save(); AUDIO.playSfx('coin', 0.55); renderPlay(); } };
 
     const gGrid = document.getElementById('galaxy-grid'); gGrid.innerHTML = '';
     for (const g of CFG.GALAXIES) {
-      const b = document.createElement('button');
-      b.className = 'pick-btn' + (d.startGalaxy === g.id ? ' active' : '');
+      const b = document.createElement('button'); b.className = 'pick-btn' + (d.startGalaxy === g.id ? ' active' : '');
       b.style.borderColor = d.startGalaxy === g.id ? g.accent : '';
       b.innerHTML = `<span class="p-name" style="color:${g.accent}">${g.name}</span><span class="p-sub">${g.subtitle}</span>`;
       b.onclick = () => { d.startGalaxy = g.id; STORE.save(); AUDIO.playSfx('coin', 0.6); renderPlay(); };
@@ -147,8 +165,73 @@ window.NV_UI = (() => {
     document.getElementById('daily-mut-name').textContent = mut.name;
     document.getElementById('daily-mut-desc').textContent = mut.desc;
     const chk = document.getElementById('chk-daily-mutator');
-    chk.checked = !!d.dailyMutator;
-    chk.onchange = () => { d.dailyMutator = chk.checked; STORE.save(); AUDIO.playSfx('coin', 0.6); };
+    chk.checked = !!d.dailyMutator; chk.onchange = () => { d.dailyMutator = chk.checked; STORE.save(); AUDIO.playSfx('coin', 0.6); };
+  }
+
+  function renderRoverLaunch() {
+    const d = STORE.get(); syncCredits();
+    const gGrid = document.getElementById('rover-galaxy-grid'); gGrid.innerHTML = '';
+    for (const g of CFG.GALAXIES) {
+      const b = document.createElement('button'); b.className = 'pick-btn' + (d.roverGalaxy === g.id ? ' active' : '');
+      b.style.borderColor = d.roverGalaxy === g.id ? g.accent : '';
+      b.innerHTML = `<span class="p-name" style="color:${g.accent}">${g.name}</span><span class="p-sub">${g.subtitle}</span>`;
+      b.onclick = () => { d.roverGalaxy = g.id; STORE.save(); AUDIO.playSfx('coin', 0.6); renderRoverLaunch(); };
+      gGrid.appendChild(b);
+    }
+    const rList = document.getElementById('rover-pick-list'); rList.innerHTML = '';
+    for (const r of CFG.ROVERS) {
+      const owned = d.ownedRovers.includes(r.id), eq = d.equippedRover === r.id;
+      const row = document.createElement('div'); row.className = 'loadout-row' + (eq ? ' equipped' : '');
+      const sw = document.createElement('div'); sw.className = 'item-swatch';
+      const cv = document.createElement('canvas'); cv.width = 42; cv.height = 36;
+      const g = cv.getContext('2d'), img = SPR.getSprite(r.sprite); g.imageSmoothingEnabled = false;
+      g.drawImage(img, 2, 4, 38, 26); sw.appendChild(cv);
+      const inf = document.createElement('div'); inf.className = 'loadout-body';
+      inf.innerHTML = `<div class="loadout-title" style="color:${r.color}">${r.name} <span class="loadout-tag">HP:${r.hp} WEP:[${r.startWep}]</span></div><div class="loadout-meta">${r.trait}</div>`;
+      const act = document.createElement('div'); act.className = 'loadout-act';
+      const btn = document.createElement('button');
+      if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ READY'; btn.disabled = true; }
+      else if (owned) { btn.className = 'item-btn'; btn.textContent = 'SELECT'; btn.onclick = () => { d.equippedRover = r.id; STORE.save(); AUDIO.playSfx('coin', 0.7); renderRoverLaunch(); }; }
+      else { btn.className = 'item-btn' + (d.credits >= r.cost ? '' : ' btn-locked'); btn.textContent = `${r.cost} ✦`; btn.disabled = d.credits < r.cost; btn.onclick = () => { d.credits -= r.cost; d.ownedRovers.push(r.id); d.equippedRover = r.id; STORE.save(); AUDIO.playSfx('buy', 1.0); renderRoverLaunch(); }; }
+      act.appendChild(btn); row.appendChild(sw); row.appendChild(inf); row.appendChild(act); rList.appendChild(row);
+    }
+  }
+
+  function renderStory() {
+    const d = STORE.get(); syncCredits();
+    const list = document.getElementById('story-list'); list.innerHTML = '';
+    const doneCount = d.completedStory.length;
+    document.getElementById('story-banner').textContent = `CAMPAIGN PROGRESS: ${doneCount}/${CFG.STORY_MISSIONS.length} CHAPTERS LIBERATED — Alternate Orbital & Rover Missions!`;
+
+    for (const m of CFG.STORY_MISSIONS) {
+      const done = d.completedStory.includes(m.id);
+      const unlocked = m.num === 1 || d.completedStory.includes(CFG.STORY_MISSIONS[m.num - 2].id) || done;
+      const isRover = m.mode === 'ROVER';
+      const row = document.createElement('div');
+      row.className = 'loadout-row' + (done ? ' equipped' : (unlocked ? ' ready' : ''));
+      if (!unlocked) row.style.opacity = '0.52';
+      row.innerHTML = `
+        <div class="item-swatch" style="border-color:${isRover ? '#00ffdd' : '#ff3355'};font-size:19px;">${isRover ? '🛞' : '🚀'}</div>
+        <div class="loadout-body">
+          <div class="loadout-title" style="color:${isRover ? '#00ffdd' : '#ffd447'}">${m.title} <span class="loadout-tag">${m.mode}</span></div>
+          <div class="loadout-meta"><b>Objective:</b> ${m.objective}<br>${m.brief}</div>
+        </div>
+        <div class="loadout-act"></div>
+      `;
+      const btn = document.createElement('button');
+      if (!unlocked) { btn.className = 'item-btn btn-locked'; btn.textContent = '🔒 LOCKED'; btn.disabled = true; }
+      else {
+        btn.className = done ? 'item-btn' : 'item-btn btn-claim';
+        btn.textContent = done ? '↻ REPLAY' : `▶ PLAY (+${m.reward}✦)`;
+        btn.onclick = () => {
+          AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9);
+          hideOverlay();
+          if (onLaunchStoryCb) onLaunchStoryCb(m);
+        };
+      }
+      row.querySelector('.loadout-act').appendChild(btn);
+      list.appendChild(row);
+    }
   }
 
   function renderHangar() {
@@ -162,10 +245,10 @@ window.NV_UI = (() => {
         const owned = d.ownedClasses.includes(c.id), eq = d.equippedClass === c.id, mast = STORE.getClassMastery(c.id);
         const wep = CFG.WEAPONS.find(w => w.id === c.startWeapon) || CFG.WEAPONS[0];
         const row = document.createElement('div'); row.className = 'loadout-row' + (eq ? ' equipped' : '');
-        const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 50; cv.height = 50; cv.style.borderColor = c.color;
+        const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 48; cv.height = 48; cv.style.borderColor = c.color;
         PREV.register(cv, 'weapon', c.startWeapon, c.color, wep.icon);
         const inf = document.createElement('div'); inf.className = 'loadout-body';
-        inf.innerHTML = `<div class="loadout-title" style="color:${c.color}">${c.name} <span class="loadout-tag">MAST LV.${mast.lv}</span> <span class="loadout-tag">${wep.icon} ${wep.name}</span></div><div class="loadout-meta"><b>Passive:</b> ${c.passive}<br><b>[E] (${c.activeCd}s):</b> ${c.activeName} — ${c.activeDesc}</div>`;
+        inf.innerHTML = `<div class="loadout-title" style="color:${c.color}">${c.name} <span class="loadout-tag">MAST LV.${mast.lv}</span></div><div class="loadout-meta"><b>Passive:</b> ${c.passive}<br><b>[E] (${c.activeCd}s):</b> ${c.activeName} — ${c.activeDesc}</div>`;
         const act = document.createElement('div'); act.className = 'loadout-act';
         const btn = document.createElement('button');
         if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ ACTIVE'; btn.disabled = true; }
@@ -182,15 +265,31 @@ window.NV_UI = (() => {
         const g = cv.getContext('2d'), img = SPR.getSprite(v.sprite);
         const nw = img.naturalWidth || img.width || 40, nh = img.naturalHeight || img.height || 40;
         g.imageSmoothingEnabled = nw > 96; const sc = Math.min(34 / nw, 34 / nh);
-        g.drawImage(img, (40 - nw * sc) / 2, (40 - nh * sc) / 2, nw * sc, nh * sc);
-        sw.appendChild(cv);
+        g.drawImage(img, (40 - nw * sc) / 2, (40 - nh * sc) / 2, nw * sc, nh * sc); sw.appendChild(cv);
         const inf = document.createElement('div'); inf.className = 'loadout-body';
-        inf.innerHTML = `<div class="loadout-title">${v.name} <span class="loadout-tag">HP:${v.hp} SHD:${v.shield} SPD:${Math.round(v.speed*100)}%</span></div><div class="loadout-meta">${v.trait}</div>`;
+        inf.innerHTML = `<div class="loadout-title">${v.name} <span class="loadout-tag">HP:${v.hp} SHD:${v.shield}</span></div><div class="loadout-meta">${v.trait}</div>`;
         const act = document.createElement('div'); act.className = 'loadout-act';
         const btn = document.createElement('button');
         if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ ACTIVE'; btn.disabled = true; }
         else if (owned) { btn.className = 'item-btn'; btn.textContent = 'SELECT'; btn.onclick = () => { d.equippedVehicle = v.id; STORE.save(); AUDIO.playSfx('coin', 0.7); renderHangar(); }; }
         else { btn.className = 'item-btn' + (d.credits >= v.cost ? '' : ' btn-locked'); btn.textContent = `${v.cost} ✦`; btn.disabled = d.credits < v.cost; btn.onclick = () => { d.credits -= v.cost; d.ownedVehicles.push(v.id); d.equippedVehicle = v.id; STORE.save(); AUDIO.playSfx('buy', 1.0); renderHangar(); }; }
+        act.appendChild(btn); row.appendChild(sw); row.appendChild(inf); row.appendChild(act); body.appendChild(row);
+      }
+    } else if (curHTab === 'rovers') {
+      for (const r of CFG.ROVERS) {
+        const owned = d.ownedRovers.includes(r.id), eq = d.equippedRover === r.id;
+        const row = document.createElement('div'); row.className = 'loadout-row' + (eq ? ' equipped' : '');
+        const sw = document.createElement('div'); sw.className = 'item-swatch';
+        const cv = document.createElement('canvas'); cv.width = 42; cv.height = 36;
+        const g = cv.getContext('2d'), img = SPR.getSprite(r.sprite); g.imageSmoothingEnabled = false;
+        g.drawImage(img, 2, 4, 38, 26); sw.appendChild(cv);
+        const inf = document.createElement('div'); inf.className = 'loadout-body';
+        inf.innerHTML = `<div class="loadout-title" style="color:${r.color}">${r.name} <span class="loadout-tag">HP:${r.hp} [${r.startWep}]</span></div><div class="loadout-meta">${r.trait}</div>`;
+        const act = document.createElement('div'); act.className = 'loadout-act';
+        const btn = document.createElement('button');
+        if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ ACTIVE'; btn.disabled = true; }
+        else if (owned) { btn.className = 'item-btn'; btn.textContent = 'SELECT'; btn.onclick = () => { d.equippedRover = r.id; STORE.save(); AUDIO.playSfx('coin', 0.7); renderHangar(); }; }
+        else { btn.className = 'item-btn' + (d.credits >= r.cost ? '' : ' btn-locked'); btn.textContent = `${r.cost} ✦`; btn.disabled = d.credits < r.cost; btn.onclick = () => { d.credits -= r.cost; d.ownedRovers.push(r.id); d.equippedRover = r.id; STORE.save(); AUDIO.playSfx('buy', 1.0); renderHangar(); }; }
         act.appendChild(btn); row.appendChild(sw); row.appendChild(inf); row.appendChild(act); body.appendChild(row);
       }
     } else if (curHTab === 'skins') {
@@ -202,8 +301,7 @@ window.NV_UI = (() => {
         const g = cv.getContext('2d'), img = SPR.getActiveShipSprite(s, getActiveVehicle());
         const nw = img.naturalWidth || img.width || 40, nh = img.naturalHeight || img.height || 40;
         g.imageSmoothingEnabled = nw > 96; const sc = Math.min(34 / nw, 34 / nh);
-        g.drawImage(img, (40 - nw * sc) / 2, (40 - nh * sc) / 2, nw * sc, nh * sc);
-        sw.appendChild(cv);
+        g.drawImage(img, (40 - nw * sc) / 2, (40 - nh * sc) / 2, nw * sc, nh * sc); sw.appendChild(cv);
         const inf = document.createElement('div'); inf.className = 'loadout-body';
         inf.innerHTML = `<div class="loadout-title">${s.name}</div><div class="loadout-meta">${s.desc}</div>`;
         const act = document.createElement('div'); act.className = 'loadout-act';
@@ -237,46 +335,13 @@ window.NV_UI = (() => {
     }
   }
 
-  function renderTree() {
-    PREV.clearAll();
-    const d = STORE.get(); syncCredits();
-    const tabs = document.getElementById('tree-tabs'); tabs.innerHTML = '';
-    for (const br of CFG.SKILL_TREE.branches) {
-      const b = document.createElement('button');
-      b.className = 'tab-btn' + (curTreeBr === br.id ? ' active' : ''); b.style.color = curTreeBr === br.id ? br.color : '';
-      b.textContent = br.name; b.onclick = () => { curTreeBr = br.id; AUDIO.playSfx('coin', 0.55); renderTree(); };
-      tabs.appendChild(b);
-    }
-    const br = CFG.SKILL_TREE.branches.find(x => x.id === curTreeBr) || CFG.SKILL_TREE.branches[0];
-    const list = document.getElementById('tree-nodes'); list.innerHTML = '';
-    for (const nd of br.nodes) {
-      const rk = d.skillNodes[nd.id] || 0, maxed = rk >= nd.max, reqOk = !nd.req || (d.skillNodes[nd.req] || 0) > 0;
-      const cost = Math.round(nd.cost * (1 + rk * 0.55)), canBuy = !maxed && reqOk && d.credits >= cost;
-      const row = document.createElement('div'); row.className = 'loadout-row' + (nd.keystone ? ' keystone' : (rk > 0 ? ' equipped' : ''));
-      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 46; cv.height = 46; cv.style.borderColor = br.color;
-      PREV.register(cv, 'skill', nd.id, br.color, nd.keystone ? '★' : '✦');
-      let pips = ''; for (let i = 0; i < nd.max; i++) pips += `<span class="pip ${i < rk ? 'on' : ''}"></span>`;
-      const inf = document.createElement('div'); inf.className = 'loadout-body';
-      inf.innerHTML = `<div class="loadout-title" style="color:${nd.keystone ? '#ffe44d' : br.color}">${nd.name} <span class="loadout-tag">LV.${rk}/${nd.max}</span></div><div class="loadout-meta">${nd.desc}</div><div class="pips">${pips}</div>`;
-      const act = document.createElement('div'); act.className = 'loadout-act';
-      const btn = document.createElement('button');
-      if (maxed) { btn.className = 'item-btn btn-equipped'; btn.textContent = 'MAXED'; btn.disabled = true; }
-      else if (!reqOk) { btn.className = 'item-btn btn-locked'; btn.textContent = 'LOCKED'; btn.disabled = true; }
-      else { btn.className = 'item-btn' + (canBuy ? '' : ' btn-locked'); btn.textContent = `${cost} ✦`; btn.disabled = !canBuy; btn.onclick = () => { d.credits -= cost; d.skillNodes[nd.id] = rk + 1; STORE.save(); AUDIO.playSfx('buy', 1.0); renderTree(); }; }
-      act.appendChild(btn); row.appendChild(cv); row.appendChild(inf); row.appendChild(act); list.appendChild(row);
-    }
-  }
-
   function renderMissions() {
     const d = STORE.get(); syncCredits();
     const ci = STORE.getClaimableInfo();
     const claimAllBtn = document.getElementById('btn-claim-all');
     claimAllBtn.disabled = ci.count === 0;
     claimAllBtn.textContent = ci.count > 0 ? `★ CLAIM ALL ${ci.count} READY REWARDS (+${ci.reward.toLocaleString()} ✦)` : 'NO REWARDS READY TO CLAIM YET';
-    claimAllBtn.onclick = () => {
-      const res = STORE.claimAllReady();
-      if (res.claimedCount > 0) { AUDIO.playSfx('synergy', 1.0); renderMissions(); }
-    };
+    claimAllBtn.onclick = () => { const res = STORE.claimAllReady(); if (res.claimedCount > 0) { AUDIO.playSfx('synergy', 1.0); renderMissions(); } };
 
     document.querySelectorAll('#mission-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === curMTab));
     const list = document.getElementById('missions-list'); list.innerHTML = '';
@@ -288,8 +353,7 @@ window.NV_UI = (() => {
         const row = document.createElement('div'); row.className = 'loadout-row' + (ready ? ' ready' : '');
         row.innerHTML = `<div class="loadout-body"><div class="loadout-title">∞ ${b.title} <span class="loadout-tag">${cur}/${b.goalDelta}</span></div><div class="loadout-meta">${b.desc}</div><div class="m-prog-wrap"><div class="m-prog-fill" style="width:${pct}%"></div></div></div><div class="loadout-act"></div>`;
         const btn = document.createElement('button');
-        btn.className = ready ? 'item-btn btn-claim' : 'item-btn btn-locked';
-        btn.textContent = ready ? `CLAIM +${b.reward}✦` : `+${b.reward} ✦`; btn.disabled = !ready;
+        btn.className = ready ? 'item-btn btn-claim' : 'item-btn btn-locked'; btn.textContent = ready ? `CLAIM +${b.reward}✦` : `+${b.reward} ✦`; btn.disabled = !ready;
         btn.onclick = () => { STORE.claimBounty(b.uid); AUDIO.playSfx('victory', 0.95); renderMissions(); };
         row.querySelector('.loadout-act').appendChild(btn); list.appendChild(row);
       }
@@ -314,14 +378,22 @@ window.NV_UI = (() => {
     document.querySelectorAll('#codex-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.ctab === curCTab));
     const list = document.getElementById('codex-list'); list.innerHTML = '';
 
-    if (curCTab === 'boss_vault') {
+    if (curCTab === 'treasures') {
+      document.getElementById('codex-count').textContent = `${(d.ownedTreasures || []).length}/${CFG.TREASURES.length} ARTIFACTS`;
+      for (const tr of CFG.TREASURES) {
+        const own = (d.ownedTreasures || []).includes(tr.id);
+        const row = document.createElement('div'); row.className = 'loadout-row' + (own ? ' equipped' : '');
+        if (!own) row.style.opacity = '0.55';
+        row.innerHTML = `<div class="item-swatch" style="border-color:${tr.color};font-size:19px;color:${tr.color}">${own ? '💎' : '🔒'}</div><div class="loadout-body"><div class="loadout-title" style="color:${tr.color}">${tr.name} <span class="loadout-tag">${tr.galaxy.toUpperCase()}</span></div><div class="loadout-meta"><b>Permanent Buff:</b> ${tr.bonus}</div></div>`;
+        list.appendChild(row);
+      }
+    } else if (curCTab === 'boss_vault') {
       document.getElementById('codex-count').textContent = `${d.unlockedBossRelics.length}/${CFG.BOSS_RELICS.length} TROPHIES`;
       for (const br of CFG.BOSS_RELICS) {
-        const unlocked = d.unlockedBossRelics.includes(br.id);
-        const bObj = CFG.BOSSES.find(b => b.id === br.bossId);
-        const row = document.createElement('div'); row.className = 'loadout-row' + (unlocked ? ' keystone' : '');
-        if (!unlocked) row.style.opacity = '0.58';
-        row.innerHTML = `<div class="item-swatch" style="border-color:${br.color};font-size:19px;color:${br.color}">${unlocked ? '🏆' : '🔒'}</div><div class="loadout-body"><div class="loadout-title" style="color:${br.color}">${br.name} <span class="loadout-tag">${bObj ? bObj.name : br.bossId}</span></div><div class="loadout-meta">${br.desc}</div></div>`;
+        const own = d.unlockedBossRelics.includes(br.id);
+        const row = document.createElement('div'); row.className = 'loadout-row' + (own ? ' keystone' : '');
+        if (!own) row.style.opacity = '0.55';
+        row.innerHTML = `<div class="item-swatch" style="border-color:${br.color};font-size:19px;color:${br.color}">${own ? '🏆' : '🔒'}</div><div class="loadout-body"><div class="loadout-title" style="color:${br.color}">${br.name} <span class="loadout-tag">${br.bossId}</span></div><div class="loadout-meta">${br.desc}</div></div>`;
         list.appendChild(row);
       }
     } else if (curCTab === 'powerups') {
@@ -340,20 +412,12 @@ window.NV_UI = (() => {
         row.innerHTML = `<div class="item-swatch" style="border-color:${r.color};font-size:17px;color:${r.color}">◆</div><div class="loadout-body"><div class="loadout-title" style="color:${r.color}">${r.name} <span class="loadout-tag">${r.rarity}</span></div><div class="loadout-meta">${r.desc}</div></div>`;
         list.appendChild(row);
       }
-    } else if (curCTab === 'synergies') {
+    } else {
       document.getElementById('codex-count').textContent = `${d.discovered.synergies.length}/${CFG.SYNERGIES.length}`;
       for (const s of CFG.SYNERGIES) {
         const seen = d.discovered.synergies.includes(s.id);
         const row = document.createElement('div'); row.className = 'loadout-row' + (seen ? ' keystone' : '');
         row.innerHTML = `<div class="item-swatch" style="border-color:${s.color};font-size:17px;color:${s.color}">⚡</div><div class="loadout-body"><div class="loadout-title" style="color:${s.color}">${s.name} <span class="loadout-tag">${s.req.join(' + ').toUpperCase()}</span></div><div class="loadout-meta">${s.desc}</div></div>`;
-        list.appendChild(row);
-      }
-    } else {
-      document.getElementById('codex-count').textContent = `${d.discovered.bosses.length}/${CFG.BOSSES.length}`;
-      for (const b of CFG.BOSSES) {
-        const seen = d.discovered.bosses.includes(b.id);
-        const row = document.createElement('div'); row.className = 'loadout-row' + (seen ? ' equipped' : '');
-        row.innerHTML = `<div class="item-swatch" style="border-color:#ff3355;font-size:14px;color:#ffd447">#${b.index}</div><div class="loadout-body"><div class="loadout-title" style="color:#ffd447">${b.name} <span class="loadout-tag">${b.bgm}</span></div><div class="loadout-meta">${b.subtitle} • Bounty: +${b.bounty}✦</div></div>`;
         list.appendChild(row);
       }
     }
@@ -393,15 +457,79 @@ window.NV_UI = (() => {
     chkFps.onchange = applySet; chkPop.onchange = applySet; chkSkip.onchange = applySet; chkPure.onchange = applySet;
 
     document.getElementById('lbl-save-path').textContent = 'Save File: ' + (window.__SAVE_PATH__ || 'LocalStorage');
-    const rstBtn = document.getElementById('btn-reset-save');
-    rstBtn.textContent = '⚠ RESET ALL PROGRESS';
+    const rstBtn = document.getElementById('btn-reset-save'); rstBtn.textContent = '⚠ RESET ALL PROGRESS';
     rstBtn.onclick = () => {
-      if (!resetArmed) { resetArmed = true; rstBtn.textContent = '⚠ CLICK AGAIN TO PERMANENTLY WIPE SAVE!'; AUDIO.playSfx('boss_warn', 0.6); }
+      if (!resetArmed) { resetArmed = true; rstBtn.textContent = '⚠ CLICK AGAIN TO WIPE SAVE!'; AUDIO.playSfx('boss_warn', 0.6); }
       else { STORE.resetAll(); AUDIO.syncSettings(STORE.get().settings); if (onSettingsChangedCb) onSettingsChangedCb(); resetArmed = false; showScreen('home'); }
     };
   }
 
-  // DEVELOPER DEBUG MENU (F9 or Settings)
+  // IN-APP BUG REPORTER
+  function renderBugReporter() {
+    const extra = debugApi ? debugApi.getTelemetry() : {};
+    document.getElementById('bug-diag').textContent = UPDATER.buildDiagnostics(extra);
+    document.getElementById('btn-bug-copy').onclick = () => {
+      const cat = document.getElementById('bug-cat').value;
+      const title = document.getElementById('bug-title').value;
+      const desc = document.getElementById('bug-desc').value;
+      const full = `[${cat}] ${title}\n${desc}\n\n${UPDATER.buildDiagnostics(extra)}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
+      document.getElementById('btn-bug-copy').textContent = '✓ COPIED!';
+      setTimeout(() => { document.getElementById('btn-bug-copy').textContent = '📋 COPY REPORT'; }, 1800);
+    };
+    document.getElementById('btn-bug-submit').onclick = () => {
+      const cat = document.getElementById('bug-cat').value;
+      const title = document.getElementById('bug-title').value;
+      const desc = document.getElementById('bug-desc').value;
+      UPDATER.submitBugToGitHub(cat, title, desc, extra);
+      AUDIO.playSfx('victory', 0.8);
+    };
+  }
+
+  // IN-APP AUTO-UPDATER
+  function renderUpdater() {
+    const stEl = document.getElementById('upd-status');
+    const notesEl = document.getElementById('upd-notes');
+    const instBtn = document.getElementById('btn-upd-install');
+    document.getElementById('upd-cur-tag').textContent = 'v' + UPDATER.CURRENT_VERSION;
+    stEl.textContent = 'Contacting GitHub Releases API...';
+    notesEl.textContent = ''; instBtn.disabled = true;
+
+    const runCheck = () => {
+      stEl.textContent = 'Checking Farmergamer34yt/nova-vanguard...';
+      UPDATER.checkForUpdates().then(info => {
+        if (!info.ok) {
+          stEl.style.color = '#ff6680';
+          stEl.textContent = `Could not reach GitHub (${info.error}).`;
+          notesEl.textContent = 'Check your internet connection or visit https://github.com/Farmergamer34yt/nova-vanguard/releases';
+          return;
+        }
+        if (info.hasUpdate) {
+          stEl.style.color = '#44ff66';
+          stEl.textContent = `★ UPDATE AVAILABLE: ${info.latest} (Current: ${info.current})`;
+          notesEl.textContent = info.notes;
+          instBtn.disabled = false;
+          instBtn.textContent = `⬇ INSTALL ${info.latest} (${info.assetName})`;
+          instBtn.onclick = () => {
+            const res = UPDATER.triggerSelfUpdate(info.assetUrl);
+            stEl.textContent = res === 'NATIVE_MAC_UPDATE' ? 'Downloading & swapping app bundle... App will relaunch!' : 'Opened release download in your browser!';
+          };
+          document.getElementById('badge-update').classList.add('show');
+        } else {
+          stEl.style.color = '#00ffdd';
+          stEl.textContent = `✓ YOU ARE UP TO DATE! (${info.current} • Latest on GitHub: ${info.latest})`;
+          notesEl.textContent = info.notes;
+          instBtn.disabled = false;
+          instBtn.textContent = '🌐 VIEW RELEASES PAGE';
+          instBtn.onclick = () => UPDATER.openExternalUrl(info.htmlUrl);
+        }
+      });
+    };
+    document.getElementById('btn-upd-recheck').onclick = runCheck;
+    runCheck();
+  }
+
+  // DEBUG SANDBOX (F9)
   function toggleDebug(forceOpen = null) {
     const open = forceOpen !== null ? forceOpen : !dbgOverlay.classList.contains('visible');
     dbgOverlay.classList.toggle('visible', open);
@@ -412,75 +540,39 @@ window.NV_UI = (() => {
     if (!debugApi) return;
     const body = document.getElementById('debug-body'); body.innerHTML = '';
     const st = debugApi.getState();
-
-    const addSec = (label) => { const el = document.createElement('div'); el.className = 'section-label'; el.style.marginTop = '6px'; el.textContent = label; body.appendChild(el); };
+    const addSec = (lbl) => { const el = document.createElement('div'); el.className = 'section-label'; el.style.marginTop = '6px'; el.textContent = lbl; body.appendChild(el); };
     const addGrid = (btns) => {
       const g = document.createElement('div'); g.className = 'dbg-grid';
-      for (const b of btns) {
-        const el = document.createElement('button');
-        el.className = 'dbg-btn' + (b.on ? ' on' : '');
-        el.textContent = b.label;
-        el.onclick = () => { b.fn(); AUDIO.playSfx('coin', 0.5); renderDebug(); };
-        g.appendChild(el);
-      }
+      for (const b of btns) { const el = document.createElement('button'); el.className = 'dbg-btn' + (b.on ? ' on' : ''); el.textContent = b.label; el.onclick = () => { b.fn(); AUDIO.playSfx('coin', 0.5); renderDebug(); }; g.appendChild(el); }
       body.appendChild(g);
     };
 
-    addSec('SANDBOX CHEATS & RUN TOOLS');
+    addSec('SANDBOX TOOLS');
     addGrid([
       { label: st.godMode ? '🛡 GOD MODE: ON' : '🛡 GOD MODE: OFF', on: st.godMode, fn: () => debugApi.toggleGodMode() },
       { label: '💀 KILL ALL ENEMIES', fn: () => { debugApi.killAll(); toggleDebug(false); } },
-      { label: '✦ +5,000 STARLIGHT', fn: () => { STORE.addCredits(5000); STORE.save(); syncCredits(); } },
+      { label: '✦ +10,000 STARLIGHT', fn: () => { STORE.addCredits(10000); STORE.save(); syncCredits(); } },
       { label: '🔓 UNLOCK ALL CONTENT', fn: () => { STORE.unlockEverythingDebug(); syncCredits(); } },
+      { label: '🛞 LAUNCH ROVER NOW', fn: () => { toggleDebug(false); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); } },
       { label: '⚡ TRIGGER 4-CARD DRAFT', fn: () => { toggleDebug(false); debugApi.triggerDraft(); } },
       { label: '🛒 OPEN BLACK MARKET', fn: () => { toggleDebug(false); debugApi.openMerchant(); } },
-      { label: '🎲 GRANT +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) },
-      { label: '📡 PLAY ROVER TEASER', fn: () => { toggleDebug(false); playRoverTeaser(); } }
+      { label: '🎲 +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) }
     ]);
-
-    addSec('JUMP TO GALAXY (6 WORLDS)');
-    addGrid(CFG.GALAXIES.map((gal, idx) => ({
-      label: `${idx + 1}. ${gal.name}`,
-      fn: () => { toggleDebug(false); debugApi.jumpGalaxy(idx); }
-    })));
-
-    addSec('INSTANTLY SPAWN ANY BOSS (#1–#11 ASTRAL ECLIPSE!)');
-    addGrid(CFG.BOSSES.map((b, idx) => ({
-      label: `#${b.index} ${b.name.split(' ')[0]}`,
-      on: b.isSuperFinal,
-      fn: () => { toggleDebug(false); debugApi.spawnBoss(idx); }
-    })));
-  }
-
-  function playRoverTeaser() {
-    AUDIO.playSfx('rover_ping', 0.9);
-    CS.play({
-      title: '📡 CLASSIFIED SIGNAL // HUGE NEXT UPDATE TEASER',
-      accent: '#00ffdd',
-      mode: 'rover',
-      bgm: 'bgm_cutscene',
-      force: true,
-      lines: [
-        { speaker: 'DEEP-SPACE RELAY 09', color: '#00ffdd', text: 'Encrypted telemetry received from Crater Prime... Orbital Drop Pods are coming online.' },
-        { speaker: 'ROVER UNIT-01', color: '#ffd447', text: 'Surface traversal chassis initialized. Six-wheel suspension nominal. Subterranean alien vaults detected beneath the crust...' },
-        { speaker: 'STARFORGE COMMAND', color: '#ff44ee', text: 'PREPARE FOR THE NEXT MAJOR EXPANSION: PLANETARY DESCENT — Deploy Rovers directly onto liberated worlds!' }
-      ]
-    }, () => { if (!overlay.classList.contains('visible')) return; AUDIO.playBgm('bgm_menu', 1.0); });
+    addSec('SPAWN ANY BOSS (#1–#11 ASTRAL ECLIPSE)');
+    addGrid(CFG.BOSSES.map((b, idx) => ({ label: `#${b.index} ${b.name.split(' ')[0]}`, on: b.isSuperFinal, fn: () => { toggleDebug(false); debugApi.spawnBoss(idx); } })));
   }
 
   function showDraft(title, build, choices, onPick, onReroll, onBanish) {
     PREV.clearAll();
     draftChoices = choices; onDraftPickCb = onPick; onDraftRerollCb = onReroll; onDraftBanishCb = onBanish; banishArmed = false;
     document.getElementById('draft-title').textContent = title;
-    document.getElementById('draft-sub').textContent = 'Live preview shows each effect! Click or press [1]–[4]';
     const bar = document.getElementById('draft-build-bar'); bar.innerHTML = '';
     for (const pill of ROGUE.getBuildPills(build)) { const sp = document.createElement('span'); sp.className = 'build-pill' + (pill.isSyn ? ' syn' : ''); sp.textContent = pill.text; bar.appendChild(sp); }
-
     const wrap = document.getElementById('draft-cards'); wrap.innerHTML = '';
     choices.forEach((c, idx) => {
       const btn = document.createElement('button'); btn.className = `draft-card rarity-${c.rarity}`;
       const dw = document.createElement('div'); dw.className = 'draft-demo-wrap';
-      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 54; cv.height = 54; cv.style.borderColor = c.color;
+      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 52; cv.height = 52; cv.style.borderColor = c.color;
       PREV.register(cv, c.kind, c.id, c.color, c.icon);
       const kp = document.createElement('div'); kp.className = 'draft-key-pill'; kp.style.color = c.color; kp.style.borderColor = c.color; kp.textContent = String(idx + 1);
       dw.appendChild(cv); dw.appendChild(kp);
@@ -490,15 +582,9 @@ window.NV_UI = (() => {
       btn.onclick = () => { if (banishArmed) { if (build.banishes > 0 && c.kind !== 'synergy' && onDraftBanishCb) onDraftBanishCb(c); } else pickDraftIndex(idx); };
       wrap.appendChild(btn);
     });
-
-    const rr = document.getElementById('btn-draft-reroll'); rr.textContent = `🎲 REROLL (${build.rerolls})`; rr.disabled = build.rerolls <= 0;
-    rr.onclick = () => { if (build.rerolls > 0 && onDraftRerollCb) onDraftRerollCb(); };
+    const rr = document.getElementById('btn-draft-reroll'); rr.textContent = `🎲 REROLL (${build.rerolls})`; rr.disabled = build.rerolls <= 0; rr.onclick = () => { if (build.rerolls > 0 && onDraftRerollCb) onDraftRerollCb(); };
     const bn = document.getElementById('btn-draft-banish'); bn.textContent = `🚫 BANISH (${build.banishes})`; bn.disabled = build.banishes <= 0; bn.classList.remove('active');
-    bn.onclick = () => {
-      if (build.banishes <= 0) return;
-      banishArmed = !banishArmed; bn.classList.toggle('active', banishArmed);
-      document.querySelectorAll('.draft-card').forEach(el => el.classList.toggle('banish-armed', banishArmed));
-    };
+    bn.onclick = () => { if (build.banishes <= 0) return; banishArmed = !banishArmed; bn.classList.toggle('active', banishArmed); document.querySelectorAll('.draft-card').forEach(el => el.classList.toggle('banish-armed', banishArmed)); };
     document.getElementById('draft-synergy-hint').textContent = `SYNERGIES: ${build.synergies.size}`;
     overlay.classList.add('visible');
     for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === 'draft');
@@ -512,10 +598,8 @@ window.NV_UI = (() => {
 
   function showEventScreen(title, sub, player, cards, showContinue, onContinue) {
     PREV.clearAll(); syncCredits();
-    document.getElementById('event-title').textContent = title;
-    document.getElementById('event-sub').textContent = sub;
-    document.getElementById('ev-hp').textContent = `${player.lives}/${player.maxLives}`;
-    document.getElementById('ev-shd').textContent = String(player.shieldHp);
+    document.getElementById('event-title').textContent = title; document.getElementById('event-sub').textContent = sub;
+    document.getElementById('ev-hp').textContent = `${player.lives}/${player.maxLives}`; document.getElementById('ev-shd').textContent = String(player.shieldHp);
     const body = document.getElementById('event-body'); body.innerHTML = '';
     for (const c of cards) {
       const row = document.createElement('div'); row.className = 'loadout-row';
@@ -531,22 +615,30 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    document.getElementById('go-title').textContent = summary.victory ? '★ ECLIPSE SHATTERED! ★' : (summary.newHigh ? 'NEW HIGH SCORE!' : 'MISSION ENDED');
-    document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : (summary.newHigh ? '#ffd447' : '#ff3355');
-    document.getElementById('go-stats').innerHTML = `
+    lastLaunchMode = summary.isRover ? 'rover' : 'orbital';
+    document.getElementById('go-title').textContent = summary.victory ? (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★') : 'MISSION ENDED';
+    document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
+    document.getElementById('go-stats').innerHTML = summary.isRover ? `
+      <div><span>SCORE</span><b>${summary.score.toLocaleString()}</b></div>
+      <div><span>BIOME</span><b>${summary.biomeName}</b></div>
+      <div><span>FOES SLAIN</span><b>${summary.kills}</b></div>
+      <div><span>TREASURES</span><b>${summary.treasuresFound}</b></div>
+    ` : `
       <div><span>SCORE</span><b>${summary.score.toLocaleString()}</b></div>
       <div><span>STAGE</span><b>${summary.stage} (ASC ${summary.ascension})</b></div>
       <div><span>KILLS</span><b>${summary.kills}</b></div>
-      <div><span>MAX COMBO</span><b>${summary.maxCombo}x</b></div>
-      <div><span>ADAPT MULT</span><b>x${summary.adaptMult.toFixed(2)}</b></div>
       <div><span>BOSSES SLAIN</span><b>${summary.bossesSlain}</b></div>
     `;
     const bw = document.getElementById('go-build'); bw.innerHTML = '';
     if (summary.build) for (const pill of ROGUE.getBuildPills(summary.build)) { const sp = document.createElement('span'); sp.className = 'build-pill' + (pill.isSyn ? ' syn' : ''); sp.textContent = pill.text; bw.appendChild(sp); }
+    else if (summary.artifactsNew && summary.artifactsNew.length) {
+      for (const a of summary.artifactsNew) { const sp = document.createElement('span'); sp.className = 'build-pill syn'; sp.textContent = `💎 NEW ARTIFACT: ${a.name}`; bw.appendChild(sp); }
+    }
     document.getElementById('go-credits').textContent = `+${summary.creditsEarned.toLocaleString()} ✦`;
     document.getElementById('go-xp').textContent = `+${summary.xpEarned.toLocaleString()} XP`;
     const ru = document.getElementById('go-rankup');
-    if (summary.ascUnlocked) { ru.textContent = `🏆 ASCENSION ${summary.ascUnlocked} UNLOCKED!`; ru.classList.add('show'); }
+    if (summary.storyReward) { ru.textContent = `📖 STORY CHAPTER COMPLETE! +${summary.storyReward} ✦ BONUS!`; ru.classList.add('show'); }
+    else if (summary.ascUnlocked) { ru.textContent = `🏆 ASCENSION ${summary.ascUnlocked} UNLOCKED!`; ru.classList.add('show'); }
     else if (summary.rankResult && summary.rankResult.leveledUp) { ru.textContent = `★ RANK UP! ${summary.rankResult.newRank.name} (+${summary.rankResult.bonusCredits}✦)`; ru.classList.add('show'); }
     else ru.classList.remove('show');
     showScreen('gameover');
@@ -556,72 +648,65 @@ window.NV_UI = (() => {
     CS.tick(dt);
     if (!overlay.classList.contains('visible')) return;
     PREV.tick(dt, true);
+    WEB.render(dt);
     if (!screens.home.classList.contains('active')) return;
     previewPhase += dt;
 
-    // 1. Ship / Swarm Pedestal Preview
     const pc = document.getElementById('preview-canvas'), g = pc.getContext('2d');
     g.clearRect(0, 0, pc.width, pc.height);
-    const d = STORE.get(), cls = getActiveClass(), veh = getActiveVehicle();
+    const d = STORE.get(), cls = getActiveClass(), veh = getActiveVehicle(), rov = getActiveRover();
     const skin = CFG.COSMETICS.skins.find(s => s.id === d.equipped.skins) || CFG.COSMETICS.skins[0];
-    const cx = pc.width / 2, cy = pc.height / 2 + Math.sin(previewPhase * 3.5) * 3;
-    if (cls.id === 'swarm') {
-      const su = SPR.getSprite('enemies/swarm_unit');
-      g.imageSmoothingEnabled = false;
-      for (let k = 0; k < 5; k++) {
-        const sx = cx + (k - 2) * 18, sy = cy + Math.abs(k - 2) * 7 + Math.sin(previewPhase * 6 + k) * 2;
-        g.fillStyle = '#00ffdd'; g.fillRect(sx - 1, sy - 14 - ((previewPhase * 80 + k * 8) % 20), 2, 7);
-        g.drawImage(su, sx - 9, sy - 8, 18, 15);
-      }
-    } else {
-      const laser = CFG.COSMETICS.lasers.find(s => s.id === d.equipped.lasers) || CFG.COSMETICS.lasers[0];
-      const ly = ((previewPhase * 110) % 34);
-      g.fillStyle = laser.outer === 'PRISM' ? `hsl(${(previewPhase * 180) % 360},95%,62%)` : laser.outer;
-      g.fillRect(cx - 2.5, cy - 18 - ly, 5, 11);
-      const img = SPR.getActiveShipSprite(skin, veh);
-      const nw = img.naturalWidth || img.width || 48, nh = img.naturalHeight || img.height || 44;
-      g.imageSmoothingEnabled = nw > 96; const sc = Math.min(46 / nw, 42 / nh);
-      g.drawImage(img, cx - (nw * sc) / 2, cy - (nh * sc) / 2, nw * sc, nh * sc);
-    }
+    const cx = pc.width * 0.34, cy = pc.height * 0.5 + Math.sin(previewPhase * 3.5) * 3;
+    const img = SPR.getActiveShipSprite(skin, veh);
+    const nw = img.naturalWidth || img.width || 44, nh = img.naturalHeight || img.height || 40;
+    g.imageSmoothingEnabled = nw > 96; const sc = Math.min(42 / nw, 38 / nh);
+    g.drawImage(img, cx - (nw * sc) / 2, cy - (nh * sc) / 2, nw * sc, nh * sc);
 
-    // 2. Rolling Planetary Rover Mini-Teaser on Main Menu!
-    const rc = document.getElementById('rover-mini-canvas'), rg = rc.getContext('2d');
-    rg.fillStyle = '#060916'; rg.fillRect(0, 0, rc.width, rc.height);
-    rg.fillStyle = '#1f1a38'; rg.fillRect(0, 30, rc.width, 10);
-    const rx = ((previewPhase * 22) % (rc.width + 36)) - 18;
-    const rv = SPR.getSprite('items/rover_teaser');
-    rg.imageSmoothingEnabled = false;
-    rg.drawImage(rv, rx, 11 + Math.sin(previewPhase * 12) * 0.8, 34, 22);
-    if (Math.floor(previewPhase * 3) % 2 === 0) {
-      rg.fillStyle = '#00ffdd'; rg.fillRect(rx + 23, 8, 3, 3);
+    // Mini Rover rolling beside your Fighter on the pedestal!
+    if (rov) {
+      const rImg = SPR.getSprite(rov.sprite);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(rImg, pc.width * 0.58, pc.height * 0.45 + Math.sin(previewPhase * 10) * 1.2, 42, 28);
     }
   }
 
-  function init(onLaunch, onSettingsChanged, dbg) {
-    onLaunchCb = onLaunch; onSettingsChangedCb = onSettingsChanged; debugApi = dbg;
+  function init(onLaunchOrbital, onLaunchRover, onLaunchStory, onSettingsChanged, dbg) {
+    onLaunchOrbitalCb = onLaunchOrbital; onLaunchRoverCb = onLaunchRover; onLaunchStoryCb = onLaunchStory;
+    onSettingsChangedCb = onSettingsChanged; debugApi = dbg;
+
+    WEB.init(document.getElementById('skillweb-canvas'), () => syncCredits());
+
     document.getElementById('btn-open-play').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('play'); };
+    document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
+    document.getElementById('btn-open-story').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('story'); };
     document.getElementById('btn-open-hangar').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('hangar'); };
     document.getElementById('btn-open-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
     document.getElementById('btn-go-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
     document.getElementById('btn-open-missions').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('missions'); };
     document.getElementById('btn-open-codex').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('codex'); };
     document.getElementById('btn-open-settings').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('settings'); };
+    document.getElementById('btn-open-bug').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('bug'); };
+    document.getElementById('btn-set-bug').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('bug'); };
+    document.getElementById('btn-open-updater').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('updater'); };
+    document.getElementById('btn-set-update').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('updater'); };
     document.getElementById('btn-open-debug-top').onclick = () => toggleDebug(true);
     document.getElementById('btn-set-debug').onclick = () => toggleDebug(true);
     document.getElementById('btn-dbg-close').onclick = () => toggleDebug(false);
-    document.getElementById('btn-rover-teaser').onclick = () => playRoverTeaser();
     document.getElementById('btn-go-home').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('home'); };
-    document.getElementById('btn-launch').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchCb) onLaunchCb(); };
-    document.getElementById('btn-retry').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchCb) onLaunchCb(); };
-    document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => { AUDIO.playSfx('coin', 0.55); showScreen('home'); }; });
 
+    document.getElementById('btn-launch').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchOrbitalCb) onLaunchOrbitalCb(); };
+    document.getElementById('btn-launch-rover').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); };
+    document.getElementById('btn-retry').onclick = () => {
+      AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
+      if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
+      else if (onLaunchOrbitalCb) onLaunchOrbitalCb();
+    };
+    document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => { AUDIO.playSfx('coin', 0.55); showScreen('home'); }; });
     document.querySelectorAll('#hangar-tabs .tab-btn').forEach(b => { b.onclick = () => { curHTab = b.dataset.htab; AUDIO.playSfx('coin', 0.55); renderHangar(); }; });
     document.querySelectorAll('#mission-tabs .tab-btn').forEach(b => { b.onclick = () => { curMTab = b.dataset.mtab; AUDIO.playSfx('coin', 0.55); renderMissions(); }; });
     document.querySelectorAll('#codex-tabs .tab-btn').forEach(b => { b.onclick = () => { curCTab = b.dataset.ctab; AUDIO.playSfx('coin', 0.55); renderCodex(); }; });
 
-    document.getElementById('btn-set-test-audio').onclick = () => {
-      AUDIO.testAudio((info) => { document.getElementById('lbl-audio-status').textContent = info.ok ? `OK (${info.host} • ${info.count} files)` : `ERR: ${info.err}`; });
-    };
+    document.getElementById('btn-set-test-audio').onclick = () => { AUDIO.testAudio((info) => { document.getElementById('lbl-audio-status').textContent = info.ok ? `OK (${info.host} • ${info.count} files)` : `ERR: ${info.err}`; }); };
     document.getElementById('btn-set-mods').onclick = () => AUDIO.openCustom();
     document.getElementById('btn-set-reload').onclick = () => AUDIO.reloadAssets();
 
@@ -630,7 +715,7 @@ window.NV_UI = (() => {
 
   return {
     init, showScreen, hideOverlay, showDraft, pickDraftIndex, showEventScreen, showGameOver,
-    tickPreview, toggleDebug, playRoverTeaser, getActiveClass, getActiveVehicle,
+    tickPreview, toggleDebug, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')
   };

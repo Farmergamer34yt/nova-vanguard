@@ -378,7 +378,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
         setupMenuBar()
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 670, height: 900), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "STARFORGE: ECLIPSE // NOVA VANGUARD"
+        window.title = "NOVA VANGUARD // PLANETARY DESCENT"
         window.backgroundColor = NSColor(calibratedRed: 0.012, green: 0.018, blue: 0.045, alpha: 1.0)
         window.minSize = NSSize(width: 500, height: 660)
         window.collectionBehavior = [.fullScreenPrimary]
@@ -431,6 +431,34 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
             case "openCustom": openCustomFolder(nil)
             case "reloadAssets": reloadCustomAssets(nil)
             case "resetSave": saveStore.deleteSave()
+            case "openUrl":
+                if let uStr = dict["url"] as? String, let u = URL(string: uStr) {
+                    NSWorkspace.shared.open(u)
+                }
+            case "selfUpdate":
+                if let uStr = dict["url"] as? String, let u = URL(string: uStr) {
+                    let appPath = Bundle.main.bundleURL.path
+                    let script = """
+                    set -e
+                    TMPDIR="/tmp/nv_self_update"
+                    rm -rf "$TMPDIR" && mkdir -p "$TMPDIR"
+                    curl -fL "$1" -o "$TMPDIR/update.zip"
+                    ditto -x -k "$TMPDIR/update.zip" "$TMPDIR/extract"
+                    NEWAPP=$(find "$TMPDIR/extract" -maxdepth 3 -name "Nova Vanguard.app" -print -quit)
+                    if [ -n "$NEWAPP" ]; then
+                      sleep 1
+                      rm -rf "$2"
+                      cp -R "$NEWAPP" "$2"
+                      xattr -cr "$2" 2>/dev/null || true
+                      open "$2"
+                    fi
+                    """
+                    let p = Process()
+                    p.executableURL = URL(fileURLWithPath: "/bin/bash")
+                    p.arguments = ["-c", script, "_", u.absoluteString, appPath]
+                    try? p.run()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { NSApp.terminate(nil) }
+                }
             default: break
             }
         } else if message.name == "nativeSave", let jsonStr = message.body as? String {

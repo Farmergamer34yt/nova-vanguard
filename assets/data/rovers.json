@@ -1,0 +1,80 @@
+[
+  {
+    "id": "pathfinder",
+    "name": "MK-I Pathfinder",
+    "cost": 0,
+    "sprite": "rovers/rov_pathfinder",
+    "hp": 5,
+    "speed": 230,
+    "jump": 460,
+    "doubleJump": true,
+    "startWep": "M",
+    "trait": "Balanced 6-wheel assault rover. Reliable double-jump & fast turret swivel.",
+    "color": "#ffd447"
+  },
+  {
+    "id": "goliath",
+    "name": "Goliath Tank",
+    "cost": 450,
+    "sprite": "rovers/rov_goliath",
+    "hp": 8,
+    "speed": 185,
+    "jump": 405,
+    "doubleJump": false,
+    "startWep": "S",
+    "trait": "Heavy Contra siege tank! 8 HP, starts with 5-Way Spread [S], crushes foes on dash!",
+    "color": "#ff4455"
+  },
+  {
+    "id": "hopper",
+    "name": "Hopper Buggy",
+    "cost": 650,
+    "sprite": "rovers/rov_hopper",
+    "hp": 4,
+    "speed": 295,
+    "jump": 540,
+    "doubleJump": true,
+    "startWep": "H",
+    "trait": "Ultra-fast moon buggy! Triple-jump thrusters, high leap & starts with Homing [H]!",
+    "color": "#38e8ff"
+  },
+  {
+    "id": "crawler",
+    "name": "Tesla Crawler",
+    "cost": 950,
+    "sprite": "rovers/rov_crawler",
+    "hp": 6,
+    "speed": 240,
+    "jump": 475,
+    "doubleJump": true,
+    "startWep": "T",
+    "trait": "Spider-legged arc crawler! Fires Chain Lightning [T] & auto-zaps airborne drones.",
+    "color": "#ffe44d"
+  },
+  {
+    "id": "drillrig",
+    "name": "Siege Drill-Rig",
+    "cost": 1350,
+    "sprite": "rovers/rov_drillrig",
+    "hp": 7,
+    "speed": 215,
+    "jump": 440,
+    "doubleJump": true,
+    "startWep": "F",
+    "trait": "Treasure hunter! +60% Treasure Starlight, breaks bunkers 2x faster, Flame [F]!",
+    "color": "#ff8822"
+  },
+  {
+    "id": "apex",
+    "name": "Apex Hover-Rover",
+    "cost": 1900,
+    "sprite": "rovers/rov_apex",
+    "hp": 6,
+    "speed": 275,
+    "jump": 510,
+    "doubleJump": true,
+    "startWep": "L",
+    "trait": "Anti-gravity hovercraft! Floats safely over acid/lava pits & starts with Laser [L]!",
+    "color": "#00ffdd"
+  }
+]

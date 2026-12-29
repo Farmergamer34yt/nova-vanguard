@@ -1,0 +1,134 @@
+[
+  {
+    "id": "m01",
+    "num": 1,
+    "mode": "SPACE",
+    "galaxy": "acid",
+    "title": "CH.1: ORBITAL BREACH",
+    "objective": "Clear Verdant Ooze Vanguard & slay Biomass Leviathan.",
+    "reward": 350,
+    "bossIdx": 0,
+    "brief": "The Eclipse Armada has seized the outer rim. Punch through the Acid fleet to clear a landing zone for your Rover."
+  },
+  {
+    "id": "m02",
+    "num": 2,
+    "mode": "ROVER",
+    "galaxy": "acid",
+    "title": "CH.2: BOG EXCAVATION",
+    "objective": "Deploy Rover on Verdant Bog: loot 3 Treasures & break the Surface Core!",
+    "reward": 420,
+    "treasuresReq": 3,
+    "brief": "Touchdown! Drive across the toxic hills, shoot down weapon pods, loot ancient vaults, and destroy the surface generator."
+  },
+  {
+    "id": "m03",
+    "num": 3,
+    "mode": "SPACE",
+    "galaxy": "forge",
+    "title": "CH.3: FOUNDRY BLOCKADE",
+    "objective": "Storm Crimson Forge & shatter the Iron Dreadnought.",
+    "reward": 500,
+    "bossIdx": 1,
+    "brief": "With the Acid jammer down, Crimson Forge's warship foundries are exposed. Engage the Iron Dreadnought!"
+  },
+  {
+    "id": "m04",
+    "num": 4,
+    "mode": "ROVER",
+    "galaxy": "forge",
+    "title": "CH.4: CALDERA VAULT RAID",
+    "objective": "Cross Magma Caldera, recover 4 Treasures & defeat the Siege Walker!",
+    "reward": 580,
+    "treasuresReq": 4,
+    "brief": "Watch the lava vents! Grab the ancient forge artifacts before the caldera collapses."
+  },
+  {
+    "id": "m05",
+    "num": 5,
+    "mode": "SPACE",
+    "galaxy": "cryo",
+    "title": "CH.5: GLACIAL INTERCEPT",
+    "objective": "Breach Cryon Expanse & shatter the Crystal Empress.",
+    "reward": 680,
+    "bossIdx": 3,
+    "brief": "Eclipse command relays are hidden under Cryon Expanse's ice moons. Break the Empress's blockade!"
+  },
+  {
+    "id": "m06",
+    "num": 6,
+    "mode": "ROVER",
+    "galaxy": "cryo",
+    "title": "CH.6: TUNDRA EXTRACTION",
+    "objective": "Raid the frozen bunkers for 4 Treasures & extract!",
+    "reward": 750,
+    "treasuresReq": 4,
+    "brief": "Sub-zero surface run! Jump high platforms, blast turrets, and secure the Glacial Vault Key."
+  },
+  {
+    "id": "m07",
+    "num": 7,
+    "mode": "SPACE",
+    "galaxy": "cyber",
+    "title": "CH.7: NEON FIREWALL",
+    "objective": "Hack the Cybergrid & defeat the Phantom Carrier.",
+    "reward": 860,
+    "bossIdx": 5,
+    "brief": "The Neon Cybergrid shields the Monolith's coordinates. Destroy the Phantom Carrier to decrypt the signal!"
+  },
+  {
+    "id": "m08",
+    "num": 8,
+    "mode": "ROVER",
+    "galaxy": "cyber",
+    "title": "CH.8: MEGACITY RUN-N-GUN",
+    "objective": "Infiltrate Neon Megacity, steal 5 Data Treasures & defeat the Warden!",
+    "reward": 950,
+    "treasuresReq": 5,
+    "brief": "Pure Contra highway warfare across neon bridges and drone swarms!"
+  },
+  {
+    "id": "m09",
+    "num": 9,
+    "mode": "SPACE",
+    "galaxy": "void",
+    "title": "CH.9: ABYSSAL DESCENT",
+    "objective": "Enter Abyssal Rift & slay the Void Kraken.",
+    "reward": 1100,
+    "bossIdx": 7,
+    "brief": "Reality bends at the edge of the Rift. Cut through the Void Kraken's eldritch armada!"
+  },
+  {
+    "id": "m10",
+    "num": 10,
+    "mode": "ROVER",
+    "galaxy": "void",
+    "title": "CH.10: CRATER PRIME RELICS",
+    "objective": "Brave Abyssal Trench: collect 5 Ancient Treasures & shatter the Core!",
+    "reward": 1250,
+    "treasuresReq": 5,
+    "brief": "The darkest ground zone in the galaxy. Collect the final Void relics to power the Citadel key."
+  },
+  {
+    "id": "m11",
+    "num": 11,
+    "mode": "SPACE",
+    "galaxy": "citadel",
+    "title": "CH.11: SANCTUM OF LIGHT",
+    "objective": "Conquer Celestial Citadel & defeat the Seraph Archon.",
+    "reward": 1450,
+    "bossIdx": 8,
+    "brief": "Only the golden guardians of the Citadel remain between you and the World-Eater!"
+  },
+  {
+    "id": "m12",
+    "num": 12,
+    "mode": "SPACE",
+    "galaxy": "void",
+    "title": "CH.12: SHATTER THE ECLIPSE",
+    "objective": "FINALE: Destroy the full-width ASTRAL ECLIPSE Titan!",
+    "reward": 3000,
+    "bossIdx": 10,
+    "brief": "EVERYTHING LEADS TO THIS MOMENT. Launch all systems and shatter ASTRAL ECLIPSE once and for all!"
+  }
+]
