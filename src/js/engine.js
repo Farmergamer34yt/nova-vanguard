@@ -10,6 +10,7 @@
   const BOSSES = window.NV_BOSSES;
   const UI     = window.NV_UI;
   const ROVER  = window.NV_ROVER;
+  const LAB    = window.NV_LABYRINTH;
   const TEX    = SPR.TEX;
 
   const canvas = document.getElementById('game');
@@ -205,7 +206,7 @@
   let runKills = 0, runCredits = 0, runBosses = 0, shotsFired = 0, shotsHit = 0;
   let combo = 0, comboTimer = 0, maxCombo = 0;
   let diffCfg = CFG.DIFFICULTIES.VETERAN || Object.values(CFG.DIFFICULTIES)[0];
-  let build = null, cachedStats = null, statsDirty = true, statsTimer = 0;
+  let build = null, cachedStats = null;
 
   let bonusHits = 0, bonusTotal = 40;
   let boss = null, enemies = [], powerups = [];
@@ -236,10 +237,15 @@
 
     if (!wasDown) {
       if (e.key === 'F9') { UI.toggleDebug(); return; }
-      if (e.key === 'F8') { const inRun = ROVER.isActive() || state === 'PLAYING' || state === 'BOSS_PLAY' || state === 'BONUS_PLAY'; if (ROVER.isActive()) ROVER.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
+      if (e.key === 'F8') { const inRun = ROVER.isActive() || LAB.isActive() || state === 'PLAYING' || state === 'BOSS_PLAY' || state === 'BONUS_PLAY'; if (ROVER.isActive()) ROVER.setPaused(true);
+    else if (LAB.isActive()) LAB.setPaused(true); else if (LAB.isActive()) LAB.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
       if (ROVER.isActive()) {
         if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
-        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); activeStoryMission = null; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+      }
+      if (LAB.isActive()) {
+        if (k === 'p') { LAB.setPaused(!LAB.isPaused()); return; }
+        if (k === 'escape' && LAB.isPaused()) { LAB.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
       }
       if (CS.isActive()) {
         if (k === ' ' || k === 'enter') CS.advance();
@@ -254,13 +260,14 @@
       if (k === 'p' && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY')) paused = !paused;
       if ((k === 'e' || k === 'q') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerActiveSkill();
       if ((k === 'b' || k === 'shift') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerNovaBomb();
-      if (k === 'escape' && paused) { paused = false; activeStoryMission = null; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
+      if (k === 'escape' && paused) { paused = false; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
     }
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('blur', () => {
     for (const k in keys) keys[k] = false; justPressed.clear();
     if (ROVER.isActive()) ROVER.setPaused(true);
+    else if (LAB.isActive()) LAB.setPaused(true);
     else if (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') paused = true;
   });
 
@@ -648,7 +655,7 @@
       const choices = ROGUE.generateDraftChoices(build, isEliteOrBoss);
       UI.showDraft(title, build, choices, (picked) => {
         ROGUE.applyChoice(build, picked, player);
-        cachedStats = ROGUE.computeStats(build, combo, player, dailyMut); statsDirty = false; player.hitbox = cachedStats.hitbox;
+        cachedStats = ROGUE.computeStats(build, combo, player, dailyMut); player.hitbox = cachedStats.hitbox;
         if (picked.kind === 'synergy') { AUDIO.playSfx('synergy', 1.0); screenFlash(picked.color, 0.40); spawnPopup(W / 2, H / 2 - 40, `⚡ ${picked.name}!`, picked.color, 18, 1.5, true); }
         else AUDIO.playSfx('buy', 0.85);
         if (onDone) onDone();
@@ -1128,12 +1135,7 @@
     else if (state === 'BOSS_INTRO') { stateTimer -= dt; if (boss) boss.y += (boss.targetY - boss.y) * Math.min(1, dt * 3.0); if (stateTimer <= 0) state = 'BOSS_PLAY'; }
     else if (state === 'PLAYER_DEAD') { stateTimer -= dt; if (stateTimer <= 0) { player.x = W / 2; player.invuln = 2.4; state = boss ? 'BOSS_PLAY' : 'PLAYING'; } }
 
-    statsTimer -= dt;
-    if (statsDirty || !cachedStats || statsTimer <= 0) {
-      cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
-      statsDirty = false;
-      statsTimer = 0.125;
-    }
+    cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
     const st = cachedStats, fx = st.fx;
     player.hitbox = st.hitbox;
 
@@ -1435,31 +1437,21 @@
         return;
       }
 
+      const inForm = enemies.filter(e => e.mode === 'FORMATION' && !e.dead);
       const rage = enemies.length <= 7 ? 1.6 : 1.0;
       diveTimer -= edt * rage;
+      if (diveTimer <= 0 && inForm.length > 0) {
+        const e = inForm[(Math.random() * inForm.length) | 0];
+        e.mode = 'DIVING'; e.diveT = 0; e.diveOriginX = e.x; e.diveOriginY = e.y; e.diveTargetX = player.x + (Math.random() - 0.5) * 55;
+        e.shotsLeft = e.isElite ? 3 : 2; AUDIO.playSfx('dive', 0.4);
+        diveTimer = Math.max(0.32, (1.20 - threatLv * 0.06) / diffCfg.diveRate);
+      }
       formFireTimer -= edt * diffCfg.fireRate * (dailyMut === 'glass_odyssey' ? 1.4 : 1.0) * rage;
-      if (diveTimer <= 0 || formFireTimer <= 0) {
-        let pickD = null, pickF = null, fCnt = 0;
-        for (let k = 0; k < enemies.length; k++) {
-          const cand = enemies[k];
-          if (cand.mode === 'FORMATION' && !cand.dead) {
-            fCnt++;
-            if (Math.random() * fCnt < 1) pickD = cand;
-            if (Math.random() * fCnt < 1) pickF = cand;
-          }
-        }
-        if (diveTimer <= 0 && pickD) {
-          const e = pickD;
-          e.mode = 'DIVING'; e.diveT = 0; e.diveOriginX = e.x; e.diveOriginY = e.y; e.diveTargetX = player.x + (Math.random() - 0.5) * 55;
-          e.shotsLeft = e.isElite ? 3 : 2; AUDIO.playSfx('dive', 0.4);
-          diveTimer = Math.max(0.32, (1.20 - threatLv * 0.06) / diffCfg.diveRate);
-        }
-        if (formFireTimer <= 0 && pickF) {
-          const sh = pickF;
+      if (formFireTimer <= 0 && inForm.length > 0) {
+        const sh = inForm[(Math.random() * inForm.length) | 0];
         fireEnemyAimed(sh.x, sh.y + 12, 0.98, 0, sh.isElite ? 2 : 0);
         if (sh.isElite) { fireEnemyAimed(sh.x, sh.y + 12, 0.95, -0.18, 1); fireEnemyAimed(sh.x, sh.y + 12, 0.95, 0.18, 1); }
         formFireTimer = Math.max(0.38, 1.30 - threatLv * 0.06) + Math.random() * 0.35;
-        }
       }
     }
 
@@ -1772,6 +1764,18 @@
     });
   }
 
+  function launchLabyrinthRun() {
+    ROVER.stop();
+    state = 'LABYRINTH'; paused = false; activeStoryMission = null;
+    csValEl.textContent = STORE.get().credits.toLocaleString();
+    csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
+    LAB.start({
+      floor: 1,
+      onDraft: (title, picks, cb) => UI.showLabyrinthDraft(title, picks, cb),
+      onFinish: (res) => { csWrap.classList.add('hidden'); state = 'GAME_OVER'; UI.showGameOver(res); }
+    });
+  }
+
   function launchStoryChapter(m) {
     if (m.mode === 'ROVER') {
       launchRoverExpedition(m.galaxy, m);
@@ -1787,10 +1791,10 @@
   }
 
   const debugApi = {
-    getTelemetry: () => ({ fps: fpsAvg, mode: ROVER.isActive() ? 'ROVER' : mode, stage }),
+    getTelemetry: () => ({ fps: fpsAvg, mode: LAB.isActive() ? 'LABYRINTH' : (ROVER.isActive() ? 'ROVER' : mode), stage }),
     getState: () => ({ godMode }),
-    toggleGodMode: () => { godMode = !godMode; ROVER.setGodMode(godMode); },
-    killAll: () => { if (ROVER.isActive()) ROVER.killAll(); for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
+    toggleGodMode: () => { godMode = !godMode; ROVER.setGodMode(godMode); LAB.setGodMode(godMode); },
+    killAll: () => { if (ROVER.isActive()) ROVER.killAll(); if (LAB.isActive()) LAB.killAll(); for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
     triggerDraft: () => { if (!build) startNewRun(); UI.hideOverlay(); openDraftModal('DEBUG // FREE DRAFT', true, () => { state = boss ? 'BOSS_PLAY' : 'PLAYING'; }); },
     openMerchant: () => { if (!build) startNewRun(); UI.hideOverlay(); openMerchant(); },
     grantRandomPowers: (n) => {
@@ -1807,9 +1811,10 @@
 
   ROVER.bindMouse(canvas);
   UI.init(
-    () => { activeStoryMission = null; startNewRun(); },
-    () => launchRoverExpedition(),
-    (m) => launchStoryChapter(m),
+    () => { ROVER.stop(); LAB.stop(); activeStoryMission = null; startNewRun(); },
+    () => { LAB.stop(); launchRoverExpedition(); },
+    () => launchLabyrinthRun(),
+    (m) => { ROVER.stop(); LAB.stop(); launchStoryChapter(m); },
     () => applySettings(),
     debugApi
   );
@@ -1818,7 +1823,11 @@
   function loop(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (ROVER.isActive()) {
+    if (LAB.isActive()) {
+      LAB.update(dt, keys, wasJustPressed);
+      LAB.draw(ctx);
+      UI.tickPreview(dt);
+    } else if (ROVER.isActive()) {
       ROVER.update(dt, keys, wasJustPressed);
       ROVER.draw(ctx);
       UI.tickPreview(dt);

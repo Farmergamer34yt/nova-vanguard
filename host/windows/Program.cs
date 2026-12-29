@@ -181,13 +181,7 @@ internal sealed class LocalGameServer : IDisposable
         {
             string rel = clean.Substring("assets".Length + 1);
             // Custom override check first!
-            if (rel.StartsWith("custom" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            {
-                string sub = rel.Substring("custom".Length + 1);
-                string userDirect = Path.GetFullPath(Path.Combine(CustomAssetsDir, sub));
-                if (userDirect.StartsWith(CustomAssetsDir) && File.Exists(userDirect)) return userDirect;
-            }
-            else
+            if (!rel.StartsWith("custom" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
             {
                 string userCustom = Path.GetFullPath(Path.Combine(CustomAssetsDir, rel));
                 if (userCustom.StartsWith(CustomAssetsDir) && File.Exists(userCustom)) return userCustom;
@@ -207,6 +201,7 @@ internal sealed class LocalGameServer : IDisposable
         var spriteMap = new Dictionary<string, string>();
         var audioMap = new Dictionary<string, string>();
         var dataMap = new Dictionary<string, JsonElement>();
+        var customMods = new List<Dictionary<string, object>>();
 
         // 1. Scan sprites & custom/sprites
         ScanSprites(Path.Combine(_assetsRoot, "sprites"), "/assets/sprites/", spriteMap);
@@ -218,8 +213,6 @@ internal sealed class LocalGameServer : IDisposable
         ScanAudio(Path.Combine(_assetsRoot, "audio", "bgm"), "/assets/audio/bgm/", audioMap);
         ScanAudio(Path.Combine(_assetsRoot, "custom", "audio", "sfx"), "/assets/custom/audio/sfx/", audioMap);
         ScanAudio(Path.Combine(_assetsRoot, "custom", "audio", "bgm"), "/assets/custom/audio/bgm/", audioMap);
-        ScanAudio(Path.Combine(CustomAssetsDir, "audio", "sfx"), "/assets/custom/audio/sfx/", audioMap);
-        ScanAudio(Path.Combine(CustomAssetsDir, "audio", "bgm"), "/assets/custom/audio/bgm/", audioMap);
 
         // 3. Scan JSON data & custom/data
         ScanData(Path.Combine(_assetsRoot, "data"), dataMap);
@@ -233,7 +226,10 @@ internal sealed class LocalGameServer : IDisposable
         sb.AppendLine($"window.__SAVE_PATH__ = {JsonSerializer.Serialize(_savePath)};");
         sb.AppendLine($"window.__ASSET_URLS__ = {JsonSerializer.Serialize(spriteMap)};");
         sb.AppendLine($"window.__AUDIO_URLS__ = {JsonSerializer.Serialize(audioMap)};");
+        ScanMods(Path.Combine(_assetsRoot, "custom", "mods"), "/assets/custom/mods/", spriteMap, audioMap, customMods);
+        ScanMods(Path.Combine(CustomAssetsDir, "mods"), "/assets/custom/mods/", spriteMap, audioMap, customMods);
         sb.AppendLine($"window.__DATA_JSON__ = {JsonSerializer.Serialize(dataMap)};");
+        sb.AppendLine($"window.__CUSTOM_MODS__ = {JsonSerializer.Serialize(customMods)};");
 
         if (File.Exists(_savePath))
         {
@@ -271,6 +267,32 @@ internal sealed class LocalGameServer : IDisposable
         }
     }
 
+    private static void ScanMods(string modsDir, string urlBase, Dictionary<string, string> spriteMap, Dictionary<string, string> audioMap, List<Dictionary<string, object>> mods)
+    {
+        if (!Directory.Exists(modsDir)) return;
+        foreach (string dir in Directory.EnumerateDirectories(modsDir))
+        {
+            string modFile = Path.Combine(dir, "mod.json");
+            if (!File.Exists(modFile)) continue;
+            try
+            {
+                var obj = JsonSerializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(modFile, Encoding.UTF8));
+                if (obj == null) continue;
+                bool enabled = !obj.TryGetValue("enabled", out var enEl) || enEl?.ToString()?.ToLowerInvariant() != "false";
+                string modName = Path.GetFileName(dir);
+                if (enabled)
+                {
+                    ScanSprites(Path.Combine(dir, "sprites"), urlBase + modName + "/sprites/", spriteMap);
+                    ScanAudio(Path.Combine(dir, "audio"), urlBase + modName + "/audio/", audioMap);
+                    string pJs = Path.Combine(dir, "plugin.js");
+                    if (File.Exists(pJs)) obj["_pluginJs"] = File.ReadAllText(pJs, Encoding.UTF8);
+                }
+                mods.Add(obj);
+            }
+            catch { }
+        }
+    }
+
     private static void ScanData(string dir, Dictionary<string, JsonElement> map)
     {
         if (!Directory.Exists(dir)) return;
@@ -301,7 +323,7 @@ internal sealed class GameForm : Form
 
     public GameForm()
     {
-        Text = "NOVA VANGUARD // PLANETARY DESCENT";
+        Text = "NOVA VANGUARD // ARCADE MULTIVERSE";
         BackColor = Color.FromArgb(4, 6, 16);
         ClientSize = new Size(670, 900);
         MinimumSize = new Size(500, 660);

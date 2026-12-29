@@ -142,5 +142,29 @@
     "goal": 12,
     "stat": "storyChaptersDone",
     "reward": 2500
+  },
+  {
+    "id": "lab_clear_1",
+    "title": "Maze Runner",
+    "desc": "Clear Floor 1 of Project Labyrinth.",
+    "goal": 1,
+    "stat": "labyrinthClears",
+    "reward": 350
+  },
+  {
+    "id": "lab_ghosts",
+    "title": "Ghost Devourer",
+    "desc": "Eat 25 frightened Ghosts in Project Labyrinth.",
+    "goal": 25,
+    "stat": "ghostsEaten",
+    "reward": 550
+  },
+  {
+    "id": "lab_boss_3",
+    "title": "Architect Bane",
+    "desc": "Defeat 3 Labyrinth Boss Room Challenges.",
+    "goal": 3,
+    "stat": "labBossesSlain",
+    "reward": 900
   }
 ]

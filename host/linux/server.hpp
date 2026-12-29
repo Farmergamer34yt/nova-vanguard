@@ -167,6 +167,7 @@ private:
         std::map<std::string, std::string> spriteMap;
         std::map<std::string, std::string> audioMap;
         std::map<std::string, std::string> dataMap;
+        std::vector<std::string> customMods;
 
         auto scanSprites = [&](const fs::path& dir, const std::string& prefix) {
             if (!fs::exists(dir)) return;
@@ -203,11 +204,23 @@ private:
         scanAudio(assetsRoot_ / "custom" / "audio" / "sfx", "/assets/custom/audio/sfx/");
         scanAudio(assetsRoot_ / "custom" / "audio" / "bgm", "/assets/custom/audio/bgm/");
         scanData(assetsRoot_ / "data");
-        scanSprites(userCustomDir_ / "sprites", "/assets/custom/sprites/");
-        scanAudio(userCustomDir_ / "audio" / "sfx", "/assets/custom/audio/sfx/");
-        scanAudio(userCustomDir_ / "audio" / "bgm", "/assets/custom/audio/bgm/");
         scanData(assetsRoot_ / "custom" / "data");
         scanData(userCustomDir_ / "data");
+        auto scanMods = [&](const fs::path& modsDir) {
+            if (!fs::exists(modsDir)) return;
+            for (const auto& entry : fs::directory_iterator(modsDir)) {
+                if (!entry.is_directory()) continue;
+                fs::path mf = entry.path() / "mod.json";
+                if (!fs::exists(mf)) continue;
+                std::string raw = readFileBytes(mf);
+                if (!raw.empty()) customMods.push_back(raw);
+                std::string mn = entry.path().filename().string();
+                scanSprites(entry.path() / "sprites", "/assets/custom/mods/" + mn + "/sprites/");
+                scanAudio(entry.path() / "audio", "/assets/custom/mods/" + mn + "/audio/");
+            }
+        };
+        scanMods(assetsRoot_ / "custom" / "mods");
+        scanMods(userCustomDir_ / "mods");
 
         std::ostringstream js;
         js << "window.__BRIDGE__ = 'http';\n";
@@ -242,6 +255,9 @@ private:
         }
         js << "};\n";
 
+        js << "window.__CUSTOM_MODS__ = [";
+        for (size_t mi = 0; mi < customMods.size(); ++mi) { if (mi) js << ","; js << customMods[mi]; }
+        js << "];\n";
         if (fs::exists(savePath_)) {
             std::string saved = readFileBytes(savePath_);
             if (!saved.empty()) js << "window.__NATIVE_SAVE_B64__ = '" << base64Encode(saved) << "';\n";
@@ -259,10 +275,7 @@ private:
 
         if (clean.rfind("assets/", 0) == 0) {
             std::string rel = clean.substr(7);
-            if (rel.rfind("custom/", 0) == 0) {
-                fs::path uDirect = userCustomDir_ / rel.substr(7);
-                if (fs::exists(uDirect) && fs::is_regular_file(uDirect)) return uDirect;
-            } else {
+            if (rel.rfind("custom/", 0) != 0) {
                 fs::path uCustom = userCustomDir_ / rel;
                 if (fs::exists(uCustom) && fs::is_regular_file(uCustom)) return uCustom;
                 fs::path customP = assetsRoot_ / "custom" / rel;

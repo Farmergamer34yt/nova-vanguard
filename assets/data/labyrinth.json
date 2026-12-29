@@ -1,0 +1,213 @@
+{
+  "powerups": [
+    {
+      "id": "lp_speed",
+      "name": "Hyper Treads",
+      "icon": "\u26a1",
+      "color": "#ffe038",
+      "rarity": "COMMON",
+      "desc": "+18% Maze movement speed.",
+      "fx": {
+        "labSpd": 0.18
+      }
+    },
+    {
+      "id": "lp_frenzy",
+      "name": "Super Power Core",
+      "icon": "\u25c9",
+      "color": "#00ffdd",
+      "rarity": "COMMON",
+      "desc": "+3.0s Power-Pellet Frenzy duration!",
+      "fx": {
+        "labFrenzy": 3.0
+      }
+    },
+    {
+      "id": "lp_magnet",
+      "name": "Pellet Vacuum",
+      "icon": "\u2726",
+      "color": "#38e8ff",
+      "rarity": "RARE",
+      "desc": "Automatically vacuums Starlight pellets within 2.5 tiles!",
+      "fx": {
+        "labMagnet": 2
+      }
+    },
+    {
+      "id": "lp_phase",
+      "name": "Ghost-Wall Phase",
+      "icon": "\u25c8",
+      "color": "#a855ff",
+      "rarity": "EPIC",
+      "desc": "Phase Dash [Shift] lets you blink straight through maze walls!",
+      "fx": {
+        "labWallPhase": 1
+      }
+    },
+    {
+      "id": "lp_cannon",
+      "name": "Plasma Chomp [E]",
+      "icon": "\ud83d\udca5",
+      "color": "#ff3366",
+      "rarity": "RARE",
+      "desc": "Upgrades [E] Plasma Blast to vaporize or stun ghosts ahead!",
+      "fx": {
+        "labCannonDmg": 2
+      }
+    },
+    {
+      "id": "lp_freeze",
+      "name": "Cryo Labyrinth",
+      "icon": "\u2744",
+      "color": "#66f0ff",
+      "rarity": "RARE",
+      "desc": "All Ghosts move 25% slower permanently!",
+      "fx": {
+        "labSlowAura": 0.25
+      }
+    },
+    {
+      "id": "lp_chain",
+      "name": "Chain Devour",
+      "icon": "\u26d3",
+      "color": "#ff9944",
+      "rarity": "EPIC",
+      "desc": "Eating a frightened Ghost shocks & eats another nearby Ghost!",
+      "fx": {
+        "labChainEat": 1
+      }
+    },
+    {
+      "id": "lp_shield",
+      "name": "Aegis Orb (+2)",
+      "icon": "\ud83d\udee1",
+      "color": "#33bbff",
+      "rarity": "COMMON",
+      "desc": "Gain +2 Labyrinth Shield charges immediately!",
+      "fx": {
+        "addLabShield": 2
+      }
+    },
+    {
+      "id": "lp_stun",
+      "name": "EMP Power Burst",
+      "icon": "\u03df",
+      "color": "#ffe44d",
+      "rarity": "RARE",
+      "desc": "Eating a Power Pellet freezes all Ghosts for 2.5s!",
+      "fx": {
+        "labPowerStun": 1
+      }
+    },
+    {
+      "id": "lp_decoy",
+      "name": "Holo Decoy",
+      "icon": "\ud83d\udc7b",
+      "color": "#ff66dd",
+      "rarity": "RARE",
+      "desc": "Dashing drops a holographic decoy that distracts Hunters!",
+      "fx": {
+        "labDecoy": 1
+      }
+    },
+    {
+      "id": "lp_greed",
+      "name": "Golden Maze",
+      "icon": "\ud83d\udc8e",
+      "color": "#ffd447",
+      "rarity": "COMMON",
+      "desc": "+45% Starlight \u2726 earned from pellets, fruits & bosses!",
+      "fx": {
+        "labLoot": 0.45
+      }
+    },
+    {
+      "id": "lp_boss",
+      "name": "Circuit Overclock",
+      "icon": "\u2605",
+      "color": "#ff44ee",
+      "rarity": "EPIC",
+      "desc": "+65% Damage to Labyrinth Boss Cores & faster switch triggers!",
+      "fx": {
+        "labBossDmg": 0.65
+      }
+    },
+    {
+      "id": "lp_vamp",
+      "name": "Pellet Siphon",
+      "icon": "\u2665",
+      "color": "#44ff66",
+      "rarity": "EPIC",
+      "desc": "Every 65 pellets eaten restores +1 Labyrinth Shield!",
+      "fx": {
+        "labPelletShd": 65
+      }
+    },
+    {
+      "id": "lp_ext",
+      "name": "Endless Hunger",
+      "icon": "\ud83d\udd25",
+      "color": "#ff6622",
+      "rarity": "RARE",
+      "desc": "Eating any Ghost extends Power Frenzy by +2.0 seconds!",
+      "fx": {
+        "labEatExt": 2.0
+      }
+    },
+    {
+      "id": "lp_cdr",
+      "name": "Neural Reflex",
+      "icon": "\u25ce",
+      "color": "#a855ff",
+      "rarity": "COMMON",
+      "desc": "-25% Dash [Shift] & Blast [E] Cooldowns!",
+      "fx": {
+        "labDashCdr": 0.25,
+        "labSkillCdr": 0.25
+      }
+    },
+    {
+      "id": "lp_radar",
+      "name": "Omni-Cartographer",
+      "icon": "\ud83d\udce1",
+      "color": "#00ffdd",
+      "rarity": "COMMON",
+      "desc": "Reveals the entire mega-maze, secret vaults & switches!",
+      "fx": {
+        "labFullMap": 1
+      }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "neon_warden",
+      "floor": 1,
+      "name": "THE NEON WARDEN",
+      "color": "#ff2a55",
+      "challenge": "ACTIVATE ALL 4 CIRCUIT SWITCHES IN THE BOSS CHAMBER TO EXPOSE THE CORE, THEN CHOMP IT!",
+      "switches": 4,
+      "coreHp": 3,
+      "bounty": 320
+    },
+    {
+      "id": "phantom_hydra",
+      "floor": 2,
+      "name": "THE PHANTOM HYDRA",
+      "color": "#a855ff",
+      "challenge": "TRIGGER POWER ORBS & DEVOUR ALL 4 LINKED HYDRA HEADS BEFORE THEY REFORM!",
+      "switches": 4,
+      "coreHp": 4,
+      "bounty": 480
+    },
+    {
+      "id": "maze_architect",
+      "floor": 3,
+      "name": "THE MAZE ARCHITECT",
+      "color": "#ffd447",
+      "challenge": "OVERLOAD 5 ARCHITECT RELAYS WHILE DODGING PULSING LASER GRIDS TO SHATTER THE CORE!",
+      "switches": 5,
+      "coreHp": 5,
+      "bounty": 720
+    }
+  ]
+}

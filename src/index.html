@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA VANGUARD // PLANETARY DESCENT</title>
+<title>NOVA VANGUARD // ARCADE MULTIVERSE</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,8 +27,8 @@
           <div class="boot-center">
             <div class="boot-crest">❖ ✦ ❖</div>
             <div class="logo-main">NOVA VANGUARD</div>
-            <div class="logo-eclipse">PLANETARY DESCENT</div>
-            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v8.2.1</div>
+            <div class="logo-eclipse">ARCADE MULTIVERSE</div>
+            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.0</div>
             <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
             <div class="boot-status" id="boot-status">Initializing Orbital &amp; Surface Engines...</div>
           </div>
@@ -55,8 +55,8 @@
           <div class="dungeon-title-frame">
             <div class="rune-corners">◆ ══════ NOVA CITADEL ══════ ◆</div>
             <div class="logo-main">NOVA VANGUARD</div>
-            <div class="logo-eclipse">PLANETARY DESCENT</div>
-            <div class="logo-sub">ORBITAL ROGUELIKE &nbsp;•&nbsp; CONTRA ROVER MODE</div>
+            <div class="logo-eclipse">ARCADE MULTIVERSE</div>
+            <div class="logo-sub">ORBITAL &nbsp;•&nbsp; CONTRA ROVER &nbsp;•&nbsp; LABYRINTH</div>
           </div>
 
           <div class="pedestal-showcase">
@@ -73,20 +73,21 @@
             <canvas id="nexus-mini-canvas" width="90" height="40"></canvas>
             <div class="nexus-meta">
               <div class="nexus-tag">🕹 THE ARCADE NEXUS // NEXT UPDATES</div>
-              <div class="nexus-desc">Rover Deep-Core Expansion + <b>Project Labyrinth</b> (Pac-Man Roguelike!) →</div>
+              <div class="nexus-desc">NEXT GAME COMING: <b>Project Subterra</b> (Deep Gem-Digging Monster Escape!) →</div>
             </div>
           </button>
 
           <!-- PRIMARY DUAL-GAMEPLAY + STORY LAUNCH BUTTONS -->
           <div class="home-actions">
-            <div class="dual-launch-row">
-              <button class="btn-launch" id="btn-open-play">🚀 ORBITAL ASSAULT</button>
-              <button class="btn-launch btn-rover-launch" id="btn-open-rover">🛞 ROVER MODE</button>
+            <div class="tri-launch-row">
+              <button class="btn-launch" id="btn-open-play">🚀 ORBITAL</button>
+              <button class="btn-launch btn-rover-launch" id="btn-open-rover">🛞 ROVER</button>
+              <button class="btn-launch btn-lab-launch" id="btn-open-labyrinth">🟡 LABYRINTH</button>
             </div>
             <button class="btn-story-bar" id="btn-open-story">📖 STORY CAMPAIGN (12 HYBRID CHAPTERS) &nbsp;<span id="home-story-prog">0/12</span></button>
             <div class="sub-nav-row two-col">
               <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY &amp; ROVERS<span class="badge-dot" id="badge-hangar"></span></button>
-              <button class="btn-nav" id="btn-open-tree">✦ SKILL WEB (61)<span class="badge-dot" id="badge-tree"></span></button>
+              <button class="btn-nav" id="btn-open-tree">✦ 3 SKILL WEBS (107)<span class="badge-dot" id="badge-tree"></span></button>
               <button class="btn-nav" id="btn-open-missions">📜 BOUNTY BOARD<span class="badge-count" id="badge-missions"></span></button>
               <button class="btn-nav" id="btn-open-codex">📖 VAULT &amp; CODEX</button>
             </div>
@@ -96,7 +97,7 @@
             <span>BEST: <b id="home-best">0</b></span>
             <span>TREASURES: <b id="home-tr">0/12</b></span>
             <span>RELICS: <b id="home-br">0/11</b></span>
-            <span>v8.2.1</span>
+            <span>v9.0.0</span>
           </div>
         </div>
 
@@ -124,7 +125,7 @@
         <div id="screen-rover" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title" style="color:#00ffdd">🛞 PLANETARY DESCENT // ROVER</div>
+            <div class="modal-title" style="color:#00ffdd">🛞 ARCADE MULTIVERSE // ROVER</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
           <div class="scroll-list">
@@ -181,8 +182,13 @@
         <div id="screen-tree" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title">✦ CONSTELLATION WEB (61 NODES)</div>
+            <div class="modal-title">✦ 3 CONSTELLATION WEBS (107)</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="tab-bar three-col" id="skillweb-tabs">
+            <button class="tab-btn active" data-stree="orbital">🚀 ORBITAL (41)</button>
+            <button class="tab-btn" data-stree="rover">🛞 ROVER (33)</button>
+            <button class="tab-btn" data-stree="labyrinth">🟡 LABYRINTH (33)</button>
           </div>
           <div class="web-stage">
             <canvas id="skillweb-canvas" width="500" height="445"></canvas>
@@ -268,6 +274,7 @@
                 <button class="btn-nav" id="btn-set-mods">📁 CUSTOM MODS</button>
               </div>
               <button class="btn-nav" id="btn-set-reload" style="width:100%;margin-bottom:7px;">↻ HOT-RELOAD CUSTOM ASSETS</button>
+              <div class="save-path-lbl" id="lbl-loaded-mods" style="color:#00ffdd;"></div>
               <div class="save-path-lbl" id="lbl-save-path"></div>
               <button class="btn-danger" id="btn-reset-save">⚠ RESET ALL PROGRESS</button>
             </div>
@@ -319,7 +326,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ff6680">🐛 REPORT A BUG</div>
-            <span class="loadout-tag">v8.2.1</span>
+            <span class="loadout-tag">v9.0.0</span>
           </div>
           <div class="scroll-list">
             <div class="panel-box">
@@ -351,7 +358,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#00ffdd">⬇ NOVA VANGUARD UPDATER</div>
-            <span class="loadout-tag" id="upd-cur-tag">v8.2.1</span>
+            <span class="loadout-tag" id="upd-cur-tag">v9.0.0</span>
           </div>
           <div class="panel-box" style="margin-bottom:10px;">
             <div class="section-label">GITHUB RELEASES STATUS</div>
@@ -364,19 +371,19 @@
           </div>
         </div>
 
-        <!-- 14. THE ARCADE NEXUS (RETRO MASHUP ROADMAP & TEASER LAB) -->
+        <!-- 14. THE ARCADE NEXUS (MULTIVERSE ROADMAP + PROJECT SUBTERRA TEASER!) -->
         <div id="screen-nexus" class="screen">
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
-            <div class="modal-title" style="color:#ffe038">🕹 THE ARCADE NEXUS</div>
-            <span class="loadout-tag">v8.2.1 ROADMAP</span>
+            <div class="modal-title" style="color:#ffaa33">🕹 THE ARCADE NEXUS</div>
+            <span class="loadout-tag">v9.0 MULTIVERSE</span>
           </div>
           <div class="nexus-hero-box">
             <canvas id="nexus-maze-canvas" width="480" height="128"></canvas>
             <div class="nexus-hero-foot">
               <div>
-                <div style="color:#ffe038;font-size:12px;font-weight:900;">COMING SOON: RETRO ROGUELIKE MULTIVERSE</div>
-                <div style="color:#9eb6e0;font-size:10px;margin-top:2px;">Every classic arcade genre fused into one shared progression web!</div>
+                <div style="color:#ffaa33;font-size:12px;font-weight:900;">NEXT GAME: PROJECT SUBTERRA (DIGGING GEM-HUNTER!)</div>
+                <div style="color:#9eb6e0;font-size:10px;margin-top:2px;">Carve underground tunnels, ping seismic sonar &amp; outsmart burrowers!</div>
               </div>
               <button class="item-btn btn-claim" id="btn-nexus-play-cs" style="width:auto;padding:7px 10px;">▶ WATCH TEASER</button>
             </div>
@@ -386,39 +393,39 @@
               <div class="item-swatch" style="border-color:#ff3355;font-size:19px;">🚀</div>
               <div class="loadout-body">
                 <div class="loadout-title" style="color:#ffd447">ARCADE 01: ORBITAL ASSAULT <span class="loadout-tag">GALAGA • LIVE</span></div>
-                <div class="loadout-meta">6 Galaxies, 11 Bosses (Astral Eclipse), 17 Classes, 140 Powers &amp; 66 Relics.</div>
+                <div class="loadout-meta">6 Galaxies, 11 Bosses (Astral Eclipse), 17 Classes, 140 Powers &amp; Dedicated 41-Node Web.</div>
               </div>
               <div class="loadout-act"><button class="item-btn" id="btn-nex-space">PLAY →</button></div>
             </div>
-            <div class="loadout-row ready">
+            <div class="loadout-row equipped">
               <div class="item-swatch" style="border-color:#00ffdd;font-size:19px;">🛞</div>
               <div class="loadout-body">
-                <div class="loadout-title" style="color:#00ffdd">ARCADE 02: PLANETARY DESCENT <span class="loadout-tag">CONTRA • EXPANDING!</span></div>
-                <div class="loadout-meta">LIVE NOW! <b>Next Patch:</b> Deep-Core Caves, Rover Roguelike Drafts, Subterranean Drill Bosses &amp; Secret Arcade Tokens!</div>
+                <div class="loadout-title" style="color:#00ffdd">ARCADE 02: PLANETARY DESCENT <span class="loadout-tag">CONTRA • VERTICAL WORLDS!</span></div>
+                <div class="loadout-meta">3-layer Vertical+Horizontal worlds (Sky Islands, Surface &amp; Deep Caverns), Jump Pads, Lift Beams &amp; 33-Node Web!</div>
               </div>
-              <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-rover">PLAY →</button></div>
+              <div class="loadout-act"><button class="item-btn" id="btn-nex-rover">PLAY →</button></div>
             </div>
-            <div class="loadout-row keystone">
+            <div class="loadout-row equipped">
               <div class="item-swatch" style="border-color:#ffe038;font-size:19px;">🟡</div>
               <div class="loadout-body">
-                <div class="loadout-title" style="color:#ffe038">ARCADE 03: PROJECT LABYRINTH <span class="loadout-tag">PAC-MAN • NEXT MODE!</span></div>
-                <div class="loadout-meta">High-speed neon maze roguelike! Devour Starlight pellets, draft Ghost-Hunter mutations, trigger Power-Pellet Frenzy &amp; battle Maze Bosses!</div>
+                <div class="loadout-title" style="color:#ffe038">ARCADE 03: PROJECT LABYRINTH <span class="loadout-tag">PAC-MAN • LIVE NOW!</span></div>
+                <div class="loadout-meta">Huge scrollable mega-maze! Collect Power-Ups, draft builds, beat Boss Room Circuit Challenges &amp; master its 33-Node Web!</div>
+              </div>
+              <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-lab">PLAY →</button></div>
+            </div>
+            <div class="loadout-row keystone">
+              <div class="item-swatch" style="border-color:#ff8822;font-size:19px;">⛏</div>
+              <div class="loadout-body">
+                <div class="loadout-title" style="color:#ffaa33">ARCADE 04: PROJECT SUBTERRA <span class="loadout-tag">DIGGING GEM-HUNTER • NEXT!</span></div>
+                <div class="loadout-meta">Carve free-form tunnels through alien strata hunting rare crystal geodes! Outsmart burrowing beasts with Seismic Sonar, Pressure-Wave Collapses &amp; Drill Overclock!</div>
               </div>
               <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-teaser">📡 DECODE</button></div>
             </div>
-            <div class="loadout-row" style="opacity:0.75;">
+            <div class="loadout-row" style="opacity:0.72;">
               <div class="item-swatch" style="border-color:#a855ff;font-size:18px;">🧱</div>
               <div class="loadout-body">
-                <div class="loadout-title" style="color:#a855ff">ARCADE 04: PROJECT SHATTER <span class="loadout-tag">[CLASSIFIED]</span></div>
+                <div class="loadout-title" style="color:#a855ff">ARCADE 05: PROJECT SHATTER <span class="loadout-tag">[CLASSIFIED]</span></div>
                 <div class="loadout-meta">Encrypted signal... Orbital Brick-Breaker &amp; Multi-Ball Boss Siege detected in deep sector.</div>
-              </div>
-              <div class="loadout-act"><button class="item-btn btn-locked" disabled>SOON</button></div>
-            </div>
-            <div class="loadout-row" style="opacity:0.75;">
-              <div class="item-swatch" style="border-color:#38e8ff;font-size:18px;">☄</div>
-              <div class="loadout-body">
-                <div class="loadout-title" style="color:#38e8ff">ARCADE 05: PROJECT VECTOR <span class="loadout-tag">[CLASSIFIED]</span></div>
-                <div class="loadout-meta">Encrypted signal... 360° Zero-G Asteroid Drift Arena &amp; Gravity Tether Waves incoming.</div>
               </div>
               <div class="loadout-act"><button class="item-btn btn-locked" disabled>SOON</button></div>
             </div>
@@ -462,6 +469,7 @@
 <script src="js/roguelike.js"></script>
 <script src="js/bosses.js"></script>
 <script src="js/rover.js"></script>
+<script src="js/labyrinth.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/engine.js"></script>
 </body>

@@ -7,54 +7,13 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      target_tag:
-        description: "Release tag to publish/update (e.g. v8.2.1)"
-        required: false
-        default: "v8.2.1"
-      backfill_all_releases:
-        description: "Also backfill rich changelog notes & installers onto all earlier GitHub releases"
-        type: boolean
-        required: false
-        default: true
 
 permissions:
   contents: read
 
 jobs:
-  meta:
-    name: Resolve Release Version
-    runs-on: ubuntu-24.04
-    outputs:
-      tag: ${{ steps.ver.outputs.tag }}
-      version: ${{ steps.ver.outputs.version }}
-      is_release: ${{ steps.ver.outputs.is_release }}
-      backfill: ${{ steps.ver.outputs.backfill }}
-    steps:
-      - id: ver
-        shell: bash
-        run: |
-          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            TAG="${{ github.ref_name }}"
-            IS_REL="true"
-            BACKFILL="true"
-          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            TAG="${{ inputs.target_tag }}"
-            IS_REL="true"
-            BACKFILL="${{ inputs.backfill_all_releases }}"
-          else
-            TAG="v8.2.1"
-            IS_REL="false"
-            BACKFILL="false"
-          fi
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-          echo "is_release=${IS_REL}" >> "$GITHUB_OUTPUT"
-          echo "backfill=${BACKFILL}" >> "$GITHUB_OUTPUT"
-
   build-macos:
     name: Build macOS (.dmg Installer + .zip)
-    needs: meta
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -64,7 +23,7 @@ jobs:
       - name: Build Nova Vanguard.app & macOS .dmg Installer
         run: |
           chmod +x scripts/build-macos.sh scripts/build-macos-dmg.sh build.sh
-          ./scripts/build-macos-dmg.sh "${{ needs.meta.outputs.version }}"
+          ./scripts/build-macos-dmg.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -75,7 +34,6 @@ jobs:
 
   build-linux:
     name: Build Linux x64 (.deb Installer + Universal .tar.gz)
-    needs: meta
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -90,7 +48,7 @@ jobs:
       - name: Build Linux Binary, .deb Installer & Universal Tarball
         run: |
           chmod +x scripts/build-linux.sh scripts/build-linux-deb.sh
-          ./scripts/build-linux-deb.sh "${{ needs.meta.outputs.version }}"
+          ./scripts/build-linux-deb.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -101,7 +59,6 @@ jobs:
 
   build-windows:
     name: Build Windows x64 (Setup.exe Installer + Portable .zip)
-    needs: meta
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -115,7 +72,7 @@ jobs:
 
       - name: Build Windows App & Inno Setup Installer (.exe)
         shell: pwsh
-        run: .\scripts\build-windows-installer.ps1 -Version "${{ needs.meta.outputs.version }}"
+        run: .\scripts\build-windows-installer.ps1
 
       - uses: actions/upload-artifact@v7
         with:
@@ -125,57 +82,23 @@ jobs:
             dist\NovaVanguard-Windows-x64.zip
 
   release:
-    name: Publish Cross-Platform GitHub Release & Notes
-    needs: [meta, build-macos, build-linux, build-windows]
-    if: always() && needs.meta.outputs.is_release == 'true' && (needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-windows.result == 'success')
+    name: Publish Cross-Platform GitHub Release
+    needs: [build-macos, build-linux, build-windows]
+    if: always() && startsWith(github.ref, 'refs/tags/v') && (needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-windows.result == 'success')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-
       - uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true
 
-      - name: List Packaged Installer Artifacts
-        run: ls -lh release-assets/
-
-      - name: Generate Rich Release Notes from CHANGELOG.md
-        run: |
-          python3 scripts/extract-release-notes.py "${{ needs.meta.outputs.tag }}" "${{ github.repository }}" > release_notes.md
-          cat release_notes.md
-
-      - name: Publish / Update Target GitHub Release with All Installers
+      - name: Publish / Update GitHub Release with Native Installers
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ needs.meta.outputs.tag }}
-          name: "Nova Vanguard ${{ needs.meta.outputs.tag }}"
-          body_path: release_notes.md
-          make_latest: true
+          name: "Nova Vanguard ${{ github.ref_name }}"
+          generate_release_notes: true
           fail_on_unmatched_files: false
           files: |
             release-assets/*
-
-      - name: Backfill Changelog Notes & Installers onto All Earlier GitHub Releases
-        if: needs.meta.outputs.backfill == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          REPO="${{ github.repository }}"
-          CUR_TAG="${{ needs.meta.outputs.tag }}"
-          TAGS=$(gh release list -R "$REPO" --limit 30 --json tagName -q '.[].tagName' || true)
-          for T in $TAGS; do
-            if [ "$T" = "$CUR_TAG" ]; then
-              continue
-            fi
-            echo "=== Backfilling release notes & installers for $T ==="
-            python3 scripts/extract-release-notes.py "$T" "$REPO" > "/tmp/notes_${T}.md"
-            gh release edit "$T" -R "$REPO" --title "Nova Vanguard $T" --notes-file "/tmp/notes_${T}.md" || true
-            # Ensure native installers are attached to every release version too
-            gh release upload "$T" -R "$REPO" release-assets/* --clobber || true
-          done

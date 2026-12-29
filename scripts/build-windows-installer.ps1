@@ -1,18 +1,16 @@
-param(
-  [string]$Version = "8.2.1"
-)
 $ErrorActionPreference = "Stop"
-$Version = $Version.TrimStart('v', 'V')
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $Iss  = Join-Path $Root "installers\windows\NovaVanguard.iss"
 $Out  = Join-Path $Root "dist\NovaVanguard-Windows-x64"
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  Building NOVA VANGUARD v$Version — Windows Native Installer" -ForegroundColor Cyan
+Write-Host "  Building NOVA VANGUARD v8.2.0 — Windows Native Installer" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
+# 1. Build self-contained Windows app binary + assets
 & (Join-Path $PSScriptRoot "build-windows.ps1")
 
+# 2. Locate Inno Setup 6 Compiler (ISCC.exe) — auto-install via choco if needed
 $isccCandidates = @(
   (Get-Command iscc -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue),
   "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
@@ -29,13 +27,15 @@ if (-not $iscc) {
   }
 }
 
-if (-not ($iscc -and (Test-Path $iscc))) {
-  throw "Inno Setup 6 (ISCC.exe) not found! Install via 'choco install innosetup'."
+if ($iscc -and (Test-Path $iscc)) {
+  Write-Host "[Installer] Compiling Setup.exe with $iscc..."
+  & $iscc $Iss
+  Write-Host "[Installer] Built Windows Setup.exe in dist\" -ForegroundColor Green
+} else {
+  Write-Warning "Inno Setup 6 (ISCC.exe) not found. Install from https://jrsoftware.org/isdl.php or via 'choco install innosetup'."
+  exit 1
 }
 
-Write-Host "[Installer] Compiling Setup.exe with $iscc (Version=$Version)..."
-& $iscc "/DAppVersion=$Version" $Iss
-if ($LASTEXITCODE -ne 0) { throw "ISCC.exe failed with exit code $LASTEXITCODE" }
-
+# 3. Also package portable ZIP alongside Setup.exe
 Compress-Archive -Path $Out -DestinationPath (Join-Path $Root "dist\NovaVanguard-Windows-x64.zip") -Force
-Write-Host "[DONE] Windows Setup.exe + Portable ZIP ready in dist\" -ForegroundColor Green
+Write-Host "[Installer] Portable ZIP ready: dist\NovaVanguard-Windows-x64.zip" -ForegroundColor Green

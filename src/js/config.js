@@ -36,30 +36,82 @@ window.NV_CONFIG = (() => {
     NOVA:   { code: 'B',  name: '+1 NOVA BOMB',    color: '#ff3355', glow: 'glowRed',     dur: 0 }
   };
 
-  function getDailyMutator() {
-    const list = D.mutators || [{ id: 'hyper_swarm', name: 'HYPER SWARM', desc: '2x Reinforcements for 2x Starlight!' }];
-    return list[Math.floor(Date.now() / 86400000) % list.length];
+  function cloneArr(a) { return Array.isArray(a) ? a.map(x => (x && typeof x === 'object' ? { ...x } : x)) : []; }
+
+  const cfg = {
+    GALAXIES:       cloneArr(D.galaxies),
+    BOSSES:         cloneArr(D.bosses),
+    BOSS_RELICS:    cloneArr(D.boss_relics),
+    ASCENSIONS:     D.ascensions && D.ascensions.length ? D.ascensions : [{ lv: 0, name: 'STANDARD', starBonus: 0, hpMult: 1, spdMult: 1, eliteAdd: 0, desc: 'Standard balance.' }],
+    CLASSES:        cloneArr(D.classes),
+    VEHICLES:       cloneArr(D.vehicles),
+    ROVERS:         cloneArr(D.rovers),
+    TREASURES:      cloneArr(D.treasures),
+    STORY_MISSIONS: cloneArr(D.story_missions),
+    WEAPONS:        cloneArr(D.weapons),
+    POWERUPS:       cloneArr(D.powerups),
+    RELICS:         cloneArr(D.relics),
+    SYNERGIES:      cloneArr(D.synergies),
+    LABYRINTH:      D.labyrinth || { powerups: [], bosses: [] },
+    SKILL_TREE:     D.skilltree || { orbital: { nodes: [], edges: [], branches: [] }, rover: { nodes: [], edges: [], branches: [] }, labyrinth: { nodes: [], edges: [], branches: [] } },
+    COSMETICS:      D.cosmetics ? JSON.parse(JSON.stringify(D.cosmetics)) : { skins: [], lasers: [], trails: [], explosions: [] },
+    DIFFICULTIES:   D.difficulties ? { ...D.difficulties } : {},
+    MUTATORS:       cloneArr(D.mutators),
+    MISSIONS:       cloneArr(D.missions),
+    LOADED_MODS:    [],
+    RANKS, MODES, POWER_DROPS,
+    getDailyMutator() {
+      const list = cfg.MUTATORS.length ? cfg.MUTATORS : [{ id: 'hyper_swarm', name: 'HYPER SWARM', desc: '2x Reinforcements for 2x Starlight!' }];
+      return list[Math.floor(Date.now() / 86400000) % list.length];
+    }
+  };
+
+  // Upsert helper: updates matching ID or appends brand-new modded entries cleanly!
+  function mergeArray(target, incoming) {
+    if (!Array.isArray(incoming)) return;
+    for (const item of incoming) {
+      if (!item || !item.id) continue;
+      const idx = target.findIndex(x => x.id === item.id);
+      if (idx >= 0) target[idx] = { ...target[idx], ...item };
+      else target.push(item);
+    }
   }
 
-  return {
-    GALAXIES:       D.galaxies       || [],
-    BOSSES:         D.bosses         || [],
-    BOSS_RELICS:    D.boss_relics    || [],
-    ASCENSIONS:     D.ascensions     || [{ lv: 0, name: 'STANDARD', starBonus: 0, hpMult: 1, spdMult: 1, eliteAdd: 0, desc: 'Standard balance.' }],
-    CLASSES:        D.classes        || [],
-    VEHICLES:       D.vehicles       || [],
-    ROVERS:         D.rovers         || [],
-    TREASURES:      D.treasures      || [],
-    STORY_MISSIONS: D.story_missions || [],
-    WEAPONS:        D.weapons        || [],
-    POWERUPS:       D.powerups       || [],
-    RELICS:         D.relics         || [],
-    SYNERGIES:      D.synergies      || [],
-    SKILL_TREE:     D.skilltree      || { branches: [], nodes: [], edges: [] },
-    COSMETICS:      D.cosmetics      || { skins: [], lasers: [], trails: [], explosions: [] },
-    DIFFICULTIES:   D.difficulties   || {},
-    MUTATORS:       D.mutators       || [],
-    MISSIONS:       D.missions       || [],
-    RANKS, MODES, POWER_DROPS, getDailyMutator
+  // Apply all enabled additive Mod Packs from assets/custom/mods/*/mod.json!
+  const rawMods = Array.isArray(window.__CUSTOM_MODS__) ? window.__CUSTOM_MODS__ : [];
+  const tableMap = {
+    galaxies: 'GALAXIES', bosses: 'BOSSES', boss_relics: 'BOSS_RELICS',
+    classes: 'CLASSES', vehicles: 'VEHICLES', rovers: 'ROVERS',
+    treasures: 'TREASURES', story_missions: 'STORY_MISSIONS', weapons: 'WEAPONS',
+    powerups: 'POWERUPS', relics: 'RELICS', synergies: 'SYNERGIES',
+    mutators: 'MUTATORS', missions: 'MISSIONS'
   };
+
+  for (const mod of rawMods) {
+    if (!mod) continue;
+    const isEnabled = mod.enabled !== false;
+    cfg.LOADED_MODS.push({ id: mod.id || 'mod', name: mod.name || mod.id || 'Custom Mod', version: mod.version || '1.0', author: mod.author || 'Community', enabled: isEnabled, desc: mod.description || '' });
+    if (!isEnabled) continue;
+
+    const add = mod.add || {};
+    for (const [key, cfgProp] of Object.entries(tableMap)) {
+      if (Array.isArray(add[key])) mergeArray(cfg[cfgProp], add[key]);
+    }
+    if (add.cosmetics) {
+      for (const cat of ['skins', 'lasers', 'trails', 'explosions']) {
+        if (Array.isArray(add.cosmetics[cat])) mergeArray(cfg.COSMETICS[cat], add.cosmetics[cat]);
+      }
+    }
+    if (add.labyrinth_powerups && cfg.LABYRINTH && Array.isArray(cfg.LABYRINTH.powerups)) {
+      mergeArray(cfg.LABYRINTH.powerups, add.labyrinth_powerups);
+    }
+    if (mod._pluginJs && typeof mod._pluginJs === 'string') {
+      setTimeout(() => {
+        try { new Function('NV_CONFIG', mod._pluginJs)(cfg); }
+        catch (err) { console.error('[Mod Plugin Error]', mod.id, err); }
+      }, 60);
+    }
+  }
+
+  return cfg;
 })();

@@ -132,6 +132,38 @@ window.NV_CUTSCENES = (() => {
       const rv = SPR.getSprite('items/rover_teaser');
       g.imageSmoothingEnabled = false;
       g.drawImage(rv, rx, ry, 72, 48);
+    } else if (meta.mode === 'subterra_teaser') {
+      // NEXT GAME TEASER: PROJECT SUBTERRA (Deep Underground Gem Excavator!)
+      g.fillStyle = '#0e0a18'; g.fillRect(0, 0, w, h);
+      // Geological strata layers
+      g.fillStyle = '#2d1c16'; g.fillRect(0, 26, w, 52);
+      g.fillStyle = '#26142e'; g.fillRect(0, 78, w, 66);
+      g.fillStyle = '#140c24'; g.fillRect(0, 144, w, 76);
+      // Carved subterranean tunnel
+      const digX = ((animT * 75) % (w - 80)) + 40;
+      g.fillStyle = '#05040a';
+      g.fillRect(24, 92, digX + 16, 44);
+      // Glowing embedded gems ahead in the rock!
+      const gCols = ['#00ffdd', '#ff44ee', '#ffd447', '#7dff2b'];
+      for (let k = 0; k < 6; k++) {
+        const gx = 90 + k * 66, gy = (k % 2 === 0 ? 54 : 172);
+        g.fillStyle = gCols[k % 4];
+        g.beginPath(); g.moveTo(gx, gy - 8); g.lineTo(gx + 7, gy); g.lineTo(gx, gy + 8); g.lineTo(gx - 7, gy); g.closePath(); g.fill();
+      }
+      // Sonar radar ring pulsing from the Drill Rig
+      const sr = (animT * 60) % 72;
+      g.strokeStyle = `rgba(0,255,221,${1 - sr / 72})`; g.lineWidth = 2;
+      g.beginPath(); g.arc(digX, 114, sr, -0.8, 0.8); g.stroke();
+      // Subterranean Monster lurking behind in tunnel!
+      const mon = SPR.getSprite('enemies/acid_hulk'); g.imageSmoothingEnabled = false;
+      g.drawImage(mon, Math.max(26, digX - 88), 98, 30, 26);
+      // Deep-Core Excavator Drill!
+      const dr = SPR.getSprite('items/subterra_drill');
+      g.save(); g.translate(digX, 114); g.rotate(-Math.PI / 2);
+      g.drawImage(dr, -20, -20, 40, 40);
+      g.restore();
+      g.fillStyle = '#ffd447'; g.font = 'bold 10.5px monospace'; g.textAlign = 'center';
+      g.fillText('NEXT GAME COMING: PROJECT SUBTERRA // DEEP GEM EXCAVATOR', w / 2, h - 8);
     } else if (meta.mode === 'arcade_nexus') {
       // ANIMATED MULTI-SCENE TEASER:
       // Line 0: Rover Deep-Core Expansion | Line 1-2: Project Labyrinth (Pac-Man Roguelike) | Line 3: Retro Multiverse!

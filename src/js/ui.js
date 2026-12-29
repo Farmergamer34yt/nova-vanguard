@@ -31,7 +31,7 @@ window.NV_UI = (() => {
   };
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
-  let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
+  let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchLabCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
   let lastLaunchMode = 'orbital', lastStoryObj = null, bugReturnToRun = false;
   let draftChoices = [], onDraftPickCb = null, onDraftRerollCb = null, onDraftBanishCb = null, banishArmed = false;
   let previewPhase = 0, resetArmed = false;
@@ -100,7 +100,7 @@ window.NV_UI = (() => {
     const cls = getActiveClass(), veh = getActiveVehicle(), rov = getActiveRover(), mast = STORE.getClassMastery(cls.id);
     document.getElementById('home-ship-name').textContent = `${cls.name.toUpperCase()} • ${veh.name.toUpperCase()}`;
     document.getElementById('home-loadout-sub').textContent = `Rover: ${rov ? rov.name : 'MK-I Pathfinder'} • Class Mastery Lv.${mast.lv}`;
-    document.getElementById('home-cos-sub').textContent = `6 Galaxies • 11 Bosses • 140 Powers • 61-Node Web`;
+    document.getElementById('home-cos-sub').textContent = `3 Full Modes • 107 Skill Nodes • Full Modding`;
     document.getElementById('home-story-prog').textContent = `${d.completedStory.length}/${CFG.STORY_MISSIONS.length}`;
 
     const claimCount = STORE.getClaimableCount();
@@ -112,10 +112,10 @@ window.NV_UI = (() => {
                  || CFG.ROVERS.some(r => !d.ownedRovers.includes(r.id) && d.credits >= r.cost);
     document.getElementById('badge-hangar').classList.toggle('show', canBuyH);
 
-    const webNodes = (CFG.SKILL_TREE && CFG.SKILL_TREE.nodes) || [];
+    const stAll = CFG.SKILL_TREE || {}; const webNodes = [...((stAll.orbital&&stAll.orbital.nodes)||[]), ...((stAll.rover&&stAll.rover.nodes)||[]), ...((stAll.labyrinth&&stAll.labyrinth.nodes)||[])];
     const canBuyTree = webNodes.some(nd => {
-      const rk = nd.id === 'core' ? 1 : (d.skillNodes[nd.id] || 0);
-      const reqOk = !nd.req || nd.req.some(r => r === 'core' || (d.skillNodes[r] || 0) > 0);
+      const rk = nd.id.startsWith('core_') ? 1 : (d.skillNodes[nd.id] || 0);
+      const reqOk = !nd.req || nd.req.some(r => r.startsWith('core_') || (d.skillNodes[r] || 0) > 0);
       return rk < nd.max && reqOk && d.credits >= Math.round(nd.cost * (1 + rk * 0.55));
     });
     document.getElementById('badge-tree').classList.toggle('show', canBuyTree);
@@ -457,6 +457,9 @@ window.NV_UI = (() => {
     selGfx.onchange = applySet; selShake.onchange = applySet; chkCrt.onchange = applySet;
     chkFps.onchange = applySet; chkPop.onchange = applySet; chkSkip.onchange = applySet; chkPure.onchange = applySet;
 
+    const lm = CFG.LOADED_MODS || [], enMods = lm.filter(m => m.enabled);
+    const lmEl = document.getElementById('lbl-loaded-mods');
+    if (lmEl) lmEl.textContent = enMods.length ? `Active Mods (${enMods.length}): ${enMods.map(m => m.name).join(', ')}` : `Custom Mods Loaded: 0 (Drop packs in custom/mods/)`;
     document.getElementById('lbl-save-path').textContent = 'Save File: ' + (window.__SAVE_PATH__ || 'LocalStorage');
     const rstBtn = document.getElementById('btn-reset-save'); rstBtn.textContent = '⚠ RESET ALL PROGRESS';
     rstBtn.onclick = () => {
@@ -468,59 +471,49 @@ window.NV_UI = (() => {
   // IN-APP BUG REPORTER
 
   function playArcadeNexusTeaser() {
-    AUDIO.playSfx('nexus_chime', 0.9);
+    AUDIO.playSfx('drill_rumble', 0.9);
     CS.play({
-      title: '🕹 THE ARCADE NEXUS // CLASSIFIED MULTIVERSE TRANSMISSION',
-      accent: '#ffe038',
-      mode: 'arcade_nexus',
+      title: '⛏ CLASSIFIED SIGNAL // PROJECT SUBTERRA (NEXT GAME)',
+      accent: '#ffaa33',
+      mode: 'subterra_teaser',
       bgm: 'bgm_cutscene',
-      sfx: 'wakka',
+      sfx: 'drill_rumble',
       force: true,
       lines: [
-        { speaker: 'CHIEF ENGINEER KAI', color: '#00ffdd', text: 'Phase 1 Inbound: PLANETARY DESCENT — DEEP CORE! Expect underground Rover vaults, mid-run Rover Roguelike Drafts, new Drill Bosses & hidden Arcade Tokens!' },
-        { speaker: 'ARCADE NEXUS AI', color: '#ffe038', text: 'WAIT... DETECTING ANOMALOUS RETRO SIGNATURE! "PROJECT LABYRINTH" BOOTING — A full Pac-Man inspired Roguelike Maze Mode is coming next!' },
-        { speaker: 'ARCADE NEXUS AI', color: '#ff44ee', text: 'Chomp Starlight pellets at breakneck speed, draft Power-Pellet mutations, devour Ghost Sentinels, and carry all loot straight into your shared 61-Node Skill Web!' },
-        { speaker: 'NOVA VANGUARD COMMAND', color: '#38e8ff', text: 'Galaga + Contra + Pac-Man... and MORE retro arcade modes beyond! Nova Vanguard is becoming the ultimate Retro Roguelike Multiverse.' }
+        { speaker: 'SEISMIC ARRAY 07', color: '#ffaa33', text: 'Deep-crust resonance detected 4,000 meters beneath Crater Prime... Massive crystal geodes & subterranean monster lairs confirmed!' },
+        { speaker: 'CHIEF ENGINEER KAI', color: '#00ffdd', text: 'Introducing ARCADE 04: PROJECT SUBTERRA — A brand-new digging gem-hunter roguelike inspired by classic underground arcade action, built to play completely its own way!' },
+        { speaker: 'CHIEF ENGINEER KAI', color: '#ffd447', text: 'Carve custom tunnels through layered geology, ping Seismic Sonar to locate rare gems, trigger Pressure-Wave collapses on pursuing burrowers, and manage your Drill Heat!' },
+        { speaker: 'NOVA VANGUARD COMMAND', color: '#ff44ee', text: 'Orbital Galaga × Contra Rover Worlds × Project Labyrinth × Project Subterra... Every mode shares your Citadel, Cosmetics & Starlight!' }
       ]
     }, () => { if (overlay.classList.contains('visible')) AUDIO.playBgm('bgm_menu', 1.0); });
   }
 
-  function drawMiniMaze(cv, phase, isBig) {
+  function drawSubterraPreview(cv, phase, isBig) {
     if (!cv) return;
     const g = cv.getContext('2d'), w = cv.width, h = cv.height;
-    g.fillStyle = '#040614'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#2b7aff'; g.lineWidth = isBig ? 2.5 : 1.6;
-    if (isBig) {
-      g.strokeRect(10, 10, w - 20, h - 20);
-      g.strokeRect(44, 28, 92, 24); g.strokeRect(164, 28, 152, 24); g.strokeRect(344, 28, 92, 24);
-      g.strokeRect(44, 82, 130, 22); g.strokeRect(306, 82, 130, 22);
-    } else {
-      g.strokeRect(3, 3, w - 6, h - 6);
-      g.strokeRect(16, 10, 22, 6); g.strokeRect(52, 10, 22, 6);
+    g.fillStyle = '#18101c'; g.fillRect(0, 0, w, h);
+    // Geological dirt bands
+    g.fillStyle = '#2d1c16'; g.fillRect(0, h * 0.18, w, h * 0.28);
+    g.fillStyle = '#241432'; g.fillRect(0, h * 0.46, w, h * 0.30);
+    g.fillStyle = '#120b24'; g.fillRect(0, h * 0.76, w, h * 0.24);
+    // Carved glowing tunnel
+    const cy = h * 0.54, digX = 18 + ((phase * (isBig ? 65 : 22)) % (w - 36));
+    g.fillStyle = '#06040c'; g.fillRect(8, cy - (isBig ? 16 : 7), digX, isBig ? 32 : 14);
+    // Embedded gems
+    const gCols = ['#00ffdd', '#ff44ee', '#ffd447', '#7dff2b'];
+    const cnt = isBig ? 7 : 3;
+    for (let k = 0; k < cnt; k++) {
+      const gx = (isBig ? 55 : 22) + k * (isBig ? 60 : 25), gy = (k % 2 === 0 ? h * 0.26 : h * 0.80);
+      g.fillStyle = gCols[k % 4];
+      const sz = isBig ? 5 : 2.5;
+      g.fillRect(gx - sz, gy - sz, sz * 2, sz * 2);
     }
-    const cy = isBig ? 67 : 27;
-    const cyc = (phase * 0.35) % 1, pwr = cyc > 0.55;
-    const px = pwr ? (w - 18 - ((cyc - 0.55) / 0.45) * (w - 36)) : (18 + (cyc / 0.55) * (w - 36));
-    const step = isBig ? 20 : 11;
-    for (let x = 18; x <= w - 18; x += step) {
-      if ((!pwr && x < px) || (pwr && x > px)) continue;
-      g.fillStyle = '#ffe89a'; g.fillRect(x - 1.5, cy - 1.5, 3, 3);
-    }
-    if (!pwr) {
-      g.fillStyle = '#00ffdd'; g.beginPath(); g.arc(w - 16, cy, isBig ? 5.5 : 3.2, 0, 6.283); g.fill();
-    }
-    const rad = isBig ? 10 : 6, mouth = 0.15 + Math.abs(Math.sin(phase * 14)) * 0.55, da = pwr ? Math.PI : 0;
-    g.fillStyle = '#ffe038';
-    g.beginPath(); g.moveTo(px, cy); g.arc(px, cy, rad, da + mouth, da + 6.283 - mouth); g.closePath(); g.fill();
-
-    const gCols = ['#ff2a55', '#ff66dd', '#38e8ff'];
-    const gCnt = isBig ? 3 : 2;
-    for (let k = 0; k < gCnt; k++) {
-      const gx = Math.max(14, px - (isBig ? 42 : 22) - k * (isBig ? 28 : 14));
-      g.fillStyle = pwr ? (Math.floor(phase * 10) % 2 === 0 ? '#2b55ff' : '#ffffff') : gCols[k];
-      const gr = isBig ? 8.5 : 4.8;
-      g.beginPath(); g.arc(gx, cy - 1, gr, Math.PI, 0); g.lineTo(gx + gr, cy + gr); g.lineTo(gx - gr, cy + gr); g.closePath(); g.fill();
-    }
+    // Drill head + sonar pulse
+    const sr = (phase * (isBig ? 42 : 18)) % (isBig ? 40 : 18);
+    g.strokeStyle = `rgba(0,255,221,${1 - sr / (isBig ? 40 : 18)})`; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(digX, cy, sr, -0.8, 0.8); g.stroke();
+    g.fillStyle = '#ff9922'; g.fillRect(digX - (isBig ? 12 : 6), cy - (isBig ? 9 : 4), isBig ? 18 : 9, isBig ? 18 : 8);
+    g.fillStyle = '#ffd447'; g.beginPath(); g.moveTo(digX + (isBig ? 6 : 3), cy - (isBig ? 7 : 3)); g.lineTo(digX + (isBig ? 18 : 9), cy); g.lineTo(digX + (isBig ? 6 : 3), cy + (isBig ? 7 : 3)); g.closePath(); g.fill();
   }
 
   function openBugReport(fromActiveRun = false) { bugReturnToRun = !!fromActiveRun; showScreen('bug'); }
@@ -614,6 +607,7 @@ window.NV_UI = (() => {
       { label: '✦ +10,000 STARLIGHT', fn: () => { STORE.addCredits(10000); STORE.save(); syncCredits(); } },
       { label: '🔓 UNLOCK ALL CONTENT', fn: () => { STORE.unlockEverythingDebug(); syncCredits(); } },
       { label: '🛞 LAUNCH ROVER NOW', fn: () => { toggleDebug(false); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); } },
+      { label: '🟡 LAUNCH LABYRINTH', fn: () => { toggleDebug(false); hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); } },
       { label: '⚡ TRIGGER 4-CARD DRAFT', fn: () => { toggleDebug(false); debugApi.triggerDraft(); } },
       { label: '🛒 OPEN BLACK MARKET', fn: () => { toggleDebug(false); debugApi.openMerchant(); } },
       { label: '🎲 +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) }
@@ -650,6 +644,37 @@ window.NV_UI = (() => {
     for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === 'draft');
   }
 
+
+  function showLabyrinthDraft(title, picks, onPick) {
+    PREV.clearAll();
+    draftChoices = picks.map(p => ({ kind: 'lab', id: p.id, name: p.name, icon: p.icon, color: p.color, rarity: p.rarity, badge: 'MAZE POWER', desc: p.desc, raw: p }));
+    onDraftPickCb = (chosen) => { if (onPick) onPick(chosen.raw || chosen); };
+    onDraftRerollCb = null; onDraftBanishCb = null; banishArmed = false;
+
+    document.getElementById('draft-title').textContent = title;
+    document.getElementById('draft-sub').textContent = 'Pick 1 Labyrinth Power-Up (Click or press [1]–[3])';
+    document.getElementById('draft-build-bar').innerHTML = '<span class="build-pill syn">🟡 PROJECT LABYRINTH // MAZE VAULT</span>';
+    const wrap = document.getElementById('draft-cards'); wrap.innerHTML = '';
+    draftChoices.forEach((c, idx) => {
+      const btn = document.createElement('button'); btn.className = `draft-card rarity-${c.rarity}`;
+      const dw = document.createElement('div'); dw.className = 'draft-demo-wrap';
+      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 52; cv.height = 52; cv.style.borderColor = c.color;
+      PREV.register(cv, 'perk', c.id, c.color, c.icon);
+      const kp = document.createElement('div'); kp.className = 'draft-key-pill'; kp.style.color = c.color; kp.style.borderColor = c.color; kp.textContent = String(idx + 1);
+      dw.appendChild(cv); dw.appendChild(kp);
+      const bd = document.createElement('div'); bd.className = 'draft-card-body';
+      bd.innerHTML = `<div class="draft-card-top"><span class="draft-card-name" style="color:${c.color}">${c.icon} ${c.name}</span><span class="draft-badge">${c.badge}</span></div><div class="draft-card-desc">${c.desc}</div>`;
+      btn.appendChild(dw); btn.appendChild(bd);
+      btn.onclick = () => pickDraftIndex(idx);
+      wrap.appendChild(btn);
+    });
+    document.getElementById('btn-draft-reroll').disabled = true;
+    document.getElementById('btn-draft-banish').disabled = true;
+    document.getElementById('draft-synergy-hint').textContent = 'MAZE VAULT REWARD';
+    overlay.classList.add('visible');
+    for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === 'draft');
+  }
+
   function pickDraftIndex(idx) {
     if (!screens.draft.classList.contains('active') || !draftChoices[idx]) return;
     const chosen = draftChoices[idx]; draftChoices = []; hideOverlay();
@@ -675,10 +700,15 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    if (lastLaunchMode !== 'story') lastLaunchMode = summary.isRover ? 'rover' : 'orbital';
-    document.getElementById('go-title').textContent = summary.victory ? (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★') : 'MISSION ENDED';
+    if (lastLaunchMode !== 'story') lastLaunchMode = summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
+    document.getElementById('go-title').textContent = summary.victory ? (summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
     document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
-    document.getElementById('go-stats').innerHTML = summary.isRover ? `
+    document.getElementById('go-stats').innerHTML = summary.isLabyrinth ? `
+      <div><span>SCORE</span><b>${summary.score.toLocaleString()}</b></div>
+      <div><span>MAZE FLOOR</span><b>FLOOR ${summary.floorNum}</b></div>
+      <div><span>GHOSTS EATEN</span><b>${summary.ghostsEaten}</b></div>
+      <div><span>MAZE BOSSES</span><b>${summary.bossesSlain}</b></div>
+    ` : (summary.isRover ? `
       <div><span>SCORE</span><b>${summary.score.toLocaleString()}</b></div>
       <div><span>BIOME</span><b>${summary.biomeName}</b></div>
       <div><span>FOES SLAIN</span><b>${summary.kills}</b></div>
@@ -688,7 +718,7 @@ window.NV_UI = (() => {
       <div><span>STAGE</span><b>${summary.stage} (ASC ${summary.ascension})</b></div>
       <div><span>KILLS</span><b>${summary.kills}</b></div>
       <div><span>BOSSES SLAIN</span><b>${summary.bossesSlain}</b></div>
-    `;
+    `);
     const bw = document.getElementById('go-build'); bw.innerHTML = '';
     if (summary.build) for (const pill of ROGUE.getBuildPills(summary.build)) { const sp = document.createElement('span'); sp.className = 'build-pill' + (pill.isSyn ? ' syn' : ''); sp.textContent = pill.text; bw.appendChild(sp); }
     else if (summary.artifactsNew && summary.artifactsNew.length) {
@@ -711,11 +741,11 @@ window.NV_UI = (() => {
     WEB.render(dt);
     previewPhase += dt;
     if (screens.nexus.classList.contains('active')) {
-      drawMiniMaze(document.getElementById('nexus-maze-canvas'), previewPhase, true);
+      drawSubterraPreview(document.getElementById('nexus-maze-canvas'), previewPhase, true);
       return;
     }
     if (!screens.home.classList.contains('active')) return;
-    drawMiniMaze(document.getElementById('nexus-mini-canvas'), previewPhase, false);
+    drawSubterraPreview(document.getElementById('nexus-mini-canvas'), previewPhase, false);
 
     const pc = document.getElementById('preview-canvas'), g = pc.getContext('2d');
     g.clearRect(0, 0, pc.width, pc.height);
@@ -735,8 +765,8 @@ window.NV_UI = (() => {
     }
   }
 
-  function init(onLaunchOrbital, onLaunchRover, onLaunchStory, onSettingsChanged, dbg) {
-    onLaunchOrbitalCb = onLaunchOrbital; onLaunchRoverCb = onLaunchRover; onLaunchStoryCb = onLaunchStory;
+  function init(onLaunchOrbital, onLaunchRover, onLaunchLab, onLaunchStory, onSettingsChanged, dbg) {
+    onLaunchOrbitalCb = onLaunchOrbital; onLaunchRoverCb = onLaunchRover; onLaunchLabCb = onLaunchLab; onLaunchStoryCb = onLaunchStory;
     onSettingsChangedCb = onSettingsChanged; debugApi = dbg;
 
     WEB.init(document.getElementById('skillweb-canvas'), () => syncCredits());
@@ -748,6 +778,8 @@ window.NV_UI = (() => {
     document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
     document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
+    document.getElementById('btn-open-labyrinth').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
+    document.getElementById('btn-nex-lab').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
     document.getElementById('btn-open-story').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('story'); };
     document.getElementById('btn-open-hangar').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('hangar'); };
     document.getElementById('btn-open-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
@@ -769,6 +801,7 @@ window.NV_UI = (() => {
     document.getElementById('btn-retry').onclick = () => {
       AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
       if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
+      else if (lastLaunchMode === 'labyrinth' && onLaunchLabCb) onLaunchLabCb();
       else if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
       else if (onLaunchOrbitalCb) onLaunchOrbitalCb();
     };
@@ -785,7 +818,7 @@ window.NV_UI = (() => {
   }
 
   return {
-    init, showScreen, hideOverlay, showDraft, pickDraftIndex, showEventScreen, showGameOver,
+    init, showScreen, hideOverlay, showDraft, showLabyrinthDraft, pickDraftIndex, showEventScreen, showGameOver,
     tickPreview, toggleDebug, openBugReport, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')

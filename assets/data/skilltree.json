@@ -1,1513 +1,2737 @@
 {
-  "branches": [
-    {
-      "id": "warfare",
-      "name": "WARFARE",
-      "color": "#ff3355"
-    },
-    {
-      "id": "rover",
-      "name": "ROVER TECH",
-      "color": "#ff9922"
-    },
-    {
-      "id": "fortune",
-      "name": "FORTUNE",
-      "color": "#00ffdd"
-    },
-    {
-      "id": "eclipse",
-      "name": "ECLIPSE",
-      "color": "#ff44ee"
-    },
-    {
-      "id": "arcane",
-      "name": "ARCANE",
-      "color": "#a855ff"
-    },
-    {
-      "id": "bastion",
-      "name": "BASTION",
-      "color": "#38e8ff"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "core",
-      "branch": "core",
-      "name": "NOVA VANGUARD CORE",
-      "max": 1,
-      "cost": 0,
-      "x": 0,
-      "y": 0,
-      "req": [],
-      "color": "#ffffff",
-      "keystone": true,
-      "desc": "Origin of the Starforge Constellation Web. Grants +5% All Stats!",
-      "fx": {
-        "dmg": 0.05,
-        "speed": 0.05
+  "orbital": {
+    "coreId": "core_orb",
+    "branches": [
+      {
+        "id": "warfare",
+        "name": "WARFARE",
+        "color": "#ff3355",
+        "deg": -90.0
+      },
+      {
+        "id": "bastion",
+        "name": "BASTION",
+        "color": "#38e8ff",
+        "deg": -18.0
+      },
+      {
+        "id": "arcane",
+        "name": "ARCANE",
+        "color": "#a855ff",
+        "deg": 54.0
+      },
+      {
+        "id": "eclipse",
+        "name": "ECLIPSE",
+        "color": "#ff44ee",
+        "deg": 126.0
+      },
+      {
+        "id": "fortune",
+        "name": "FORTUNE",
+        "color": "#00ffdd",
+        "deg": 198.0
       }
-    },
-    {
-      "id": "w1",
-      "branch": "warfare",
-      "name": "Calibrated Barrels",
-      "max": 3,
-      "cost": 160,
-      "x": 0,
-      "y": -88,
-      "req": [
-        "core"
+    ],
+    "nodes": [
+      {
+        "id": "core_orb",
+        "branch": "core",
+        "name": "ORBITAL NEXUS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Orbital Space Fleet Web. +5% Space Damage & Speed!",
+        "fx": {
+          "dmg": 0.05,
+          "speed": 0.05
+        }
+      },
+      {
+        "id": "w1",
+        "branch": "warfare",
+        "name": "Calibrated Barrels",
+        "max": 3,
+        "cost": 160,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_orb"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+7% All Space Weapon Damage.",
+        "fx": {
+          "dmg": 0.07
+        }
+      },
+      {
+        "id": "w2",
+        "branch": "warfare",
+        "name": "Rapid Capacitors",
+        "max": 3,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "w1",
+          "f3"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+7% Space Fire Rate.",
+        "fx": {
+          "rof": 0.07
+        }
+      },
+      {
+        "id": "w3",
+        "branch": "warfare",
+        "name": "Precision Optics",
+        "max": 3,
+        "cost": 310,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "w2"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+6% Crit Chance & +15% Crit Dmg.",
+        "fx": {
+          "crit": 0.06,
+          "critDmg": 0.15
+        }
+      },
+      {
+        "id": "w4",
+        "branch": "warfare",
+        "name": "Tungsten Core",
+        "max": 2,
+        "cost": 420,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "w2"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+1 Base Pierce on eligible shots.",
+        "fx": {
+          "pierce": 1
+        }
+      },
+      {
+        "id": "w5",
+        "branch": "warfare",
+        "name": "Volatile Crits",
+        "max": 2,
+        "cost": 540,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "w3",
+          "w4",
+          "f6"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+8% Crit & Crits erupt in AoE!",
+        "fx": {
+          "crit": 0.08,
+          "critNova": 1
+        }
+      },
+      {
+        "id": "w6",
+        "branch": "warfare",
+        "name": "Boss Breaker",
+        "max": 3,
+        "cost": 660,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "w5"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+18% Damage vs Bosses & Elites.",
+        "fx": {
+          "bossDmg": 0.18,
+          "eliteDmg": 0.18
+        }
+      },
+      {
+        "id": "w7",
+        "branch": "warfare",
+        "name": "Twin Feed Echo",
+        "max": 2,
+        "cost": 800,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "w5"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+14% Double-Cast Echo chance.",
+        "fx": {
+          "echo": 0.14
+        }
+      },
+      {
+        "id": "w8",
+        "branch": "warfare",
+        "name": "KEYSTONE: APEX ARSENAL",
+        "max": 1,
+        "cost": 1350,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "w6",
+          "w7"
+        ],
+        "color": "#ff3355",
+        "keystone": true,
+        "desc": "Start EVERY Orbital run with a free Bonus Draft + 18% Damage!",
+        "fx": {
+          "startDraft": 1,
+          "dmg": 0.18
+        }
+      },
+      {
+        "id": "b1",
+        "branch": "bastion",
+        "name": "Reinforced Hull",
+        "max": 3,
+        "cost": 160,
+        "x": 87,
+        "y": -28,
+        "req": [
+          "core_orb"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+1 Starting Plasma Shield charge.",
+        "fx": {
+          "addShield": 1
+        }
+      },
+      {
+        "id": "b2",
+        "branch": "bastion",
+        "name": "Thruster Agility",
+        "max": 3,
+        "cost": 230,
+        "x": 164,
+        "y": -53,
+        "req": [
+          "b1",
+          "w3"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+7% Ship Move Speed.",
+        "fx": {
+          "speed": 0.07
+        }
+      },
+      {
+        "id": "b3",
+        "branch": "bastion",
+        "name": "Titanium Bulkhead",
+        "max": 2,
+        "cost": 340,
+        "x": 220,
+        "y": -131,
+        "req": [
+          "b2"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+1 Max Starting Ship HP.",
+        "fx": {
+          "maxHp": 1
+        }
+      },
+      {
+        "id": "b4",
+        "branch": "bastion",
+        "name": "Phase Buffer",
+        "max": 2,
+        "cost": 440,
+        "x": 255,
+        "y": -24,
+        "req": [
+          "b2"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+30% Invulnerability window after hits.",
+        "fx": {
+          "invuln": 0.3
+        }
+      },
+      {
+        "id": "b5",
+        "branch": "bastion",
+        "name": "Micro-Profile",
+        "max": 2,
+        "cost": 540,
+        "x": 314,
+        "y": -102,
+        "req": [
+          "b3",
+          "b4",
+          "w6"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "-1px Smaller bullet-hell hitbox!",
+        "fx": {
+          "hitbox": -1
+        }
+      },
+      {
+        "id": "b6",
+        "branch": "bastion",
+        "name": "Nano Regenerator",
+        "max": 2,
+        "cost": 660,
+        "x": 375,
+        "y": -181,
+        "req": [
+          "b5"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "Auto-regenerates +1 Shield every 18s.",
+        "fx": {
+          "shdRegen": 1
+        }
+      },
+      {
+        "id": "b7",
+        "branch": "bastion",
+        "name": "Reflex Dilation",
+        "max": 1,
+        "cost": 800,
+        "x": 409,
+        "y": -74,
+        "req": [
+          "b5"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "Taking a hit slows time for 2.0s!",
+        "fx": {
+          "hitSlow": 2.0
+        }
+      },
+      {
+        "id": "b8",
+        "branch": "bastion",
+        "name": "KEYSTONE: IMMORTAL CORE",
+        "max": 1,
+        "cost": 1350,
+        "x": 476,
+        "y": -155,
+        "req": [
+          "b6",
+          "b7"
+        ],
+        "color": "#38e8ff",
+        "keystone": true,
+        "desc": "Cheat death ONCE per run with a Nova Blast + 2 Shields!",
+        "fx": {
+          "revive": 1
+        }
+      },
+      {
+        "id": "a1",
+        "branch": "arcane",
+        "name": "Overclocked Mind",
+        "max": 3,
+        "cost": 160,
+        "x": 54,
+        "y": 74,
+        "req": [
+          "core_orb"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "-7% Active Class Skill [E] Cooldown.",
+        "fx": {
+          "skillCdr": 0.07
+        }
+      },
+      {
+        "id": "a2",
+        "branch": "arcane",
+        "name": "Volatile Isotope",
+        "max": 3,
+        "cost": 230,
+        "x": 101,
+        "y": 139,
+        "req": [
+          "a1",
+          "b3"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+12% Blast Area & +20% DoT.",
+        "fx": {
+          "area": 0.12,
+          "dot": 0.2
+        }
+      },
+      {
+        "id": "a3",
+        "branch": "arcane",
+        "name": "Nova Reserves",
+        "max": 2,
+        "cost": 330,
+        "x": 192,
+        "y": 169,
+        "req": [
+          "a2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+1 Starting Nova Bomb (up to 4).",
+        "fx": {
+          "addNova": 1
+        }
+      },
+      {
+        "id": "a4",
+        "branch": "arcane",
+        "name": "Drone Foundry",
+        "max": 2,
+        "cost": 430,
+        "x": 102,
+        "y": 235,
+        "req": [
+          "a2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+1 Permanent Orbital Drone!",
+        "fx": {
+          "drones": 1
+        }
+      },
+      {
+        "id": "a5",
+        "branch": "arcane",
+        "name": "Elemental Catalyst",
+        "max": 3,
+        "cost": 550,
+        "x": 194,
+        "y": 267,
+        "req": [
+          "a3",
+          "a4",
+          "b6"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+12% Burn/Chill/Acid proc chance.",
+        "fx": {
+          "burnChance": 0.12,
+          "chillChance": 0.1,
+          "acidChance": 0.1
+        }
+      },
+      {
+        "id": "a6",
+        "branch": "arcane",
+        "name": "Minion Overdrive",
+        "max": 2,
+        "cost": 680,
+        "x": 287,
+        "y": 300,
+        "req": [
+          "a5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+30% Drone, Swarm & Ghost Damage.",
+        "fx": {
+          "minionDmg": 0.3
+        }
+      },
+      {
+        "id": "a7",
+        "branch": "arcane",
+        "name": "Elemental Prism",
+        "max": 1,
+        "cost": 820,
+        "x": 197,
+        "y": 366,
+        "req": [
+          "a5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Enemies with 2+ statuses take +50% dmg!",
+        "fx": {
+          "elemMaster": 0.5
+        }
+      },
+      {
+        "id": "a8",
+        "branch": "arcane",
+        "name": "KEYSTONE: CONVERGENCE",
+        "max": 1,
+        "cost": 1350,
+        "x": 294,
+        "y": 405,
+        "req": [
+          "a6",
+          "a7"
+        ],
+        "color": "#a855ff",
+        "keystone": true,
+        "desc": "All Synergies & Elemental Procs deal +35% bonus power!",
+        "fx": {
+          "dmg": 0.18,
+          "dot": 0.35,
+          "skillCdr": 0.12
+        }
+      },
+      {
+        "id": "e1",
+        "branch": "eclipse",
+        "name": "Void Attunement",
+        "max": 3,
+        "cost": 180,
+        "x": -54,
+        "y": 74,
+        "req": [
+          "core_orb"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+10% Damage vs Elite monsters.",
+        "fx": {
+          "eliteDmg": 0.1
+        }
+      },
+      {
+        "id": "e2",
+        "branch": "eclipse",
+        "name": "Eclipse Piercer",
+        "max": 3,
+        "cost": 260,
+        "x": -101,
+        "y": 139,
+        "req": [
+          "e1",
+          "a3"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+12% Damage vs Bosses & Conduits.",
+        "fx": {
+          "bossDmg": 0.12
+        }
+      },
+      {
+        "id": "e3",
+        "branch": "eclipse",
+        "name": "Chain Mastery",
+        "max": 3,
+        "cost": 360,
+        "x": -102,
+        "y": 235,
+        "req": [
+          "e2"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+12% Chain-Tether & +1 Lightning Jump.",
+        "fx": {
+          "chainChance": 0.12,
+          "chainJump": 1
+        }
+      },
+      {
+        "id": "e4",
+        "branch": "eclipse",
+        "name": "Soul Harvest",
+        "max": 2,
+        "cost": 460,
+        "x": -192,
+        "y": 169,
+        "req": [
+          "e2"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+12% chance on kill to raise Ghost Allies!",
+        "fx": {
+          "killGhost": 0.12
+        }
+      },
+      {
+        "id": "e5",
+        "branch": "eclipse",
+        "name": "Executioner Edge",
+        "max": 1,
+        "cost": 580,
+        "x": -194,
+        "y": 267,
+        "req": [
+          "e3",
+          "e4",
+          "a6"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "Executes non-boss foes below 14% HP!",
+        "fx": {
+          "executePct": 0.14
+        }
+      },
+      {
+        "id": "e6",
+        "branch": "eclipse",
+        "name": "Monolith Breaker",
+        "max": 1,
+        "cost": 700,
+        "x": -197,
+        "y": 366,
+        "req": [
+          "e5"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "Ignores Shielded Elite & Aegis defenses!",
+        "fx": {
+          "armorPierce": 1
+        }
+      },
+      {
+        "id": "e7",
+        "branch": "eclipse",
+        "name": "Ascension Grit",
+        "max": 2,
+        "cost": 840,
+        "x": -287,
+        "y": 300,
+        "req": [
+          "e5"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+15% Damage & +15% Starlight on Ascension!",
+        "fx": {
+          "dmg": 0.15,
+          "credit": 0.15
+        }
+      },
+      {
+        "id": "e8",
+        "branch": "eclipse",
+        "name": "KEYSTONE: ECLIPSE SOVEREIGN",
+        "max": 1,
+        "cost": 1450,
+        "x": -294,
+        "y": 405,
+        "req": [
+          "e6",
+          "e7"
+        ],
+        "color": "#ff44ee",
+        "keystone": true,
+        "desc": "+22% All Damage, +1 Extra Shot & +1 Nova Bomb!",
+        "fx": {
+          "dmg": 0.22,
+          "extraProj": 1,
+          "addNova": 1
+        }
+      },
+      {
+        "id": "f1",
+        "branch": "fortune",
+        "name": "Starlight Magnet",
+        "max": 3,
+        "cost": 160,
+        "x": -87,
+        "y": -28,
+        "req": [
+          "core_orb"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+14% Starlight \u2726 earned in Orbital Mode.",
+        "fx": {
+          "credit": 0.14
+        }
+      },
+      {
+        "id": "f2",
+        "branch": "fortune",
+        "name": "Loaded Rerolls",
+        "max": 3,
+        "cost": 230,
+        "x": -164,
+        "y": -53,
+        "req": [
+          "f1",
+          "e3"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+1 Free Draft Reroll per run.",
+        "fx": {
+          "rerolls": 1
+        }
+      },
+      {
+        "id": "f3",
+        "branch": "fortune",
+        "name": "Card Banisher",
+        "max": 2,
+        "cost": 310,
+        "x": -255,
+        "y": -24,
+        "req": [
+          "f2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+2 Draft Banish charges per run.",
+        "fx": {
+          "banishes": 2
+        }
+      },
+      {
+        "id": "f4",
+        "branch": "fortune",
+        "name": "Black Market VIP",
+        "max": 3,
+        "cost": 400,
+        "x": -220,
+        "y": -131,
+        "req": [
+          "f2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "-12% prices at Black Market Merchant.",
+        "fx": {
+          "shopDisc": 0.12
+        }
+      },
+      {
+        "id": "f5",
+        "branch": "fortune",
+        "name": "XP Mastery",
+        "max": 3,
+        "cost": 500,
+        "x": -314,
+        "y": -102,
+        "req": [
+          "f3",
+          "f4",
+          "e6"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+22% Pilot & Class Mastery XP earned.",
+        "fx": {
+          "xpGain": 0.22
+        }
+      },
+      {
+        "id": "f6",
+        "branch": "fortune",
+        "name": "Gilded Rounds",
+        "max": 2,
+        "cost": 640,
+        "x": -409,
+        "y": -74,
+        "req": [
+          "f5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Held Starlight grants bonus Weapon Damage!",
+        "fx": {
+          "richDmg": 1
+        }
+      },
+      {
+        "id": "f7",
+        "branch": "fortune",
+        "name": "Synergy Attunement",
+        "max": 1,
+        "cost": 780,
+        "x": -375,
+        "y": -181,
+        "req": [
+          "f5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Draft cards strongly favor Synergy pairs!",
+        "fx": {
+          "synWeight": 0.9
+        }
+      },
+      {
+        "id": "f8",
+        "branch": "fortune",
+        "name": "KEYSTONE: GOLDEN ODYSSEY",
+        "max": 1,
+        "cost": 1350,
+        "x": -476,
+        "y": -155,
+        "req": [
+          "f6",
+          "f7"
+        ],
+        "color": "#00ffdd",
+        "keystone": true,
+        "desc": "+1 Extra Draft Card Choice (4 Cards!) + 30% Starlight \u2726!",
+        "fx": {
+          "extraCard": 1,
+          "credit": 0.3
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_orb",
+        "w1"
       ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+6% All Weapon Damage (Space & Rover).",
-      "fx": {
-        "dmg": 0.06
-      }
-    },
-    {
-      "id": "w2",
-      "branch": "warfare",
-      "name": "Rapid Capacitors",
-      "max": 3,
-      "cost": 220,
-      "x": 0,
-      "y": -165,
-      "req": [
+      [
         "w1",
-        "b3"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+6% Fire Rate across all weapons.",
-      "fx": {
-        "rof": 0.06
-      }
-    },
-    {
-      "id": "w3",
-      "branch": "warfare",
-      "name": "Precision Optics",
-      "max": 3,
-      "cost": 300,
-      "x": -52,
-      "y": -240,
-      "req": [
         "w2"
       ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+5% Crit Chance & +15% Crit Dmg.",
-      "fx": {
-        "crit": 0.05,
-        "critDmg": 0.15
-      }
-    },
-    {
-      "id": "w4",
-      "branch": "warfare",
-      "name": "Heavy Rounds",
-      "max": 3,
-      "cost": 380,
-      "x": 52,
-      "y": -240,
-      "req": [
-        "w2"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+8% Weapon Damage & +10% Velocity.",
-      "fx": {
-        "dmg": 0.08,
-        "projSpd": 0.1
-      }
-    },
-    {
-      "id": "w5",
-      "branch": "warfare",
-      "name": "Tungsten Core",
-      "max": 2,
-      "cost": 480,
-      "x": 0,
-      "y": -310,
-      "req": [
-        "w3",
-        "w4",
-        "b6"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+1 Base Pierce on eligible shots.",
-      "fx": {
-        "pierce": 1
-      }
-    },
-    {
-      "id": "w6",
-      "branch": "warfare",
-      "name": "Volatile Crits",
-      "max": 2,
-      "cost": 580,
-      "x": -62,
-      "y": -385,
-      "req": [
-        "w5"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+8% Crit & Crits splash AoE!",
-      "fx": {
-        "crit": 0.08,
-        "critNova": 1
-      }
-    },
-    {
-      "id": "w7",
-      "branch": "warfare",
-      "name": "Boss Breaker",
-      "max": 3,
-      "cost": 680,
-      "x": 62,
-      "y": -385,
-      "req": [
-        "w5"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+15% Damage vs Bosses & Elites.",
-      "fx": {
-        "bossDmg": 0.15,
-        "eliteDmg": 0.15
-      }
-    },
-    {
-      "id": "w8",
-      "branch": "warfare",
-      "name": "Twin Feed",
-      "max": 2,
-      "cost": 820,
-      "x": -44,
-      "y": -465,
-      "req": [
-        "w6"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "+12% Double-Cast Echo chance.",
-      "fx": {
-        "echo": 0.12
-      }
-    },
-    {
-      "id": "w9",
-      "branch": "warfare",
-      "name": "Executioner",
-      "max": 1,
-      "cost": 950,
-      "x": 44,
-      "y": -465,
-      "req": [
-        "w7"
-      ],
-      "color": "#ff3355",
-      "keystone": false,
-      "desc": "Executes non-boss foes below 12% HP!",
-      "fx": {
-        "executePct": 0.12
-      }
-    },
-    {
-      "id": "w10",
-      "branch": "warfare",
-      "name": "KEYSTONE: APEX ARSENAL",
-      "max": 1,
-      "cost": 1400,
-      "x": 0,
-      "y": -550,
-      "req": [
-        "w8",
-        "w9"
-      ],
-      "color": "#ff3355",
-      "keystone": true,
-      "desc": "Start EVERY run with a free Bonus Draft Pick & +15% Damage!",
-      "fx": {
-        "startDraft": 1,
-        "dmg": 0.15
-      }
-    },
-    {
-      "id": "r1",
-      "branch": "rover",
-      "name": "Alloy Suspension",
-      "max": 3,
-      "cost": 160,
-      "x": 76,
-      "y": -44,
-      "req": [
-        "core"
-      ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+1 Rover Max HP & +8% Rover Speed.",
-      "fx": {
-        "rovHp": 1,
-        "rovSpd": 0.08
-      }
-    },
-    {
-      "id": "r2",
-      "branch": "rover",
-      "name": "Turbo Boosters",
-      "max": 3,
-      "cost": 220,
-      "x": 143,
-      "y": -82,
-      "req": [
-        "r1",
+      [
+        "w2",
         "w3"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+10% Rover Jump height & faster Dash CD.",
-      "fx": {
-        "rovJump": 0.1,
-        "rovDash": 0.12
-      }
-    },
-    {
-      "id": "r3",
-      "branch": "rover",
-      "name": "Spread Turret",
-      "max": 3,
-      "cost": 300,
-      "x": 182,
-      "y": -165,
-      "req": [
-        "r2"
+      [
+        "w2",
+        "w4"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+10% Rover Weapon Damage.",
-      "fx": {
-        "rovDmg": 0.1
-      }
-    },
-    {
-      "id": "r4",
-      "branch": "rover",
-      "name": "Treasure Radar",
-      "max": 3,
-      "cost": 380,
-      "x": 234,
-      "y": -75,
-      "req": [
-        "r2"
+      [
+        "w3",
+        "w5"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+20% Starlight from Rover Treasures & Chests!",
-      "fx": {
-        "rovLoot": 0.2
-      }
-    },
-    {
-      "id": "r5",
-      "branch": "rover",
-      "name": "Bunker Buster",
-      "max": 2,
-      "cost": 480,
-      "x": 268,
-      "y": -155,
-      "req": [
-        "r3",
-        "r4",
+      [
+        "w4",
+        "w5"
+      ],
+      [
+        "w5",
         "w6"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+35% Damage to Surface Bunkers & Turrets.",
-      "fx": {
-        "rovBunker": 0.35
-      }
-    },
-    {
-      "id": "r6",
-      "branch": "rover",
-      "name": "Jet-Hop Thrusters",
-      "max": 2,
-      "cost": 580,
-      "x": 302,
-      "y": -246,
-      "req": [
-        "r5"
+      [
+        "w5",
+        "w7"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+1 Extra Mid-Air Jump for all Rovers!",
-      "fx": {
-        "rovAirJump": 1
-      }
-    },
-    {
-      "id": "r7",
-      "branch": "rover",
-      "name": "Orbital Artillery",
-      "max": 2,
-      "cost": 680,
-      "x": 364,
-      "y": -139,
-      "req": [
-        "r5"
+      [
+        "w6",
+        "w8"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "-20% Rover Orbital Strike [E] Cooldown.",
-      "fx": {
-        "rovSkillCdr": 0.2
-      }
-    },
-    {
-      "id": "r8",
-      "branch": "rover",
-      "name": "Armored Treads",
-      "max": 2,
-      "cost": 800,
-      "x": 381,
-      "y": -271,
-      "req": [
-        "r6"
+      [
+        "w7",
+        "w8"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "Rover Dash grants invulnerability & crushes enemies!",
-      "fx": {
-        "rovDashRam": 1
-      }
-    },
-    {
-      "id": "r9",
-      "branch": "rover",
-      "name": "Relic Magnet",
-      "max": 1,
-      "cost": 950,
-      "x": 425,
-      "y": -194,
-      "req": [
-        "r7"
+      [
+        "core_orb",
+        "b1"
       ],
-      "color": "#ff9922",
-      "keystone": false,
-      "desc": "+1 Bonus Treasure spawns in every Rover Expedition!",
-      "fx": {
-        "rovExtraTr": 1
-      }
-    },
-    {
-      "id": "r10",
-      "branch": "rover",
-      "name": "KEYSTONE: CONTRA COMMANDER",
-      "max": 1,
-      "cost": 1400,
-      "x": 476,
-      "y": -275,
-      "req": [
-        "r8",
-        "r9"
-      ],
-      "color": "#ff9922",
-      "keystone": true,
-      "desc": "Start every Rover run with Upgraded Spread [S] + +2 HP!",
-      "fx": {
-        "rovStartSpread": 1,
-        "rovHp": 2
-      }
-    },
-    {
-      "id": "f1",
-      "branch": "fortune",
-      "name": "Starlight Magnet",
-      "max": 3,
-      "cost": 160,
-      "x": 76,
-      "y": 44,
-      "req": [
-        "core"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "+12% Starlight \u2726 earned in all modes.",
-      "fx": {
-        "credit": 0.12
-      }
-    },
-    {
-      "id": "f2",
-      "branch": "fortune",
-      "name": "Loaded Rerolls",
-      "max": 3,
-      "cost": 220,
-      "x": 143,
-      "y": 82,
-      "req": [
-        "f1",
-        "r3"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "+1 Free Draft Reroll per run.",
-      "fx": {
-        "rerolls": 1
-      }
-    },
-    {
-      "id": "f3",
-      "branch": "fortune",
-      "name": "Card Banisher",
-      "max": 2,
-      "cost": 300,
-      "x": 234,
-      "y": 75,
-      "req": [
-        "f2"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "+2 Draft Banish charges per run.",
-      "fx": {
-        "banishes": 2
-      }
-    },
-    {
-      "id": "f4",
-      "branch": "fortune",
-      "name": "Black Market VIP",
-      "max": 3,
-      "cost": 380,
-      "x": 182,
-      "y": 165,
-      "req": [
-        "f2"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "-12% prices at Black Market Merchant.",
-      "fx": {
-        "shopDisc": 0.12
-      }
-    },
-    {
-      "id": "f5",
-      "branch": "fortune",
-      "name": "XP Mastery",
-      "max": 3,
-      "cost": 480,
-      "x": 268,
-      "y": 155,
-      "req": [
-        "f3",
-        "f4",
-        "r6"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "+20% Pilot & Class Mastery XP earned.",
-      "fx": {
-        "xpGain": 0.2
-      }
-    },
-    {
-      "id": "f6",
-      "branch": "fortune",
-      "name": "Treasure Hunter",
-      "max": 2,
-      "cost": 580,
-      "x": 364,
-      "y": 139,
-      "req": [
-        "f5"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "+20% Starlight from Bosses & Bounties.",
-      "fx": {
-        "credit": 0.2
-      }
-    },
-    {
-      "id": "f7",
-      "branch": "fortune",
-      "name": "Lucky Drops",
-      "max": 2,
-      "cost": 680,
-      "x": 302,
-      "y": 246,
-      "req": [
-        "f5"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "Higher Epic Relic & Power-Up drop odds!",
-      "fx": {
-        "crit": 0.06,
-        "credit": 0.15
-      }
-    },
-    {
-      "id": "f8",
-      "branch": "fortune",
-      "name": "Gilded Rounds",
-      "max": 2,
-      "cost": 800,
-      "x": 425,
-      "y": 194,
-      "req": [
-        "f6"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "Held Starlight grants bonus Weapon Damage!",
-      "fx": {
-        "richDmg": 1
-      }
-    },
-    {
-      "id": "f9",
-      "branch": "fortune",
-      "name": "Synergy Magnet",
-      "max": 1,
-      "cost": 950,
-      "x": 381,
-      "y": 271,
-      "req": [
-        "f7"
-      ],
-      "color": "#00ffdd",
-      "keystone": false,
-      "desc": "Drafts strongly favor Synergy pairs!",
-      "fx": {
-        "synWeight": 0.8
-      }
-    },
-    {
-      "id": "f10",
-      "branch": "fortune",
-      "name": "KEYSTONE: GOLDEN ODYSSEY",
-      "max": 1,
-      "cost": 1400,
-      "x": 476,
-      "y": 275,
-      "req": [
-        "f8",
-        "f9"
-      ],
-      "color": "#00ffdd",
-      "keystone": true,
-      "desc": "+1 Extra Draft Card Choice (4 Cards!) + 30% Starlight \u2726!",
-      "fx": {
-        "extraCard": 1,
-        "credit": 0.3
-      }
-    },
-    {
-      "id": "e1",
-      "branch": "eclipse",
-      "name": "Void Attunement",
-      "max": 3,
-      "cost": 180,
-      "x": 0,
-      "y": 88,
-      "req": [
-        "core"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+8% Damage against Elite monsters.",
-      "fx": {
-        "eliteDmg": 0.08
-      }
-    },
-    {
-      "id": "e2",
-      "branch": "eclipse",
-      "name": "Eclipse Armor",
-      "max": 3,
-      "cost": 260,
-      "x": 0,
-      "y": 165,
-      "req": [
-        "e1",
-        "f3"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+10% Damage vs Bosses & Wall Conduits.",
-      "fx": {
-        "bossDmg": 0.1
-      }
-    },
-    {
-      "id": "e3",
-      "branch": "eclipse",
-      "name": "Chain Mastery",
-      "max": 3,
-      "cost": 340,
-      "x": 52,
-      "y": 240,
-      "req": [
-        "e2"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+10% Chain-Tether chance & +1 Lightning Jump.",
-      "fx": {
-        "chainChance": 0.1,
-        "chainJump": 1
-      }
-    },
-    {
-      "id": "e4",
-      "branch": "eclipse",
-      "name": "Soul Harvest",
-      "max": 2,
-      "cost": 440,
-      "x": -52,
-      "y": 240,
-      "req": [
-        "e2"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+10% chance on kill to raise Ghost Allies!",
-      "fx": {
-        "killGhost": 0.1
-      }
-    },
-    {
-      "id": "e5",
-      "branch": "eclipse",
-      "name": "Swarm Logistics",
-      "max": 2,
-      "cost": 540,
-      "x": 0,
-      "y": 310,
-      "req": [
-        "e3",
-        "e4",
-        "f6"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+20% Swarm, Drone & Ghost Ally damage!",
-      "fx": {
-        "minionDmg": 0.2
-      }
-    },
-    {
-      "id": "e6",
-      "branch": "eclipse",
-      "name": "Gravity Mastery",
-      "max": 2,
-      "cost": 640,
-      "x": 62,
-      "y": 385,
-      "req": [
-        "e5"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+15% Blast, Vortex & Aura Radius.",
-      "fx": {
-        "area": 0.15
-      }
-    },
-    {
-      "id": "e7",
-      "branch": "eclipse",
-      "name": "Status Catalyst",
-      "max": 3,
-      "cost": 740,
-      "x": -62,
-      "y": 385,
-      "req": [
-        "e5"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+25% Burn, Acid & Chill effectiveness.",
-      "fx": {
-        "dot": 0.25
-      }
-    },
-    {
-      "id": "e8",
-      "branch": "eclipse",
-      "name": "Ascension Grit",
-      "max": 2,
-      "cost": 880,
-      "x": 44,
-      "y": 465,
-      "req": [
-        "e6"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "+15% Damage & +15% Starlight on Ascension 1+!",
-      "fx": {
-        "dmg": 0.12,
-        "credit": 0.15
-      }
-    },
-    {
-      "id": "e9",
-      "branch": "eclipse",
-      "name": "Monolith Piercer",
-      "max": 1,
-      "cost": 1020,
-      "x": -44,
-      "y": 465,
-      "req": [
-        "e7"
-      ],
-      "color": "#ff44ee",
-      "keystone": false,
-      "desc": "Ignores Shielded Elite & Aegis defenses!",
-      "fx": {
-        "armorPierce": 1
-      }
-    },
-    {
-      "id": "e10",
-      "branch": "eclipse",
-      "name": "KEYSTONE: ECLIPSE SOVEREIGN",
-      "max": 1,
-      "cost": 1500,
-      "x": 0,
-      "y": 550,
-      "req": [
-        "e8",
-        "e9"
-      ],
-      "color": "#ff44ee",
-      "keystone": true,
-      "desc": "+20% All Damage, +1 Extra Shot & +1 Nova Bomb!",
-      "fx": {
-        "dmg": 0.2,
-        "extraProj": 1,
-        "addNova": 1
-      }
-    },
-    {
-      "id": "a1",
-      "branch": "arcane",
-      "name": "Overclocked Mind",
-      "max": 3,
-      "cost": 160,
-      "x": -76,
-      "y": 44,
-      "req": [
-        "core"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "-6% Active Class Skill [E] Cooldown.",
-      "fx": {
-        "skillCdr": 0.06
-      }
-    },
-    {
-      "id": "a2",
-      "branch": "arcane",
-      "name": "Volatile Isotope",
-      "max": 3,
-      "cost": 220,
-      "x": -143,
-      "y": 82,
-      "req": [
-        "a1",
-        "e3"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+10% Blast Area & +18% DoT.",
-      "fx": {
-        "area": 0.1,
-        "dot": 0.18
-      }
-    },
-    {
-      "id": "a3",
-      "branch": "arcane",
-      "name": "Nova Reserves",
-      "max": 2,
-      "cost": 320,
-      "x": -182,
-      "y": 165,
-      "req": [
-        "a2"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+1 Starting Nova Bomb (up to 4).",
-      "fx": {
-        "addNova": 1
-      }
-    },
-    {
-      "id": "a4",
-      "branch": "arcane",
-      "name": "Drone Foundry",
-      "max": 2,
-      "cost": 420,
-      "x": -234,
-      "y": 75,
-      "req": [
-        "a2"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+1 Permanent Orbital Drone!",
-      "fx": {
-        "drones": 1
-      }
-    },
-    {
-      "id": "a5",
-      "branch": "arcane",
-      "name": "Frost Resonance",
-      "max": 2,
-      "cost": 520,
-      "x": -268,
-      "y": 155,
-      "req": [
-        "a3",
-        "a4",
-        "e6"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+12% Chance on hit to Chill enemies.",
-      "fx": {
-        "chillChance": 0.12
-      }
-    },
-    {
-      "id": "a6",
-      "branch": "arcane",
-      "name": "Flame Resonance",
-      "max": 2,
-      "cost": 620,
-      "x": -302,
-      "y": 246,
-      "req": [
-        "a5"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+15% Chance on hit to Ignite enemies.",
-      "fx": {
-        "burnChance": 0.15
-      }
-    },
-    {
-      "id": "a7",
-      "branch": "arcane",
-      "name": "Acid Resonance",
-      "max": 2,
-      "cost": 720,
-      "x": -364,
-      "y": 139,
-      "req": [
-        "a5"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+12% Chance on hit to Acid-Melt enemies.",
-      "fx": {
-        "acidChance": 0.12
-      }
-    },
-    {
-      "id": "a8",
-      "branch": "arcane",
-      "name": "Minion Overdrive",
-      "max": 2,
-      "cost": 840,
-      "x": -381,
-      "y": 271,
-      "req": [
-        "a6"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "+25% Drone, Turret & Ghost Damage.",
-      "fx": {
-        "minionDmg": 0.25
-      }
-    },
-    {
-      "id": "a9",
-      "branch": "arcane",
-      "name": "Elemental Prism",
-      "max": 1,
-      "cost": 980,
-      "x": -425,
-      "y": 194,
-      "req": [
-        "a7"
-      ],
-      "color": "#a855ff",
-      "keystone": false,
-      "desc": "Enemies with 2+ statuses take +45% Damage!",
-      "fx": {
-        "elemMaster": 0.45
-      }
-    },
-    {
-      "id": "a10",
-      "branch": "arcane",
-      "name": "KEYSTONE: CONVERGENCE",
-      "max": 1,
-      "cost": 1400,
-      "x": -476,
-      "y": 275,
-      "req": [
-        "a8",
-        "a9"
-      ],
-      "color": "#a855ff",
-      "keystone": true,
-      "desc": "All Synergies & Elemental Procs deal +35% bonus power!",
-      "fx": {
-        "dmg": 0.18,
-        "dot": 0.35,
-        "skillCdr": 0.12
-      }
-    },
-    {
-      "id": "b1",
-      "branch": "bastion",
-      "name": "Reinforced Hull",
-      "max": 3,
-      "cost": 160,
-      "x": -76,
-      "y": -44,
-      "req": [
-        "core"
-      ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "+1 Starting Plasma Shield charge.",
-      "fx": {
-        "addShield": 1
-      }
-    },
-    {
-      "id": "b2",
-      "branch": "bastion",
-      "name": "Thruster Agility",
-      "max": 3,
-      "cost": 220,
-      "x": -143,
-      "y": -83,
-      "req": [
+      [
         "b1",
-        "a3"
-      ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "+6% Ship Move Speed.",
-      "fx": {
-        "speed": 0.06
-      }
-    },
-    {
-      "id": "b3",
-      "branch": "bastion",
-      "name": "Titanium Bulkhead",
-      "max": 2,
-      "cost": 340,
-      "x": -234,
-      "y": -75,
-      "req": [
         "b2"
       ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "+1 Max Starting HP (Space & Rover!).",
-      "fx": {
-        "maxHp": 1
-      }
-    },
-    {
-      "id": "b4",
-      "branch": "bastion",
-      "name": "Phase Buffer",
-      "max": 2,
-      "cost": 440,
-      "x": -182,
-      "y": -165,
-      "req": [
-        "b2"
+      [
+        "b2",
+        "b3"
       ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "+25% Invulnerability window after hits.",
-      "fx": {
-        "invuln": 0.25
-      }
-    },
-    {
-      "id": "b5",
-      "branch": "bastion",
-      "name": "Micro-Profile",
-      "max": 2,
-      "cost": 540,
-      "x": -268,
-      "y": -155,
-      "req": [
+      [
+        "b2",
+        "b4"
+      ],
+      [
         "b3",
+        "b5"
+      ],
+      [
         "b4",
-        "a6"
-      ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "-1px Smaller dodge hitbox!",
-      "fx": {
-        "hitbox": -1
-      }
-    },
-    {
-      "id": "b6",
-      "branch": "bastion",
-      "name": "Nano Regenerator",
-      "max": 2,
-      "cost": 640,
-      "x": -364,
-      "y": -139,
-      "req": [
         "b5"
       ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "Auto-regenerates +1 Shield periodically.",
-      "fx": {
-        "shdRegen": 1
-      }
-    },
-    {
-      "id": "b7",
-      "branch": "bastion",
-      "name": "Retaliation Pulse",
-      "max": 2,
-      "cost": 740,
-      "x": -302,
-      "y": -246,
-      "req": [
-        "b5"
-      ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "Losing a shield blasts a shockwave!",
-      "fx": {
-        "hitNova": 1
-      }
-    },
-    {
-      "id": "b8",
-      "branch": "bastion",
-      "name": "Reflex Time-Dilation",
-      "max": 1,
-      "cost": 860,
-      "x": -425,
-      "y": -194,
-      "req": [
+      [
+        "b5",
         "b6"
       ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "Taking a hit slows time for 1.8s!",
-      "fx": {
-        "hitSlow": 1.8
-      }
-    },
-    {
-      "id": "b9",
-      "branch": "bastion",
-      "name": "Fortress Aegis",
-      "max": 1,
-      "cost": 980,
-      "x": -381,
-      "y": -271,
-      "req": [
+      [
+        "b5",
         "b7"
       ],
-      "color": "#38e8ff",
-      "keystone": false,
-      "desc": "+1 Max HP & +2 Starting Shields!",
-      "fx": {
-        "maxHp": 1,
-        "addShield": 2
-      }
-    },
-    {
-      "id": "b10",
-      "branch": "bastion",
-      "name": "KEYSTONE: IMMORTAL CORE",
-      "max": 1,
-      "cost": 1400,
-      "x": -476,
-      "y": -275,
-      "req": [
-        "b8",
-        "b9"
+      [
+        "b6",
+        "b8"
       ],
-      "color": "#38e8ff",
-      "keystone": true,
-      "desc": "Cheat death ONCE per run with a full Nova Blast + 2 Shields!",
-      "fx": {
-        "revive": 1
-      }
-    }
-  ],
-  "edges": [
-    [
-      "core",
-      "w1"
-    ],
-    [
-      "w1",
-      "w2"
-    ],
-    [
-      "w2",
-      "w3"
-    ],
-    [
-      "w2",
-      "w4"
-    ],
-    [
-      "w3",
-      "w5"
-    ],
-    [
-      "w4",
-      "w5"
-    ],
-    [
-      "w5",
-      "w6"
-    ],
-    [
-      "w5",
-      "w7"
-    ],
-    [
-      "w6",
-      "w8"
-    ],
-    [
-      "w7",
-      "w9"
-    ],
-    [
-      "w8",
-      "w10"
-    ],
-    [
-      "w9",
-      "w10"
-    ],
-    [
-      "core",
-      "r1"
-    ],
-    [
-      "r1",
-      "r2"
-    ],
-    [
-      "r2",
-      "r3"
-    ],
-    [
-      "r2",
-      "r4"
-    ],
-    [
-      "r3",
-      "r5"
-    ],
-    [
-      "r4",
-      "r5"
-    ],
-    [
-      "r5",
-      "r6"
-    ],
-    [
-      "r5",
-      "r7"
-    ],
-    [
-      "r6",
-      "r8"
-    ],
-    [
-      "r7",
-      "r9"
-    ],
-    [
-      "r8",
-      "r10"
-    ],
-    [
-      "r9",
-      "r10"
-    ],
-    [
-      "core",
-      "f1"
-    ],
-    [
-      "f1",
-      "f2"
-    ],
-    [
-      "f2",
-      "f3"
-    ],
-    [
-      "f2",
-      "f4"
-    ],
-    [
-      "f3",
-      "f5"
-    ],
-    [
-      "f4",
-      "f5"
-    ],
-    [
-      "f5",
-      "f6"
-    ],
-    [
-      "f5",
-      "f7"
-    ],
-    [
-      "f6",
-      "f8"
-    ],
-    [
-      "f7",
-      "f9"
-    ],
-    [
-      "f8",
-      "f10"
-    ],
-    [
-      "f9",
-      "f10"
-    ],
-    [
-      "core",
-      "e1"
-    ],
-    [
-      "e1",
-      "e2"
-    ],
-    [
-      "e2",
-      "e3"
-    ],
-    [
-      "e2",
-      "e4"
-    ],
-    [
-      "e3",
-      "e5"
-    ],
-    [
-      "e4",
-      "e5"
-    ],
-    [
-      "e5",
-      "e6"
-    ],
-    [
-      "e5",
-      "e7"
-    ],
-    [
-      "e6",
-      "e8"
-    ],
-    [
-      "e7",
-      "e9"
-    ],
-    [
-      "e8",
-      "e10"
-    ],
-    [
-      "e9",
-      "e10"
-    ],
-    [
-      "core",
-      "a1"
-    ],
-    [
-      "a1",
-      "a2"
-    ],
-    [
-      "a2",
-      "a3"
-    ],
-    [
-      "a2",
-      "a4"
-    ],
-    [
-      "a3",
-      "a5"
-    ],
-    [
-      "a4",
-      "a5"
-    ],
-    [
-      "a5",
-      "a6"
-    ],
-    [
-      "a5",
-      "a7"
-    ],
-    [
-      "a6",
-      "a8"
-    ],
-    [
-      "a7",
-      "a9"
-    ],
-    [
-      "a8",
-      "a10"
-    ],
-    [
-      "a9",
-      "a10"
-    ],
-    [
-      "core",
-      "b1"
-    ],
-    [
-      "b1",
-      "b2"
-    ],
-    [
-      "b2",
-      "b3"
-    ],
-    [
-      "b2",
-      "b4"
-    ],
-    [
-      "b3",
-      "b5"
-    ],
-    [
-      "b4",
-      "b5"
-    ],
-    [
-      "b5",
-      "b6"
-    ],
-    [
-      "b5",
-      "b7"
-    ],
-    [
-      "b6",
-      "b8"
-    ],
-    [
-      "b7",
-      "b9"
-    ],
-    [
-      "b8",
-      "b10"
-    ],
-    [
-      "b9",
-      "b10"
-    ],
-    [
-      "w3",
-      "r2"
-    ],
-    [
-      "r3",
-      "f2"
-    ],
-    [
-      "f3",
-      "e2"
-    ],
-    [
-      "e3",
-      "a2"
-    ],
-    [
-      "a3",
-      "b2"
-    ],
-    [
-      "b3",
-      "w2"
-    ],
-    [
-      "w6",
-      "r5"
-    ],
-    [
-      "r6",
-      "f5"
-    ],
-    [
-      "f6",
-      "e5"
-    ],
-    [
-      "e6",
-      "a5"
-    ],
-    [
-      "a6",
-      "b5"
-    ],
-    [
-      "b6",
-      "w5"
+      [
+        "b7",
+        "b8"
+      ],
+      [
+        "core_orb",
+        "a1"
+      ],
+      [
+        "a1",
+        "a2"
+      ],
+      [
+        "a2",
+        "a3"
+      ],
+      [
+        "a2",
+        "a4"
+      ],
+      [
+        "a3",
+        "a5"
+      ],
+      [
+        "a4",
+        "a5"
+      ],
+      [
+        "a5",
+        "a6"
+      ],
+      [
+        "a5",
+        "a7"
+      ],
+      [
+        "a6",
+        "a8"
+      ],
+      [
+        "a7",
+        "a8"
+      ],
+      [
+        "core_orb",
+        "e1"
+      ],
+      [
+        "e1",
+        "e2"
+      ],
+      [
+        "e2",
+        "e3"
+      ],
+      [
+        "e2",
+        "e4"
+      ],
+      [
+        "e3",
+        "e5"
+      ],
+      [
+        "e4",
+        "e5"
+      ],
+      [
+        "e5",
+        "e6"
+      ],
+      [
+        "e5",
+        "e7"
+      ],
+      [
+        "e6",
+        "e8"
+      ],
+      [
+        "e7",
+        "e8"
+      ],
+      [
+        "core_orb",
+        "f1"
+      ],
+      [
+        "f1",
+        "f2"
+      ],
+      [
+        "f2",
+        "f3"
+      ],
+      [
+        "f2",
+        "f4"
+      ],
+      [
+        "f3",
+        "f5"
+      ],
+      [
+        "f4",
+        "f5"
+      ],
+      [
+        "f5",
+        "f6"
+      ],
+      [
+        "f5",
+        "f7"
+      ],
+      [
+        "f6",
+        "f8"
+      ],
+      [
+        "f7",
+        "f8"
+      ],
+      [
+        "w3",
+        "b2"
+      ],
+      [
+        "b3",
+        "a2"
+      ],
+      [
+        "a3",
+        "e2"
+      ],
+      [
+        "e3",
+        "f2"
+      ],
+      [
+        "f3",
+        "w2"
+      ],
+      [
+        "w6",
+        "b5"
+      ],
+      [
+        "b6",
+        "a5"
+      ],
+      [
+        "a6",
+        "e5"
+      ],
+      [
+        "e6",
+        "f5"
+      ],
+      [
+        "f6",
+        "w5"
+      ]
     ]
-  ]
+  },
+  "rover": {
+    "coreId": "core_rov",
+    "branches": [
+      {
+        "id": "chassis",
+        "name": "CHASSIS & ARMOR",
+        "color": "#44ff66",
+        "deg": -90.0
+      },
+      {
+        "id": "ballistics",
+        "name": "CONTRA BALLISTICS",
+        "color": "#ff5522",
+        "deg": 0.0
+      },
+      {
+        "id": "mobility",
+        "name": "VERTICAL MOBILITY",
+        "color": "#38e8ff",
+        "deg": 90.0
+      },
+      {
+        "id": "excavation",
+        "name": "TREASURE & LOOT",
+        "color": "#ffd447",
+        "deg": 180.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "core_rov",
+        "branch": "core",
+        "name": "ROVER CHASSIS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Planetary Descent Web. +1 Rover HP & +5% Rover Speed!",
+        "fx": {
+          "rovHp": 1,
+          "rovSpd": 0.05
+        }
+      },
+      {
+        "id": "rc1",
+        "branch": "chassis",
+        "name": "Alloy Suspension",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_rov"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "+1 Rover Max HP per rank.",
+        "fx": {
+          "rovHp": 1
+        }
+      },
+      {
+        "id": "rc2",
+        "branch": "chassis",
+        "name": "Reactive Shields",
+        "max": 2,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "rc1",
+          "rx3"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "Start every Rover drop with +1 Plasma Shield!",
+        "fx": {
+          "rovShield": 1
+        }
+      },
+      {
+        "id": "rc3",
+        "branch": "chassis",
+        "name": "Hazard Plating",
+        "max": 2,
+        "cost": 320,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "rc2"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "50% less damage from Acid/Lava/Frost pits!",
+        "fx": {
+          "rovHazRes": 1
+        }
+      },
+      {
+        "id": "rc4",
+        "branch": "chassis",
+        "name": "Armored Treads",
+        "max": 2,
+        "cost": 420,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "rc2"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "Turbo Dash grants invuln & crushes enemies!",
+        "fx": {
+          "rovDashRam": 1
+        }
+      },
+      {
+        "id": "rc5",
+        "branch": "chassis",
+        "name": "Field Repair Kit",
+        "max": 2,
+        "cost": 540,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "rc3",
+          "rc4",
+          "rx6"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "Killing 15 surface foes restores +1 HP!",
+        "fx": {
+          "rovHealKills": 15
+        }
+      },
+      {
+        "id": "rc6",
+        "branch": "chassis",
+        "name": "Fortress Bumper",
+        "max": 2,
+        "cost": 660,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "rc5"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "+25% Invulnerability time after taking hits.",
+        "fx": {
+          "invuln": 0.25
+        }
+      },
+      {
+        "id": "rc7",
+        "branch": "chassis",
+        "name": "Nano-Hull Core",
+        "max": 1,
+        "cost": 820,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "rc5"
+        ],
+        "color": "#44ff66",
+        "keystone": false,
+        "desc": "Regenerates +1 Rover Shield every 18 seconds!",
+        "fx": {
+          "rovShdRegen": 18
+        }
+      },
+      {
+        "id": "rc8",
+        "branch": "chassis",
+        "name": "KEYSTONE: TITAN LANDER",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "rc6",
+          "rc7"
+        ],
+        "color": "#44ff66",
+        "keystone": true,
+        "desc": "+3 Rover Max HP, +2 Shields & Immune to Ground Hazards!",
+        "fx": {
+          "rovHp": 3,
+          "rovShield": 2,
+          "rovHazImm": 1
+        }
+      },
+      {
+        "id": "rb1",
+        "branch": "ballistics",
+        "name": "High-Caliber Barrel",
+        "max": 3,
+        "cost": 150,
+        "x": 92,
+        "y": 0,
+        "req": [
+          "core_rov"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "+12% All Rover Weapon Damage.",
+        "fx": {
+          "rovDmg": 0.12
+        }
+      },
+      {
+        "id": "rb2",
+        "branch": "ballistics",
+        "name": "Rapid Feed Belt",
+        "max": 3,
+        "cost": 230,
+        "x": 172,
+        "y": 0,
+        "req": [
+          "rb1",
+          "rc3"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "+12% Rover Turret Fire Rate.",
+        "fx": {
+          "rovRof": 0.12
+        }
+      },
+      {
+        "id": "rb3",
+        "branch": "ballistics",
+        "name": "Bunker Buster",
+        "max": 3,
+        "cost": 320,
+        "x": 250,
+        "y": -56,
+        "req": [
+          "rb2"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "+35% Damage to Bunkers, Walls & Turrets.",
+        "fx": {
+          "rovBunker": 0.35
+        }
+      },
+      {
+        "id": "rb4",
+        "branch": "ballistics",
+        "name": "Spread Overdrive",
+        "max": 2,
+        "cost": 440,
+        "x": 250,
+        "y": 56,
+        "req": [
+          "rb2"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "+2 Extra Pellets on Contra Spread [S]!",
+        "fx": {
+          "rovSpread": 2
+        }
+      },
+      {
+        "id": "rb5",
+        "branch": "ballistics",
+        "name": "Auto-AA Roof Gun",
+        "max": 2,
+        "cost": 560,
+        "x": 330,
+        "y": 0,
+        "req": [
+          "rb3",
+          "rb4",
+          "rc6"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "Roof turret auto-shoots airborne sky drones!",
+        "fx": {
+          "rovAutoAA": 1
+        }
+      },
+      {
+        "id": "rb6",
+        "branch": "ballistics",
+        "name": "Orbital Artillery",
+        "max": 2,
+        "cost": 680,
+        "x": 412,
+        "y": -56,
+        "req": [
+          "rb5"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "-22% Orbital Strike [E] Cooldown & +2 Shells!",
+        "fx": {
+          "rovSkillCdr": 0.22
+        }
+      },
+      {
+        "id": "rb7",
+        "branch": "ballistics",
+        "name": "Mega Mortar Rack",
+        "max": 2,
+        "cost": 820,
+        "x": 412,
+        "y": 56,
+        "req": [
+          "rb5"
+        ],
+        "color": "#ff5522",
+        "keystone": false,
+        "desc": "+1 Starting Mega Mortar [B] & +40% Blast Dmg!",
+        "fx": {
+          "rovBombs": 1,
+          "rovDmg": 0.15
+        }
+      },
+      {
+        "id": "rb8",
+        "branch": "ballistics",
+        "name": "KEYSTONE: CONTRA COMMANDER",
+        "max": 1,
+        "cost": 1300,
+        "x": 500,
+        "y": 0,
+        "req": [
+          "rb6",
+          "rb7"
+        ],
+        "color": "#ff5522",
+        "keystone": true,
+        "desc": "Start EVERY Rover run with LV.3 Spread [S] & +25% Damage!",
+        "fx": {
+          "rovStartSpread": 1,
+          "rovDmg": 0.25
+        }
+      },
+      {
+        "id": "rm1",
+        "branch": "mobility",
+        "name": "Turbo Drive",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": 92,
+        "req": [
+          "core_rov"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+10% Rover Horizontal Speed.",
+        "fx": {
+          "rovSpd": 0.1
+        }
+      },
+      {
+        "id": "rm2",
+        "branch": "mobility",
+        "name": "Spring Hydraulics",
+        "max": 3,
+        "cost": 230,
+        "x": 0,
+        "y": 172,
+        "req": [
+          "rm1",
+          "rb3"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+10% Rover Jump Height.",
+        "fx": {
+          "rovJump": 0.1
+        }
+      },
+      {
+        "id": "rm3",
+        "branch": "mobility",
+        "name": "Jet-Hop Thrusters",
+        "max": 2,
+        "cost": 340,
+        "x": 56,
+        "y": 250,
+        "req": [
+          "rm2"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+1 Extra Mid-Air Jump for all Rovers!",
+        "fx": {
+          "rovAirJump": 1
+        }
+      },
+      {
+        "id": "rm4",
+        "branch": "mobility",
+        "name": "Nitro Dash",
+        "max": 3,
+        "cost": 440,
+        "x": -56,
+        "y": 250,
+        "req": [
+          "rm2"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "-18% Turbo Dash [Shift] Cooldown.",
+        "fx": {
+          "rovDash": 0.18
+        }
+      },
+      {
+        "id": "rm5",
+        "branch": "mobility",
+        "name": "Lift-Beam Affinity",
+        "max": 2,
+        "cost": 560,
+        "x": 0,
+        "y": 330,
+        "req": [
+          "rm3",
+          "rm4",
+          "rb6"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "Vertical Gravity Lifts & Jump Pads launch 30% higher!",
+        "fx": {
+          "rovPadBoost": 0.3
+        }
+      },
+      {
+        "id": "rm6",
+        "branch": "mobility",
+        "name": "Air-Control Gyros",
+        "max": 2,
+        "cost": 680,
+        "x": 56,
+        "y": 412,
+        "req": [
+          "rm5"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "Ultra-crisp mid-air steering & slower fall glide!",
+        "fx": {
+          "rovGlide": 1
+        }
+      },
+      {
+        "id": "rm7",
+        "branch": "mobility",
+        "name": "Hyper-Thrusters",
+        "max": 1,
+        "cost": 820,
+        "x": -56,
+        "y": 412,
+        "req": [
+          "rm5"
+        ],
+        "color": "#38e8ff",
+        "keystone": false,
+        "desc": "+20% Speed & Dashing leaves fiery explosions!",
+        "fx": {
+          "rovSpd": 0.2,
+          "rovDashBoom": 1
+        }
+      },
+      {
+        "id": "rm8",
+        "branch": "mobility",
+        "name": "KEYSTONE: SKY ROVER",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": 500,
+        "req": [
+          "rm6",
+          "rm7"
+        ],
+        "color": "#38e8ff",
+        "keystone": true,
+        "desc": "+2 Mid-Air Jumps, Hover-Glide & +25% Speed across vertical worlds!",
+        "fx": {
+          "rovAirJump": 2,
+          "rovGlide": 1,
+          "rovSpd": 0.25
+        }
+      },
+      {
+        "id": "rx1",
+        "branch": "excavation",
+        "name": "Treasure Scanner",
+        "max": 3,
+        "cost": 150,
+        "x": -92,
+        "y": 0,
+        "req": [
+          "core_rov"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+20% Starlight \u2726 from Chests & Artifacts!",
+        "fx": {
+          "rovLoot": 0.2
+        }
+      },
+      {
+        "id": "rx2",
+        "branch": "excavation",
+        "name": "Secret Wall Radar",
+        "max": 2,
+        "cost": 240,
+        "x": -172,
+        "y": 0,
+        "req": [
+          "rx1",
+          "rm3"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Highlights hidden Underground Vaults & Sky Chests!",
+        "fx": {
+          "rovRadar": 1
+        }
+      },
+      {
+        "id": "rx3",
+        "branch": "excavation",
+        "name": "Pod Magnet",
+        "max": 2,
+        "cost": 340,
+        "x": -250,
+        "y": 56,
+        "req": [
+          "rx2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Weapon Pods fly slower & drop Lv+1 upgrades!",
+        "fx": {
+          "rovPodBonus": 1
+        }
+      },
+      {
+        "id": "rx4",
+        "branch": "excavation",
+        "name": "Deep Vault Key",
+        "max": 2,
+        "cost": 460,
+        "x": -250,
+        "y": -56,
+        "req": [
+          "rx2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+1 Extra Ancient Artifact spawns per world!",
+        "fx": {
+          "rovExtraTr": 1
+        }
+      },
+      {
+        "id": "rx5",
+        "branch": "excavation",
+        "name": "Bounty Salvage",
+        "max": 3,
+        "cost": 580,
+        "x": -330,
+        "y": 0,
+        "req": [
+          "rx3",
+          "rx4",
+          "rm6"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+25% Starlight from Surface Enemies & Bosses.",
+        "fx": {
+          "rovLoot": 0.25
+        }
+      },
+      {
+        "id": "rx6",
+        "branch": "excavation",
+        "name": "Combo Extractor",
+        "max": 2,
+        "cost": 700,
+        "x": -412,
+        "y": 56,
+        "req": [
+          "rx5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Collecting a Treasure grants 5s Rapid Overclock!",
+        "fx": {
+          "rovLootBuff": 1
+        }
+      },
+      {
+        "id": "rx7",
+        "branch": "excavation",
+        "name": "Golden Drill Bit",
+        "max": 1,
+        "cost": 840,
+        "x": -412,
+        "y": -56,
+        "req": [
+          "rx5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Destructible secret walls burst into bonus Starlight!",
+        "fx": {
+          "rovWallLoot": 1
+        }
+      },
+      {
+        "id": "rx8",
+        "branch": "excavation",
+        "name": "KEYSTONE: RELIC TYCOON",
+        "max": 1,
+        "cost": 1300,
+        "x": -500,
+        "y": 0,
+        "req": [
+          "rx6",
+          "rx7"
+        ],
+        "color": "#ffd447",
+        "keystone": true,
+        "desc": "2x ALL Treasure Starlight \u2726 & +2 Bonus Vault Chests per world!",
+        "fx": {
+          "rovLoot": 1.0,
+          "rovExtraTr": 2
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_rov",
+        "rc1"
+      ],
+      [
+        "rc1",
+        "rc2"
+      ],
+      [
+        "rc2",
+        "rc3"
+      ],
+      [
+        "rc2",
+        "rc4"
+      ],
+      [
+        "rc3",
+        "rc5"
+      ],
+      [
+        "rc4",
+        "rc5"
+      ],
+      [
+        "rc5",
+        "rc6"
+      ],
+      [
+        "rc5",
+        "rc7"
+      ],
+      [
+        "rc6",
+        "rc8"
+      ],
+      [
+        "rc7",
+        "rc8"
+      ],
+      [
+        "core_rov",
+        "rb1"
+      ],
+      [
+        "rb1",
+        "rb2"
+      ],
+      [
+        "rb2",
+        "rb3"
+      ],
+      [
+        "rb2",
+        "rb4"
+      ],
+      [
+        "rb3",
+        "rb5"
+      ],
+      [
+        "rb4",
+        "rb5"
+      ],
+      [
+        "rb5",
+        "rb6"
+      ],
+      [
+        "rb5",
+        "rb7"
+      ],
+      [
+        "rb6",
+        "rb8"
+      ],
+      [
+        "rb7",
+        "rb8"
+      ],
+      [
+        "core_rov",
+        "rm1"
+      ],
+      [
+        "rm1",
+        "rm2"
+      ],
+      [
+        "rm2",
+        "rm3"
+      ],
+      [
+        "rm2",
+        "rm4"
+      ],
+      [
+        "rm3",
+        "rm5"
+      ],
+      [
+        "rm4",
+        "rm5"
+      ],
+      [
+        "rm5",
+        "rm6"
+      ],
+      [
+        "rm5",
+        "rm7"
+      ],
+      [
+        "rm6",
+        "rm8"
+      ],
+      [
+        "rm7",
+        "rm8"
+      ],
+      [
+        "core_rov",
+        "rx1"
+      ],
+      [
+        "rx1",
+        "rx2"
+      ],
+      [
+        "rx2",
+        "rx3"
+      ],
+      [
+        "rx2",
+        "rx4"
+      ],
+      [
+        "rx3",
+        "rx5"
+      ],
+      [
+        "rx4",
+        "rx5"
+      ],
+      [
+        "rx5",
+        "rx6"
+      ],
+      [
+        "rx5",
+        "rx7"
+      ],
+      [
+        "rx6",
+        "rx8"
+      ],
+      [
+        "rx7",
+        "rx8"
+      ],
+      [
+        "rc3",
+        "rb2"
+      ],
+      [
+        "rb3",
+        "rm2"
+      ],
+      [
+        "rm3",
+        "rx2"
+      ],
+      [
+        "rx3",
+        "rc2"
+      ],
+      [
+        "rc6",
+        "rb5"
+      ],
+      [
+        "rb6",
+        "rm5"
+      ],
+      [
+        "rm6",
+        "rx5"
+      ],
+      [
+        "rx6",
+        "rc5"
+      ]
+    ]
+  },
+  "labyrinth": {
+    "coreId": "core_lab",
+    "branches": [
+      {
+        "id": "velocity",
+        "name": "VELOCITY & PHASE",
+        "color": "#ffe038",
+        "deg": -90.0
+      },
+      {
+        "id": "frenzy",
+        "name": "POWER FRENZY",
+        "color": "#00ffdd",
+        "deg": 0.0
+      },
+      {
+        "id": "hunter",
+        "name": "GHOST HUNTER",
+        "color": "#ff3366",
+        "deg": 90.0
+      },
+      {
+        "id": "cartography",
+        "name": "CARTOGRAPHY & LOOT",
+        "color": "#a855ff",
+        "deg": 180.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "core_lab",
+        "branch": "core",
+        "name": "LABYRINTH NEXUS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Project Labyrinth Maze Web. +8% Maze Speed & +1s Frenzy!",
+        "fx": {
+          "labSpd": 0.08,
+          "labFrenzy": 1.0
+        }
+      },
+      {
+        "id": "lv1",
+        "branch": "velocity",
+        "name": "Turbo Treads",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_lab"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "+8% Maze Movement Speed.",
+        "fx": {
+          "labSpd": 0.08
+        }
+      },
+      {
+        "id": "lv2",
+        "branch": "velocity",
+        "name": "Corner Drift",
+        "max": 2,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "lv1",
+          "lc3"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "Instant snap-cornering + 10% speed boost on turns.",
+        "fx": {
+          "labSpd": 0.06
+        }
+      },
+      {
+        "id": "lv3",
+        "branch": "velocity",
+        "name": "Phase Dash [Shift]",
+        "max": 3,
+        "cost": 320,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "lv2"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "-20% Phase Dash Cooldown & longer dash burst!",
+        "fx": {
+          "labDashCdr": 0.2
+        }
+      },
+      {
+        "id": "lv4",
+        "branch": "velocity",
+        "name": "Wall-Phase Step",
+        "max": 2,
+        "cost": 440,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "lv2"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "Phase Dash can blink straight through 1 thin maze wall!",
+        "fx": {
+          "labWallPhase": 1
+        }
+      },
+      {
+        "id": "lv5",
+        "branch": "velocity",
+        "name": "Warp Mastery",
+        "max": 2,
+        "cost": 560,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "lv3",
+          "lv4",
+          "lc6"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "Warp Tunnels grant 3s Speed Surge + invuln!",
+        "fx": {
+          "labWarpBoost": 1
+        }
+      },
+      {
+        "id": "lv6",
+        "branch": "velocity",
+        "name": "Afterimage Clone",
+        "max": 2,
+        "cost": 680,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "lv5"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "Dashing leaves a Holo-Decoy that lures ghosts away!",
+        "fx": {
+          "labDecoy": 1
+        }
+      },
+      {
+        "id": "lv7",
+        "branch": "velocity",
+        "name": "Quantum Slipstream",
+        "max": 1,
+        "cost": 820,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "lv5"
+        ],
+        "color": "#ffe038",
+        "keystone": false,
+        "desc": "+18% Move Speed while holding a 15+ Pellet Combo!",
+        "fx": {
+          "labSpd": 0.18
+        }
+      },
+      {
+        "id": "lv8",
+        "branch": "velocity",
+        "name": "KEYSTONE: LIGHTSPEED PHANTOM",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "lv6",
+          "lv7"
+        ],
+        "color": "#ffe038",
+        "keystone": true,
+        "desc": "+25% Maze Speed, Wall-Phase Dash & 100% Warp Shield!",
+        "fx": {
+          "labSpd": 0.25,
+          "labWallPhase": 1,
+          "labWarpBoost": 1
+        }
+      },
+      {
+        "id": "lf1",
+        "branch": "frenzy",
+        "name": "Extended Frenzy",
+        "max": 3,
+        "cost": 150,
+        "x": 92,
+        "y": 0,
+        "req": [
+          "core_lab"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+1.6s Power-Pellet Frenzy duration.",
+        "fx": {
+          "labFrenzy": 1.6
+        }
+      },
+      {
+        "id": "lf2",
+        "branch": "frenzy",
+        "name": "Chain Devour",
+        "max": 3,
+        "cost": 230,
+        "x": 172,
+        "y": 0,
+        "req": [
+          "lf1",
+          "lv3"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Eating a frightened Ghost extends Frenzy by +1.5s!",
+        "fx": {
+          "labEatExt": 1.5
+        }
+      },
+      {
+        "id": "lf3",
+        "branch": "frenzy",
+        "name": "Shockwave Chomp",
+        "max": 2,
+        "cost": 330,
+        "x": 250,
+        "y": -56,
+        "req": [
+          "lf2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Triggering a Power Pellet stuns all nearby ghosts!",
+        "fx": {
+          "labPowerStun": 1
+        }
+      },
+      {
+        "id": "lf4",
+        "branch": "frenzy",
+        "name": "Pellet Magnet",
+        "max": 3,
+        "cost": 430,
+        "x": 250,
+        "y": 56,
+        "req": [
+          "lf2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Pulls nearby Starlight Pellets across adjacent tiles!",
+        "fx": {
+          "labMagnet": 1
+        }
+      },
+      {
+        "id": "lf5",
+        "branch": "frenzy",
+        "name": "Ghost Bounties",
+        "max": 3,
+        "cost": 550,
+        "x": 330,
+        "y": 0,
+        "req": [
+          "lf3",
+          "lf4",
+          "lv6"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+40% Starlight \u2726 & Score from eating Ghosts!",
+        "fx": {
+          "labGhostLoot": 0.4
+        }
+      },
+      {
+        "id": "lf6",
+        "branch": "frenzy",
+        "name": "Cryo Aura",
+        "max": 2,
+        "cost": 680,
+        "x": 412,
+        "y": -56,
+        "req": [
+          "lf5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Nearby ghosts are slowed by 22% permanently!",
+        "fx": {
+          "labSlowAura": 0.22
+        }
+      },
+      {
+        "id": "lf7",
+        "branch": "frenzy",
+        "name": "Super-Pellet Forge",
+        "max": 1,
+        "cost": 820,
+        "x": 412,
+        "y": 56,
+        "req": [
+          "lf5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+2 Extra Power Pellets spawn in every Labyrinth!",
+        "fx": {
+          "labExtraPwr": 2
+        }
+      },
+      {
+        "id": "lf8",
+        "branch": "frenzy",
+        "name": "KEYSTONE: APEX PREDATOR",
+        "max": 1,
+        "cost": 1300,
+        "x": 500,
+        "y": 0,
+        "req": [
+          "lf6",
+          "lf7"
+        ],
+        "color": "#00ffdd",
+        "keystone": true,
+        "desc": "Frenzy lasts +4s, Ghosts move 35% slower & Devouring chains AoE!",
+        "fx": {
+          "labFrenzy": 4.0,
+          "labSlowAura": 0.25,
+          "labChainEat": 1
+        }
+      },
+      {
+        "id": "lh1",
+        "branch": "hunter",
+        "name": "Maze Shielding",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": 92,
+        "req": [
+          "core_lab"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "+1 Starting Labyrinth Shield charge!",
+        "fx": {
+          "labShield": 1
+        }
+      },
+      {
+        "id": "lh2",
+        "branch": "hunter",
+        "name": "Pellet Cannon [E]",
+        "max": 3,
+        "cost": 240,
+        "x": 0,
+        "y": 172,
+        "req": [
+          "lh1",
+          "lf3"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "Unlocks/upgrades [E] Plasma Chomp Cannon (blasts ghosts)!",
+        "fx": {
+          "labCannonDmg": 1
+        }
+      },
+      {
+        "id": "lh3",
+        "branch": "hunter",
+        "name": "Rapid Pulse [E]",
+        "max": 3,
+        "cost": 340,
+        "x": 56,
+        "y": 250,
+        "req": [
+          "lh2"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "-18% Active Labyrinth Skill [E] Cooldown.",
+        "fx": {
+          "labSkillCdr": 0.18
+        }
+      },
+      {
+        "id": "lh4",
+        "branch": "hunter",
+        "name": "Shock Trap",
+        "max": 2,
+        "cost": 450,
+        "x": -56,
+        "y": 250,
+        "req": [
+          "lh2"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "Losing a Shield freezes ALL ghosts for 3.0s!",
+        "fx": {
+          "labHitFreeze": 3.0
+        }
+      },
+      {
+        "id": "lh5",
+        "branch": "hunter",
+        "name": "Boss Circuit Boost",
+        "max": 3,
+        "cost": 570,
+        "x": 0,
+        "y": 330,
+        "req": [
+          "lh3",
+          "lh4",
+          "lf6"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "Boss Switches activate faster & Boss Cores take +45% dmg!",
+        "fx": {
+          "labBossDmg": 0.45
+        }
+      },
+      {
+        "id": "lh6",
+        "branch": "hunter",
+        "name": "Vampiric Chomp",
+        "max": 2,
+        "cost": 700,
+        "x": 56,
+        "y": 412,
+        "req": [
+          "lh5"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "Every 80 Pellets eaten restores +1 Shield!",
+        "fx": {
+          "labPelletShd": 80
+        }
+      },
+      {
+        "id": "lh7",
+        "branch": "hunter",
+        "name": "Extra Life Core",
+        "max": 1,
+        "cost": 860,
+        "x": -56,
+        "y": 412,
+        "req": [
+          "lh5"
+        ],
+        "color": "#ff3366",
+        "keystone": false,
+        "desc": "+1 Max Labyrinth Life!",
+        "fx": {
+          "labLives": 1
+        }
+      },
+      {
+        "id": "lh8",
+        "branch": "hunter",
+        "name": "KEYSTONE: LABYRINTH SLAYER",
+        "max": 1,
+        "cost": 1350,
+        "x": 0,
+        "y": 500,
+        "req": [
+          "lh6",
+          "lh7"
+        ],
+        "color": "#ff3366",
+        "keystone": true,
+        "desc": "+2 Max Lives, [E] Fires 4-Way Shockwave & +60% Boss Damage!",
+        "fx": {
+          "labLives": 2,
+          "labBossDmg": 0.6,
+          "labCannonDmg": 2
+        }
+      },
+      {
+        "id": "lc1",
+        "branch": "cartography",
+        "name": "Starlight Pellets",
+        "max": 3,
+        "cost": 150,
+        "x": -92,
+        "y": 0,
+        "req": [
+          "core_lab"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+18% Starlight \u2726 from all Maze Pellets & Fruits!",
+        "fx": {
+          "labLoot": 0.18
+        }
+      },
+      {
+        "id": "lc2",
+        "branch": "cartography",
+        "name": "Deep Radar",
+        "max": 2,
+        "cost": 240,
+        "x": -172,
+        "y": 0,
+        "req": [
+          "lc1",
+          "lh3"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Minimap reveals ALL Power Pellets, Relics & Boss Rooms!",
+        "fx": {
+          "labFullMap": 1
+        }
+      },
+      {
+        "id": "lc3",
+        "branch": "cartography",
+        "name": "Fruit Harvester",
+        "max": 3,
+        "cost": 340,
+        "x": -250,
+        "y": 56,
+        "req": [
+          "lc2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Bonus Maze Fruits & Relics spawn 2x as often!",
+        "fx": {
+          "labFruits": 1
+        }
+      },
+      {
+        "id": "lc4",
+        "branch": "cartography",
+        "name": "Maze Draft Reroll",
+        "max": 2,
+        "cost": 460,
+        "x": -250,
+        "y": -56,
+        "req": [
+          "lc2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+1 Free Maze Power-Up Draft Reroll per floor!",
+        "fx": {
+          "labRerolls": 1
+        }
+      },
+      {
+        "id": "lc5",
+        "branch": "cartography",
+        "name": "Chamber Keymaster",
+        "max": 2,
+        "cost": 580,
+        "x": -330,
+        "y": 0,
+        "req": [
+          "lc3",
+          "lc4",
+          "lh6"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Boss Room gates require 15% fewer pellets to unlock!",
+        "fx": {
+          "labGateRed": 0.15
+        }
+      },
+      {
+        "id": "lc6",
+        "branch": "cartography",
+        "name": "Vault Greed",
+        "max": 3,
+        "cost": 700,
+        "x": -412,
+        "y": 56,
+        "req": [
+          "lc5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Boss Room chests pay +45% bonus Starlight \u2726!",
+        "fx": {
+          "labLoot": 0.45
+        }
+      },
+      {
+        "id": "lc7",
+        "branch": "cartography",
+        "name": "Cross-Mode Synergy",
+        "max": 1,
+        "cost": 860,
+        "x": -412,
+        "y": -56,
+        "req": [
+          "lc5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+10% Global Starlight \u2726 across Space, Rover & Labyrinth!",
+        "fx": {
+          "credit": 0.1,
+          "labLoot": 0.25
+        }
+      },
+      {
+        "id": "lc8",
+        "branch": "cartography",
+        "name": "KEYSTONE: ARCHITECT OF MAZES",
+        "max": 1,
+        "cost": 1350,
+        "x": -500,
+        "y": 0,
+        "req": [
+          "lc6",
+          "lc7"
+        ],
+        "color": "#a855ff",
+        "keystone": true,
+        "desc": "Full Map Vision, +50% Maze Starlight & Start every floor with a Draft!",
+        "fx": {
+          "labFullMap": 1,
+          "labLoot": 0.5,
+          "labStartDraft": 1
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_lab",
+        "lv1"
+      ],
+      [
+        "lv1",
+        "lv2"
+      ],
+      [
+        "lv2",
+        "lv3"
+      ],
+      [
+        "lv2",
+        "lv4"
+      ],
+      [
+        "lv3",
+        "lv5"
+      ],
+      [
+        "lv4",
+        "lv5"
+      ],
+      [
+        "lv5",
+        "lv6"
+      ],
+      [
+        "lv5",
+        "lv7"
+      ],
+      [
+        "lv6",
+        "lv8"
+      ],
+      [
+        "lv7",
+        "lv8"
+      ],
+      [
+        "core_lab",
+        "lf1"
+      ],
+      [
+        "lf1",
+        "lf2"
+      ],
+      [
+        "lf2",
+        "lf3"
+      ],
+      [
+        "lf2",
+        "lf4"
+      ],
+      [
+        "lf3",
+        "lf5"
+      ],
+      [
+        "lf4",
+        "lf5"
+      ],
+      [
+        "lf5",
+        "lf6"
+      ],
+      [
+        "lf5",
+        "lf7"
+      ],
+      [
+        "lf6",
+        "lf8"
+      ],
+      [
+        "lf7",
+        "lf8"
+      ],
+      [
+        "core_lab",
+        "lh1"
+      ],
+      [
+        "lh1",
+        "lh2"
+      ],
+      [
+        "lh2",
+        "lh3"
+      ],
+      [
+        "lh2",
+        "lh4"
+      ],
+      [
+        "lh3",
+        "lh5"
+      ],
+      [
+        "lh4",
+        "lh5"
+      ],
+      [
+        "lh5",
+        "lh6"
+      ],
+      [
+        "lh5",
+        "lh7"
+      ],
+      [
+        "lh6",
+        "lh8"
+      ],
+      [
+        "lh7",
+        "lh8"
+      ],
+      [
+        "core_lab",
+        "lc1"
+      ],
+      [
+        "lc1",
+        "lc2"
+      ],
+      [
+        "lc2",
+        "lc3"
+      ],
+      [
+        "lc2",
+        "lc4"
+      ],
+      [
+        "lc3",
+        "lc5"
+      ],
+      [
+        "lc4",
+        "lc5"
+      ],
+      [
+        "lc5",
+        "lc6"
+      ],
+      [
+        "lc5",
+        "lc7"
+      ],
+      [
+        "lc6",
+        "lc8"
+      ],
+      [
+        "lc7",
+        "lc8"
+      ],
+      [
+        "lv3",
+        "lf2"
+      ],
+      [
+        "lf3",
+        "lh2"
+      ],
+      [
+        "lh3",
+        "lc2"
+      ],
+      [
+        "lc3",
+        "lv2"
+      ],
+      [
+        "lv6",
+        "lf5"
+      ],
+      [
+        "lf6",
+        "lh5"
+      ],
+      [
+        "lh6",
+        "lc5"
+      ],
+      [
+        "lc6",
+        "lv5"
+      ]
+    ]
+  }
 }

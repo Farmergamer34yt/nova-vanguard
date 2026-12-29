@@ -327,6 +327,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
         let imgExts = Set(["png", "webp", "jpg", "jpeg", "gif"])
         var spriteMap: [String: String] = [:]
         var dataMap: [String: Any] = [:]
+        var customMods: [[String: Any]] = []
         for root in assetRoots {
             for prefix in ["sprites", "custom/sprites"] {
                 let base = root.appendingPathComponent(prefix, isDirectory: true)
@@ -334,13 +335,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
                     for case let fileURL as URL in en {
                         guard imgExts.contains(fileURL.pathExtension.lowercased()) else { continue }
                         let rel = fileURL.path.replacingOccurrences(of: base.path + "/", with: "")
-                        let key = (rel as NSString).deletingPathExtension
-                        if root.path.contains("Application Support"), let imgData = try? Data(contentsOf: fileURL) {
-                            let mime = fileURL.pathExtension.lowercased() == "jpg" ? "image/jpeg" : "image/\(fileURL.pathExtension.lowercased())"
-                            spriteMap[key] = "data:\(mime);base64,\(imgData.base64EncodedString())"
-                        } else {
-                            spriteMap[key] = fileURL.absoluteString
-                        }
+                        spriteMap[(rel as NSString).deletingPathExtension] = fileURL.absoluteString
                     }
                 }
             }
@@ -355,6 +350,35 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
                 }
             }
         }
+        // 3. Scan additive mod packs in custom/mods/*/mod.json (+ optional sprites/audio/plugin.js!)
+        for root in assetRoots {
+            let modsDir = root.appendingPathComponent("custom/mods", isDirectory: true)
+            guard let dirs = try? fm.contentsOfDirectory(at: modsDir, includingPropertiesForKeys: nil) else { continue }
+            for modDir in dirs {
+                let modFile = modDir.appendingPathComponent("mod.json")
+                guard let md = try? Data(contentsOf: modFile),
+                      var mObj = (try? JSONSerialization.jsonObject(with: md)) as? [String: Any] else { continue }
+                let enabled = (mObj["enabled"] as? Bool) ?? true
+                if enabled {
+                    // Register mod sprites
+                    let mSpr = modDir.appendingPathComponent("sprites", isDirectory: true)
+                    if let en = fm.enumerator(at: mSpr, includingPropertiesForKeys: nil) {
+                        for case let fu as URL in en {
+                            guard imgExts.contains(fu.pathExtension.lowercased()) else { continue }
+                            let rel = fu.path.replacingOccurrences(of: mSpr.path + "/", with: "")
+                            spriteMap[(rel as NSString).deletingPathExtension] = fu.absoluteString
+                        }
+                    }
+                    // Load optional plugin.js
+                    let pFile = modDir.appendingPathComponent("plugin.js")
+                    if let pStr = try? String(contentsOf: pFile, encoding: .utf8) {
+                        mObj["_pluginJs"] = pStr
+                    }
+                }
+                customMods.append(mObj)
+            }
+        }
+        let modsJSON = (try? JSONSerialization.data(withJSONObject: customMods)).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"
         let spriteJSON = (try? JSONSerialization.data(withJSONObject: spriteMap)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         let dataJSON = (try? JSONSerialization.data(withJSONObject: dataMap)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
         var js = """
@@ -364,6 +388,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
         window.__SAVE_PATH__ = '\(saveStore.fileURL.path.replacingOccurrences(of: "'", with: ""))';
         window.__ASSET_URLS__ = \(spriteJSON);
         window.__DATA_JSON__ = \(dataJSON);
+        window.__CUSTOM_MODS__ = \(modsJSON);
         """
         if let saved = saveStore.loadRawJSON() {
             js += "\nwindow.__NATIVE_SAVE_B64__ = '\(Data(saved.utf8).base64EncodedString())';"
@@ -390,7 +415,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
         setupMenuBar()
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 670, height: 900), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "NOVA VANGUARD // PLANETARY DESCENT"
+        window.title = "NOVA VANGUARD // ARCADE MULTIVERSE"
         window.backgroundColor = NSColor(calibratedRed: 0.012, green: 0.018, blue: 0.045, alpha: 1.0)
         window.minSize = NSSize(width: 500, height: 660)
         window.collectionBehavior = [.fullScreenPrimary]
@@ -415,9 +440,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
     @objc func reloadCustomAssets(_ sender: Any?) { audio.stopBgm(); loadGamePage() }
     @objc func openCustomFolder(_ sender: Any?) {
-        let appSupCustom = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("NovaVanguard/custom", isDirectory: true)
-        try? FileManager.default.createDirectory(at: appSupCustom, withIntermediateDirectories: true)
-        NSWorkspace.shared.open(projectRoot?.appendingPathComponent("assets/custom", isDirectory: true) ?? appSupCustom)
+        NSWorkspace.shared.open(projectRoot?.appendingPathComponent("assets/custom", isDirectory: true) ?? resURL.appendingPathComponent("assets", isDirectory: true))
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {

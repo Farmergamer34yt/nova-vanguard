@@ -1,5 +1,5 @@
 window.NV_STORAGE = (() => {
-  const LS_KEY = 'nova_vanguard_v8_save';
+  const LS_KEY = 'nova_vanguard_v9_save';
   const isHttpBridge = () => window.__BRIDGE__ === 'http';
 
   const BOUNTY_TEMPLATES = [
@@ -14,7 +14,7 @@ window.NV_STORAGE = (() => {
 
   function defaultSave() {
     return {
-      version: 8,
+      version: 9,
       credits: 250,
       lifetimeCredits: 250,
       xp: 0,
@@ -39,7 +39,7 @@ window.NV_STORAGE = (() => {
       completedStory: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
-      skillNodes: { core: 1 },
+      skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1 },
       unlockedBossRelics: [],
       seenCutscenes: [],
       discovered: { powerups: [], relics: [], synergies: [], bosses: [] },
@@ -47,7 +47,7 @@ window.NV_STORAGE = (() => {
       stats: {
         maxStageCleared: 0, stagesClearedTotal: 0, totalKills: 0, elitesKilled: 0,
         bestCombo: 0, totalBossKills: 0, finalBossKills: 0, bossRelicsUnlocked: 0,
-        roverClears: 0, treasuresCollected: 0, storyChaptersDone: 0,
+        roverClears: 0, treasuresCollected: 0, storyChaptersDone: 0, labyrinthClears: 0, ghostsEaten: 0, labBossesSlain: 0,
         aceBossClears: 0, lifetimeCredits: 250, ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
       },
       claimedMissions: [],
@@ -98,10 +98,10 @@ window.NV_STORAGE = (() => {
         raw = new TextDecoder().decode(bytes);
       } catch (_) {}
     }
-    if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('starforge_eclipse_v7_save') || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
+    if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('nova_vanguard_v8_save') || localStorage.getItem('starforge_eclipse_v7_save') || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
     if (raw) { try { data = mergeDeep(defaultSave(), JSON.parse(raw)); } catch (_) {} }
     if (!data.owned.skins.includes('default')) data.owned.skins.unshift('default');
-    data.skillNodes.core = 1;
+    data.skillNodes.core_orb = 1; data.skillNodes.core_rov = 1; data.skillNodes.core_lab = 1;
     ensureBounties();
     recomputeDerived();
     return data;
@@ -205,16 +205,29 @@ window.NV_STORAGE = (() => {
     return { count, reward };
   }
 
-  // Aggregates all 61 Constellation Web Skill Tree Nodes + Permanent Museum Treasure Bonuses!
-  function getSkillTreeBonuses() {
+  // Aggregates bonuses from the selected mode's dedicated Skill Web ('orbital' | 'rover' | 'labyrinth') + cross-mode Treasures!
+  function getSkillTreeBonuses(treeKey = 'orbital') {
     const out = {};
     if (data.pureMode) return out;
-    const nodes = (window.NV_CONFIG.SKILL_TREE && window.NV_CONFIG.SKILL_TREE.nodes) || [];
+    const stObj = window.NV_CONFIG.SKILL_TREE || {};
+    const tree = stObj[treeKey] || stObj.orbital;
+    const nodes = (tree && tree.nodes) || [];
     for (const nd of nodes) {
-      const rk = nd.id === 'core' ? 1 : (data.skillNodes[nd.id] || 0);
+      const rk = nd.id.startsWith('core_') ? 1 : (data.skillNodes[nd.id] || 0);
       if (rk <= 0 || !nd.fx) continue;
       for (const [k, v] of Object.entries(nd.fx)) out[k] = (out[k] || 0) + v * rk;
     }
+    // Cross-mode Fortune/Cartography global Starlight bonus from other trees!
+    for (const otherKey of ['orbital', 'rover', 'labyrinth']) {
+      if (otherKey === treeKey || !stObj[otherKey]) continue;
+      for (const nd of (stObj[otherKey].nodes || [])) {
+        const rk = data.skillNodes[nd.id] || 0;
+        if (rk > 0 && nd.fx && nd.fx.credit && otherKey !== treeKey) {
+          out.credit = (out.credit || 0) + nd.fx.credit * rk * 0.5;
+        }
+      }
+    }
+    // Permanent Ancient Treasures Museum Buffs apply across ALL 3 modes!
     for (const trId of (data.ownedTreasures || [])) {
       const tr = (window.NV_CONFIG.TREASURES || []).find(x => x.id === trId);
       if (tr && tr.fx) for (const [k, v] of Object.entries(tr.fx)) out[k] = (out[k] || 0) + v;

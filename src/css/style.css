@@ -364,3 +364,9 @@ html, body {
 .nexus-hero-box { background: #060a1a; border: 1px solid #2b54a8; border-radius: 9px; padding: 8px; margin-bottom: 9px; }
 #nexus-maze-canvas { display: block; width: 100%; border-radius: 6px; border: 1px solid #1f3c7c; image-rendering: pixelated; }
 .nexus-hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+
+/* v9.0 3-MODE LAUNCH ROW & 3-TREE TABS */
+.tri-launch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tri-launch-row .btn-launch { padding: 11px 4px; font-size: 11.5px; letter-spacing: 0.6px; }
+.btn-lab-launch { background: linear-gradient(90deg, #b88400, #ffd447, #ffe875) !important; border-color: #ffe875 !important; color: #050814 !important; }
+.tab-bar.three-col { grid-template-columns: repeat(3, 1fr); }

@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>NovaVanguard</AssemblyName>
     <ApplicationIcon>..\..\assets\icon\AppIcon.ico</ApplicationIcon>
-    <Version>8.2.1</Version>
+    <Version>9.0.0</Version>
     <Product>Nova Vanguard</Product>
     <Description>Nova Vanguard — Galactic Roguelike Odyssey (Native Windows Edition)</Description>
   </PropertyGroup>

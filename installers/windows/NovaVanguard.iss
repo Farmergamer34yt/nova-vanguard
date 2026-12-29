@@ -1,8 +1,6 @@
 ; Nova Vanguard — Native Windows x64 Installer (Inno Setup 6)
 #define AppName "Nova Vanguard"
-#ifndef AppVersion
-  #define AppVersion "8.2.1"
-#endif
+#define AppVersion "9.0.0"
 #define AppPublisher "Nova Vanguard Team"
 #define AppURL "https://farmergamer34yt.github.io/nova-vanguard/"
 #define AppExeName "NovaVanguard.exe"
@@ -27,8 +25,8 @@ UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-ArchitecturesAllowed=x64
-ArchitecturesInstallIn64BitMode=x64
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 
