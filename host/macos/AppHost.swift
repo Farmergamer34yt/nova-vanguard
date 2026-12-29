@@ -378,7 +378,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
         setupMenuBar()
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 670, height: 900), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "NOVA VANGUARD // GALACTIC ODYSSEY"
+        window.title = "STARFORGE: ECLIPSE // NOVA VANGUARD"
         window.backgroundColor = NSColor(calibratedRed: 0.012, green: 0.018, blue: 0.045, alpha: 1.0)
         window.minSize = NSSize(width: 500, height: 660)
         window.collectionBehavior = [.fullScreenPrimary]

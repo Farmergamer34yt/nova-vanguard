@@ -198,5 +198,25 @@
     ],
     "color": "#00ffdd",
     "desc": "Cluster bomblets refract into 12-way rainbow laser bursts!"
+  },
+  {
+    "id": "hive_overmind",
+    "name": "HIVE OVERMIND",
+    "req": [
+      "drone_bay",
+      "necro_orb"
+    ],
+    "color": "#00ffdd",
+    "desc": "Drones & Ghost Allies fire synchronized Chain-Lightning volleys!"
+  },
+  {
+    "id": "eclipse_breaker",
+    "name": "ECLIPSE BREAKER",
+    "req": [
+      "railgun",
+      "mut_bossbane"
+    ],
+    "color": "#ffd700",
+    "desc": "Pierces Boss DPS Armor & deals +85% devastating beam bursts to Bosses!"
   }
 ]

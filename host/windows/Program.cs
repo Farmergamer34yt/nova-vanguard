@@ -276,7 +276,7 @@ internal sealed class GameForm : Form
 
     public GameForm()
     {
-        Text = "NOVA VANGUARD // GALACTIC ODYSSEY";
+        Text = "STARFORGE: ECLIPSE // NOVA VANGUARD";
         BackColor = Color.FromArgb(4, 6, 16);
         ClientSize = new Size(670, 900);
         MinimumSize = new Size(500, 660);

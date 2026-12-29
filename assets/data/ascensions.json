@@ -1,0 +1,101 @@
+[
+  {
+    "lv": 0,
+    "name": "STANDARD",
+    "starBonus": 0.0,
+    "hpMult": 1.0,
+    "spdMult": 1.0,
+    "eliteAdd": 0.0,
+    "desc": "Standard Odyssey balance. Defeat Astral Eclipse to unlock Ascension 1!"
+  },
+  {
+    "lv": 1,
+    "name": "ASCENSION I",
+    "starBonus": 0.25,
+    "hpMult": 1.22,
+    "spdMult": 1.08,
+    "eliteAdd": 0.08,
+    "desc": "+22% Enemy/Boss HP, +8% Speed, +8% Elites. Reward: +25% \u2726"
+  },
+  {
+    "lv": 2,
+    "name": "ASCENSION II",
+    "starBonus": 0.5,
+    "hpMult": 1.45,
+    "spdMult": 1.14,
+    "eliteAdd": 0.14,
+    "desc": "+45% Enemy/Boss HP, faster boss phases & dives. Reward: +50% \u2726"
+  },
+  {
+    "lv": 3,
+    "name": "ASCENSION III",
+    "starBonus": 0.8,
+    "hpMult": 1.72,
+    "spdMult": 1.2,
+    "eliteAdd": 0.2,
+    "desc": "+72% HP, denser reinforcement swarms. Reward: +80% \u2726"
+  },
+  {
+    "lv": 4,
+    "name": "ASCENSION IV",
+    "starBonus": 1.15,
+    "hpMult": 2.05,
+    "spdMult": 1.26,
+    "eliteAdd": 0.26,
+    "desc": "2x Enemy/Boss HP, aggressive lead-aimed volleys. Reward: +115% \u2726"
+  },
+  {
+    "lv": 5,
+    "name": "ASCENSION V",
+    "starBonus": 1.55,
+    "hpMult": 2.45,
+    "spdMult": 1.32,
+    "eliteAdd": 0.32,
+    "desc": "2.45x HP, Bosses gain heightened DPS armor. Reward: +155% \u2726"
+  },
+  {
+    "lv": 6,
+    "name": "ASCENSION VI",
+    "starBonus": 2.0,
+    "hpMult": 2.9,
+    "spdMult": 1.38,
+    "eliteAdd": 0.38,
+    "desc": "Relentless Elite swarms + 2.9x HP. Reward: +200% \u2726"
+  },
+  {
+    "lv": 7,
+    "name": "ASCENSION VII",
+    "starBonus": 2.5,
+    "hpMult": 3.45,
+    "spdMult": 1.44,
+    "eliteAdd": 0.44,
+    "desc": "Bullet-hell speed + 3.45x Boss HP. Reward: +250% \u2726"
+  },
+  {
+    "lv": 8,
+    "name": "ASCENSION VIII",
+    "starBonus": 3.1,
+    "hpMult": 4.1,
+    "spdMult": 1.5,
+    "eliteAdd": 0.5,
+    "desc": "Half of all spawns are Elites! 4.1x HP. Reward: +310% \u2726"
+  },
+  {
+    "lv": 9,
+    "name": "ASCENSION IX",
+    "starBonus": 3.8,
+    "hpMult": 4.9,
+    "spdMult": 1.56,
+    "eliteAdd": 0.55,
+    "desc": "Near-impossible Eclipse Warlord difficulty. Reward: +380% \u2726"
+  },
+  {
+    "lv": 10,
+    "name": "ECLIPSE SOVEREIGN",
+    "starBonus": 5.0,
+    "hpMult": 6.0,
+    "spdMult": 1.65,
+    "eliteAdd": 0.62,
+    "desc": "MAXIMUM PRESTIGE: 6x HP, 62% Elites, 6.0x Starlight \u2726!"
+  }
+]

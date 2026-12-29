@@ -1,0 +1,131 @@
+[
+  {
+    "id": "br_biomass",
+    "bossId": "biomass",
+    "name": "Biomass Heart",
+    "color": "#7dff2b",
+    "desc": "Kills spawn corrosive slime bursts & heal +1 Shield every 20 kills!",
+    "fx": {
+      "killAcid": 1,
+      "siphonKills": 20,
+      "dot": 0.35
+    }
+  },
+  {
+    "id": "br_dreadnought",
+    "bossId": "dreadnought",
+    "name": "Dreadnought Cannon",
+    "color": "#ff3355",
+    "desc": "Fires twin heavy Armor-Piercing Siege Shells & +30% Boss Damage!",
+    "fx": {
+      "bossDmg": 0.3,
+      "pierce": 2,
+      "dmg": 0.2
+    }
+  },
+  {
+    "id": "br_ignis",
+    "bossId": "ignis",
+    "name": "Heart of Ignis",
+    "color": "#ff6622",
+    "desc": "Every crit erupts in a Solar Fire Pool & +35% Blast Area!",
+    "fx": {
+      "critNova": 1,
+      "burnChance": 0.8,
+      "area": 0.35
+    }
+  },
+  {
+    "id": "br_empress",
+    "bossId": "empress",
+    "name": "Glacial Diadem",
+    "color": "#66f0ff",
+    "desc": "160px Freezing Halo + Chilled foes take +55% bonus damage!",
+    "fx": {
+      "frostAura": 160,
+      "chillBonus": 0.55
+    }
+  },
+  {
+    "id": "br_queen",
+    "bossId": "queen",
+    "name": "Hivemind Crest",
+    "color": "#2de370",
+    "desc": "+2 Permanent Escort Drones & +50% Minion/Swarm/Ghost damage!",
+    "fx": {
+      "drones": 2,
+      "minionDmg": 0.5
+    }
+  },
+  {
+    "id": "br_phantom",
+    "bossId": "phantom",
+    "name": "Phantom Phase-Drive",
+    "color": "#00ffdd",
+    "desc": "28% Double-Cast Echo + Grazes trigger Homing Missiles & Speed!",
+    "fx": {
+      "echo": 0.28,
+      "grazeMissile": 1,
+      "speed": 0.18
+    }
+  },
+  {
+    "id": "br_chrono",
+    "bossId": "chrono",
+    "name": "Chrono Pendulum",
+    "color": "#a855ff",
+    "desc": "-30% Active Skill [E] Cooldown & taking hits triggers 3s Time Warp!",
+    "fx": {
+      "skillCdr": 0.3,
+      "hitSlow": 3.0
+    }
+  },
+  {
+    "id": "br_kraken",
+    "bossId": "kraken",
+    "name": "Kraken Tether-Core",
+    "color": "#b044ff",
+    "desc": "35% chance on hit to Chain-Tether foes & +3 Chain Lightning jumps!",
+    "fx": {
+      "chainChance": 0.35,
+      "chainJump": 3
+    }
+  },
+  {
+    "id": "br_archon",
+    "bossId": "archon",
+    "name": "Seraph Halo",
+    "color": "#ffe44d",
+    "desc": "Revive once on fatal hit + +2 Max Shields & +25% All Crit Chance!",
+    "fx": {
+      "revive": 1,
+      "addShield": 2,
+      "crit": 0.25
+    }
+  },
+  {
+    "id": "br_singularity",
+    "bossId": "singularity",
+    "name": "Event Horizon Eye",
+    "color": "#ff44ee",
+    "desc": "Heavy shots erase enemy bullets (45%) & hits pull enemies inward!",
+    "fx": {
+      "bulletEat": 0.45,
+      "pullOnHit": 1,
+      "area": 0.3
+    }
+  },
+  {
+    "id": "br_eclipse",
+    "bossId": "astral_eclipse",
+    "name": "ASTRAL ECLIPSE CORE",
+    "color": "#ffd700",
+    "desc": "MYTHIC TROPHY: +45% All Damage, +25% RoF, +1 Extra Shot & +100% Starlight \u2726!",
+    "fx": {
+      "dmg": 0.45,
+      "rof": 0.25,
+      "extraProj": 1,
+      "credit": 1.0
+    }
+  }
+]

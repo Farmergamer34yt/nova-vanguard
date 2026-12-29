@@ -174,5 +174,16 @@
     "activeCd": 14,
     "passive": "Permanent synced Hologram Clone on the opposite side copies fire!",
     "activeDesc": "Spawns 2 extra clones for 5.5s of QUAD-SHIP firepower!"
+  },
+  {
+    "id": "swarm",
+    "name": "Swarm Armada",
+    "cost": 1800,
+    "color": "#00ffdd",
+    "startWeapon": "pulse",
+    "activeName": "Armada Shift",
+    "activeCd": 10,
+    "passive": "Fly a living MINI-FLEET of 6\u201312 micro-fighters! Each fighter fires & absorbs hits; +1 fighter every 10 kills.",
+    "activeDesc": "Cycles formation (V-Spear / Wide Wall / Orbit Ring) & warps in +4 reinforcement fighters!"
   }
 ]

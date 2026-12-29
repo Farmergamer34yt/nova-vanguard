@@ -94,5 +94,21 @@
     "goal": 5,
     "stat": "ownedCosmetics",
     "reward": 600
+  },
+  {
+    "id": "eclipse_slayer",
+    "title": "Eclipse Slayer",
+    "desc": "Defeat the Super Final Boss: ASTRAL ECLIPSE.",
+    "goal": 1,
+    "stat": "finalBossKills",
+    "reward": 2000
+  },
+  {
+    "id": "boss_vault_5",
+    "title": "Trophy Collector",
+    "desc": "Unlock 5 Boss-Exclusive Relics.",
+    "goal": 5,
+    "stat": "bossRelicsUnlocked",
+    "reward": 900
   }
 ]

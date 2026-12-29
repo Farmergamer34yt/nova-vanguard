@@ -1,5 +1,22 @@
 # Changelog
 
+## [7.0.0] - 2026-12-28 — THE ECLIPSE OVERHAUL
+### Added
+- **Super Final Boss #11 — `ASTRAL ECLIPSE // THE WORLD-EATER`:** Colossal full-width wall-to-wall titan spanning the entire arena with 4 Cyan Shield Conduits, 2 Artillery Bastions, 4 escalating phases, sweeping death gates, and a mythic 46-second final symphony (`bgm_boss_11`).
+- **Adaptive Kill-Speed Boss HP Scaling:** Killing a boss quickly dynamically scales up subsequent bosses (`×1.14` to `×1.55` per fast kill), paired with Boss Burst-DPS Armor dampening and Power-Aware Director AI.
+- **Class #17 — `SWARM ARMADA`:** Command a living mini-fleet of 6–12 micro-fighters flying in dynamic formations (`V-Spear`, `Wide Wall`, `Orbit Ring`) that fire together and absorb individual hits!
+- **11 Boss-Exclusive Trophy Relics & Boss Vault:** Every single boss unlocks & drops its own legendary Boss Relic.
+- **Cinematic Story Cutscenes (`src/js/cutscenes.js`):** Animated letterbox intro & defeat cutscenes for all 11 bosses telling the cohesive **Eclipse War** storyline + True Ending / **Eclipse Loop+**.
+- **Ascension Prestige Ladder (Ascension 0 → 10):** Unlock higher Ascension tiers by defeating Astral Eclipse.
+- **Retro Galaga × Dungeon Crawler Main Menu & Title (`STARFORGE: ECLIPSE`):** Redesigned War Room aesthetic with animated monster patrol backdrop.
+- **Developer Debug Sandbox (`F9`):** God Mode, Spawn any Boss #1–#11, Jump Galaxy, Grant Powers, Unlock All, Trigger Draft/Merchant/Rover Teaser.
+- **One-Click `★ CLAIM ALL`** on the Bounty Board.
+- **Next Major Update Teaser (`PLANETARY DESCENT`):** Mysterious animated Surface Rover on the Main Menu, True Ending, and Docs site.
+- **21 Full Multi-Movement Musical Scores (26s–45s each):** Intro → Verse → Chorus → Bridge (key shift!) → Climax across Menu, Shop, Cutscene, Bonus, 6 Galaxies, and all 11 Bosses.
+- **Interactive Web Docs & Live Power-Up Lab (`docs/index.html`):** Real showcase artwork + live interactive Canvas simulator demonstrating every one of the 104 power-ups.
+- **Auto-Build & Release Push (`scripts/publish-github.sh`):** Builds locally, pushes `main`, tags `v7.0.0`, and triggers multi-OS GitHub Releases + GitHub Pages deployment.
+
+
 ## [6.1.0] - 2026-12-28
 ### Added
 - **Native Windows Port (`host/windows/`):** C# .NET 8 WinForms + Microsoft Edge WebView2 native desktop host with embedded loopback asset/mod server, native `%APPDATA%\NovaVanguard\save.json`, and `AppIcon.ico`.

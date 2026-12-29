@@ -136,7 +136,7 @@ window.NV_SPRITES = (() => {
   for (const s of CFG.COSMETICS.skins) if (s.sprite && s.sprite !== 'AUTO') preloadKey(s.sprite);
   for (const g of CFG.GALAXIES) for (const en of g.enemies) preloadKey('enemies/' + en);
   for (const b of CFG.BOSSES) preloadKey(b.sprite);
-  for (const extra of ['enemies/bonus_prism', 'enemies/drone', 'enemies/turret_ally', 'enemies/ghost_ally', 'bosses/turret', 'bosses/pylon']) preloadKey(extra);
+  for (const extra of ['enemies/bonus_prism', 'enemies/drone', 'enemies/turret_ally', 'enemies/ghost_ally', 'bosses/turret', 'bosses/pylon', 'bosses/astral_eclipse', 'enemies/swarm_unit', 'ships/veh_swarm', 'items/rover_teaser']) preloadKey(extra);
   for (const k of Object.keys(ASSET_URLS)) preloadKey(k);
 
   // Pre-bake per-galaxy nebula canvases once!

@@ -8,10 +8,40 @@
     "sprite": "bosses/biomass",
     "glow": "glowLime",
     "bgm": "bgm_boss_1",
-    "baseHp": 170,
-    "bounty": 220,
+    "baseHp": 210,
+    "bounty": 240,
     "scoreBonus": 6000,
-    "pattern": "biomass"
+    "pattern": "biomass",
+    "exclusiveRelic": "br_biomass",
+    "intro": [
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Pilot, the Eclipse Armada has seeded Verdant Ooze with a living bio-weapon!"
+      },
+      {
+        "speaker": "BIOMASS LEVIATHAN",
+        "color": "#7dff2b",
+        "text": "SKREEEEK... FLESH AND STEEL WILL MELT INTO THE HIVE!"
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Watch its splitting slime pods\u2014break the Leviathan to clear the outer rim!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "BIOMASS LEVIATHAN",
+        "color": "#7dff2b",
+        "text": "NUCLEUS... RUPTURING... THE FORGE WILL AVENGE US..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "Incredible! We salvaged the BIOMASS HEART from the wreckage. Course set for Crimson Forge!"
+      }
+    ]
   },
   {
     "index": 2,
@@ -22,10 +52,35 @@
     "sprite": "bosses/dreadnought",
     "glow": "glowRed",
     "bgm": "bgm_boss_2",
-    "baseHp": 220,
-    "bounty": 280,
+    "baseHp": 280,
+    "bounty": 300,
     "scoreBonus": 8000,
-    "pattern": "dreadnought"
+    "pattern": "dreadnought",
+    "exclusiveRelic": "br_dreadnought",
+    "intro": [
+      {
+        "speaker": "IRON DREADNOUGHT",
+        "color": "#ff3355",
+        "text": "INTRUDER DETECTED IN FOUNDRY SECTOR. ACTIVATING SIEGE BATTERIES."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "That's the Eclipse's primary warship foundry! Shatter its wing turrets first!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "IRON DREADNOUGHT",
+        "color": "#ff3355",
+        "text": "REACTOR CRITICAL... TRANSFERRING ARMADA COMMAND TO IGNIS..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "Dreadnought neutralized! Claimed DREADNOUGHT CANNON\u2014wait, thermal spikes ahead!"
+      }
+    ]
   },
   {
     "index": 3,
@@ -36,10 +91,35 @@
     "sprite": "bosses/ignis",
     "glow": "glowAmber",
     "bgm": "bgm_boss_3",
-    "baseHp": 265,
-    "bounty": 340,
+    "baseHp": 340,
+    "bounty": 360,
     "scoreBonus": 10000,
-    "pattern": "ignis"
+    "pattern": "ignis",
+    "exclusiveRelic": "br_ignis",
+    "intro": [
+      {
+        "speaker": "IGNIS COLOSSUS",
+        "color": "#ff6622",
+        "text": "AETHELGARD BURNS BY MY HAND! WITNESS A DYING STAR!"
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Its solar armor adapts to heavy fire\u2014dodge the sweeping flame gates!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "IGNIS COLOSSUS",
+        "color": "#ff6622",
+        "text": "THE FLAME... DIES... YET THE MONOLITH STILL AWAKENS..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "HEART OF IGNIS secured! Warping out of Crimson Forge toward Cryon Expanse!"
+      }
+    ]
   },
   {
     "index": 4,
@@ -50,10 +130,35 @@
     "sprite": "bosses/empress",
     "glow": "glowCyan",
     "bgm": "bgm_boss_4",
-    "baseHp": 310,
-    "bounty": 400,
+    "baseHp": 400,
+    "bounty": 420,
     "scoreBonus": 12000,
-    "pattern": "empress"
+    "pattern": "empress",
+    "exclusiveRelic": "br_empress",
+    "intro": [
+      {
+        "speaker": "CRYSTAL EMPRESS",
+        "color": "#66f0ff",
+        "text": "How fragile you look, little spark. Let Cryon Expanse freeze you in time."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "She's locking onto your coordinates with orbital prism pillars\u2014keep moving!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "CRYSTAL EMPRESS",
+        "color": "#66f0ff",
+        "text": "SHATTERED... IMPOSSIBLE... THE QUEEN WILL SWALLOW YOUR FLEET..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "GLACIAL DIADEM recovered! Five Warlords down\u2014the Eclipse perimeter is cracking!"
+      }
+    ]
   },
   {
     "index": 5,
@@ -64,10 +169,35 @@
     "sprite": "bosses/queen",
     "glow": "glowLime",
     "bgm": "bgm_boss_5",
-    "baseHp": 360,
-    "bounty": 480,
+    "baseHp": 470,
+    "bounty": 500,
     "scoreBonus": 14000,
-    "pattern": "queen"
+    "pattern": "queen",
+    "exclusiveRelic": "br_queen",
+    "intro": [
+      {
+        "speaker": "HIVEMIND QUEEN",
+        "color": "#2de370",
+        "text": "BILLIONS OF VOICES SPEAK AS ONE. YOUR MIND BELONGS TO THE SWARM."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Watch out for wall-bouncing venom orbs and her Phase 2 tractor pull!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "HIVEMIND QUEEN",
+        "color": "#2de370",
+        "text": "THE LINK... SEVERED... SILENCE..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "HIVEMIND CREST claimed! Pushing straight into the Neon Cybergrid!"
+      }
+    ]
   },
   {
     "index": 6,
@@ -78,24 +208,74 @@
     "sprite": "bosses/phantom",
     "glow": "glowCyan",
     "bgm": "bgm_boss_6",
-    "baseHp": 415,
-    "bounty": 560,
+    "baseHp": 540,
+    "bounty": 580,
     "scoreBonus": 16000,
-    "pattern": "phantom"
+    "pattern": "phantom",
+    "exclusiveRelic": "br_phantom",
+    "intro": [
+      {
+        "speaker": "PHANTOM CARRIER",
+        "color": "#ff00cc",
+        "text": "SIGNAL HIJACKED. WHICH ONE OF US IS REAL, PILOT?"
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Ignore the fading hologram decoys and shoot down its seeker torpedoes!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "PHANTOM CARRIER",
+        "color": "#ff00cc",
+        "text": "CLOAK MATRIX OFFLINE // FATAL EXCEPTION 0xECLIPSE..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "PHANTOM PHASE-DRIVE unlocked! We're decrypting the location of the World-Eater!"
+      }
+    ]
   },
   {
     "index": 7,
     "id": "chrono",
     "galaxy": "cyber",
     "name": "CHRONO SENTINEL",
-    "subtitle": "TIME-STOP BULLETS \u2022 SWEEPING CLOCK LASERS",
+    "subtitle": "CURVING TIME VOLLEYS \u2022 BLINK CLOCKWORK LASERS",
     "sprite": "bosses/chrono",
     "glow": "glowViolet",
     "bgm": "bgm_boss_7",
-    "baseHp": 475,
-    "bounty": 640,
+    "baseHp": 620,
+    "bounty": 660,
     "scoreBonus": 19000,
-    "pattern": "chrono"
+    "pattern": "chrono",
+    "exclusiveRelic": "br_chrono",
+    "intro": [
+      {
+        "speaker": "CHRONO SENTINEL",
+        "color": "#a855ff",
+        "text": "I HAVE SEEN 10,000 TIMELINES. IN EVERY ONE, YOUR SHIP FALLS HERE."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Then write timeline 10,001, Pilot! Watch those curving temporal waves!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "CHRONO SENTINEL",
+        "color": "#a855ff",
+        "text": "PARADOX DETECTED... TIMELINE SHATTERED..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "CHRONO PENDULUM acquired! Entering the Abyssal Rift\u2014the Eclipse's true heart!"
+      }
+    ]
   },
   {
     "index": 8,
@@ -106,10 +286,35 @@
     "sprite": "bosses/kraken",
     "glow": "glowViolet",
     "bgm": "bgm_boss_8",
-    "baseHp": 540,
-    "bounty": 740,
+    "baseHp": 710,
+    "bounty": 760,
     "scoreBonus": 22000,
-    "pattern": "kraken"
+    "pattern": "kraken",
+    "exclusiveRelic": "br_kraken",
+    "intro": [
+      {
+        "speaker": "VOID KRAKEN",
+        "color": "#a855ff",
+        "text": "FROM BEYOND THE STARS IT REACHES... NONE ESCAPE THE ABYSS."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Tear off its 4 orbiting tentacle nodes before the spiral curtains box you in!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "VOID KRAKEN",
+        "color": "#a855ff",
+        "text": "DRAGGED BACK... INTO THE DEEP..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "KRAKEN TETHER-CORE secured! Only the Citadel Guardians stand before the World-Eater!"
+      }
+    ]
   },
   {
     "index": 9,
@@ -120,10 +325,35 @@
     "sprite": "bosses/archon",
     "glow": "glowAmber",
     "bgm": "bgm_boss_9",
-    "baseHp": 610,
-    "bounty": 860,
+    "baseHp": 810,
+    "bounty": 880,
     "scoreBonus": 26000,
-    "pattern": "archon"
+    "pattern": "archon",
+    "exclusiveRelic": "br_archon",
+    "intro": [
+      {
+        "speaker": "SERAPH ARCHON",
+        "color": "#ffe44d",
+        "text": "MORTAL VANGUARD, YOU TRESPASS UPON THE SANCTUM OF THE ECLIPSE."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "The Celestial Citadel's golden guardian! Thread the needle between its light pillars!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "SERAPH ARCHON",
+        "color": "#ffe44d",
+        "text": "MY WINGS... EXTINGUISHED... BEWARE THE SINGULARITY..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "SERAPH HALO claimed! One final Herald guards the Monolith Gate!"
+      }
+    ]
   },
   {
     "index": 10,
@@ -134,9 +364,84 @@
     "sprite": "bosses/singularity",
     "glow": "glowMagenta",
     "bgm": "bgm_boss_10",
-    "baseHp": 720,
-    "bounty": 1100,
-    "scoreBonus": 35000,
-    "pattern": "singularity"
+    "baseHp": 940,
+    "bounty": 1050,
+    "scoreBonus": 34000,
+    "pattern": "singularity",
+    "exclusiveRelic": "br_singularity",
+    "intro": [
+      {
+        "speaker": "OMEGA SINGULARITY",
+        "color": "#ff44ee",
+        "text": "ALL LIGHT COLLAPSES TO ZERO. I AM THE GATEKEEPER OF THE WORLD-EATER."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#38e8ff",
+        "text": "Destroy its 4 orbiting Shield Pylons first or the core won't take damage!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "OMEGA SINGULARITY",
+        "color": "#ff44ee",
+        "text": "THE GATE... OPENS... BEHOLD THE TRUE FACE OF THE ECLIPSE!"
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#ff1a3c",
+        "text": "WAIT\u2014SENSORS ARE MAXING OUT! SOMETHING THE SIZE OF A MOON IS FILLING THE ENTIRE SKY!"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "id": "astral_eclipse",
+    "galaxy": "void",
+    "name": "ASTRAL ECLIPSE // WORLD-EATER",
+    "subtitle": "FULL-WIDTH TITAN WALL \u2022 4 CONDUITS \u2022 2 ARTILLERY BASTIONS \u2022 4 PHASES",
+    "sprite": "bosses/astral_eclipse",
+    "glow": "glowRed",
+    "bgm": "bgm_boss_11",
+    "baseHp": 1650,
+    "bounty": 2500,
+    "scoreBonus": 75000,
+    "pattern": "world_eater",
+    "isSuperFinal": true,
+    "exclusiveRelic": "br_eclipse",
+    "intro": [
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#ff1a3c",
+        "text": "ALL FLEETS\u2014IT'S TAKING UP THE ENTIRE HORIZON! THE ASTRAL ECLIPSE MONOLITH!"
+      },
+      {
+        "speaker": "ASTRAL ECLIPSE",
+        "color": "#ffd700",
+        "text": "I HAVE DEVOURED A THOUSAND GALAXIES. YOUR LITTLE LIGHT ENDS TONIGHT."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#00ffdd",
+        "text": "Sever its 4 Cyan Conduits to shatter the Core Shield\u2014EVERYTHING WE FOUGHT FOR COMES DOWN TO THIS!"
+      }
+    ],
+    "defeat": [
+      {
+        "speaker": "ASTRAL ECLIPSE",
+        "color": "#ffd700",
+        "text": "IMPOSSIBLE... A SINGLE VANGUARD... SHATTERED THE ETERNAL ECLIPSE..."
+      },
+      {
+        "speaker": "CMD. VEX (AETHELGARD)",
+        "color": "#44ff66",
+        "text": "IT'S BREAKING APART! ALL SIX GALAXIES ARE FREE! YOU ARE A GALACTIC LEGEND!"
+      },
+      {
+        "speaker": "UNKNOWN SURFACE BEACON",
+        "color": "#00ffdd",
+        "text": "[INCOMING TRANSMISSION] ...Planetary Rover Unit-01 online on Crater Prime... Orbital Drop Pods preparing for NEXT UPDATE..."
+      }
+    ]
   }
 ]

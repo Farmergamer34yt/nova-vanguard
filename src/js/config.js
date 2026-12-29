@@ -15,13 +15,13 @@ window.NV_CONFIG = (() => {
     { name: 'VOID SENTINEL',   xp: 27500, bonus: 1500 },
     { name: 'STAR MARSHAL',    xp: 35000, bonus: 1850 },
     { name: 'OMEGA VANGUARD',  xp: 44000, bonus: 2300 },
-    { name: 'GALACTIC LEGEND', xp: 56000, bonus: 3200 }
+    { name: 'ECLIPSE LEGEND',  xp: 56000, bonus: 3200 }
   ];
 
   const MODES = [
-    { id: 'ODYSSEY',  name: 'ODYSSEY',       sub: '6 Galaxies • 10 Bosses', desc: 'Full Roguelike Campaign: travel all 6 Galaxies, pick paths (Shrines, Merchants, Elites) & defeat 10 unique Bosses!' },
-    { id: 'ENDLESS',  name: 'ENDLESS SWARM', sub: 'Continuous Threat',      desc: 'Pure Risk-of-Rain survival: reinforcements pour in non-stop, Threat Level scales infinitely, Boss every 75s!' },
-    { id: 'BOSSRUSH', name: 'BOSS RUSH',     sub: '10 Boss Gauntlet',       desc: 'Back-to-back gauntlet against all 10 unique Multi-Phase Bosses with 2 drafts before each fight!' }
+    { id: 'ODYSSEY',  name: 'ECLIPSE ODYSSEY', sub: '6 Galaxies • 11 Bosses', desc: 'Story Campaign: conquer all 6 Galaxies, defeat 10 Warlords & shatter the colossal ASTRAL ECLIPSE Final Boss!' },
+    { id: 'ENDLESS',  name: 'ENDLESS SWARM',   sub: 'Infinite Threat',        desc: 'Non-stop escalating swarms, rising Threat Level & rotating Bosses with adaptive kill-speed HP scaling!' },
+    { id: 'BOSSRUSH', name: 'BOSS RUSH',       sub: '11-Boss Gauntlet',       desc: 'Fight all 11 Bosses back-to-back up to ASTRAL ECLIPSE with 2 Epic Drafts before each battle!' }
   ];
 
   const POWER_DROPS = {
@@ -38,13 +38,14 @@ window.NV_CONFIG = (() => {
 
   function getDailyMutator() {
     const list = D.mutators || [{ id: 'hyper_swarm', name: 'HYPER SWARM', desc: '2x Reinforcements for 2x Starlight!' }];
-    const daySeed = Math.floor(Date.now() / 86400000);
-    return list[daySeed % list.length];
+    return list[Math.floor(Date.now() / 86400000) % list.length];
   }
 
   return {
     GALAXIES:     D.galaxies     || [],
     BOSSES:       D.bosses       || [],
+    BOSS_RELICS:  D.boss_relics  || [],
+    ASCENSIONS:   D.ascensions   || [{ lv: 0, name: 'STANDARD', starBonus: 0, hpMult: 1, spdMult: 1, eliteAdd: 0, desc: 'Standard balance.' }],
     CLASSES:      D.classes      || [],
     VEHICLES:     D.vehicles     || [],
     WEAPONS:      D.weapons      || [],
