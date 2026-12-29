@@ -1,21 +1,31 @@
 # Changelog
 
+## [9.1.0] - 2026-12-29 — 7 LABYRINTH BOSSES, CONVERGENCE CAMPAIGN TEASER & FIXED MULTI-OS RELEASES
+- Fixed Stale Release Assets: Build & publish scripts now purge older version .dmg / .deb / Setup.exe installers from dist/ before building and upload only exact current-version assets (no more old 8.2.0/8.2.1 DMGs mixed into new releases!).
+- Guaranteed Multi-OS Release Packaging & Rich Notes: All releases now publish full formatted RELEASE_NOTES.md details (never a blank compare link) and cleanly attach macOS (.dmg + .zip), Windows (Setup.exe + .zip), and Linux (.deb + .tar.gz).
+- Expanded Project Labyrinth to 7 Unique Multi-Mechanic Bosses: Added 6 brand-new custom Boss sprites & chamber mechanics — Floor 1 The Neon Warden (Laser Sweep), Floor 2 The Phantom Hydra (3 Orbiting Wisps), Floor 3 Cryo Sentinel (Frost Pulse Waves), Floor 4 Cyber Spider (Laser Web Traps), Floor 5 Void Devourer (Gravity Vortex Pull), Floor 6 Chrono Phantom (Quadrant Teleporting), and Floor 7+ The Maze Architect (Dual Cross-Laser Overlord) — plus live Boss HP/Switch HUD bars and F9 Debug Boss Chamber Jump!
+- Teased the Overarching Multi-Mode Grand Campaign — THE CONVERGENCE CAMPAIGN: Links Orbital Assault, Planetary Descent Rover, Project Labyrinth, and Project Subterra into one connected Galactic War! Added interactive War Brief teaser cards in Story Campaign & Arcade Nexus + animated 4-Theater Galactic War Map cutscene.
+- Fixed Windows Mod Loader Ordering: Custom mod pack sprites & audio now scan before __ASSET_URLS__ / __AUDIO_URLS__ serialization.
+
 ## [9.0.0] - 2026-12-29 — PROJECT LABYRINTH, VERTICAL ROVER WORLDS, 3 SKILL WEBS & FULL MODDING
-- NEW Full Game Mode #3 — PROJECT LABYRINTH: Huge scrollable 37×29 mega-maze with Fog-of-War Minimap, Warp Tunnels, 16 Maze Power-Ups, Phase Dash [Shift], Plasma Chomp [E], and Interactive Boss Chambers (Neon Warden, Phantom Hydra, Maze Architect) with circuit-switch challenges!
-- Vertical + Horizontal Rover Worlds: Upgraded all 6 Rover biomes into 3-layer explorable worlds (Sky Islands, Surface Landmarks & Underground Deep-Core Caverns) with 2D camera tracking, Gravity Lift Beams, Spring Jump Pads, Destructible Secret Walls & 2D World Radar!
-- 3 Separate Interactive 2D Constellation Skill Webs (107 Total Nodes!): Dedicated Orbital (41), Rover (33), and Labyrinth (33) skill webs with tab switching & 13 Capstones.
-- Full 'Add Anything You Want' Additive Mod Engine: Drop custom mod packs (custom/mods/<name>/mod.json + plugin.js + sprites/audio) to add brand-new Classes, Vehicles, Rovers, Weapons, Power-Ups, Relics, Synergies & JS hooks without overwriting core files!
-- Next Game Teaser — PROJECT SUBTERRA: Animated subterranean gem-digging excavator preview in Arcade Nexus, Cutscene, Docs & hidden tokens.
-- 2 New Full Multi-Movement Labyrinth Scores (bgm_labyrinth, bgm_labyrinth_boss) + 6 new SFX (25 full scores + 48 SFX total).
+- Launched Full Game Mode #3 — PROJECT LABYRINTH: Huge scrollable 37×29 procedural mega-maze with Fog-of-War Minimap, horizontal Warp Tunnels, 16 Maze Power-Ups, Phase Dash [Shift], Plasma Chomp [E], and Interactive Boss Chambers.
+- Upgraded Planetary Descent Rover into 3-Layer Vertical + Horizontal Alien Worlds (Sky Islands, Surface Landmarks & Underground Deep-Core Caverns) with 2D camera, Spring Jump Pads, Gravity Lift Beams, Cracked Secret Walls & 2D World Radar.
+- Split progression into 3 Separate Interactive 2D Constellation Skill Webs (107 Total Nodes: Orbital 41, Rover 33, Labyrinth 33) with 13 Capstones.
+- Built the 'Add Anything You Want' Additive Mod Pack Engine (custom/mods/<pack>/mod.json + plugin.js + sprites/audio) with full modding docs & starter template.
+- Teased Arcade 04 — PROJECT SUBTERRA (Deep Gem-Digging Monster Escape) with custom drill sprite, rumble SFX & hidden tokens.
+- Added 2 new full multi-movement Labyrinth scores (bgm_labyrinth, bgm_labyrinth_boss) + 6 SFX (25 full scores + 48 SFX total).
+
+## [8.2.1] - 2026-12-29 — INSTALLER PACKAGING & HOTFIX PATCH
+- Refined macOS .dmg packaging, release tagging workflow, and installer verification ahead of the v9.0 Arcade Multiverse launch.
 
 ## [8.2.0] - 2026-12-29 — NATIVE CROSS-PLATFORM INSTALLERS & 10 BUG FIXES
 - Added Native Installers for all 3 OSes: macOS Drag-to-Applications .dmg, Windows Inno Setup 6 Setup.exe, and Linux Debian/Ubuntu .deb + universal install.sh.
-- Fixed 10 gameplay, UI & platform bugs: F8 Bug Reporter mid-run resume, Rover blur auto-pause, Debug God Mode/Kill All in Rover mode, Story retry, 4 missing power-up effects (pullOnHit, chainExtra, bulletScale, shdDur), missing WebView2 error prompt, and writable user custom/ mod folders.
+- Fixed 10 real gameplay, UI & platform bugs: F8 Bug Reporter mid-run resume, Rover window-blur auto-pause, Debug God Mode/Kill All in Rover Mode, Story Chapter retry, 4 unhooked power-up effects (pullOnHit, chainExtra, bulletScale, shdDur), live weapon previews, missing WebView2 error prompt, and writable per-user custom/ mod folders.
 
 ## [8.1.0] - 2026-12-29 — THE ARCADE NEXUS TEASER PATCH
 - Added The Arcade Nexus roadmap screen & animated live neon maze teaser bar on the Main Menu.
 - Added secret floating Arcade Token collectible in Rover expeditions + wakka.wav & nexus_chime.wav SFX.
-- Upgraded GitHub Actions workflows to Node 24-native actions and immediate `gh release create` publishing.
+- Upgraded GitHub Actions workflows to Node 24-native actions and immediate gh release publishing.
 
 ## [8.0.0] - 2026-12-29 — PLANETARY DESCENT (CONTRA 2D ROVER MODE)
 - Restored title to NOVA VANGUARD.
@@ -23,8 +33,8 @@
 - Added 12-Chapter Hybrid Story Campaign alternating Orbital & Rover missions, 61-Node 2D Constellation Skill Web, 140 Power-Ups, 66 Relics, 28 Synergies, In-App Auto-Updater, and F8 Bug Reporter.
 
 ## [7.0.0] - 2026-12-28 — ASTRAL ECLIPSE FINAL BOSS, SWARM CLASS & FULL SCORES
-- Added Super Final Boss #11 (ASTRAL ECLIPSE // WORLD-EATER) spanning the entire top of the screen with 4 Conduits, 2 Bastions & 4 Phases.
-- Added Adaptive Kill-Speed Boss HP Scaling & Boss Burst-DPS Armor to keep late-game challenging.
+- Added Super Final Boss #11 (ASTRAL ECLIPSE // WORLD-EATER) spanning the entire arena width with 4 Conduits, 2 Bastions & 4 Phases.
+- Added Adaptive Kill-Speed Boss HP Scaling & Boss Burst-DPS Armor to keep late-game intense.
 - Added Class #17 (SWARM ARMADA mini-fleet), 11 Boss-Exclusive Trophy Relics, Cinematic Intro/Defeat Cutscenes for all 11 bosses, Ascension 0→10, Developer Debug Console (F9), Claim All Bounties, and replaced short loops with 21 full multi-movement 30–45s scores.
 
 ## [6.1.0] - 2026-12-28 — NATIVE WINDOWS & LINUX PORTS + GITHUB CI/CD & DOCS

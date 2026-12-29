@@ -47,7 +47,7 @@ jobs:
 
       - name: Build Linux Binary, .deb Installer & Universal Tarball
         run: |
-          chmod +x scripts/build-linux.sh scripts/build-linux-deb.sh
+          chmod +x scripts/build-linux.sh scripts/build-linux-deb.sh installers/linux/install.sh installers/linux/uninstall.sh
           ./scripts/build-linux-deb.sh
 
       - uses: actions/upload-artifact@v7
@@ -89,16 +89,24 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true
 
-      - name: Publish / Update GitHub Release with Native Installers
+      - name: List All Built Release Assets
+        run: ls -lh release-assets/
+
+      - name: Publish / Update GitHub Release with All 3 OS Installers & Full Notes
         uses: softprops/action-gh-release@v3
         with:
           name: "Nova Vanguard ${{ github.ref_name }}"
-          generate_release_notes: true
+          body_path: RELEASE_NOTES.md
+          make_latest: true
           fail_on_unmatched_files: false
           files: |
             release-assets/*

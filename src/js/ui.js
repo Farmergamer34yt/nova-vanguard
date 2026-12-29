@@ -470,6 +470,24 @@ window.NV_UI = (() => {
 
   // IN-APP BUG REPORTER
 
+  function playConvergenceTeaser() {
+    AUDIO.playSfx('nexus_chime', 0.95);
+    CS.play({
+      title: '🌌 CLASSIFIED WAR BRIEF // THE CONVERGENCE CAMPAIGN',
+      accent: '#ffd447',
+      mode: 'convergence_teaser',
+      bgm: 'bgm_cutscene',
+      sfx: 'nexus_chime',
+      force: true,
+      lines: [
+        { speaker: 'ADMIRAL VEX (NOVA CITADEL)', color: '#ffd447', text: 'Vanguard, the Eclipse Armada is no longer fighting on a single front. Their network spans Orbit, Planetary Surfaces, Cyber Labyrinths, and the Deep Crust!' },
+        { speaker: 'ADMIRAL VEX (NOVA CITADEL)', color: '#00ffdd', text: 'COMING SOON: THE CONVERGENCE CAMPAIGN — One overarching multi-mode Galactic War connecting Orbital Assault, Planetary Rover, Project Labyrinth, and Project Subterra!' },
+        { speaker: 'TACTICAL AI', color: '#ff44ee', text: 'Break an Orbital Blockade to drop Rover supply crates; hack a Labyrinth Boss Core to weaken Orbital Shields; excavate Subterra Relics to forge Omega Superweapons!' },
+        { speaker: 'NOVA VANGUARD COMMAND', color: '#38e8ff', text: 'Every mode you master fuels the unified War Map. Prepare all 3 Skill Webs—the Convergence begins soon!' }
+      ]
+    }, () => { if (overlay.classList.contains('visible')) AUDIO.playBgm('bgm_menu', 1.0); });
+  }
+
   function playArcadeNexusTeaser() {
     AUDIO.playSfx('drill_rumble', 0.9);
     CS.play({
@@ -612,7 +630,13 @@ window.NV_UI = (() => {
       { label: '🛒 OPEN BLACK MARKET', fn: () => { toggleDebug(false); debugApi.openMerchant(); } },
       { label: '🎲 +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) }
     ]);
-    addSec('SPAWN ANY BOSS (#1–#11 ASTRAL ECLIPSE)');
+    addSec('JUMP TO LABYRINTH BOSS CHAMBER (FL.1–FL.7)');
+    addGrid(((CFG.LABYRINTH && CFG.LABYRINTH.bosses) || []).map((b) => ({
+      label: `FL.${b.floor} ${b.name.replace('THE ', '')}`,
+      on: b.floor === 7,
+      fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnLabBoss(b.floor); }
+    })));
+    addSec('SPAWN ANY ORBITAL BOSS (#1–#11 ASTRAL ECLIPSE)');
     addGrid(CFG.BOSSES.map((b, idx) => ({ label: `#${b.index} ${b.name.split(' ')[0]}`, on: b.isSuperFinal, fn: () => { toggleDebug(false); debugApi.spawnBoss(idx); } })));
   }
 
@@ -775,6 +799,8 @@ window.NV_UI = (() => {
     document.getElementById('btn-open-nexus').onclick = () => { AUDIO.playSfx('nexus_chime', 0.7); showScreen('nexus'); };
     document.getElementById('btn-nexus-play-cs').onclick = () => playArcadeNexusTeaser();
     document.getElementById('btn-nex-teaser').onclick = () => playArcadeNexusTeaser();
+    document.getElementById('btn-nex-conv').onclick = () => playConvergenceTeaser();
+    document.getElementById('btn-story-convergence').onclick = () => playConvergenceTeaser();
     document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
     document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };

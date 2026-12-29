@@ -183,8 +183,10 @@
       "id": "neon_warden",
       "floor": 1,
       "name": "THE NEON WARDEN",
+      "sprite": "labyrinth/boss_warden",
       "color": "#ff2a55",
-      "challenge": "ACTIVATE ALL 4 CIRCUIT SWITCHES IN THE BOSS CHAMBER TO EXPOSE THE CORE, THEN CHOMP IT!",
+      "mechanic": "laser",
+      "challenge": "TRIP ALL 4 CIRCUIT SWITCHES WHILE DODGING THE SWEEPING LASER, THEN CHOMP THE CORE!",
       "switches": 4,
       "coreHp": 3,
       "bounty": 320
@@ -193,21 +195,73 @@
       "id": "phantom_hydra",
       "floor": 2,
       "name": "THE PHANTOM HYDRA",
+      "sprite": "labyrinth/boss_hydra",
       "color": "#a855ff",
-      "challenge": "TRIGGER POWER ORBS & DEVOUR ALL 4 LINKED HYDRA HEADS BEFORE THEY REFORM!",
+      "mechanic": "hydra",
+      "challenge": "DODGE 3 ORBITING HYDRA WISPS & ACTIVATE ALL 4 RIFT SWITCHES TO EXPOSE THE HYDRA!",
+      "switches": 4,
+      "coreHp": 3,
+      "bounty": 420
+    },
+    {
+      "id": "cryo_sentinel",
+      "floor": 3,
+      "name": "CRYO SENTINEL",
+      "sprite": "labyrinth/boss_cryo",
+      "color": "#66f0ff",
+      "mechanic": "cryo",
+      "challenge": "AVOID EXPANDING FROST RINGS & TRIP 4 THERMAL SWITCHES TO MELT ITS ICE SHIELD!",
       "switches": 4,
       "coreHp": 4,
-      "bounty": 480
+      "bounty": 520
+    },
+    {
+      "id": "cyber_spider",
+      "floor": 4,
+      "name": "CYBER SPIDER",
+      "sprite": "labyrinth/boss_spider",
+      "color": "#7dff2b",
+      "mechanic": "spider",
+      "challenge": "WEAVE AROUND LASER WEB TRAPS & OVERLOAD ALL 4 ANCHOR NODES TO CRUSH THE SPIDER!",
+      "switches": 4,
+      "coreHp": 4,
+      "bounty": 640
+    },
+    {
+      "id": "void_devourer",
+      "floor": 5,
+      "name": "VOID DEVOURER",
+      "sprite": "labyrinth/boss_void",
+      "color": "#ff44ee",
+      "mechanic": "void",
+      "challenge": "RESIST ITS GRAVITY PULL VORTEX & ACTIVATE ALL 5 RIFT SEALS TO SHATTER THE VOID!",
+      "switches": 5,
+      "coreHp": 4,
+      "bounty": 780
+    },
+    {
+      "id": "chrono_phantom",
+      "floor": 6,
+      "name": "CHRONO PHANTOM",
+      "sprite": "labyrinth/boss_chrono",
+      "color": "#ffd447",
+      "mechanic": "chrono",
+      "challenge": "TRACK THE TELEPORTING PHANTOM & TRIP ALL 5 TEMPORAL SWITCHES TO LOCK IT IN TIME!",
+      "switches": 5,
+      "coreHp": 5,
+      "bounty": 920
     },
     {
       "id": "maze_architect",
-      "floor": 3,
+      "floor": 7,
       "name": "THE MAZE ARCHITECT",
+      "sprite": "labyrinth/boss_architect",
       "color": "#ffd447",
-      "challenge": "OVERLOAD 5 ARCHITECT RELAYS WHILE DODGING PULSING LASER GRIDS TO SHATTER THE CORE!",
+      "mechanic": "architect",
+      "challenge": "FINAL OVERLORD: DODGE DUAL ROTATING LASER CROSSES & OVERLOAD ALL 5 ARCHITECT RELAYS!",
       "switches": 5,
-      "coreHp": 5,
-      "bounty": 720
+      "coreHp": 6,
+      "bounty": 1400
     }
   ]
 }

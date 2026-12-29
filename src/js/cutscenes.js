@@ -132,6 +132,42 @@ window.NV_CUTSCENES = (() => {
       const rv = SPR.getSprite('items/rover_teaser');
       g.imageSmoothingEnabled = false;
       g.drawImage(rv, rx, ry, 72, 48);
+    } else if (meta.mode === 'convergence_teaser') {
+      // OVERARCHING MULTI-MODE CAMPAIGN TEASER: THE CONVERGENCE SAGA!
+      g.fillStyle = '#050716'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(56,232,255,0.12)'; g.lineWidth = 1;
+      for (let gx = 24; gx < w; gx += 36) { g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, h); g.stroke(); }
+      for (let gy = 24; gy < h; gy += 36) { g.beginPath(); g.moveTo(0, gy); g.lineTo(w, gy); g.stroke(); }
+
+      const nodes = [
+        { x: 76,  y: 108, col: '#ff3355', lbl: 'ORBITAL',   spr: 'ships/omega' },
+        { x: 186, y: 108, col: '#00ffdd', lbl: 'ROVER',     spr: 'rovers/rov_pathfinder' },
+        { x: 296, y: 108, col: '#ffe038', lbl: 'LABYRINTH', spr: 'labyrinth/boss_architect' },
+        { x: 406, y: 108, col: '#ff9922', lbl: 'SUBTERRA',  spr: 'items/subterra_drill' }
+      ];
+
+      // Animated pulsing supply-line packets flowing between all 4 modes!
+      for (let i = 0; i < nodes.length - 1; i++) {
+        g.strokeStyle = 'rgba(0,255,221,0.45)'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(nodes[i].x + 28, nodes[i].y); g.lineTo(nodes[i + 1].x - 28, nodes[i + 1].y); g.stroke();
+        const prog = ((animT * 0.9 + i * 0.25) % 1);
+        const px = nodes[i].x + 28 + prog * (nodes[i + 1].x - nodes[i].x - 56);
+        g.fillStyle = '#ffd447'; g.beginPath(); g.arc(px, nodes[i].y, 4.5, 0, 6.283); g.fill();
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const nd = nodes[i];
+        const activePulse = (Math.floor(animT * 1.4) % 4 === i);
+        g.fillStyle = '#0b122b'; g.strokeStyle = nd.col; g.lineWidth = activePulse ? 3.5 : 2;
+        g.beginPath(); g.arc(nd.x, nd.y, 28, 0, 6.283); g.fill(); g.stroke();
+        const img = SPR.getSprite(nd.spr); g.imageSmoothingEnabled = false;
+        g.drawImage(img, nd.x - 18, nd.y - 16, 36, 32);
+        g.fillStyle = nd.col; g.font = 'bold 9.5px monospace'; g.textAlign = 'center';
+        g.fillText(nd.lbl, nd.x, nd.y + 44);
+      }
+
+      g.fillStyle = '#ffd447'; g.font = 'bold 11px monospace'; g.textAlign = 'center';
+      g.fillText('THE CONVERGENCE CAMPAIGN // ALL 4 MODES LINKED IN ONE WAR', w / 2, 24);
     } else if (meta.mode === 'subterra_teaser') {
       // NEXT GAME TEASER: PROJECT SUBTERRA (Deep Underground Gem Excavator!)
       g.fillStyle = '#0e0a18'; g.fillRect(0, 0, w, h);

@@ -215,12 +215,13 @@ window.NV_LABYRINTH = (() => {
     for (let s = 0; s < Math.min(swCoords.length, bSpec.switches || 4); s++) {
       switches.push({ x: (swCoords[s][0] + 0.5) * TILE, y: (swCoords[s][1] + 0.5) * TILE, on: false });
     }
+    const bx0 = (GATE_C + 0.5) * TILE, by0 = ((BOSS_R0 + BOSS_R1) * 0.5 + 0.5) * TILE;
     boss = {
-      spec: bSpec,
-      x: (GATE_C + 0.5) * TILE, y: ((BOSS_R0 + BOSS_R1) * 0.5 + 0.5) * TILE,
-      hp: bSpec.coreHp + Math.floor((fl - 1) / 3),
-      maxHp: bSpec.coreHp + Math.floor((fl - 1) / 3),
-      switches, vulnerableTimer: 0, laserAng: 0, flash: 0
+      spec: bSpec, x: bx0, y: by0, originX: bx0, originY: by0,
+      hp: bSpec.coreHp + Math.floor((fl - 1) / 7),
+      maxHp: bSpec.coreHp + Math.floor((fl - 1) / 7),
+      switches, vulnerableTimer: 0, laserAng: 0, laserHot: 0,
+      pulseR: 0, pulseCd: 2.4, teleCd: 3.6, flash: 0, chillHit: 0
     };
   }
 
@@ -381,7 +382,8 @@ window.NV_LABYRINTH = (() => {
     if (wasJustPressed('e') || wasJustPressed('q')) triggerPlasmaChomp();
 
     // Move Player along grid with smooth corner assist!
-    const baseSpd = 152 * (1 + effStat('labSpd')) * (pac.dashTimer > 0 ? 2.25 : 1) * (pac.speedBuff > 0 ? 1.35 : 1) * (pac.frenzy > 0 ? 1.12 : 1);
+    const chillSlow = (boss && boss.chillHit > 0) ? 0.58 : 1.0;
+    const baseSpd = 152 * chillSlow * (1 + effStat('labSpd')) * (pac.dashTimer > 0 ? 2.25 : 1) * (pac.speedBuff > 0 ? 1.35 : 1) * (pac.frenzy > 0 ? 1.12 : 1);
     const curC = Math.floor(pac.x / TILE), curR = Math.floor(pac.y / TILE);
     const centerX = (curC + 0.5) * TILE, centerY = (curR + 0.5) * TILE;
 
@@ -550,10 +552,72 @@ window.NV_LABYRINTH = (() => {
       }
     }
 
-    // Update Boss Chamber Challenge!
+    // Update Boss Chamber Challenge (7 Unique Boss Mechanics!)
     if (inBossRoom && boss && !bossDefeated) {
       if (boss.flash > 0) boss.flash -= dt;
-      boss.laserAng += dt * (0.95 + floorNum * 0.18);
+      if (boss.chillHit > 0) boss.chillHit = Math.max(0, boss.chillHit - dt);
+      const mech = boss.spec.mechanic || 'laser';
+      boss.laserAng += dt * (mech === 'architect' ? 0.85 : (0.95 + floorNum * 0.10));
+
+      if (boss.vulnerableTimer <= 0) {
+        if (mech === 'laser' || mech === 'architect') {
+          // Rotating Laser Sweep (dual cross for Architect!) — telegraphs & damages if crossed!
+          const beams = mech === 'architect' ? [boss.laserAng, boss.laserAng + Math.PI * 0.5, boss.laserAng + Math.PI, boss.laserAng + Math.PI * 1.5] : [boss.laserAng];
+          const pdx = pac.x - boss.x, pdy = pac.y - boss.y, pDist = Math.hypot(pdx, pdy);
+          if (pDist > 26 && pDist < 155) {
+            const pAng = Math.atan2(pdy, pdx);
+            for (const ba of beams) {
+              let diff = Math.abs(((pAng - ba + Math.PI * 3) % 6.283185) - Math.PI);
+              if (diff < 0.085) damagePac();
+            }
+          }
+        } else if (mech === 'hydra') {
+          // 3 Orbiting Hydra Wisp Heads
+          for (let h = 0; h < 3; h++) {
+            const ha = boss.laserAng * 1.25 + (h / 3) * 6.283185;
+            const hx = boss.x + Math.cos(ha) * 78, hy = boss.y + Math.sin(ha) * 68;
+            if (Math.hypot(pac.x - hx, pac.y - hy) < 20) damagePac();
+          }
+        } else if (mech === 'cryo') {
+          // Expanding Frost Pulse Ring (chills player if caught!)
+          boss.pulseR += dt * 108;
+          if (boss.pulseR > 185) boss.pulseR = 0;
+          const pDist = Math.hypot(pac.x - boss.x, pac.y - boss.y);
+          if (boss.pulseR > 35 && Math.abs(pDist - boss.pulseR) < 12 && pac.dashTimer <= 0) {
+            boss.chillHit = 2.0;
+          }
+        } else if (mech === 'spider') {
+          // Pulsing Laser Web Spokes (4 diagonal webs that toggle on/off every 2.2s)
+          const webOn = Math.floor(tGlobal / 2.2) % 2 === 0;
+          if (webOn) {
+            const pdx = pac.x - boss.x, pdy = pac.y - boss.y, pDist = Math.hypot(pdx, pdy);
+            if (pDist > 30 && pDist < 148) {
+              const pAng = Math.atan2(pdy, pdx);
+              for (let k = 0; k < 4; k++) {
+                const wa = Math.PI * 0.25 + k * Math.PI * 0.5;
+                if (Math.abs(((pAng - wa + Math.PI * 3) % 6.283185) - Math.PI) < 0.08) damagePac();
+              }
+            }
+          }
+        } else if (mech === 'void') {
+          // Active Gravity Pull Vortex gently dragging player toward center!
+          const dx = boss.x - pac.x, dy = boss.y - pac.y, d = Math.hypot(dx, dy);
+          if (d > 28 && d < 210) {
+            const nx = pac.x + (dx / d) * 42 * dt, ny = pac.y + (dy / d) * 42 * dt;
+            if (isWalkable(Math.floor(nx / TILE), Math.floor(ny / TILE))) { pac.x = nx; pac.y = ny; }
+          }
+        } else if (mech === 'chrono') {
+          // Teleports between chamber quadrants every 3.4 seconds!
+          if ((boss.teleCd -= dt) <= 0) {
+            boss.teleCd = 3.4;
+            const spots = [[0,0], [-88,-42], [88,-42], [-88,42], [88,42]];
+            const sp = spots[(Math.random() * spots.length) | 0];
+            boss.x = boss.originX + sp[0]; boss.y = boss.originY + sp[1];
+            AUDIO.playSfx('lab_warp', 0.6);
+            spawnPt(boss.x, boss.y, ['#ffd447', '#38e8ff'], 14);
+          }
+        }
+      }
 
       // Step on Circuit Switches to overload Boss Shield!
       let allOn = true;
@@ -702,14 +766,33 @@ window.NV_LABYRINTH = (() => {
       }
       const bx = (boss.x - cx) | 0, by = (boss.y - cy) | 0;
       if (bx > -80 && bx < W + 80 && by > -80 && by < H + 80) {
-        // Rotating visual warning beam if in boss room & shielded
+        const mech = boss.spec.mechanic || 'laser';
         if (inBossRoom && boss.vulnerableTimer <= 0) {
-          ctx.strokeStyle = 'rgba(255,42,85,0.45)'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(boss.laserAng) * 140, by + Math.sin(boss.laserAng) * 140); ctx.stroke();
+          if (mech === 'laser' || mech === 'architect') {
+            const beams = mech === 'architect' ? [boss.laserAng, boss.laserAng + Math.PI * 0.5, boss.laserAng + Math.PI, boss.laserAng + Math.PI * 1.5] : [boss.laserAng];
+            ctx.strokeStyle = mech === 'architect' ? '#ffd447' : '#ff2a55'; ctx.lineWidth = 4;
+            for (const ba of beams) { ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ba) * 150, by + Math.sin(ba) * 150); ctx.stroke(); }
+          } else if (mech === 'hydra') {
+            for (let h = 0; h < 3; h++) {
+              const ha = boss.laserAng * 1.25 + (h / 3) * 6.283185;
+              ctx.fillStyle = '#a855ff'; ctx.beginPath(); ctx.arc(bx + Math.cos(ha) * 78, by + Math.sin(ha) * 68, 12, 0, 6.283); ctx.fill();
+              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx + Math.cos(ha) * 78, by + Math.sin(ha) * 68, 5, 0, 6.283); ctx.fill();
+            }
+          } else if (mech === 'cryo' && boss.pulseR > 10) {
+            ctx.strokeStyle = 'rgba(102,240,255,0.75)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(bx, by, boss.pulseR, 0, 6.283); ctx.stroke();
+          } else if (mech === 'spider') {
+            const webOn = Math.floor(tGlobal / 2.2) % 2 === 0;
+            ctx.strokeStyle = webOn ? '#7dff2b' : 'rgba(125,255,43,0.22)'; ctx.lineWidth = webOn ? 3.5 : 1.5;
+            for (let k = 0; k < 4; k++) { const wa = Math.PI * 0.25 + k * Math.PI * 0.5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(wa) * 145, by + Math.sin(wa) * 145); ctx.stroke(); }
+          } else if (mech === 'void') {
+            ctx.strokeStyle = 'rgba(255,68,238,0.45)'; ctx.lineWidth = 2.5;
+            for (let r = 0; r < 3; r++) { const vr = 155 - ((tGlobal * 80 + r * 52) % 140); ctx.beginPath(); ctx.arc(bx, by, Math.max(18, vr), 0, 6.283); ctx.stroke(); }
+          }
         }
         ctx.imageSmoothingEnabled = false;
-        const bSpr = SPR.getSprite('labyrinth/boss_warden');
-        ctx.drawImage(bSpr, bx - 30, by - 24, 60, 48);
+        const bSpr = SPR.getSprite(boss.spec.sprite || 'labyrinth/boss_warden');
+        ctx.drawImage(bSpr, bx - 32, by - 26, 64, 52);
         ctx.strokeStyle = boss.vulnerableTimer > 0 ? '#44ff66' : '#ff1a3c'; ctx.lineWidth = 2.8;
         ctx.beginPath(); ctx.arc(bx, by, 34, 0, 6.283); ctx.stroke();
       }
@@ -783,6 +866,16 @@ window.NV_LABYRINTH = (() => {
       ctx.fillStyle = '#00ffdd'; ctx.textAlign = 'right';
       ctx.fillText(`FRENZY ${pac.frenzy.toFixed(1)}s`, W - 12, 16);
     }
+    if (inBossRoom && boss && !bossDefeated) {
+      const swOn = boss.switches.filter(s => s.on).length, swTot = boss.switches.length;
+      ctx.fillStyle = 'rgba(10,4,20,0.86)'; ctx.fillRect(10, 44, W - 140, 38);
+      ctx.strokeStyle = boss.spec.color; ctx.lineWidth = 1.5; ctx.strokeRect(10, 44, W - 140, 38);
+      ctx.fillStyle = '#181028'; ctx.fillRect(18, 66, W - 156, 10);
+      ctx.fillStyle = boss.vulnerableTimer > 0 ? '#44ff66' : boss.spec.color;
+      ctx.fillRect(18, 66, ((W - 156) * Math.max(0, boss.hp / boss.maxHp)) | 0, 10);
+      ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
+      ctx.fillText(boss.vulnerableTimer > 0 ? `⚡ CORE EXPOSED (${boss.vulnerableTimer.toFixed(1)}s)! CHOMP IT!` : `${boss.spec.name} • SWITCHES: ${swOn}/${swTot}`, 18, 59);
+    }
 
     // Bottom HUD Strip
     ctx.fillStyle = 'rgba(4,8,20,0.86)'; ctx.fillRect(0, H - 46, W, 46);
@@ -809,6 +902,15 @@ window.NV_LABYRINTH = (() => {
     isPaused: () => paused,
     setGodMode: (g) => { godMode = !!g; },
     killAll: () => { for (const g of ghosts) if (g.state !== 'DEAD') eatGhost(g); if (boss && !bossDefeated) { boss.hp = 1; boss.vulnerableTimer = 10; } },
+    jumpToBossFloor: (fl) => {
+      if (!active) return;
+      floorNum = fl;
+      generateFloor(fl);
+      gateOpen = true;
+      pac.x = (GATE_C + 0.5) * TILE;
+      pac.y = (GATE_R - 1.5) * TILE;
+      AUDIO.playSfx('lab_warp', 0.8);
+    },
     getHudContext: () => ({ mode: 'LABYRINTH', stage: floorNum })
   };
 })();

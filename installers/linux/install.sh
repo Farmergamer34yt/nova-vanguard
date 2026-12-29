@@ -9,7 +9,7 @@ BIN_DIR="${PREFIX}/bin"
 APP_DIR="${PREFIX}/share/applications"
 ICON_DIR="${PREFIX}/share/icons/hicolor/512x512/apps"
 
-echo "Installing Nova Vanguard v9.0.0 to ${INSTALL_DIR}..."
+echo "Installing Nova Vanguard v9.1.0 to ${INSTALL_DIR}..."
 rm -rf "$INSTALL_DIR"
 mkdir -p "$INSTALL_DIR" "$BIN_DIR" "$APP_DIR" "$ICON_DIR"
 

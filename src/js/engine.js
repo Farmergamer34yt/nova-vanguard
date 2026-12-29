@@ -1806,7 +1806,8 @@
       cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
     },
     jumpGalaxy: (idx) => { if (!build) startNewRun(); UI.hideOverlay(); selectGalaxyByIdx(idx); startCombatStage(false); },
-    spawnBoss: (idx) => { if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); }
+    spawnBoss: (idx) => { ROVER.stop(); LAB.stop(); if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); },
+    spawnLabBoss: (fl) => { if (!LAB.isActive()) launchLabyrinthRun(); LAB.jumpToBossFloor(fl); }
   };
 
   ROVER.bindMouse(canvas);

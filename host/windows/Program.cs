@@ -224,10 +224,10 @@ internal sealed class LocalGameServer : IDisposable
         sb.AppendLine("window.__NATIVE_HOST__ = 'windows-webview2';");
         sb.AppendLine($"window.__AUDIO_COUNT__ = {audioMap.Count};");
         sb.AppendLine($"window.__SAVE_PATH__ = {JsonSerializer.Serialize(_savePath)};");
-        sb.AppendLine($"window.__ASSET_URLS__ = {JsonSerializer.Serialize(spriteMap)};");
-        sb.AppendLine($"window.__AUDIO_URLS__ = {JsonSerializer.Serialize(audioMap)};");
         ScanMods(Path.Combine(_assetsRoot, "custom", "mods"), "/assets/custom/mods/", spriteMap, audioMap, customMods);
         ScanMods(Path.Combine(CustomAssetsDir, "mods"), "/assets/custom/mods/", spriteMap, audioMap, customMods);
+        sb.AppendLine($"window.__ASSET_URLS__ = {JsonSerializer.Serialize(spriteMap)};");
+        sb.AppendLine($"window.__AUDIO_URLS__ = {JsonSerializer.Serialize(audioMap)};");
         sb.AppendLine($"window.__DATA_JSON__ = {JsonSerializer.Serialize(dataMap)};");
         sb.AppendLine($"window.__CUSTOM_MODS__ = {JsonSerializer.Serialize(customMods)};");
 

@@ -18,7 +18,7 @@ install: build
 
 publish:
 	@chmod +x scripts/publish-github.sh
-	@./scripts/publish-github.sh v9.0.0
+	@./scripts/publish-github.sh v9.1.0
 
 custom:
 	@if [ "$$(uname -s)" = "Darwin" ]; then open assets/custom; else xdg-open assets/custom; fi

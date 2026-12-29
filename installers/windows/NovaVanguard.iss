@@ -1,6 +1,6 @@
 ; Nova Vanguard — Native Windows x64 Installer (Inno Setup 6)
 #define AppName "Nova Vanguard"
-#define AppVersion "9.0.0"
+#define AppVersion "9.1.0"
 #define AppPublisher "Nova Vanguard Team"
 #define AppURL "https://farmergamer34yt.github.io/nova-vanguard/"
 #define AppExeName "NovaVanguard.exe"
