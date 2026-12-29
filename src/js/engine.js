@@ -11,6 +11,7 @@
   const UI     = window.NV_UI;
   const ROVER  = window.NV_ROVER;
   const LAB    = window.NV_LABYRINTH;
+  const CAMP   = window.NV_CAMPAIGN;
   const TEX    = SPR.TEX;
 
   const canvas = document.getElementById('game');
@@ -852,6 +853,13 @@
     const brDef = CFG.BOSS_RELICS.find(x => x.id === defeatedSpec.exclusiveRelic) || null;
 
     const afterCutscene = () => {
+      const campLv = CAMP.getActiveLevel();
+      if (campLv && campLv.mode === 'ORBITAL') {
+        csWrap.classList.add('hidden');
+        state = 'MENU';
+        CAMP.handleCampaignVictory(campLv);
+        return;
+      }
       if (activeStoryMission && activeStoryMission.mode === 'SPACE') {
         const sm = activeStoryMission; activeStoryMission = null;
         const firstDone = STORE.completeStoryMission(sm.id);
@@ -1811,10 +1819,54 @@
   };
 
   ROVER.bindMouse(canvas);
+
+  CAMP.init({
+    showScreen: (s) => UI.showScreen(s),
+    hideOverlay: () => UI.hideOverlay(),
+    syncCredits: () => UI.syncCredits(),
+    orbital: (lv) => {
+      ROVER.stop(); LAB.stop(); activeStoryMission = null;
+      startNewRun();
+      const gIdx = CFG.GALAXIES.findIndex(g => g.id === lv.galaxy);
+      selectGalaxyByIdx(gIdx >= 0 ? gIdx : 0);
+      bossCounter = lv.orbitalBossIdx || 0;
+      startBossStage(bossCounter);
+    },
+    rover: (lv) => {
+      LAB.stop(); activeStoryMission = null;
+      state = 'ROVER'; paused = false;
+      csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
+      ROVER.start({
+        galaxyId: lv.galaxy || 'acid',
+        zone: lv.roverZone || 1,
+        onFinish: (res) => {
+          csWrap.classList.add('hidden');
+          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
+          else { CAMP.clearActiveLevel(); state = 'GAME_OVER'; UI.showGameOver({ ...res, isRover: true }); }
+        }
+      });
+    },
+    labyrinth: (lv) => {
+      ROVER.stop(); activeStoryMission = null;
+      state = 'LABYRINTH'; paused = false;
+      csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
+      LAB.start({
+        floor: lv.labFloor || 1,
+        singleFloorClear: true,
+        onDraft: (title, picks, cb) => UI.showLabyrinthDraft(title, picks, cb),
+        onFinish: (res) => {
+          csWrap.classList.add('hidden');
+          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
+          else { CAMP.clearActiveLevel(); state = 'GAME_OVER'; UI.showGameOver(res); }
+        }
+      });
+    }
+  });
+
   UI.init(
-    () => { ROVER.stop(); LAB.stop(); activeStoryMission = null; startNewRun(); },
-    () => { LAB.stop(); launchRoverExpedition(); },
-    () => launchLabyrinthRun(),
+    () => { CAMP.clearActiveLevel(); ROVER.stop(); LAB.stop(); activeStoryMission = null; startNewRun(); },
+    () => { CAMP.clearActiveLevel(); LAB.stop(); launchRoverExpedition(); },
+    () => { CAMP.clearActiveLevel(); launchLabyrinthRun(); },
     (m) => { ROVER.stop(); LAB.stop(); launchStoryChapter(m); },
     () => applySettings(),
     debugApi

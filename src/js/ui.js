@@ -8,6 +8,7 @@ window.NV_UI = (() => {
   const WEB     = window.NV_SKILLWEB;
   const ROGUE   = window.NV_ROGUELIKE;
   const CS      = window.NV_CUTSCENES;
+  const CAMP    = window.NV_CAMPAIGN;
 
   const overlay = document.getElementById('menu-overlay');
   const dbgOverlay = document.getElementById('debug-overlay');
@@ -27,7 +28,9 @@ window.NV_UI = (() => {
     gameover: document.getElementById('screen-gameover'),
     bug:      document.getElementById('screen-bug'),
     updater:  document.getElementById('screen-updater'),
-    nexus:    document.getElementById('screen-nexus')
+    nexus:    document.getElementById('screen-nexus'),
+    campaign: document.getElementById('screen-campaign'),
+    placeholder: document.getElementById('screen-placeholder')
   };
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
@@ -51,6 +54,7 @@ window.NV_UI = (() => {
     else if (name === 'settings') renderSettings();
     else if (name === 'bug') renderBugReporter();
     else if (name === 'updater') renderUpdater();
+    else if (name === 'campaign') CAMP.renderHub();
   }
 
   function hideOverlay() { PREV.clearAll(); overlay.classList.remove('visible'); }
@@ -102,6 +106,9 @@ window.NV_UI = (() => {
     document.getElementById('home-loadout-sub').textContent = `Rover: ${rov ? rov.name : 'MK-I Pathfinder'} • Class Mastery Lv.${mast.lv}`;
     document.getElementById('home-cos-sub').textContent = `3 Full Modes • 107 Skill Nodes • Full Modding`;
     document.getElementById('home-story-prog').textContent = `${d.completedStory.length}/${CFG.STORY_MISSIONS.length}`;
+    const cTot = ((CFG.CAMPAIGN_ECHOES && CFG.CAMPAIGN_ECHOES.levels) || []).length;
+    const cDone = (d.campaignEchoesDone || []).length;
+    const cpEl = document.getElementById('home-camp-prog'); if (cpEl) cpEl.textContent = `${cDone}/${cTot}`;
 
     const claimCount = STORE.getClaimableCount();
     const mBadge = document.getElementById('badge-missions');
@@ -763,6 +770,7 @@ window.NV_UI = (() => {
     if (!overlay.classList.contains('visible')) return;
     PREV.tick(dt, true);
     WEB.render(dt);
+    CAMP.tickPlaceholder(dt);
     previewPhase += dt;
     if (screens.nexus.classList.contains('active')) {
       drawSubterraPreview(document.getElementById('nexus-maze-canvas'), previewPhase, true);
@@ -807,6 +815,7 @@ window.NV_UI = (() => {
     document.getElementById('btn-open-labyrinth').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
     document.getElementById('btn-nex-lab').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
     document.getElementById('btn-open-story').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('story'); };
+    document.getElementById('btn-open-campaign').onclick = () => { AUDIO.playSfx('nexus_chime', 0.75); showScreen('campaign'); };
     document.getElementById('btn-open-hangar').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('hangar'); };
     document.getElementById('btn-open-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
     document.getElementById('btn-go-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
@@ -844,7 +853,7 @@ window.NV_UI = (() => {
   }
 
   return {
-    init, showScreen, hideOverlay, showDraft, showLabyrinthDraft, pickDraftIndex, showEventScreen, showGameOver,
+    init, showScreen, hideOverlay, syncCredits, showDraft, showLabyrinthDraft, pickDraftIndex, showEventScreen, showGameOver,
     tickPreview, toggleDebug, openBugReport, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')

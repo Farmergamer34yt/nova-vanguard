@@ -370,3 +370,5 @@ html, body {
 .tri-launch-row .btn-launch { padding: 11px 4px; font-size: 11.5px; letter-spacing: 0.6px; }
 .btn-lab-launch { background: linear-gradient(90deg, #b88400, #ffd447, #ffe875) !important; border-color: #ffe875 !important; color: #050814 !important; }
 .tab-bar.three-col { grid-template-columns: repeat(3, 1fr); }
+
+.camp-beta-bar { display:flex; align-items:center; justify-content:space-between; background:#091128; border:1px solid #2b447c; border-radius:7px; padding:6px 9px; margin-bottom:7px; }

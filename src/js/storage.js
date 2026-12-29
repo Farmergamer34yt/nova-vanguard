@@ -37,6 +37,7 @@ window.NV_STORAGE = (() => {
       equippedRover: 'pathfinder',
       ownedTreasures: [],
       completedStory: [],
+      campaignEchoesDone: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
       skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1 },

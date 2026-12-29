@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="9.1.0"
+VERSION="9.2.0-campaign.1"
 APP="$ROOT/dist/Nova Vanguard.app"
 DMG="$ROOT/dist/NovaVanguard-${VERSION}-macOS-Installer.dmg"
 ZIP="$ROOT/dist/NovaVanguard-macOS.zip"

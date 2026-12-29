@@ -2,10 +2,10 @@ name: Build & Release Installers (macOS, Linux, Windows)
 
 on:
   push:
-    branches: [main]
+    branches: [main, campaign-beta]
     tags: ["v*"]
   pull_request:
-    branches: [main]
+    branches: [main, campaign-beta]
   workflow_dispatch:
 
 permissions:

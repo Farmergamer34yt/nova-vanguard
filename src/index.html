@@ -28,7 +28,7 @@
             <div class="boot-crest">❖ ✦ ❖</div>
             <div class="logo-main">NOVA VANGUARD</div>
             <div class="logo-eclipse">ARCADE MULTIVERSE</div>
-            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.1</div>
+            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.2 CAMPAIGN BETA</div>
             <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
             <div class="boot-status" id="boot-status">Initializing Orbital &amp; Surface Engines...</div>
           </div>
@@ -84,7 +84,7 @@
               <button class="btn-launch btn-rover-launch" id="btn-open-rover">🛞 ROVER</button>
               <button class="btn-launch btn-lab-launch" id="btn-open-labyrinth">🟡 LABYRINTH</button>
             </div>
-            <button class="btn-story-bar" id="btn-open-story">📖 STORY CAMPAIGN (12 HYBRID CHAPTERS) &nbsp;<span id="home-story-prog">0/12</span></button>
+            <button class="btn-story-bar" id="btn-open-campaign" style="border-color:#ff44ee;background:linear-gradient(90deg,#2c1042,#132752);color:#ffd447;">🌌 ECHOES OF THE PAST [CAMPAIGN BETA] &nbsp;<span id="home-camp-prog">0/38</span></button>
             <div class="sub-nav-row two-col">
               <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY &amp; ROVERS<span class="badge-dot" id="badge-hangar"></span></button>
               <button class="btn-nav" id="btn-open-tree">✦ 3 SKILL WEBS (107)<span class="badge-dot" id="badge-tree"></span></button>
@@ -97,7 +97,7 @@
             <span>BEST: <b id="home-best">0</b></span>
             <span>TREASURES: <b id="home-tr">0/12</b></span>
             <span>RELICS: <b id="home-br">0/11</b></span>
-            <span>v9.1.0</span>
+            <span>v9.2-beta</span>
           </div>
         </div>
 
@@ -333,7 +333,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ff6680">🐛 REPORT A BUG</div>
-            <span class="loadout-tag">v9.1.0</span>
+            <span class="loadout-tag">v9.2-beta</span>
           </div>
           <div class="scroll-list">
             <div class="panel-box">
@@ -365,7 +365,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#00ffdd">⬇ NOVA VANGUARD UPDATER</div>
-            <span class="loadout-tag" id="upd-cur-tag">v9.1.0</span>
+            <span class="loadout-tag" id="upd-cur-tag">v9.2-beta</span>
           </div>
           <div class="panel-box" style="margin-bottom:10px;">
             <div class="section-label">GITHUB RELEASES STATUS</div>
@@ -383,7 +383,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ffaa33">🕹 THE ARCADE NEXUS</div>
-            <span class="loadout-tag">v9.1 MULTIVERSE</span>
+            <span class="loadout-tag">v9.2 BETA</span>
           </div>
           <div class="nexus-hero-box">
             <canvas id="nexus-maze-canvas" width="480" height="128"></canvas>
@@ -447,6 +447,53 @@
           </div>
         </div>
 
+        <!-- 15. ECHOES OF THE PAST — OVERARCHING CAMPAIGN TEST HUB (branch: campaign-beta) -->
+        <div id="screen-campaign" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title" style="color:#ffd447">🌌 ECHOES OF THE PAST [BETA]</div>
+            <button class="btn-back" id="btn-open-story" title="Classic 12-Chapter Story">📖 LEGACY <span id="home-story-prog">0/12</span></button>
+          </div>
+          <div class="camp-beta-bar">
+            <span id="camp-progress-txt" style="color:#00ffdd;font-size:9.8px;font-weight:bold;">CAMPAIGN BETA • 0/38</span>
+            <label style="display:flex;align-items:center;gap:5px;font-size:9.8px;color:#ffd447;cursor:pointer;">
+              <input type="checkbox" id="chk-camp-unlock-all"> UNLOCK ALL (TESTER)
+            </label>
+          </div>
+          <div class="tab-bar five-col" id="camp-tabs">
+            <button class="tab-btn active" data-ctab="act1">ACT I</button>
+            <button class="tab-btn" data-ctab="act2">ACT II</button>
+            <button class="tab-btn" data-ctab="act3">ACT III</button>
+            <button class="tab-btn" data-ctab="squad">SQUAD(5)</button>
+            <button class="tab-btn" data-ctab="villains">VILLAINS</button>
+          </div>
+          <div class="scroll-list" id="camp-list"></div>
+        </div>
+
+        <!-- 16. INTERACTIVE PLACEHOLDER LEVEL SCREEN (MINER DIG & DRIVER DRIFT) -->
+        <div id="screen-placeholder" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" id="btn-ph-back">← CAMPAIGN</button>
+            <div class="modal-title" id="ph-title" style="color:#ff9922">PLACEHOLDER LEVEL</div>
+            <span class="loadout-tag" id="ph-badge">IN DEV</span>
+          </div>
+          <div class="nexus-hero-box" style="margin-bottom:8px;">
+            <canvas id="ph-canvas" width="480" height="160" style="display:block;width:100%;border-radius:6px;image-rendering:pixelated;"></canvas>
+          </div>
+          <div class="scroll-list">
+            <div class="panel-box">
+              <div class="section-label" id="ph-beat">BEAT // BOSS</div>
+              <div style="font-size:12px;color:#fff;font-weight:bold;margin-bottom:5px;" id="ph-obj"></div>
+              <div style="font-size:10.5px;color:#a8c0e6;line-height:1.45;" id="ph-summary"></div>
+            </div>
+            <div class="panel-box" style="border-color:#ffd447;">
+              <div class="section-label" style="color:#ffd447;">🚧 PLACEHOLDER GAMEPLAY SPEC (UPCOMING ENGINE)</div>
+              <div style="font-size:10.5px;color:#dbe8ff;line-height:1.45;" id="ph-plan"></div>
+            </div>
+          </div>
+          <button class="btn-launch" id="btn-ph-sim-clear" style="margin-top:8px;background:linear-gradient(90deg,#157a3c,#2de370);border-color:#44ff66;color:#041008;">✓ SIMULATE BOSS VICTORY (ADVANCE CAMPAIGN TEST)</button>
+        </div>
+
       </div>
 
       <!-- CINEMATIC CUTSCENE OVERLAY -->
@@ -485,6 +532,7 @@
 <script src="js/bosses.js"></script>
 <script src="js/rover.js"></script>
 <script src="js/labyrinth.js"></script>
+<script src="js/campaign.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/engine.js"></script>
 </body>

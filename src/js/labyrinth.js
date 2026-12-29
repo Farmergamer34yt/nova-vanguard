@@ -23,7 +23,7 @@ window.NV_LABYRINTH = (() => {
   let active = false, paused = false, godMode = false;
   let floorNum = 1, tGlobal = 0, shakeT = 0;
   let camX = 0, camY = 0;
-  let onFinishCb = null, onDraftCb = null;
+  let onFinishCb = null, onDraftCb = null, singleFloorClear = false;
 
   let baseBonuses = {}, runBonuses = {};
   let runScore = 0, runCredits = 0, pelletsEaten = 0, totalPellets = 0, pelletsToOpenGate = 0;
@@ -230,6 +230,7 @@ window.NV_LABYRINTH = (() => {
     floorNum = (opts && opts.floor) || 1;
     onFinishCb = (opts && opts.onFinish) || null;
     onDraftCb = (opts && opts.onDraft) || null;
+    singleFloorClear = !!(opts && opts.singleFloorClear);
 
     baseBonuses = STORE.getSkillTreeBonuses('labyrinth');
     runBonuses = {};
@@ -681,6 +682,7 @@ window.NV_LABYRINTH = (() => {
 
     // Enter Next Floor Portal!
     if (bossDefeated && portal && Math.hypot(pac.x - portal.x, pac.y - portal.y) < 26) {
+      if (singleFloorClear) { AUDIO.playSfx('extract', 1.0); finishRun(true); return; }
       floorNum++;
       AUDIO.playSfx('extract', 1.0);
       generateFloor(floorNum);

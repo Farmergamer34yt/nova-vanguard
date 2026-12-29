@@ -1,0 +1,1680 @@
+{
+  "id": "echoes_of_the_past",
+  "title": "NOVA VANGUARD: ECHOES OF THE PAST",
+  "branch": "campaign-beta",
+  "buildTag": "v9.2.0-campaign.1 (TEST BUILD)",
+  "theme": "The alien invasion is a manifestation of destructive nostalgia \u2014 an irresistible static freeze-frame of 'the good old days' threatening to trap humanity forever while the real world crumbles.",
+  "acts": [
+    {
+      "id": 1,
+      "name": "ACT I: THE STATIC INVASION & RALLY",
+      "beats": "Beats 1\u20134",
+      "color": "#38e8ff",
+      "summary": "A neon-static alien force overruns Earth, projecting illusions of past glory. All five Vanguard specialists rally across orbit, surface, caves, and neon highways."
+    },
+    {
+      "id": 2,
+      "name": "ACT II: THE TRAP OF YESTERDAY",
+      "beats": "Beats 5\u201312",
+      "color": "#ff44ee",
+      "summary": "The Pilot crashes under nostalgic illusions; the Driver rescues him to the X2 Fighter while the Hacker uncovers the BBEG's Regret-Code shields inside the synthwave mainframe."
+    },
+    {
+      "id": 3,
+      "name": "ACT III: EMBRACING THE PRESENT",
+      "beats": "Beats 13\u201320",
+      "color": "#ffd447",
+      "summary": "The squad lets go of yesterday \u2014 dismantling the Memory Core MacGuffin, shattering the Maze Architect, escaping the collapsing base, and confronting Astral Eclipse in orbit!"
+    }
+  ],
+  "squad": [
+    {
+      "id": "pilot",
+      "name": "THE PILOT",
+      "role": "Galaga Orbital Assault",
+      "engine": "ORBITAL",
+      "status": "PLAYABLE",
+      "color": "#ff3355",
+      "icon": "\ud83d\ude80",
+      "bio": "Melancholic hotshot. Obsessed with high scores of yesterday; haunted by past dogfights he couldn't save."
+    },
+    {
+      "id": "soldier",
+      "name": "THE SOLDIER",
+      "role": "Contra Rover Defense",
+      "engine": "ROVER",
+      "status": "PLAYABLE",
+      "color": "#00ffdd",
+      "icon": "\ud83d\udede",
+      "bio": "Gritty veteran. Clings strictly to old war protocols and victories, reluctant to adapt to present squad dynamics."
+    },
+    {
+      "id": "hacker",
+      "name": "THE HACKER",
+      "role": "Labyrinth Maze Runner",
+      "engine": "LABYRINTH",
+      "status": "PLAYABLE",
+      "color": "#ffe038",
+      "icon": "\ud83d\udfe1",
+      "bio": "Sarcastic introverted genius. Trapped in nostalgic digital loops; seeks comfortable retro codes over real connection."
+    },
+    {
+      "id": "miner",
+      "name": "THE MINER",
+      "role": "Subterra Digging Mode",
+      "engine": "PLACEHOLDER_MINER",
+      "status": "PLACEHOLDER",
+      "color": "#ff9922",
+      "icon": "\u26cf",
+      "bio": "Stoic philosopher. Unearths relics of buried eras, constantly digging up old memories instead of facing current threats."
+    },
+    {
+      "id": "driver",
+      "name": "THE DRIVER",
+      "role": "Arcade Drift Highway",
+      "engine": "PLACEHOLDER_DRIVER",
+      "status": "PLACEHOLDER",
+      "color": "#a855ff",
+      "icon": "\ud83c\udfce",
+      "bio": "Adrenaline addict with quiet regrets. Always looking in the rearview mirror, trying to outrun modern responsibilities."
+    }
+  ],
+  "villains": [
+    {
+      "id": "astral_eclipse",
+      "name": "Astral Eclipse // World-Eater",
+      "title": "Supreme BBEG",
+      "color": "#ffd447",
+      "sprite": "bosses/astral_eclipse",
+      "profile": "The physical manifestation of destructive nostalgia. An ancient cosmic entity that traps worlds inside static synthwave loops, feeding on lingering regret and fear of the future."
+    },
+    {
+      "id": "biomass",
+      "name": "Biomass Leviathan",
+      "title": "Orbital Acid Warden",
+      "color": "#7dff2b",
+      "sprite": "bosses/biomass",
+      "profile": "A grotesque biological hive-lord that corrupts pilots with visions of past failed missions."
+    },
+    {
+      "id": "dreadnought",
+      "name": "Iron Dreadnought",
+      "title": "Crimson Forge Commander",
+      "color": "#ff3355",
+      "sprite": "bosses/dreadnought",
+      "profile": "A ruthless mechanical warlord obsessed with unyielding industrial tradition."
+    },
+    {
+      "id": "surface_warden",
+      "name": "Surface Warden Siege-Walker",
+      "title": "Planetary Enforcer",
+      "color": "#ff7722",
+      "sprite": "rovers/surface_boss",
+      "profile": "A stoic, protocol-bound planetary mech that refuses to let the surface adapt to new tactics."
+    },
+    {
+      "id": "neon_warden",
+      "name": "The Neon Warden",
+      "title": "Labyrinth Floor 1 Overlord",
+      "color": "#ff2a55",
+      "sprite": "labyrinth/boss_warden",
+      "profile": "A flashy digital jailer who locks intruders inside glowing retro corridors."
+    },
+    {
+      "id": "phantom_hydra",
+      "name": "Phantom Hydra",
+      "title": "Labyrinth Floor 2 Guardian",
+      "color": "#a855ff",
+      "sprite": "labyrinth/boss_hydra",
+      "profile": "A multi-headed digital illusionist projecting ghost wisps of past failures."
+    },
+    {
+      "id": "empress",
+      "name": "Crystal Empress",
+      "title": "Cryon Expanse Regent",
+      "color": "#66f0ff",
+      "sprite": "bosses/empress",
+      "profile": "A cold, elegant tyrant who freezes heroes into statues of past perfection."
+    },
+    {
+      "id": "queen",
+      "name": "Hivemind Queen",
+      "title": "Verdant Swarm Sovereign",
+      "color": "#2de370",
+      "sprite": "bosses/queen",
+      "profile": "A manipulative telepath who weaponizes squad memories against their leader."
+    },
+    {
+      "id": "maze_architect",
+      "name": "The Maze Architect",
+      "title": "Labyrinth Supreme Master",
+      "color": "#ffd447",
+      "sprite": "labyrinth/boss_architect",
+      "profile": "An arrogant AI mastermind convinced that no human mind can overcome nostalgic logic gates."
+    }
+  ],
+  "levels": [
+    {
+      "id": "e01",
+      "act": 1,
+      "beat": 1,
+      "beatTitle": "Beat 1: Orbital Intercept",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L01 \u2022 Static Vanguard",
+      "bossNum": 1,
+      "bossName": "Biomass Leviathan",
+      "galaxy": "acid",
+      "objective": "Break through the alien orbital vanguard & defeat Biomass Leviathan.",
+      "summary": "Alien tractor beams project phantom images of the Pilot's old academy flight squadron to distract him.",
+      "reward": 300,
+      "orbitalBossIdx": 0,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "ASTRAL ECLIPSE (BBEG)",
+          "color": "#ffd447",
+          "text": "Freeze, mortals. Why march into an uncertain tomorrow when yesterday was perfect?"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Static interference on all tactical bands! Vanguard squad, break formation and engage!"
+        },
+        {
+          "speaker": "BIOMASS LEVIATHAN",
+          "color": "#7dff2b",
+          "text": "Drown in the green ooze of past nostalgia, flyer!"
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "I've dodged worse ghosts in my flight simulations. Target locked!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Acid vanguard shattered! Picking up heavy industrial signatures deeper in orbit..."
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "act": 1,
+      "beat": 1,
+      "beatTitle": "Beat 1: Orbital Intercept",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L02 \u2022 Foundry Relay",
+      "bossNum": 2,
+      "bossName": "Iron Dreadnought",
+      "galaxy": "forge",
+      "objective": "Destroy Iron Dreadnought & relay tactical surface data to ground command.",
+      "summary": "The Pilot punches through the Crimson Forge warship blockade to open comms with the Soldier.",
+      "reward": 340,
+      "orbitalBossIdx": 1,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "IRON DREADNOUGHT",
+          "color": "#ff3355",
+          "text": "TRADITION IS ARMOR. MODERN ADAPTATION WILL BE CRUSHED."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "Hold on, Soldier \u2014 clearing this flying foundry so you get live ground telemetry!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#00ffdd",
+          "text": "Telemetry beamed! Surface drops are hot \u2014 over to you, Soldier!"
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "act": 1,
+      "beat": 2,
+      "beatTitle": "Beat 2: Surface Defense",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L03 \u2022 Metro Perimeter",
+      "bossNum": 3,
+      "bossName": "Ignis Colossus (Surface Vanguard)",
+      "galaxy": "forge",
+      "objective": "Deploy Rover into the burning metro perimeter & crush the Ignis surface garrison.",
+      "summary": "Receiving orbital telemetry, the Soldier protects metro evacuation corridors.",
+      "reward": 360,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Telemetry received! Dropping Rover into Sector 4 \u2014 citizens are still trapped in the illusion beams!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Keep your eyes on the road! Nostalgia don't pay the repair bills!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Sector 4 clear! Wait \u2014 seismic spikes dead ahead. A Siege-Walker is locking down the plaza!"
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "act": 1,
+      "beat": 2,
+      "beatTitle": "Beat 2: Surface Defense",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L04 \u2022 Evacuation Lockdown",
+      "bossNum": 4,
+      "bossName": "Surface Warden Siege-Walker",
+      "galaxy": "acid",
+      "objective": "Breach the Surface Warden's lockdown & secure the evacuation zone.",
+      "summary": "The Soldier confronts the protocol-bound Surface Warden Siege-Walker.",
+      "reward": 400,
+      "orbitalBossIdx": null,
+      "roverZone": 2,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "SURFACE WARDEN SIEGE-WALKER",
+          "color": "#ff7722",
+          "text": "Halt, terrestrial relic! Surface sector lockdown absolute!"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "My armor's old-school, walker, but my heavy cannons hit in real-time!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#44ff66",
+          "text": "Evacuation corridor open! Miner, you're clear to drop into the subterranean shaft!"
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "act": 1,
+      "beat": 3,
+      "beatTitle": "Beat 3: Deep-Core Excavation",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L05 \u2022 Nostalgic Strata [PLACEHOLDER]",
+      "bossNum": 5,
+      "bossName": "Cryo Sentinel",
+      "galaxy": "cryo",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Tunnel through frozen ruins carrying the Memory Core MacGuffin & defeat Cryo Sentinel.",
+      "summary": "Deep underground, the Miner realizes the Memory Core MacGuffin feeds directly on human sentimentality.",
+      "reward": 380,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Digging Gem-Hunter Engine): Carve custom tunnels through frozen geological strata, use Seismic Sonar to track crystal veins while dodging Cryo Sentinel frost waves and collapsing tunnel traps!",
+      "intro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "This Memory Core MacGuffin hums louder the deeper I dig... it's drinking our memories."
+        },
+        {
+          "speaker": "CRYO SENTINEL",
+          "color": "#66f0ff",
+          "text": "Stay down here in the cold quiet past, digger."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "I dig for the future now. Out of my drill zone!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Cryo Sentinel shattered. Another massive drill signature is boring right toward me..."
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "act": 1,
+      "beat": 3,
+      "beatTitle": "Beat 3: Deep-Core Excavation",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L06 \u2022 Trench Duel [PLACEHOLDER]",
+      "bossNum": 6,
+      "bossName": "Subterranean Excavator",
+      "galaxy": "cryo",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Out-dig and destroy the rival Subterranean Excavator.",
+      "summary": "An alien mega-borer tries to bury the Miner and reclaim the Memory Core MacGuffin.",
+      "reward": 410,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Boss Tunnel Fight): Lure the Subterranean Excavator into unstable rock pockets and trigger Pressure-Wave collapses while harvesting energy gems to supercharge your drill!",
+      "intro": [
+        {
+          "speaker": "SUBTERRANEAN EXCAVATOR",
+          "color": "#ff6622",
+          "text": "RETURN THE MEMORY CORE TO THE DEEP ARCHIVE!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "You want it? Come chase me through the bedrock."
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#44ff66",
+          "text": "Excavator neutralized! MacGuffin secured \u2014 Driver, the upper highways are lighting up!"
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "act": 1,
+      "beat": 4,
+      "beatTitle": "Beat 4: Arcade Drift Evacuation",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L07 \u2022 Rearview Illusions [PLACEHOLDER]",
+      "bossNum": 7,
+      "bossName": "Neon Warden",
+      "galaxy": "cyber",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drift through neon city highways & defeat Neon Warden.",
+      "summary": "The Driver threads through sensory illusion projections on high-speed synthwave expressways.",
+      "reward": 400,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT ENGINE (OutRun / Burnout Roguelike): High-speed 3-lane/curved neon expressway! Chain drifts to build Nitro Boost, dodge static mirage barriers, and slam/ram Neon Warden's pursuit rig!",
+      "intro": [
+        {
+          "speaker": "NEON WARDEN",
+          "color": "#ff2a55",
+          "text": "You cannot outrun the reflection in your rearview mirror!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Good thing I only look forward! Check my tail lights!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Warden ate my exhaust! One more blockade before the highway exit!"
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "act": 1,
+      "beat": 4,
+      "beatTitle": "Beat 4: Arcade Drift Evacuation",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L08 \u2022 Highway Blitz [PLACEHOLDER]",
+      "bossNum": 8,
+      "bossName": "Street Overlord Blitz",
+      "galaxy": "cyber",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Out-drift & wreck Street Overlord Blitz to clear the civilian evacuation route.",
+      "summary": "A monstrous armored highway truck attempts to seal the metro escape tunnel.",
+      "reward": 430,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT BOSS STAGE: Weave through falling neon billboards, draft behind Street Overlord Blitz to charge EMP Nitro, and ram its glowing exhaust manifolds!",
+      "intro": [
+        {
+          "speaker": "STREET OVERLORD BLITZ",
+          "color": "#ff44ee",
+          "text": "ALL ROADS LEAD BACK TO YESTERDAY!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Not this highway! Dropping into overdrive!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#44ff66",
+          "text": "Evacuation routes clear! Pilot, you're cleared for the orbital tracking payload drop!"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "act": 2,
+      "beat": 5,
+      "beatTitle": "Beat 5: Orbit Payload Delivery",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L09 \u2022 Shattered Glory",
+      "bossNum": 9,
+      "bossName": "Crystal Empress",
+      "galaxy": "cryo",
+      "objective": "Deliver tracking ordnance & defeat Crystal Empress \u2014 brace for nostalgic static!",
+      "summary": "The Pilot defeats Crystal Empress, but is blinded by an illusion of his lost academy wingman and crashes.",
+      "reward": 480,
+      "orbitalBossIdx": 3,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "CRYSTAL EMPRESS",
+          "color": "#66f0ff",
+          "text": "Relive your finest dogfight forever in crystal glass!"
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Tracking payload away! Wait... that wingman on radar... I should have saved him..."
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Empress is down, but the static fried my canopy! Losing altitude\u2014Mayday! Mayday!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "I've got your beacon, flyboy! Hang tight \u2014 coming in hot!"
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "act": 2,
+      "beat": 6,
+      "beatTitle": "Beat 6: Rescue Run",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L10 \u2022 Wake Up, Flyboy! [PLACEHOLDER]",
+      "bossNum": 10,
+      "bossName": "Phantom Hydra",
+      "galaxy": "void",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Extract the downed Pilot & defeat Phantom Hydra to reach the X2 Fighter hangar.",
+      "summary": "The Driver races through illusion-warped ruins to snap the Pilot out of his daydream.",
+      "reward": 500,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT RESCUE STAGE: Timed extraction sprint! Smash through Phantom Hydra's mirage clones while escorting the Pilot safely into the X2 Fighter prototype hangar!",
+      "intro": [
+        {
+          "speaker": "PHANTOM HYDRA",
+          "color": "#a855ff",
+          "text": "Multiple echoes of regret will consume your vehicle!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Wake up, flyboy! The past is dead, but we aren't! Get in!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "You pulled me out of the static... and is that the X2 Fighter prototype?!"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Get it fueled! I'll hold the hangar doors!"
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "act": 2,
+      "beat": 7,
+      "beatTitle": "Beat 7: Hangar Siege Defense",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L11 \u2022 Perimeter Hold",
+      "bossNum": 11,
+      "bossName": "Hivemind Queen (Ground Swarm)",
+      "galaxy": "acid",
+      "objective": "Hold the hangar perimeter against the Hivemind Queen's ground swarm.",
+      "summary": "The Soldier reflects on how clinging to outdated solo protocols nearly cost his squad.",
+      "reward": 520,
+      "orbitalBossIdx": null,
+      "roverZone": 3,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "HIVEMIND QUEEN",
+          "color": "#2de370",
+          "text": "Surrender your outdated squad protocols to the hive!"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "New rule: Nobody gets left behind on my watch! Fire at will!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Swarm pushed back! Heavy armor approaching Gate B \u2014 X2 needs two more minutes!"
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "act": 2,
+      "beat": 7,
+      "beatTitle": "Beat 7: Hangar Siege Defense",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L12 \u2022 Bastion Stand",
+      "bossNum": 12,
+      "bossName": "Bastion Vanguard Walker",
+      "galaxy": "forge",
+      "objective": "Destroy Bastion Vanguard Walker to buy time for the X2 Fighter launch.",
+      "summary": "Heavy Contra siege battle outside the hangar doors.",
+      "reward": 560,
+      "orbitalBossIdx": null,
+      "roverZone": 4,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "BASTION VANGUARD WALKER",
+          "color": "#ff3355",
+          "text": "HANGAR PERIMETER WILL FALL. FLIGHT LAUNCH DENIED."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Not while I still have shells in this turret!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#44ff66",
+          "text": "Hangar secure! Hacker, jack into their mainframe \u2014 we need to know what powers these illusions!"
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "act": 2,
+      "beat": 8,
+      "beatTitle": "Beat 8: Mainframe Infiltration",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L13 \u2022 8-Bit Firewall",
+      "bossNum": 13,
+      "bossName": "Phantom Carrier (Mainframe Node)",
+      "galaxy": "cyber",
+      "objective": "Infiltrate Mainframe Layer 1 & shatter the Phantom Carrier node.",
+      "summary": "The Hacker dives into a synthwave labyrinth haunted by ghosts of old video games.",
+      "reward": 540,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "PHANTOM CARRIER",
+          "color": "#ff00cc",
+          "text": "You wander forever in a nostalgic maze of 8-bit code!"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Cute retro graphics. Shame I'm rewriting your kernel!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Layer 1 breached! Deeper subnet ahead \u2014 looks like a spider-web trap."
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "act": 2,
+      "beat": 8,
+      "beatTitle": "Beat 8: Mainframe Infiltration",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L14 \u2022 Web of Loops",
+      "bossNum": 14,
+      "bossName": "Cyber Spider",
+      "galaxy": "cyber",
+      "objective": "Weave through the Cyber Spider's laser web & trip its 4 anchor nodes.",
+      "summary": "The Hacker dodges nostalgic feedback loops woven by the Cyber Spider.",
+      "reward": 580,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 4,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "CYBER SPIDER",
+          "color": "#7dff2b",
+          "text": "CAUGHT IN COMFORTABLE OLD CODE, LITTLE HACKER?"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Comfort is overrated. Time to debug your web!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Spider purged! Clock-cycle firewall detected on Layer 3..."
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "act": 2,
+      "beat": 8,
+      "beatTitle": "Beat 8: Mainframe Infiltration",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L15 \u2022 Frozen Clockwork",
+      "bossNum": 15,
+      "bossName": "Chrono Sentinel (Sub-Node)",
+      "galaxy": "cryo",
+      "objective": "Outrun the freezing pulses of Layer 3 & overload the Sentinel's thermal switches.",
+      "summary": "Static timestamps attempt to freeze the Hacker's avatar in place.",
+      "reward": 610,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 3,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "CHRONO SENTINEL",
+          "color": "#66f0ff",
+          "text": "REPLAY THE GOLDEN ERA INDEFINITELY."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Hard pass \u2014 I'm force-quitting your loop!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "One more layer before the hive-mind core!"
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "act": 2,
+      "beat": 8,
+      "beatTitle": "Beat 8: Mainframe Infiltration",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L16 \u2022 Abyssal Subnet",
+      "bossNum": 16,
+      "bossName": "Void Devourer",
+      "galaxy": "void",
+      "objective": "Resist the Void Devourer's gravity pull & trip all 5 Rift Seals.",
+      "summary": "The Hacker discovers the alien hive mind is powered by humanity's refusal to move on.",
+      "reward": 660,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 5,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "VOID DEVOURER",
+          "color": "#ff44ee",
+          "text": "ALL UNSPOKEN REGRETS PULL TOWARD THE CENTER."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Whoa\u2014the whole network runs on human regret! Gotta break this seal and tell the team!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#00ffdd",
+          "text": "Mainframe Layer 4 cleared! Miner, heads up \u2014 they're trying to seal the magma shafts!"
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "act": 2,
+      "beat": 9,
+      "beatTitle": "Beat 9: Deep Core Retreat",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L17 \u2022 Molten Memory [PLACEHOLDER]",
+      "bossNum": 17,
+      "bossName": "Magma Core Titan",
+      "galaxy": "forge",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Escape unstable magma pockets & defeat Magma Core Titan.",
+      "summary": "Subterranean alien anchors try to fossilize the Miner inside literal pockets of past time.",
+      "reward": 620,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Magma Escape): Drill upward/laterally away from rising lava fissures, collect Coolant Gems, and shatter Magma Core Titan's volcanic armor!",
+      "intro": [
+        {
+          "speaker": "MAGMA CORE TITAN",
+          "color": "#ff6622",
+          "text": "Fossilize in molten memory, subterranean insect!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Fossils are just rock. My drill cuts through rock every day!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Magma Titan cracked! Something fast is tunneling in the dark right behind me!"
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "act": 2,
+      "beat": 9,
+      "beatTitle": "Beat 9: Deep Core Retreat",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L18 \u2022 Shadow Tunnels [PLACEHOLDER]",
+      "bossNum": 18,
+      "bossName": "Gloom Burrower",
+      "galaxy": "void",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Track the Gloom Burrower with Seismic Sonar & shatter it.",
+      "summary": "A blind subterranean hunter stalks the Miner through pitch-black caverns.",
+      "reward": 650,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Stealth Sonar Boss): Use Seismic Sonar pings to reveal the invisible Gloom Burrower's tunnels and drop stalactite traps on its path!",
+      "intro": [
+        {
+          "speaker": "GLOOM BURROWER",
+          "color": "#a855ff",
+          "text": "BURIED MEMORIES NEVER STAY DEAD..."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Sonar locked. Time to put this memory to rest."
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#44ff66",
+          "text": "Out of the magma zone! Pilot, the skies are yours \u2014 show us that X2 Fighter!"
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "act": 2,
+      "beat": 10,
+      "beatTitle": "Beat 10: X2 Fighter Zenith Strike",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L19 \u2022 Zenith Launch",
+      "bossNum": 19,
+      "bossName": "Void Kraken",
+      "galaxy": "void",
+      "objective": "Soar back into orbit in the X2 Fighter & obliterate the Void Kraken.",
+      "summary": "Re-energized, the Pilot takes on three supreme alien commanders projecting visions of forgotten eras.",
+      "reward": 700,
+      "orbitalBossIdx": 7,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "VOID KRAKEN",
+          "color": "#a855ff",
+          "text": "The void swallows all your unfulfilled dreams, pilot."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Then I'll make new ones right now! Dual thrusters engage!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "Void Kraken down! Pushing straight into the Citadel's solar guard!"
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "act": 2,
+      "beat": 10,
+      "beatTitle": "Beat 10: X2 Fighter Zenith Strike",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L20 \u2022 Golden Mirage",
+      "bossNum": 20,
+      "bossName": "Seraph Archon",
+      "galaxy": "citadel",
+      "objective": "Shatter the Seraph Archon guarding the Celestial Citadel.",
+      "summary": "Blinding golden illusions try to freeze the Pilot in false paradise.",
+      "reward": 760,
+      "orbitalBossIdx": 8,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "SERAPH ARCHON",
+          "color": "#ffd447",
+          "text": "BOW BEFORE THE RADIANCE OF YESTERDAY!"
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "I'm done worshipping yesterday's high scores!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "Archon neutralized! One last herald between us and the Monolith!"
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "act": 2,
+      "beat": 10,
+      "beatTitle": "Beat 10: X2 Fighter Zenith Strike",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L21 \u2022 Event Horizon",
+      "bossNum": 21,
+      "bossName": "Omega Singularity",
+      "galaxy": "void",
+      "objective": "Destroy Omega Singularity's 4 shield pylons & collapse its core.",
+      "summary": "The X2 Fighter breaks the outer Eclipse gatekeeper.",
+      "reward": 840,
+      "orbitalBossIdx": 9,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "OMEGA SINGULARITY",
+          "color": "#ff44ee",
+          "text": "ALL FUTURES COLLAPSE TO ZERO."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Not today! Full weapons free!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#44ff66",
+          "text": "Singularity collapsed! Hacker, we still can't dent the flagship's main shield \u2014 what did you find?!"
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "act": 2,
+      "beat": 11,
+      "beatTitle": "Beat 11: Deep Data Recon",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L22 \u2022 Temporal Cache",
+      "bossNum": 22,
+      "bossName": "Chrono Phantom",
+      "galaxy": "cyber",
+      "objective": "Track the teleporting Chrono Phantom & trip all 5 Temporal Switches.",
+      "summary": "The Hacker races deeper into the hive-mind's encrypted memory banks.",
+      "reward": 720,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 6,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "CHRONO PHANTOM",
+          "color": "#ffd447",
+          "text": "BLINK AND YOU'LL MISS THE GOOD OLD DAYS!"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Stop teleporting and hold still so I can decrypt your root key!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Got the key! Wait... I see the BBEG's shield source code!"
+        }
+      ]
+    },
+    {
+      "id": "e23",
+      "act": 2,
+      "beat": 11,
+      "beatTitle": "Beat 11: Deep Data Recon",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L23 \u2022 Regret Code Truth",
+      "bossNum": 23,
+      "bossName": "Logic Gate Keeper",
+      "galaxy": "cyber",
+      "objective": "Defeat the Logic Gate Keeper & broadcast the BBEG's shield weakness to the squad.",
+      "summary": "The Hacker uncovers the ultimate truth: the BBEG's shield is built out of lingering regret.",
+      "reward": 780,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 2,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "LOGIC GATE KEEPER",
+          "color": "#00ffdd",
+          "text": "ACCESS DENIED. REGRET PROTOCOL ACTIVE."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Guys! The BBEG's shield is made of regret code! Stop looking back or we can't hurt it!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#44ff66",
+          "text": "Broadcast sent! Miner \u2014 destroy that Memory Core MacGuffin at planetary depth!"
+        }
+      ]
+    },
+    {
+      "id": "e24",
+      "act": 2,
+      "beat": 12,
+      "beatTitle": "Beat 12: Core Shaft Descent",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L24 \u2022 Mantle Breach [PLACEHOLDER]",
+      "bossNum": 24,
+      "bossName": "Tectonic Crusher",
+      "galaxy": "forge",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Drill through planetary mantle strata & defeat Tectonic Crusher.",
+      "summary": "The Miner descends to planetary depth toward the Memory Core chamber.",
+      "reward": 760,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Deep Descent): Vertical digging shaft! Dodge falling tectonic plates and shatter Tectonic Crusher's piston legs with Charged Drill Bursts!",
+      "intro": [
+        {
+          "speaker": "TECTONIC CRUSHER",
+          "color": "#ff6622",
+          "text": "THE WEIGHT OF HISTORY CRUSHES ALL!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Heavy stone just means richer gems underneath."
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Mantle breached! Only the Bedrock Leviathan guards the core chamber!"
+        }
+      ]
+    },
+    {
+      "id": "e25",
+      "act": 2,
+      "beat": 12,
+      "beatTitle": "Beat 12: Core Shaft Descent",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L25 \u2022 Bedrock Gate [PLACEHOLDER]",
+      "bossNum": 25,
+      "bossName": "Bedrock Leviathan",
+      "galaxy": "void",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Slay the Bedrock Leviathan & enter the Core Chamber.",
+      "summary": "The ancient subterranean guardian tries to block the Miner's final descent.",
+      "reward": 820,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Titan Worm Boss): Dodge a multi-segmented burrowing Bedrock Leviathan across a destructible gem cavern and blast its glowing crystal segments!",
+      "intro": [
+        {
+          "speaker": "BEDROCK LEVIATHAN",
+          "color": "#a855ff",
+          "text": "NONE SHALL REACH THE CORE OF MEMORY."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Then watch me carve a brand-new path right through you!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#44ff66",
+          "text": "I'm at the Core Chamber! Act III begins \u2014 Driver, get the squad to the extraction point!"
+        }
+      ]
+    },
+    {
+      "id": "e26",
+      "act": 3,
+      "beat": 13,
+      "beatTitle": "Beat 13: Surface Convoy Lead",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L26 \u2022 Temporal Driftway [PLACEHOLDER]",
+      "bossNum": 26,
+      "bossName": "Velocity Spectre",
+      "galaxy": "cyber",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Lead the ground convoy & out-race Velocity Spectre.",
+      "summary": "The Driver leads an audacious convoy assault through alien temporal anomalies.",
+      "reward": 780,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT CONVOY: Protect the squad APC behind you while drifting through time-warped highway loops and sideswiping Velocity Spectre's phantom racers!",
+      "intro": [
+        {
+          "speaker": "VELOCITY SPECTRE",
+          "color": "#38e8ff",
+          "text": "YOU ARE ALWAYS ONE SECOND BEHIND YOUR PAST!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Eyes on the road ahead \u2014 hitting apex boost!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Spectre dusted! Massive armored juggernaut closing on the convoy!"
+        }
+      ]
+    },
+    {
+      "id": "e27",
+      "act": 3,
+      "beat": 13,
+      "beatTitle": "Beat 13: Surface Convoy Lead",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L27 \u2022 Apex Extraction [PLACEHOLDER]",
+      "bossNum": 27,
+      "bossName": "Turbo Juggernaut",
+      "galaxy": "forge",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drift past Turbo Juggernaut's temporal barrier & pick up the Soldier!",
+      "summary": "The Driver keeps his eyes firmly on the road ahead to extract the Soldier under fire.",
+      "reward": 840,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT BOSS: Chain 3 perfect neon drifts to shatter Turbo Juggernaut's temporal shock-ram and scoop up the Soldier at 200 MPH!",
+      "intro": [
+        {
+          "speaker": "TURBO JUGGERNAUT",
+          "color": "#ff5522",
+          "text": "Your vehicle cannot match our timeless momentum!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Watch me drift right past your temporal barrier! Jump in, Soldier!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Nice driving! One more roadblock ahead \u2014 punch it!"
+        }
+      ]
+    },
+    {
+      "id": "e28",
+      "act": 3,
+      "beat": 13,
+      "beatTitle": "Beat 13: Surface Convoy Lead",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L28 \u2022 Base Approach [PLACEHOLDER]",
+      "bossNum": 28,
+      "bossName": "Highway Ravager",
+      "galaxy": "void",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Smash through Highway Ravager to reach the Core Excavation Base.",
+      "summary": "Final high-speed breach straight to the base gates.",
+      "reward": 880,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT SIEGE: Dodge orbital strafing runs on a collapsing bridge while blasting Highway Ravager's wheels with roof-mounted rockets!",
+      "intro": [
+        {
+          "speaker": "HIGHWAY RAVAGER",
+          "color": "#ff1a3c",
+          "text": "NO EXTRACTION CONVOY REACHES THE CORE BASE!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Nitro tanks full. Brace for impact!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#44ff66",
+          "text": "We're at the Core Base! Soldier, lay down cover fire!"
+        }
+      ]
+    },
+    {
+      "id": "e29",
+      "act": 3,
+      "beat": 14,
+      "beatTitle": "Beat 14: Core Base Barrage",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L29 \u2022 Excavation Barrage",
+      "bossNum": 29,
+      "bossName": "Aegis Fortress Mech",
+      "galaxy": "citadel",
+      "objective": "Provide heavy Rover suppression fire over the excavation site & topple Aegis Fortress Mech.",
+      "summary": "The Soldier fights alongside his squad in the present, letting go of his solo habits.",
+      "reward": 900,
+      "orbitalBossIdx": null,
+      "roverZone": 5,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "AEGIS FORTRESS MECH",
+          "color": "#ffd447",
+          "text": "CORE EXCAVATION SITE IS SEALED."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Squad, cover the left ridge \u2014 we take this fortress together!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Fortress Mech scrapped! Dread Artillery Walker incoming!"
+        }
+      ]
+    },
+    {
+      "id": "e30",
+      "act": 3,
+      "beat": 14,
+      "beatTitle": "Beat 14: Core Base Barrage",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L30 \u2022 Unified Firepower",
+      "bossNum": 30,
+      "bossName": "Dread Artillery Siege-Walker",
+      "galaxy": "void",
+      "objective": "Destroy Dread Artillery Siege-Walker with coordinated squad tactics.",
+      "summary": "Total Contra firepower defending the Miner's excavation shaft.",
+      "reward": 960,
+      "orbitalBossIdx": null,
+      "roverZone": 6,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "DREAD ARTILLERY SIEGE-WALKER",
+          "color": "#ff3355",
+          "text": "Solo tactics will fail against our unified past legions!"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Who said I was fighting solo? Driver, clear my left flank! Fire!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#44ff66",
+          "text": "Artillery neutralized! Hacker, breach the central neural core \u2014 NOW!"
+        }
+      ]
+    },
+    {
+      "id": "e31",
+      "act": 3,
+      "beat": 15,
+      "beatTitle": "Beat 15: Final Mainframe Override",
+      "role": "hacker",
+      "mode": "LABYRINTH",
+      "isPlaceholder": false,
+      "title": "L31 \u2022 Architect's Endgame",
+      "bossNum": 31,
+      "bossName": "The Maze Architect",
+      "galaxy": "citadel",
+      "objective": "Conquer the final neural labyrinth & defeat The Maze Architect!",
+      "summary": "The Hacker overrides the alien network by injecting live present-day sensor data.",
+      "reward": 1200,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 7,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "THE MAZE ARCHITECT",
+          "color": "#ffd447",
+          "text": "Impossibility! No mind can navigate my infinite retro maze!"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Your maze is outdated code. Injecting live reality feed \u2014 Deleted!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#44ff66",
+          "text": "Alien mainframe OVERRIDDEN! Their regret shields are dropping across orbit!"
+        }
+      ]
+    },
+    {
+      "id": "e32",
+      "act": 3,
+      "beat": 16,
+      "beatTitle": "Beat 16: Orbital Swarm Intercept",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L32 \u2022 Outer Reinforcements",
+      "bossNum": 32,
+      "bossName": "Solar Cherub Fleet Core",
+      "galaxy": "citadel",
+      "objective": "Intercept outer fleet reinforcements & shatter Solar Cherub Fleet Core.",
+      "summary": "The Pilot clears the skies for the final push on Astral Eclipse.",
+      "reward": 1050,
+      "orbitalBossIdx": 8,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "SOLAR CHERUB FLEET CORE",
+          "color": "#ffd447",
+          "text": "REINFORCEMENT ARMADA DEPLOYING TO RESTORE THE STATIC."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Not getting past the X2! Intercepting now!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "Fleet Core destroyed! Eclipse Carrier Titan dead ahead!"
+        }
+      ]
+    },
+    {
+      "id": "e33",
+      "act": 3,
+      "beat": 16,
+      "beatTitle": "Beat 16: Orbital Swarm Intercept",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L33 \u2022 Carrier Takedown",
+      "bossNum": 33,
+      "bossName": "Eclipse Carrier Titan",
+      "galaxy": "cyber",
+      "objective": "Destroy Eclipse Carrier Titan to isolate Astral Eclipse in orbit.",
+      "summary": "Final orbital escort battle before the supreme BBEG showdown.",
+      "reward": 1150,
+      "orbitalBossIdx": 5,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "ECLIPSE CARRIER TITAN",
+          "color": "#ff00cc",
+          "text": "YOU CANNOT REACH THE WORLD-EATER."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Watch me tear straight through your cloak!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#44ff66",
+          "text": "Skies cleared! Soldier, Miner \u2014 finish things on the ground!"
+        }
+      ]
+    },
+    {
+      "id": "e34",
+      "act": 3,
+      "beat": 17,
+      "beatTitle": "Beat 17: Core Base Perimeter Defense",
+      "role": "soldier",
+      "mode": "ROVER",
+      "isPlaceholder": false,
+      "title": "L34 \u2022 Final Ground Stand",
+      "bossNum": 34,
+      "bossName": "Colossus Warmaster Siege-Walker",
+      "galaxy": "forge",
+      "objective": "Clear the final surface wave & destroy Colossus Warmaster Siege-Walker!",
+      "summary": "Last ground defense protecting the Miner during MacGuffin neutralization.",
+      "reward": 1200,
+      "orbitalBossIdx": null,
+      "roverZone": 7,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "COLOSSUS WARMASTER SIEGE-WALKER",
+          "color": "#ff3355",
+          "text": "ALL GROUND RESISTANCE ENDS HERE."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Hold the line! Miner's got seconds left on that core!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#44ff66",
+          "text": "Warmaster is scrap metal! Miner, pull the plug!"
+        }
+      ]
+    },
+    {
+      "id": "e35",
+      "act": 3,
+      "beat": 18,
+      "beatTitle": "Beat 18: MacGuffin Neutralization",
+      "role": "miner",
+      "mode": "PLACEHOLDER_MINER",
+      "isPlaceholder": true,
+      "title": "L35 \u2022 Break the Box [PLACEHOLDER]",
+      "bossNum": 35,
+      "bossName": "Memory Core Sentinel",
+      "galaxy": "void",
+      "objective": "[PLACEHOLDER \u2014 DIG MODE] Accept the past & dismantle the Memory Core MacGuffin by defeating Memory Core Sentinel!",
+      "summary": "The Miner lets go of stored relics, choosing his living squad over memories in a box.",
+      "reward": 1350,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "PROJECT SUBTERRA (Climax Core Chamber): Dig through shifting memory-crystal walls surrounding the Memory Core MacGuffin, sever 4 nostalgia tethers, and shatter the Memory Core Sentinel!",
+      "intro": [
+        {
+          "speaker": "MEMORY CORE SENTINEL",
+          "color": "#ff44ee",
+          "text": "Touch this core and lose every cherished memory forever!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "I don't need memories stored in a box. I have my squad right here."
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE MINER",
+          "color": "#44ff66",
+          "text": "Memory Core SHATTERED! Whole facility is collapsing \u2014 Driver, GET US OUT!"
+        }
+      ]
+    },
+    {
+      "id": "e36",
+      "act": 3,
+      "beat": 19,
+      "beatTitle": "Beat 19: Extraction Evacuation",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L36 \u2022 Collapsing Complex [PLACEHOLDER]",
+      "bossNum": 36,
+      "bossName": "Collapse Escape Hazard",
+      "galaxy": "forge",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drive the whole squad out of the collapsing underground complex!",
+      "summary": "The illusionary underground world crumbles as the Driver hits full nitro.",
+      "reward": 1100,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT ESCAPE RUN: High-speed subterranean tunnel collapse! Dodge falling crystal pillars and static shockwaves with all 4 squad members aboard!",
+      "intro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Hold on to your seats! Full nitro blast to the surface!"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Roof is coming down behind us \u2014 DON'T LIFT OFF THE GAS!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Surface exit in sight \u2014 Infernal Drift Warden is blocking the ramp!"
+        }
+      ]
+    },
+    {
+      "id": "e37",
+      "act": 3,
+      "beat": 19,
+      "beatTitle": "Beat 19: Extraction Evacuation",
+      "role": "driver",
+      "mode": "PLACEHOLDER_DRIVER",
+      "isPlaceholder": true,
+      "title": "L37 \u2022 Surface Breakout [PLACEHOLDER]",
+      "bossNum": 36,
+      "bossName": "Infernal Drift Warden",
+      "galaxy": "forge",
+      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Smash past Infernal Drift Warden to burst onto the surface!",
+      "summary": "One last flaming highway guardian stands between the squad and freedom.",
+      "reward": 1350,
+      "orbitalBossIdx": null,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "ARCADE DRIFT FINALE: Thread between twin fire-wall barriers and trigger a full-squad Mega-Nitro ram to blast Infernal Drift Warden off the ramp!",
+      "intro": [
+        {
+          "speaker": "INFERNAL DRIFT WARDEN",
+          "color": "#ff3355",
+          "text": "THE COLLAPSE WILL SEAL YOU IN HISTORY!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "We're breaking into tomorrow! FULL NITRO!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "THE DRIVER",
+          "color": "#44ff66",
+          "text": "WE MADE IT TO THE SURFACE! Pilot \u2014 Astral Eclipse's shields are GONE! Finish it!"
+        }
+      ]
+    },
+    {
+      "id": "e38",
+      "act": 3,
+      "beat": 20,
+      "beatTitle": "Beat 20: BBEG Final Showdown",
+      "role": "pilot",
+      "mode": "ORBITAL",
+      "isPlaceholder": false,
+      "title": "L38 \u2022 ECHOES SHATTERED (BBEG)",
+      "bossNum": 37,
+      "bossName": "Astral Eclipse // World-Eater",
+      "galaxy": "void",
+      "objective": "FINAL SHOWDOWN: Destroy the supreme flagship mastermind ASTRAL ECLIPSE // WORLD-EATER!",
+      "summary": "The Pilot confronts the physical embodiment of nostalgic stagnation with a maneuver he never dared try in his past.",
+      "reward": 3500,
+      "orbitalBossIdx": 10,
+      "roverZone": 1,
+      "labFloor": 1,
+      "placeholderPlan": "",
+      "intro": [
+        {
+          "speaker": "ASTRAL ECLIPSE // WORLD-EATER",
+          "color": "#ffd447",
+          "text": "Without your memories of yesterday, what are you?!"
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "We are the present! Hyper-beam, MAX POWER!"
+        },
+        {
+          "speaker": "THE SQUAD",
+          "color": "#00ffdd",
+          "text": "All systems linked \u2014 TAKE IT DOWN, PILOT!"
+        }
+      ],
+      "outro": [
+        {
+          "speaker": "ASTRAL ECLIPSE // WORLD-EATER",
+          "color": "#ffd447",
+          "text": "STATIC... FADING... TOMORROW... BEGINS..."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#44ff66",
+          "text": "The static is gone! Look down \u2014 the real world is shining again!"
+        },
+        {
+          "speaker": "THE SQUAD",
+          "color": "#ffd447",
+          "text": "TO TOMORROW! \u2605 (CAMPAIGN BETA COMPLETE \u2014 THANK YOU FOR TESTING!)"
+        }
+      ]
+    }
+  ]
+}

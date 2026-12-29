@@ -48,6 +48,7 @@ window.NV_CONFIG = (() => {
     ROVERS:         cloneArr(D.rovers),
     TREASURES:      cloneArr(D.treasures),
     STORY_MISSIONS: cloneArr(D.story_missions),
+    CAMPAIGN_ECHOES: D.campaign_echoes || { title: 'ECHOES OF THE PAST', acts: [], squad: [], villains: [], levels: [] },
     WEAPONS:        cloneArr(D.weapons),
     POWERUPS:       cloneArr(D.powerups),
     RELICS:         cloneArr(D.relics),
