@@ -1,5 +1,19 @@
 # Changelog
 
+## [8.1.0] - 2026-12-29 — THE ARCADE NEXUS TEASER PATCH
+### Added
+- **🕹 The Arcade Nexus (`#screen-nexus` + Main Menu Animated Teaser Bar):** Live neon Pac-Man maze animation right on the Main Menu and a full in-game **Retro Roguelike Multiverse Roadmap** previewing:
+  - **Rover Expansion: Deep Core** *(underground caves, Rover roguelike drafts & drill bosses)*
+  - **Project Labyrinth** *(upcoming **Pac-Man Roguelike** mode!)*
+  - Classified encrypted slots (*Project Shatter* & *Project Vector*) teasing Nova Vanguard's evolution into a full retro arcade mashup.
+- **Animated Classified Transmission Cutscene:** Multi-scene visual teaser showing both the Deep-Core Drill Rover and a live playable-style Pac-Man Power-Pellet ghost chase with new `wakka.wav` & `nexus_chime.wav` SFX.
+- **Secret Hidden Arcade Token in Rover Mode:** Find the floating chomping golden Arcade Token high in each Rover expedition for `+150 ✦` and a secret `LABYRINTH SIGNAL FOUND!` transmission!
+- **Updated Docs Portal (`docs/index.html`):** Added custom `arcade_nexus_teaser.png` artwork and the Arcade Nexus Roadmap section.
+
+## [8.0.0] - 2026-12-29 — PLANETARY DESCENT
+- Restored title to **NOVA VANGUARD**. Added full Contra-style 2D Rover Shooter & Treasure Hunter mode, 6 Rovers, 12 Ancient Treasures, 12-Chapter Hybrid Story Campaign, 61-Node Interactive 2D Constellation Skill Web, 140 Power-Ups, 66 Relics, 28 Synergies, In-App Auto-Updater, and F8 Bug Reporter.
+
+
 ## [7.0.0] - 2026-12-28 — THE ECLIPSE OVERHAUL
 ### Added
 - **Super Final Boss #11 — `ASTRAL ECLIPSE // THE WORLD-EATER`:** Colossal full-width wall-to-wall titan spanning the entire arena with 4 Cyan Shield Conduits, 2 Artillery Bastions, 4 escalating phases, sweeping death gates, and a mythic 46-second final symphony (`bgm_boss_11`).

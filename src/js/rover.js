@@ -151,6 +151,9 @@ window.NV_ROVER = (() => {
       treasures.push({ x: ax, y: GROUND_Y - 210, kind: 'artifact', collected: false, val: trObj ? trObj.value : 220, trObj });
     });
 
+    // 2B. Secret Floating Retro Arcade Token (Teaser Collectible for Project Labyrinth!)
+    treasures.push({ x: 1820, y: GROUND_Y - 265, kind: 'arcade_token', collected: false, val: 150 });
+
     // 3. Populate Surface Enemies (Walkers, Destructible Bunkers, Sky Drones, Leaping Beasts!)
     for (let x = 440; x < bossGateX - 120; x += 210) {
       const r = (x / 210) % 4;
@@ -517,7 +520,10 @@ window.NV_ROVER = (() => {
         runScore += tr.val * 10;
         const d = STORE.get();
         d.stats.treasuresCollected = (d.stats.treasuresCollected || 0) + 1;
-        if (tr.kind === 'artifact' && tr.trObj) {
+        if (tr.kind === 'arcade_token') {
+          AUDIO.playSfx('wakka', 1.0);
+          addPop(tr.x, tr.y - 22, '🕹 LABYRINTH SIGNAL FOUND! +150 ✦', '#ffe038');
+        } else if (tr.kind === 'artifact' && tr.trObj) {
           if (!d.ownedTreasures) d.ownedTreasures = [];
           if (!d.ownedTreasures.includes(tr.trObj.id)) {
             d.ownedTreasures.push(tr.trObj.id);
@@ -661,13 +667,13 @@ window.NV_ROVER = (() => {
     }
 
     // 4. Treasures (Golden Chests & Glowing Ancient Artifacts!)
-    const chestImg = SPR.getSprite('rovers/chest'), orbImg = SPR.getSprite('rovers/relic_orb');
+    const chestImg = SPR.getSprite('rovers/chest'), orbImg = SPR.getSprite('rovers/relic_orb'), tokImg = SPR.getSprite('items/arcade_token');
     for (const tr of treasures) {
       if (tr.collected) continue;
       const tx = (tr.x - cx) | 0; if (tx < -40 || tx > W + 40) continue;
       const bob = Math.sin(tGlobal * 5 + tr.x) * 4;
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(tr.kind === 'artifact' ? orbImg : chestImg, tx - 16, (tr.y - 16 + bob) | 0, 32, 26);
+      ctx.drawImage(tr.kind === 'arcade_token' ? tokImg : (tr.kind === 'artifact' ? orbImg : chestImg), tx - 16, (tr.y - 16 + bob) | 0, tr.kind === 'arcade_token' ? 28 : 32, tr.kind === 'arcade_token' ? 28 : 26);
     }
 
     // 5. Flying Contra Weapon Pods & Pickups

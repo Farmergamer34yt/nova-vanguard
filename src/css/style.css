@@ -349,3 +349,18 @@ html, body {
   font-size: 9.5px; color: #9ec0e8; white-space: pre-wrap; word-break: break-word; max-height: 155px; overflow-y: auto;
   user-select: text; -webkit-user-select: text;
 }
+
+/* v8.1 ARCADE NEXUS TEASER BAR & MULTIVERSE SCREEN */
+.nexus-teaser-bar {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; font-family: inherit;
+  background: linear-gradient(90deg, rgba(12,18,46,0.92), rgba(32,14,48,0.92));
+  border: 1px dashed #ffe038; border-radius: 8px; padding: 6px 9px; margin-bottom: 8px; cursor: pointer; color: #fff;
+}
+.nexus-teaser-bar:hover { border-style: solid; border-color: #00ffdd; background: #142046; }
+#nexus-mini-canvas { border-radius: 5px; background: #040614; border: 1px solid #2b4fa8; image-rendering: pixelated; flex-shrink: 0; }
+.nexus-tag { font-size: 10px; font-weight: 900; color: #ffe038; letter-spacing: 0.7px; }
+.nexus-desc { font-size: 9.5px; color: #b8d0f4; margin-top: 2px; line-height: 1.3; }
+.nexus-desc b { color: #00ffdd; }
+.nexus-hero-box { background: #060a1a; border: 1px solid #2b54a8; border-radius: 9px; padding: 8px; margin-bottom: 9px; }
+#nexus-maze-canvas { display: block; width: 100%; border-radius: 6px; border: 1px solid #1f3c7c; image-rendering: pixelated; }
+.nexus-hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }

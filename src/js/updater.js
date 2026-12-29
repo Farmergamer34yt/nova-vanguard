@@ -1,5 +1,5 @@
 window.NV_UPDATER = (() => {
-  const CURRENT_VERSION = '8.0.0';
+  const CURRENT_VERSION = '8.1.0';
   const REPO = 'Farmergamer34yt/nova-vanguard';
   const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
   const ISSUES_URL = `https://github.com/${REPO}/issues/new`;
@@ -46,7 +46,7 @@ window.NV_UPDATER = (() => {
       const res = await fetch(API_URL, { headers: { 'Accept': 'application/vnd.github+json' } });
       if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
       const json = await res.json();
-      const tag = json.tag_name || 'v8.0.0';
+      const tag = json.tag_name || 'v8.1.0';
       const hasUpdate = cmpVer(tag, CURRENT_VERSION) > 0;
       const asset = pickDownloadAsset(json.assets);
       latestInfo = {

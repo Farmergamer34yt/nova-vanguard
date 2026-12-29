@@ -132,6 +132,71 @@ window.NV_CUTSCENES = (() => {
       const rv = SPR.getSprite('items/rover_teaser');
       g.imageSmoothingEnabled = false;
       g.drawImage(rv, rx, ry, 72, 48);
+    } else if (meta.mode === 'arcade_nexus') {
+      // ANIMATED MULTI-SCENE TEASER:
+      // Line 0: Rover Deep-Core Expansion | Line 1-2: Project Labyrinth (Pac-Man Roguelike) | Line 3: Retro Multiverse!
+      if (idx === 0) {
+        // Subterranean Rover Deep-Core Cave
+        g.fillStyle = '#07141f'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#183328'; g.fillRect(0, h - 42, w, 42);
+        g.fillStyle = '#7dff2b'; g.fillRect(0, h - 44, w, 4);
+        for (let k = 0; k < 7; k++) {
+          const sx = ((k * 80 - animT * 45) % (w + 80) + w + 80) % (w + 80) - 40;
+          g.fillStyle = '#1f4f78'; g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx + 26, 0); g.lineTo(sx + 13, 36 + (k % 3) * 14); g.closePath(); g.fill();
+        }
+        const rx = 110 + Math.sin(animT * 2.5) * 28, ry = h - 78 + Math.sin(animT * 14) * 1.5;
+        g.fillStyle = '#ff8822'; g.fillRect(rx + 66, ry + 18, 120 + Math.sin(animT * 24) * 14, 7);
+        g.fillStyle = '#ffffff'; g.fillRect(rx + 66, ry + 20, 120, 3);
+        const dr = SPR.getSprite('rovers/rov_drillrig'); g.imageSmoothingEnabled = false;
+        g.drawImage(dr, rx, ry, 72, 48);
+        const ch = SPR.getSprite('rovers/chest'); g.drawImage(ch, rx + 205, h - 72, 34, 28);
+      } else {
+        // Glowing Neon Blue Pac-Man Roguelike Labyrinth!
+        g.fillStyle = '#040514'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = '#2b7aff'; g.lineWidth = 3;
+        g.strokeRect(18, 22, w - 36, h - 44);
+        g.strokeRect(56, 56, 110, 40); g.strokeRect(198, 56, 84, 40); g.strokeRect(314, 56, 110, 40);
+        g.strokeRect(56, 126, 150, 36); g.strokeRect(274, 126, 150, 36);
+
+        // Chomp corridor at y = 111
+        const cy = 111;
+        const cycle = (animT * 0.24) % 1;
+        const powerOn = cycle > 0.52;
+        const px = powerOn ? (w - 40 - (cycle - 0.52) / 0.48 * (w - 80)) : (40 + (cycle / 0.52) * (w - 80));
+
+        // Pellets along corridor
+        for (let x = 44; x <= w - 44; x += 24) {
+          if (!powerOn && x < px) continue;
+          if (powerOn && x > px) continue;
+          g.fillStyle = '#ffe89a'; g.fillRect(x - 2, cy - 2, 4, 4);
+        }
+        // Giant Pulsing Power Pellet on right
+        if (!powerOn) {
+          const pr = 6 + Math.sin(animT * 10) * 2;
+          g.fillStyle = '#00ffdd'; g.beginPath(); g.arc(w - 40, cy, pr, 0, 6.283); g.fill();
+        }
+        // Chomping Yellow Cyber-Chomper!
+        const mouth = 0.12 + Math.abs(Math.sin(animT * 14)) * 0.55;
+        const dirA = powerOn ? Math.PI : 0;
+        g.fillStyle = '#ffe038';
+        g.beginPath(); g.moveTo(px, cy);
+        g.arc(px, cy, 14, dirA + mouth, dirA + 6.283 - mouth); g.closePath(); g.fill();
+
+        // 3 Chasing / Frightened Retro Ghosts!
+        const gCols = ['#ff2a55', '#ff66dd', '#38e8ff'];
+        for (let k = 0; k < 3; k++) {
+          const gx = powerOn ? Math.max(36, px - 58 - k * 34) : Math.max(36, px - 55 - k * 34);
+          const col = powerOn ? (Math.floor(animT * 10) % 2 === 0 ? '#2b55ff' : '#ffffff') : gCols[k];
+          g.fillStyle = col;
+          g.beginPath(); g.arc(gx, cy - 2, 11, Math.PI, 0); g.lineTo(gx + 11, cy + 11); g.lineTo(gx - 11, cy + 11); g.closePath(); g.fill();
+          g.fillStyle = powerOn ? '#ff3355' : '#ffffff';
+          g.fillRect(gx - 6, cy - 5, 4, 4); g.fillRect(gx + 2, cy - 5, 4, 4);
+        }
+        if (idx >= 2) {
+          g.fillStyle = 'rgba(0,255,221,0.9)'; g.font = 'bold 11px monospace'; g.textAlign = 'center';
+          g.fillText('GALAGA  ×  CONTRA  ×  PAC-MAN  ×  [???]', w / 2, h - 8);
+        }
+      }
     } else if (meta.sprite) {
       const img = SPR.getSprite(meta.sprite);
       const isWall = meta.sprite.includes('astral_eclipse');

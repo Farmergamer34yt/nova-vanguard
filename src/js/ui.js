@@ -26,7 +26,8 @@ window.NV_UI = (() => {
     event:    document.getElementById('screen-event'),
     gameover: document.getElementById('screen-gameover'),
     bug:      document.getElementById('screen-bug'),
-    updater:  document.getElementById('screen-updater')
+    updater:  document.getElementById('screen-updater'),
+    nexus:    document.getElementById('screen-nexus')
   };
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
@@ -465,6 +466,63 @@ window.NV_UI = (() => {
   }
 
   // IN-APP BUG REPORTER
+
+  function playArcadeNexusTeaser() {
+    AUDIO.playSfx('nexus_chime', 0.9);
+    CS.play({
+      title: '🕹 THE ARCADE NEXUS // CLASSIFIED MULTIVERSE TRANSMISSION',
+      accent: '#ffe038',
+      mode: 'arcade_nexus',
+      bgm: 'bgm_cutscene',
+      sfx: 'wakka',
+      force: true,
+      lines: [
+        { speaker: 'CHIEF ENGINEER KAI', color: '#00ffdd', text: 'Phase 1 Inbound: PLANETARY DESCENT — DEEP CORE! Expect underground Rover vaults, mid-run Rover Roguelike Drafts, new Drill Bosses & hidden Arcade Tokens!' },
+        { speaker: 'ARCADE NEXUS AI', color: '#ffe038', text: 'WAIT... DETECTING ANOMALOUS RETRO SIGNATURE! "PROJECT LABYRINTH" BOOTING — A full Pac-Man inspired Roguelike Maze Mode is coming next!' },
+        { speaker: 'ARCADE NEXUS AI', color: '#ff44ee', text: 'Chomp Starlight pellets at breakneck speed, draft Power-Pellet mutations, devour Ghost Sentinels, and carry all loot straight into your shared 61-Node Skill Web!' },
+        { speaker: 'NOVA VANGUARD COMMAND', color: '#38e8ff', text: 'Galaga + Contra + Pac-Man... and MORE retro arcade modes beyond! Nova Vanguard is becoming the ultimate Retro Roguelike Multiverse.' }
+      ]
+    }, () => { if (overlay.classList.contains('visible')) AUDIO.playBgm('bgm_menu', 1.0); });
+  }
+
+  function drawMiniMaze(cv, phase, isBig) {
+    if (!cv) return;
+    const g = cv.getContext('2d'), w = cv.width, h = cv.height;
+    g.fillStyle = '#040614'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#2b7aff'; g.lineWidth = isBig ? 2.5 : 1.6;
+    if (isBig) {
+      g.strokeRect(10, 10, w - 20, h - 20);
+      g.strokeRect(44, 28, 92, 24); g.strokeRect(164, 28, 152, 24); g.strokeRect(344, 28, 92, 24);
+      g.strokeRect(44, 82, 130, 22); g.strokeRect(306, 82, 130, 22);
+    } else {
+      g.strokeRect(3, 3, w - 6, h - 6);
+      g.strokeRect(16, 10, 22, 6); g.strokeRect(52, 10, 22, 6);
+    }
+    const cy = isBig ? 67 : 27;
+    const cyc = (phase * 0.35) % 1, pwr = cyc > 0.55;
+    const px = pwr ? (w - 18 - ((cyc - 0.55) / 0.45) * (w - 36)) : (18 + (cyc / 0.55) * (w - 36));
+    const step = isBig ? 20 : 11;
+    for (let x = 18; x <= w - 18; x += step) {
+      if ((!pwr && x < px) || (pwr && x > px)) continue;
+      g.fillStyle = '#ffe89a'; g.fillRect(x - 1.5, cy - 1.5, 3, 3);
+    }
+    if (!pwr) {
+      g.fillStyle = '#00ffdd'; g.beginPath(); g.arc(w - 16, cy, isBig ? 5.5 : 3.2, 0, 6.283); g.fill();
+    }
+    const rad = isBig ? 10 : 6, mouth = 0.15 + Math.abs(Math.sin(phase * 14)) * 0.55, da = pwr ? Math.PI : 0;
+    g.fillStyle = '#ffe038';
+    g.beginPath(); g.moveTo(px, cy); g.arc(px, cy, rad, da + mouth, da + 6.283 - mouth); g.closePath(); g.fill();
+
+    const gCols = ['#ff2a55', '#ff66dd', '#38e8ff'];
+    const gCnt = isBig ? 3 : 2;
+    for (let k = 0; k < gCnt; k++) {
+      const gx = Math.max(14, px - (isBig ? 42 : 22) - k * (isBig ? 28 : 14));
+      g.fillStyle = pwr ? (Math.floor(phase * 10) % 2 === 0 ? '#2b55ff' : '#ffffff') : gCols[k];
+      const gr = isBig ? 8.5 : 4.8;
+      g.beginPath(); g.arc(gx, cy - 1, gr, Math.PI, 0); g.lineTo(gx + gr, cy + gr); g.lineTo(gx - gr, cy + gr); g.closePath(); g.fill();
+    }
+  }
+
   function renderBugReporter() {
     const extra = debugApi ? debugApi.getTelemetry() : {};
     document.getElementById('bug-diag').textContent = UPDATER.buildDiagnostics(extra);
@@ -649,8 +707,13 @@ window.NV_UI = (() => {
     if (!overlay.classList.contains('visible')) return;
     PREV.tick(dt, true);
     WEB.render(dt);
-    if (!screens.home.classList.contains('active')) return;
     previewPhase += dt;
+    if (screens.nexus.classList.contains('active')) {
+      drawMiniMaze(document.getElementById('nexus-maze-canvas'), previewPhase, true);
+      return;
+    }
+    if (!screens.home.classList.contains('active')) return;
+    drawMiniMaze(document.getElementById('nexus-mini-canvas'), previewPhase, false);
 
     const pc = document.getElementById('preview-canvas'), g = pc.getContext('2d');
     g.clearRect(0, 0, pc.width, pc.height);
@@ -677,6 +740,11 @@ window.NV_UI = (() => {
     WEB.init(document.getElementById('skillweb-canvas'), () => syncCredits());
 
     document.getElementById('btn-open-play').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('play'); };
+    document.getElementById('btn-open-nexus').onclick = () => { AUDIO.playSfx('nexus_chime', 0.7); showScreen('nexus'); };
+    document.getElementById('btn-nexus-play-cs').onclick = () => playArcadeNexusTeaser();
+    document.getElementById('btn-nex-teaser').onclick = () => playArcadeNexusTeaser();
+    document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
+    document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
     document.getElementById('btn-open-story').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('story'); };
     document.getElementById('btn-open-hangar').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('hangar'); };
