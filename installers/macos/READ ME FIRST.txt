@@ -1,0 +1,16 @@
+==================================================
+       NOVA VANGUARD v8.2.0 — macOS INSTALLER
+==================================================
+
+HOW TO INSTALL:
+1. Drag "Nova Vanguard.app" onto the "Applications" folder shortcut.
+2. Open Nova Vanguard from Launchpad or /Applications!
+
+FIRST LAUNCH NOTE (UNSIGNED INDIE APP):
+If macOS Gatekeeper asks to confirm opening:
+  System Settings -> Privacy & Security -> scroll down -> click "Open Anyway"
+  (Or in Terminal: xattr -cr "/Applications/Nova Vanguard.app")
+
+SAVES & CUSTOM MODS:
+  Saves: ~/Library/Application Support/NovaVanguard/save.json
+  Mods:  ~/Library/Application Support/NovaVanguard/custom/

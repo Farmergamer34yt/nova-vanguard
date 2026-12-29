@@ -35,7 +35,7 @@ internal sealed class LocalGameServer : IDisposable
 
     public int Port { get; }
     public string BaseUrl => $"http://127.0.0.1:{Port}/";
-    public string CustomAssetsDir => Path.Combine(_assetsRoot, "custom");
+    public string CustomAssetsDir => Path.Combine(Path.GetDirectoryName(_savePath)!, "custom");
 
     private static readonly Dictionary<string, string> MimeTypes = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -183,6 +183,8 @@ internal sealed class LocalGameServer : IDisposable
             // Custom override check first!
             if (!rel.StartsWith("custom" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
             {
+                string userCustom = Path.GetFullPath(Path.Combine(CustomAssetsDir, rel));
+                if (userCustom.StartsWith(CustomAssetsDir) && File.Exists(userCustom)) return userCustom;
                 string customCandidate = Path.GetFullPath(Path.Combine(_assetsRoot, "custom", rel));
                 if (customCandidate.StartsWith(_assetsRoot) && File.Exists(customCandidate)) return customCandidate;
             }
@@ -203,6 +205,7 @@ internal sealed class LocalGameServer : IDisposable
         // 1. Scan sprites & custom/sprites
         ScanSprites(Path.Combine(_assetsRoot, "sprites"), "/assets/sprites/", spriteMap);
         ScanSprites(Path.Combine(_assetsRoot, "custom", "sprites"), "/assets/custom/sprites/", spriteMap);
+        ScanSprites(Path.Combine(CustomAssetsDir, "sprites"), "/assets/custom/sprites/", spriteMap);
 
         // 2. Scan audio & custom/audio
         ScanAudio(Path.Combine(_assetsRoot, "audio", "sfx"), "/assets/audio/sfx/", audioMap);
@@ -213,6 +216,7 @@ internal sealed class LocalGameServer : IDisposable
         // 3. Scan JSON data & custom/data
         ScanData(Path.Combine(_assetsRoot, "data"), dataMap);
         ScanData(Path.Combine(_assetsRoot, "custom", "data"), dataMap);
+        ScanData(Path.Combine(CustomAssetsDir, "data"), dataMap);
 
         var sb = new StringBuilder();
         sb.AppendLine("window.__BRIDGE__ = 'http';");
@@ -326,6 +330,7 @@ internal sealed class GameForm : Form
 
     private async Task InitWebViewAsync()
     {
+        try {
         string userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NovaVanguard", "WebView2");
         var opts = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required");
         var env = await CoreWebView2Environment.CreateAsync(null, userData, opts);
@@ -336,6 +341,19 @@ internal sealed class GameForm : Form
         _webView.CoreWebView2.Settings.IsStatusBarEnabled = false;
         _webView.CoreWebView2.Settings.IsZoomControlEnabled = false;
         _webView.CoreWebView2.Navigate(_server.BaseUrl);
+        }
+        catch (WebView2RuntimeNotFoundException)
+        {
+            var r = MessageBox.Show(
+                "Nova Vanguard requires the free Microsoft Edge WebView2 Runtime to run.\n\nOpen the official Microsoft download page now?",
+                "Nova Vanguard — WebView2 Required",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Information
+            );
+            if (r == DialogResult.Yes)
+                Process.Start(new ProcessStartInfo("https://developer.microsoft.com/en-us/microsoft-edge/webview2/") { UseShellExecute = true });
+            Close();
+        }
     }
 
     private void ToggleFullscreen()

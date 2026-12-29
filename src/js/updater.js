@@ -1,5 +1,5 @@
 window.NV_UPDATER = (() => {
-  const CURRENT_VERSION = '8.1.0';
+  const CURRENT_VERSION = '8.2.0';
   const REPO = 'Farmergamer34yt/nova-vanguard';
   const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
   const ISSUES_URL = `https://github.com/${REPO}/issues/new`;
@@ -33,12 +33,23 @@ window.NV_UPDATER = (() => {
     return 'Linux';
   }
 
-  function pickDownloadAsset(assets) {
-    if (!Array.isArray(assets)) return null;
+  // Picks the native installer first (Setup.exe / .dmg / .deb), plus macOS .zip for silent self-update!
+  function pickDownloadAssets(assets) {
+    if (!Array.isArray(assets)) return { installer: null, autoZip: null };
     const os = detectOS();
-    if (os === 'macOS') return assets.find(a => /macOS/i.test(a.name)) || null;
-    if (os === 'Windows') return assets.find(a => /Windows/i.test(a.name)) || null;
-    return assets.find(a => /Linux/i.test(a.name)) || null;
+    if (os === 'macOS') {
+      const dmg = assets.find(a => /\.dmg$/i.test(a.name)) || null;
+      const zip = assets.find(a => /macOS.*\.zip$/i.test(a.name)) || null;
+      return { installer: dmg || zip, autoZip: zip };
+    }
+    if (os === 'Windows') {
+      const exe = assets.find(a => /Setup\.exe$/i.test(a.name)) || null;
+      const zip = assets.find(a => /Windows.*\.zip$/i.test(a.name)) || null;
+      return { installer: exe || zip, autoZip: null };
+    }
+    const deb = assets.find(a => /\.deb$/i.test(a.name)) || null;
+    const tgz = assets.find(a => /Linux.*\.tar\.gz$/i.test(a.name)) || null;
+    return { installer: deb || tgz, autoZip: null };
   }
 
   async function checkForUpdates() {
@@ -46,19 +57,19 @@ window.NV_UPDATER = (() => {
       const res = await fetch(API_URL, { headers: { 'Accept': 'application/vnd.github+json' } });
       if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
       const json = await res.json();
-      const tag = json.tag_name || 'v8.1.0';
+      const tag = json.tag_name || 'v' + CURRENT_VERSION;
       const hasUpdate = cmpVer(tag, CURRENT_VERSION) > 0;
-      const asset = pickDownloadAsset(json.assets);
+      const { installer, autoZip } = pickDownloadAssets(json.assets);
       latestInfo = {
         ok: true,
         current: 'v' + CURRENT_VERSION,
         latest: tag,
         hasUpdate,
         name: json.name || tag,
-        notes: (json.body || 'New release available on GitHub!').slice(0, 600),
+        notes: (json.body || 'New release available on GitHub!').slice(0, 650),
         htmlUrl: json.html_url || `https://github.com/${REPO}/releases`,
-        assetUrl: asset ? asset.browser_download_url : (json.html_url || `https://github.com/${REPO}/releases`),
-        assetName: asset ? asset.name : 'GitHub Release'
+        assetUrl: (autoZip || installer) ? (autoZip || installer).browser_download_url : (json.html_url || `https://github.com/${REPO}/releases`),
+        assetName: installer ? installer.name : 'GitHub Release'
       };
       return latestInfo;
     } catch (err) {
@@ -77,12 +88,8 @@ window.NV_UPDATER = (() => {
   }
 
   function triggerSelfUpdate(url) {
-    // On macOS native host, runs background download + unzip + relaunch if available; else opens direct download!
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeAudio && url.endsWith('.zip')) {
-      try {
-        window.webkit.messageHandlers.nativeAudio.postMessage({ cmd: 'selfUpdate', url });
-        return 'NATIVE_MAC_UPDATE';
-      } catch (_) {}
+      try { window.webkit.messageHandlers.nativeAudio.postMessage({ cmd: 'selfUpdate', url }); return 'NATIVE_MAC_UPDATE'; } catch (_) {}
     }
     openExternalUrl(url);
     return 'OPENED_DOWNLOAD';

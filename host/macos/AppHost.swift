@@ -313,6 +313,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
             projectRoot = candidateProj
             roots.append(liveAssets)
         }
+        // Always-writable user custom mods directory (works even when installed to /Applications!)
+        let appSup = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+            .appendingPathComponent("NovaVanguard", isDirectory: true)
+        let userCustomRoot = appSup.appendingPathComponent("custom", isDirectory: true)
+        try? FileManager.default.createDirectory(at: userCustomRoot, withIntermediateDirectories: true)
+        roots.append(appSup)
         assetRoots = roots
     }
 

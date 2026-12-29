@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA VANGUARD v8.1 // Planetary Descent — Docs &amp; Live Codex</title>
+<title>NOVA VANGUARD v8.2 // Planetary Descent — Docs &amp; Live Codex</title>
 <style>
   :root { --bg:#040610; --panel:#0b1124; --border:#25335e; --cyan:#00ffdd; --blue:#38e8ff; --pink:#ff3355; --gold:#ffd447; --text:#eaf2ff; --muted:#8ea5d0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -51,7 +51,7 @@
 <div class="layout">
   <aside>
     <div class="brand">✦ NOVA VANGUARD</div>
-    <div class="brand-sub">PLANETARY DESCENT v8.1</div>
+    <div class="brand-sub">PLANETARY DESCENT v8.2</div>
     <nav>
       <a href="#overview">Overview</a>
       <a href="#nexus">🕹 Arcade Nexus (Next!)</a>
@@ -71,7 +71,7 @@
   <main>
     <div class="hero" id="overview">
       <img src="assets/hero_banner.png" alt="Nova Vanguard Hero Banner" class="hero-banner">
-      <h1>NOVA VANGUARD v8.1 // PLANETARY DESCENT</h1>
+      <h1>NOVA VANGUARD v8.2 // PLANETARY DESCENT</h1>
       <p>Two full-fledged interconnected roguelike games in one native cross-platform app (**macOS, Linux &amp; Windows**): fight through <strong>6 Galaxies</strong> and <strong>11 Multi-Phase Bosses</strong> in Orbital Space, then drop onto alien surfaces in the brand-new <strong>Contra-Style 2D Side-Scrolling Rover Shooter &amp; Treasure Hunter</strong>! Features a <strong>61-Node 2D Constellation Skill Web</strong>, <strong>12-Chapter Hybrid Story Campaign</strong>, <strong>In-App Auto-Updater</strong>, and <strong>Built-In Bug Reporter</strong>.</p>
       <div class="stat-strip">
         <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">Full Game Modes</div></div>
@@ -92,7 +92,7 @@
       <div class="grid">
         <div class="card" style="border-color:var(--cyan);">
           <div class="card-top"><span class="card-title" style="color:var(--cyan)">🛞 Rover Expansion: Deep Core</span><span class="tag">UPCOMING</span></div>
-          <div class="card-desc">Subterranean crystal caves, mid-expedition Rover Roguelike Drafts, Drill Bosses, new Rover hulls &amp; secret floating <strong>Arcade Tokens</strong> already hidden in v8.1!</div>
+          <div class="card-desc">Subterranean crystal caves, mid-expedition Rover Roguelike Drafts, Drill Bosses, new Rover hulls &amp; secret floating <strong>Arcade Tokens</strong> already hidden in v8.2!</div>
         </div>
         <div class="card" style="border-color:var(--gold);">
           <div class="card-top"><span class="card-title" style="color:var(--gold)">🟡 Project Labyrinth (Pac-Man Roguelike!)</span><span class="tag">NEXT MAJOR MODE</span></div>
@@ -115,14 +115,17 @@
     <section id="story"><h2>📖 12-Chapter Hybrid Story Campaign (Orbital + Planetary Rover)</h2><div class="grid" id="grid-story"></div></section>
 
     <section id="install">
-      <h2>Native Builds &amp; In-App Auto-Updater (macOS, Linux &amp; Windows)</h2>
+      <h2>Native Installers &amp; Builds (macOS .dmg • Windows Setup.exe • Linux .deb)</h2>
       <div class="grid">
-        <div class="card"><div class="card-top"><span class="card-title" style="color:var(--cyan)">macOS (Swift + AVAudioEngine)</span><span class="tag">Self-Updating</span></div><pre>./scripts/build-macos.sh
-open "dist/Nova Vanguard.app"</pre></div>
-        <div class="card"><div class="card-top"><span class="card-title" style="color:#7dff2b">Linux x64 (GTK3 + WebKit2GTK)</span><span class="tag">C++17 ELF</span></div><pre>sudo apt-get install -y g++ pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
-./scripts/build-linux.sh</pre></div>
-        <div class="card"><div class="card-top"><span class="card-title" style="color:var(--blue)">Windows 10/11 (.NET 8 + WebView2)</span><span class="tag">Win64 Native</span></div><pre>.\scripts\build-windows.ps1
-.\dist\NovaVanguard-Windows-x64\NovaVanguard.exe</pre></div>
+        <div class="card"><div class="card-top"><span class="card-title" style="color:var(--cyan)">macOS (Swift + AVAudioEngine)</span><span class="tag">Self-Updating</span></div><pre># Download NovaVanguard-8.2.0-macOS-Installer.dmg from Releases
+# Or build locally:
+./scripts/build-macos-dmg.sh</pre></div>
+        <div class="card"><div class="card-top"><span class="card-title" style="color:#7dff2b">Linux x64 (GTK3 + WebKit2GTK)</span><span class="tag">C++17 ELF</span></div><pre># Ubuntu/Debian: sudo apt install ./nova-vanguard_8.2.0_amd64.deb
+# Fedora/Arch: extract .tar.gz &amp; run ./install.sh
+./scripts/build-linux-deb.sh</pre></div>
+        <div class="card"><div class="card-top"><span class="card-title" style="color:var(--blue)">Windows 10/11 (.NET 8 + WebView2)</span><span class="tag">Win64 Native</span></div><pre># Download NovaVanguard-8.2.0-Windows-x64-Setup.exe from Releases
+# Or build installer locally:
+.\scripts\build-windows-installer.ps1</pre></div>
       </div>
     </section>
 

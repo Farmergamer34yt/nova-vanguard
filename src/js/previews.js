@@ -80,6 +80,22 @@ window.NV_PREVIEWS = (() => {
         drawFoe(g, cx, 24);
         g.strokeStyle = '#00ffdd'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx, h - 14); g.lineTo(cx, 24); g.stroke();
         ['#ff44ee', '#ffe44d', '#38e8ff'].forEach((c, idx) => { g.strokeStyle = c; g.beginPath(); g.moveTo(cx, 24); g.lineTo(cx + (idx - 1) * 20, 6); g.stroke(); });
+      } else if (id === 'solar_whip') {
+        const sw = Math.sin(time * 7) * 20;
+        g.strokeStyle = '#ffaa22'; g.lineWidth = 3.2;
+        g.beginPath(); g.moveTo(cx, h - 14); g.quadraticCurveTo(cx + sw, cy, cx - sw * 0.8, 10); g.stroke();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 1.4; g.stroke();
+      } else if (id === 'quant_mines') {
+        const mr = 6 + p * 14;
+        g.fillStyle = '#a855ff'; g.beginPath(); g.arc(cx, cy - 4, 5, 0, 6.283); g.fill();
+        g.strokeStyle = `rgba(168,85,255,${1 - p})`; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy - 4, mr, 0, 6.283); g.stroke();
+      } else if (id === 'grav_flail') {
+        const a = time * 5.2, fx = cx + Math.cos(a) * 18, fy = cy - 2 + Math.sin(a) * 14;
+        g.strokeStyle = 'rgba(56,232,255,0.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, h - 12); g.lineTo(fx, fy); g.stroke();
+        g.fillStyle = '#38e8ff'; g.beginPath(); g.arc(fx, fy, 6, 0, 6.283); g.fill();
+      } else if (id === 'cryo_mortar') {
+        if (p < 0.5) { g.fillStyle = '#88f4ff'; g.beginPath(); g.arc(cx, h - 14 - (p * 2) * (h - 32), 4.5, 0, 6.283); g.fill(); }
+        else { const ep = (p - 0.5) * 2; for (let k = 0; k < 6; k++) { const a = (k / 6) * 6.283; g.fillStyle = '#88f4ff'; g.fillRect(cx + Math.cos(a) * ep * 20 - 1.5, 18 + Math.sin(a) * ep * 16 - 1.5, 3, 5); } }
       } else if (id === 'meteor') {
         const mx = 10 + p * (w - 20), my = 6 + p * (h - 22);
         g.fillStyle = '#ffbb44'; g.beginPath(); g.arc(mx, my, 6, 0, 6.283); g.fill();

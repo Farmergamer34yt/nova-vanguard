@@ -71,7 +71,7 @@ window.NV_ROVER = (() => {
   }
 
   // Runtime State
-  let active = false, paused = false, camX = 0, tGlobal = 0, shakeT = 0;
+  let active = false, paused = false, godMode = false, camX = 0, tGlobal = 0, shakeT = 0;
   let biome = BIOMES.acid, galaxyId = 'acid', zoneNum = 1;
   let storyMission = null, onFinishCb = null;
   let mouseDown = false, mouseScreenX = W / 2, mouseScreenY = H / 2, useMouseAim = false;
@@ -231,7 +231,7 @@ window.NV_ROVER = (() => {
   function stop() { active = false; mouseDown = false; }
 
   function damageRover(amt = 1) {
-    if (rov.invuln > 0 || rov.dashTimer > 0) return;
+    if (godMode || rov.invuln > 0 || rov.dashTimer > 0) return;
     if (rov.shields > 0) {
       rov.shields--; rov.invuln = 0.9; AUDIO.playSfx('shield', 0.9);
       spawnPt(rov.x + rov.w / 2, rov.y + rov.h / 2, ['#38e8ff', '#fff'], 14);
@@ -269,6 +269,7 @@ window.NV_ROVER = (() => {
   function finishExpedition(victory) {
     active = false;
     const d = STORE.get();
+    if (runScore > d.highScore) d.highScore = runScore;
     if (victory) {
       d.stats.roverClears = (d.stats.roverClears || 0) + 1;
       AUDIO.playSfx('extract', 1.0);
@@ -355,6 +356,7 @@ window.NV_ROVER = (() => {
     if (wasJustPressed('b')) triggerMegaMortar();
 
     // 8-Directional Contra Aim (or direct Mouse Aim when clicking!)
+    if (left || right || upAim || downAim) useMouseAim = false;
     if (useMouseAim && mouseDown) {
       rov.aimAng = Math.atan2((mouseScreenY) - (rov.y + 10), (mouseScreenX + camX) - (rov.x + rov.w / 2));
       rov.facing = Math.cos(rov.aimAng) >= 0 ? 1 : -1;
@@ -481,7 +483,8 @@ window.NV_ROVER = (() => {
       if (bossTriggered && surfaceBoss && !surfaceBoss.dead) {
         const sb = surfaceBoss;
         if (b.x > sb.x && b.x < sb.x + sb.w && b.y > sb.y && b.y < sb.y + sb.h) {
-          sb.hp -= b.dmg * (1 + (bonuses.bossDmg || 0)); sb.flash = 0.06;
+          sb.hp -= b.dmg * (1 + (bonuses.bossDmg || 0)); sb.flash = 0.08;
+          if (b.splash > 0) { spawnPt(b.x, b.y, ['#ff7700', '#ffe44d'], 8); }
           AUDIO.playSfx('boss_hit', 0.5);
           if (b.pierce > 0) b.pierce--; else b.active = false;
         }
@@ -709,7 +712,7 @@ window.NV_ROVER = (() => {
     if (surfaceBoss && !surfaceBoss.dead) {
       const sb = surfaceBoss, bx = (sb.x - cx) | 0;
       if (bx < W + 40) {
-        ctx.drawImage(SPR.getSprite('rovers/surface_boss'), bx, sb.y | 0, sb.w, sb.h);
+        ctx.drawImage(sb.flash > 0 ? SPR.getFlashSprite('rovers/surface_boss') : SPR.getSprite('rovers/surface_boss'), bx, sb.y | 0, sb.w, sb.h);
         if (bossTriggered) {
           ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(90, 56, 360, 12);
           ctx.fillStyle = sb.phase === 2 ? '#ff1a3c' : '#ff7700'; ctx.fillRect(92, 58, (356 * Math.max(0, sb.hp / sb.maxHp)) | 0, 8);
@@ -814,6 +817,8 @@ window.NV_ROVER = (() => {
     start, stop, update, draw, bindMouse,
     isActive: () => active,
     setPaused: (p) => { paused = p; },
+    setGodMode: (g) => { godMode = !!g; },
+    killAll: () => { for (const f of foes) f.hp = 0; if (bossTriggered && surfaceBoss && !surfaceBoss.dead) surfaceBoss.hp = 0; },
     isPaused: () => paused,
     getHudContext: () => ({ mode: 'ROVER', stage: zoneNum })
   };

@@ -123,7 +123,7 @@ window.NV_SPRITES = (() => {
     const img = new Image();
     img.onload = () => {
       entry.img = img; entry.ready = true; loadedDone++;
-      if (key.startsWith('bosses/')) flashCache[key] = makeWhiteFlash(img);
+      if (key.startsWith('bosses/') || key === 'rovers/surface_boss') flashCache[key] = makeWhiteFlash(img);
     };
     img.onerror = () => { loadedDone++; };
     img.src = ASSET_URLS[key] || `../assets/sprites/${key}.png`;

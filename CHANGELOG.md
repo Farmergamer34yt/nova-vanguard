@@ -1,5 +1,25 @@
 # Changelog
 
+## [8.2.0] - 2026-12-29 — NATIVE INSTALLERS & BUG FIXES
+### Added — Native Cross-Platform Installers
+- **macOS Installer (`.dmg`):** `scripts/build-macos-dmg.sh` builds `NovaVanguard-8.2.0-macOS-Installer.dmg` with a drag-to-`/Applications` link + quick-start guide (plus `NovaVanguard-macOS.zip` for seamless in-app auto-updates).
+- **Windows Installer (`Setup.exe`):** `installers/windows/NovaVanguard.iss` + `scripts/build-windows-installer.ps1` compiles a native Inno Setup 6 wizard (`NovaVanguard-8.2.0-Windows-x64-Setup.exe`) with Start Menu & Desktop shortcuts, Add/Remove Programs uninstaller, and per-user/admin support.
+- **Linux Installers (`.deb` + Universal `install.sh`):** `scripts/build-linux-deb.sh` builds `nova-vanguard_8.2.0_amd64.deb` for Debian/Ubuntu (`sudo apt install ./nova-vanguard_8.2.0_amd64.deb`) AND bundles `install.sh`/`uninstall.sh` inside `NovaVanguard-Linux-x64.tar.gz` for Fedora/Arch/SteamOS.
+- **Upgraded CI/CD (`.github/workflows/ci-release.yml`):** Automatically builds and attaches all 6 release artifacts (`.dmg`, `.zip`, `Setup.exe`, portable `.zip`, `.deb`, `.tar.gz`) to GitHub Releases with zero Node 20 deprecation warnings.
+
+### Fixed — 10 Real Gameplay, UI & Platform Bugs
+1. **Mid-Run Bug Reporter (`F8`) Resume:** Clicking `← BACK` from Bug Reporter when opened during active combat now cleanly returns you to your paused Orbital or Rover run instead of aborting to the Main Menu.
+2. **Rover Mode Window-Blur Auto-Pause:** Alt-tabbing during a Rover expedition now properly pauses Rover Mode and clears held keys.
+3. **Debug Console (`F9`) in Rover Mode:** God Mode and Kill All now work seamlessly inside Planetary Rover Mode as well as Orbital Space Mode.
+4. **Rover Polish & Fixes:** Rover runs now properly record `highScore`; Surface Warden Boss flashes white on hit; Flame splash renders on boss impact; pressing directional keys cleanly switches back from mouse-aim to 8-way keyboard aim.
+5. **Story Chapter Retry:** Clicking `↻ DEPLOY AGAIN` after a Story Chapter now replays that Story Chapter instead of falling back to Free Play.
+6. **Wired 4 Missing Power-Up/Relic Effects:** Fully activated `pullOnHit` (Gravity Rounds / Singularity Lens), `chainExtra` (Warden's Grasp / Warden Shackles), `bulletScale` (Heavy Caliber), and `shdDur` (Blood Pact).
+7. **Live Previews for 4 New Weapons:** Added dedicated animated combat demos in `previews.js` for `solar_whip`, `quant_mines`, `grav_flail`, and `cryo_mortar`.
+8. **Windows Missing WebView2 Protection:** Catching `WebView2RuntimeNotFoundException` now shows a friendly prompt linking to Microsoft's official WebView2 Runtime instead of crashing.
+9. **Writable Custom Mods When System-Installed:** macOS (`/Applications`), Windows (`Program Files`), and Linux (`/usr/lib/nova-vanguard`) now all automatically load & open a writable per-user `custom/` mods directory alongside project assets.
+10. **Installer-Aware In-App Auto-Updater:** Updated `updater.js` to detect native `.dmg`, `Setup.exe`, and `.deb` release assets automatically.
+
+
 ## [8.1.0] - 2026-12-29 — THE ARCADE NEXUS TEASER PATCH
 ### Added
 - **🕹 The Arcade Nexus (`#screen-nexus` + Main Menu Animated Teaser Bar):** Live neon Pac-Man maze animation right on the Main Menu and a full in-game **Retro Roguelike Multiverse Roadmap** previewing:

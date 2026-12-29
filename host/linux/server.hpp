@@ -26,7 +26,9 @@ public:
     LocalGameServer(std::string webRoot, std::string assetsRoot, std::string savePath)
         : webRoot_(fs::weakly_canonical(webRoot)),
           assetsRoot_(fs::weakly_canonical(assetsRoot)),
-          savePath_(std::move(savePath)) {}
+          savePath_(std::move(savePath)), userCustomDir_(fs::path(savePath_).parent_path() / "custom") {
+        std::error_code ec; fs::create_directories(userCustomDir_, ec);
+    }
 
     ~LocalGameServer() { stop(); }
 
@@ -75,6 +77,7 @@ private:
     fs::path webRoot_;
     fs::path assetsRoot_;
     std::string savePath_;
+    fs::path userCustomDir_;
     int listenFd_ = -1;
     int port_ = 0;
     std::atomic<bool> running_{false};
@@ -253,6 +256,8 @@ private:
         if (clean.rfind("assets/", 0) == 0) {
             std::string rel = clean.substr(7);
             if (rel.rfind("custom/", 0) != 0) {
+                fs::path uCustom = userCustomDir_ / rel;
+                if (fs::exists(uCustom) && fs::is_regular_file(uCustom)) return uCustom;
                 fs::path customP = assetsRoot_ / "custom" / rel;
                 if (fs::exists(customP) && fs::is_regular_file(customP)) return customP;
             }
@@ -330,7 +335,7 @@ private:
             }
             sendResponse(fd, 200, "text/plain", "ok");
         } else if (path == "/api/open-custom" && method == "POST") {
-            fs::path cdir = assetsRoot_ / "custom";
+            fs::path cdir = userCustomDir_;
             fs::create_directories(cdir);
             std::string cmd = "xdg-open \"" + cdir.string() + "\" >/dev/null 2>&1 &";
             (void)std::system(cmd.c_str());

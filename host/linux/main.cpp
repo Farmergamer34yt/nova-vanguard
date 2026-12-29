@@ -54,8 +54,12 @@ int main(int argc, char* argv[]) {
     gtk_init(&argc, &argv);
 
     std::string exeDir = getExeDir();
-    fs::path webRoot = fs::exists(fs::path(exeDir) / "web") ? (fs::path(exeDir) / "web") : (fs::path(exeDir).parent_path() / "src");
-    fs::path assetsRoot = fs::exists(fs::path(exeDir) / "assets") ? (fs::path(exeDir) / "assets") : (fs::path(exeDir).parent_path() / "assets");
+    fs::path webRoot = fs::exists(fs::path(exeDir) / "web") ? (fs::path(exeDir) / "web")
+        : (fs::exists("/usr/lib/nova-vanguard/web") ? fs::path("/usr/lib/nova-vanguard/web")
+        : (fs::path(exeDir).parent_path() / "src"));
+    fs::path assetsRoot = fs::exists(fs::path(exeDir) / "assets") ? (fs::path(exeDir) / "assets")
+        : (fs::exists("/usr/lib/nova-vanguard/assets") ? fs::path("/usr/lib/nova-vanguard/assets")
+        : (fs::path(exeDir).parent_path() / "assets"));
 
     LocalGameServer server(webRoot.string(), assetsRoot.string(), getSavePath());
     if (!server.start()) {

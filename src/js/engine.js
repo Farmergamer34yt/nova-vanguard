@@ -236,7 +236,7 @@
 
     if (!wasDown) {
       if (e.key === 'F9') { UI.toggleDebug(); return; }
-      if (e.key === 'F8') { if (ROVER.isActive()) ROVER.setPaused(true); else if (state === 'PLAYING' || state === 'BOSS_PLAY') paused = true; UI.showScreen('bug'); return; }
+      if (e.key === 'F8') { const inRun = ROVER.isActive() || state === 'PLAYING' || state === 'BOSS_PLAY' || state === 'BONUS_PLAY'; if (ROVER.isActive()) ROVER.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
       if (ROVER.isActive()) {
         if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
         if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
@@ -259,8 +259,9 @@
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('blur', () => {
-    for (const k in keys) keys[k] = false;
-    if (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') paused = true;
+    for (const k in keys) keys[k] = false; justPressed.clear();
+    if (ROVER.isActive()) ROVER.setPaused(true);
+    else if (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') paused = true;
   });
 
   // =========================================================
@@ -1286,7 +1287,8 @@
       if (b.kind !== 'vortex') {
         const gx = Math.max(0, Math.min(GRID_COLS - 1, (b.x / CELL_W) | 0)), gy = Math.max(0, Math.min(GRID_ROWS - 1, (b.y / CELL_H) | 0));
         const cell = gridCells[gy * GRID_COLS + gx];
-        const hw = (b.kind === 'sing_beam') ? 32 : (b.kind === 'laser' || b.kind === 'bladestorm' || b.kind === 'meteor') ? 26 : 19;
+        const bScale = 1 + Math.min(0.6, fx.bulletScale || 0);
+        const hw = Math.round(((b.kind === 'sing_beam') ? 32 : (b.kind === 'laser' || b.kind === 'bladestorm' || b.kind === 'meteor') ? 26 : 19) * bScale);
         let removed = false;
         for (let c = 0; c < cell.length; c++) {
           const e = cell[c]; if (e.dead || b.lastHitId === e.uid) continue;
@@ -1296,7 +1298,15 @@
             if (b.chainShot || (st.chainChance > 0 && Math.random() < st.chainChance)) {
               let nb = null, nd2 = 175 * 175;
               for (let k = 0; k < enemies.length; k++) { const ne = enemies[k]; if (ne !== e && !ne.dead && ne.t >= 0) { const d2 = (ne.x - e.x) ** 2 + (ne.y - e.y) ** 2; if (d2 < nd2) { nd2 = d2; nb = ne; } } }
-              if (nb) linkChain(e, nb);
+              if (nb) {
+                linkChain(e, nb);
+                const extraC = fx.chainExtra || 0;
+                if (extraC > 0) {
+                  let nb2 = null, d2b = 175 * 175;
+                  for (let k = 0; k < enemies.length; k++) { const ne = enemies[k]; if (ne !== e && ne !== nb && !ne.dead && ne.t >= 0) { const d2 = (ne.x - nb.x) ** 2 + (ne.y - nb.y) ** 2; if (d2 < d2b) { d2b = d2; nb2 = ne; } } }
+                  if (nb2) linkChain(nb, nb2);
+                }
+              }
             }
             if (b.kind === 'napalm' || b.hellfire || b.kind === 'fireball' || b.kind === 'meteor') { spawnFireZone(e.x, e.y, b.thermo ? 64 : (b.kind === 'meteor' ? 54 : 44), 2.8, b.acidMeteor); spawnRing(e.x, e.y, b.thermo ? 82 : 52, b.acidMeteor ? 'ringLime' : 'ringRed', 0.24); }
             if (b.kind === 'cluster' && b.clusterN > 0) {
@@ -1305,6 +1315,9 @@
               for (let k = 0; k < n; k++) { const a = (k / n) * 6.283185; spawnBullet(e.x, e.y, Math.cos(a) * 280, Math.sin(a) * 280, b.dmg * 0.68, isStar ? 'prism' : (isInf ? 'fireball' : 'napalm'), { life: 0.34, splitDone: true }); }
             }
             if (b.refracts > 0) for (let k = 0; k < b.refracts; k++) { const a = -0.7 + (k / Math.max(1, b.refracts - 1)) * 1.4; spawnBullet(e.x, e.y - 6, Math.sin(a) * 700, -Math.cos(a) * 700, b.dmg * 0.62, 'prism', { pierce: 1, life: 0.72, splitDone: true }); }
+            if (fx.pullOnHit) {
+              for (let k = 0; k < cell.length; k++) if (cell[k] !== e && !cell[k].dead) { cell[k].x += (e.x - cell[k].x) * 0.16; cell[k].y += (e.y - cell[k].y) * 0.16; }
+            }
             if (fx.splitOnHit && !b.splitDone && b.pierce === 0) { spawnBullet(e.x, e.y, -210, -480, b.dmg * 0.55, 'std', { life: 0.7, splitDone: true }); spawnBullet(e.x, e.y, 210, -480, b.dmg * 0.55, 'std', { life: 0.7, splitDone: true }); }
             if (b.kind === 'flak') { spawnRing(b.x, b.y, 44, 'ringGold', 0.2); for (let k = 0; k < (b.shrapnel || 5); k++) { const a = (k / (b.shrapnel || 5)) * 6.283185; spawnBullet(b.x, b.y, Math.cos(a) * 400, Math.sin(a) * 400, b.dmg * 0.7, 'spread', { life: 0.30, splitDone: true }); } }
 
@@ -1354,7 +1367,7 @@
         else if (p.type === 'SPREAD') player.spreadTimer = Math.min(20, player.spreadTimer + def.dur);
         else if (p.type === 'LASER')  player.laserTimer  = Math.min(16, player.laserTimer + def.dur);
         else if (p.type === 'HOMING') player.homingTimer = Math.min(20, player.homingTimer + def.dur);
-        else if (p.type === 'SHIELD') { player.shieldHp = Math.min(6, player.shieldHp + 2); player.shieldTimer = def.dur; }
+        else if (p.type === 'SHIELD') { player.shieldHp = Math.min(6, player.shieldHp + 2); player.shieldTimer = Math.max(4, def.dur * (1 + (fx.shdDur || 0))); }
         else if (p.type === 'RAPID')  player.rapidTimer  = Math.min(18, player.rapidTimer + def.dur);
         else if (p.type === 'TIME')   player.timeTimer   = Math.min(12, player.timeTimer + def.dur);
         else if (p.type === 'DRONES') player.droneTimer  = Math.min(22, player.droneTimer + def.dur);
@@ -1761,8 +1774,8 @@
   const debugApi = {
     getTelemetry: () => ({ fps: fpsAvg, mode: ROVER.isActive() ? 'ROVER' : mode, stage }),
     getState: () => ({ godMode }),
-    toggleGodMode: () => { godMode = !godMode; },
-    killAll: () => { for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
+    toggleGodMode: () => { godMode = !godMode; ROVER.setGodMode(godMode); },
+    killAll: () => { if (ROVER.isActive()) ROVER.killAll(); for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
     triggerDraft: () => { if (!build) startNewRun(); UI.hideOverlay(); openDraftModal('DEBUG // FREE DRAFT', true, () => { state = boss ? 'BOSS_PLAY' : 'PLAYING'; }); },
     openMerchant: () => { if (!build) startNewRun(); UI.hideOverlay(); openMerchant(); },
     grantRandomPowers: (n) => {

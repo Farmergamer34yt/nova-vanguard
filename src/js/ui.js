@@ -32,7 +32,7 @@ window.NV_UI = (() => {
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
   let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
-  let lastLaunchMode = 'orbital';
+  let lastLaunchMode = 'orbital', lastStoryObj = null, bugReturnToRun = false;
   let draftChoices = [], onDraftPickCb = null, onDraftRerollCb = null, onDraftBanishCb = null, banishArmed = false;
   let previewPhase = 0, resetArmed = false;
 
@@ -227,7 +227,7 @@ window.NV_UI = (() => {
         btn.onclick = () => {
           AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9);
           hideOverlay();
-          if (onLaunchStoryCb) onLaunchStoryCb(m);
+          lastStoryObj = m; lastLaunchMode = 'story'; if (onLaunchStoryCb) onLaunchStoryCb(m);
         };
       }
       row.querySelector('.loadout-act').appendChild(btn);
@@ -523,6 +523,8 @@ window.NV_UI = (() => {
     }
   }
 
+  function openBugReport(fromActiveRun = false) { bugReturnToRun = !!fromActiveRun; showScreen('bug'); }
+
   function renderBugReporter() {
     const extra = debugApi ? debugApi.getTelemetry() : {};
     document.getElementById('bug-diag').textContent = UPDATER.buildDiagnostics(extra);
@@ -673,7 +675,7 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    lastLaunchMode = summary.isRover ? 'rover' : 'orbital';
+    if (lastLaunchMode !== 'story') lastLaunchMode = summary.isRover ? 'rover' : 'orbital';
     document.getElementById('go-title').textContent = summary.victory ? (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★') : 'MISSION ENDED';
     document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
     document.getElementById('go-stats').innerHTML = summary.isRover ? `
@@ -762,14 +764,15 @@ window.NV_UI = (() => {
     document.getElementById('btn-dbg-close').onclick = () => toggleDebug(false);
     document.getElementById('btn-go-home').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('home'); };
 
-    document.getElementById('btn-launch').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchOrbitalCb) onLaunchOrbitalCb(); };
-    document.getElementById('btn-launch-rover').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); };
+    document.getElementById('btn-launch').onclick = () => { lastLaunchMode = 'orbital'; lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchOrbitalCb) onLaunchOrbitalCb(); };
+    document.getElementById('btn-launch-rover').onclick = () => { lastLaunchMode = 'rover'; lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); };
     document.getElementById('btn-retry').onclick = () => {
       AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
-      if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
+      if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
+      else if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
       else if (onLaunchOrbitalCb) onLaunchOrbitalCb();
     };
-    document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => { AUDIO.playSfx('coin', 0.55); showScreen('home'); }; });
+    document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => { AUDIO.playSfx('coin', 0.55); if (bugReturnToRun && screens.bug.classList.contains('active')) { bugReturnToRun = false; hideOverlay(); } else showScreen('home'); }; });
     document.querySelectorAll('#hangar-tabs .tab-btn').forEach(b => { b.onclick = () => { curHTab = b.dataset.htab; AUDIO.playSfx('coin', 0.55); renderHangar(); }; });
     document.querySelectorAll('#mission-tabs .tab-btn').forEach(b => { b.onclick = () => { curMTab = b.dataset.mtab; AUDIO.playSfx('coin', 0.55); renderMissions(); }; });
     document.querySelectorAll('#codex-tabs .tab-btn').forEach(b => { b.onclick = () => { curCTab = b.dataset.ctab; AUDIO.playSfx('coin', 0.55); renderCodex(); }; });
@@ -783,7 +786,7 @@ window.NV_UI = (() => {
 
   return {
     init, showScreen, hideOverlay, showDraft, pickDraftIndex, showEventScreen, showGameOver,
-    tickPreview, toggleDebug, getActiveClass, getActiveVehicle, getActiveRover,
+    tickPreview, toggleDebug, openBugReport, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')
   };
