@@ -203,7 +203,11 @@ private:
         scanAudio(assetsRoot_ / "custom" / "audio" / "sfx", "/assets/custom/audio/sfx/");
         scanAudio(assetsRoot_ / "custom" / "audio" / "bgm", "/assets/custom/audio/bgm/");
         scanData(assetsRoot_ / "data");
+        scanSprites(userCustomDir_ / "sprites", "/assets/custom/sprites/");
+        scanAudio(userCustomDir_ / "audio" / "sfx", "/assets/custom/audio/sfx/");
+        scanAudio(userCustomDir_ / "audio" / "bgm", "/assets/custom/audio/bgm/");
         scanData(assetsRoot_ / "custom" / "data");
+        scanData(userCustomDir_ / "data");
 
         std::ostringstream js;
         js << "window.__BRIDGE__ = 'http';\n";
@@ -255,7 +259,10 @@ private:
 
         if (clean.rfind("assets/", 0) == 0) {
             std::string rel = clean.substr(7);
-            if (rel.rfind("custom/", 0) != 0) {
+            if (rel.rfind("custom/", 0) == 0) {
+                fs::path uDirect = userCustomDir_ / rel.substr(7);
+                if (fs::exists(uDirect) && fs::is_regular_file(uDirect)) return uDirect;
+            } else {
                 fs::path uCustom = userCustomDir_ / rel;
                 if (fs::exists(uCustom) && fs::is_regular_file(uCustom)) return uCustom;
                 fs::path customP = assetsRoot_ / "custom" / rel;

@@ -181,7 +181,13 @@ internal sealed class LocalGameServer : IDisposable
         {
             string rel = clean.Substring("assets".Length + 1);
             // Custom override check first!
-            if (!rel.StartsWith("custom" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            if (rel.StartsWith("custom" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                string sub = rel.Substring("custom".Length + 1);
+                string userDirect = Path.GetFullPath(Path.Combine(CustomAssetsDir, sub));
+                if (userDirect.StartsWith(CustomAssetsDir) && File.Exists(userDirect)) return userDirect;
+            }
+            else
             {
                 string userCustom = Path.GetFullPath(Path.Combine(CustomAssetsDir, rel));
                 if (userCustom.StartsWith(CustomAssetsDir) && File.Exists(userCustom)) return userCustom;
@@ -212,6 +218,8 @@ internal sealed class LocalGameServer : IDisposable
         ScanAudio(Path.Combine(_assetsRoot, "audio", "bgm"), "/assets/audio/bgm/", audioMap);
         ScanAudio(Path.Combine(_assetsRoot, "custom", "audio", "sfx"), "/assets/custom/audio/sfx/", audioMap);
         ScanAudio(Path.Combine(_assetsRoot, "custom", "audio", "bgm"), "/assets/custom/audio/bgm/", audioMap);
+        ScanAudio(Path.Combine(CustomAssetsDir, "audio", "sfx"), "/assets/custom/audio/sfx/", audioMap);
+        ScanAudio(Path.Combine(CustomAssetsDir, "audio", "bgm"), "/assets/custom/audio/bgm/", audioMap);
 
         // 3. Scan JSON data & custom/data
         ScanData(Path.Combine(_assetsRoot, "data"), dataMap);

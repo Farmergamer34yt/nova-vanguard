@@ -205,7 +205,7 @@
   let runKills = 0, runCredits = 0, runBosses = 0, shotsFired = 0, shotsHit = 0;
   let combo = 0, comboTimer = 0, maxCombo = 0;
   let diffCfg = CFG.DIFFICULTIES.VETERAN || Object.values(CFG.DIFFICULTIES)[0];
-  let build = null, cachedStats = null;
+  let build = null, cachedStats = null, statsDirty = true, statsTimer = 0;
 
   let bonusHits = 0, bonusTotal = 40;
   let boss = null, enemies = [], powerups = [];
@@ -239,7 +239,7 @@
       if (e.key === 'F8') { const inRun = ROVER.isActive() || state === 'PLAYING' || state === 'BOSS_PLAY' || state === 'BONUS_PLAY'; if (ROVER.isActive()) ROVER.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
       if (ROVER.isActive()) {
         if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
-        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); activeStoryMission = null; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
       }
       if (CS.isActive()) {
         if (k === ' ' || k === 'enter') CS.advance();
@@ -254,7 +254,7 @@
       if (k === 'p' && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY')) paused = !paused;
       if ((k === 'e' || k === 'q') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerActiveSkill();
       if ((k === 'b' || k === 'shift') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerNovaBomb();
-      if (k === 'escape' && paused) { paused = false; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
+      if (k === 'escape' && paused) { paused = false; activeStoryMission = null; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
     }
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -648,7 +648,7 @@
       const choices = ROGUE.generateDraftChoices(build, isEliteOrBoss);
       UI.showDraft(title, build, choices, (picked) => {
         ROGUE.applyChoice(build, picked, player);
-        cachedStats = ROGUE.computeStats(build, combo, player, dailyMut); player.hitbox = cachedStats.hitbox;
+        cachedStats = ROGUE.computeStats(build, combo, player, dailyMut); statsDirty = false; player.hitbox = cachedStats.hitbox;
         if (picked.kind === 'synergy') { AUDIO.playSfx('synergy', 1.0); screenFlash(picked.color, 0.40); spawnPopup(W / 2, H / 2 - 40, `⚡ ${picked.name}!`, picked.color, 18, 1.5, true); }
         else AUDIO.playSfx('buy', 0.85);
         if (onDone) onDone();
@@ -1128,7 +1128,12 @@
     else if (state === 'BOSS_INTRO') { stateTimer -= dt; if (boss) boss.y += (boss.targetY - boss.y) * Math.min(1, dt * 3.0); if (stateTimer <= 0) state = 'BOSS_PLAY'; }
     else if (state === 'PLAYER_DEAD') { stateTimer -= dt; if (stateTimer <= 0) { player.x = W / 2; player.invuln = 2.4; state = boss ? 'BOSS_PLAY' : 'PLAYING'; } }
 
-    cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
+    statsTimer -= dt;
+    if (statsDirty || !cachedStats || statsTimer <= 0) {
+      cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
+      statsDirty = false;
+      statsTimer = 0.125;
+    }
     const st = cachedStats, fx = st.fx;
     player.hitbox = st.hitbox;
 
@@ -1430,21 +1435,31 @@
         return;
       }
 
-      const inForm = enemies.filter(e => e.mode === 'FORMATION' && !e.dead);
       const rage = enemies.length <= 7 ? 1.6 : 1.0;
       diveTimer -= edt * rage;
-      if (diveTimer <= 0 && inForm.length > 0) {
-        const e = inForm[(Math.random() * inForm.length) | 0];
-        e.mode = 'DIVING'; e.diveT = 0; e.diveOriginX = e.x; e.diveOriginY = e.y; e.diveTargetX = player.x + (Math.random() - 0.5) * 55;
-        e.shotsLeft = e.isElite ? 3 : 2; AUDIO.playSfx('dive', 0.4);
-        diveTimer = Math.max(0.32, (1.20 - threatLv * 0.06) / diffCfg.diveRate);
-      }
       formFireTimer -= edt * diffCfg.fireRate * (dailyMut === 'glass_odyssey' ? 1.4 : 1.0) * rage;
-      if (formFireTimer <= 0 && inForm.length > 0) {
-        const sh = inForm[(Math.random() * inForm.length) | 0];
+      if (diveTimer <= 0 || formFireTimer <= 0) {
+        let pickD = null, pickF = null, fCnt = 0;
+        for (let k = 0; k < enemies.length; k++) {
+          const cand = enemies[k];
+          if (cand.mode === 'FORMATION' && !cand.dead) {
+            fCnt++;
+            if (Math.random() * fCnt < 1) pickD = cand;
+            if (Math.random() * fCnt < 1) pickF = cand;
+          }
+        }
+        if (diveTimer <= 0 && pickD) {
+          const e = pickD;
+          e.mode = 'DIVING'; e.diveT = 0; e.diveOriginX = e.x; e.diveOriginY = e.y; e.diveTargetX = player.x + (Math.random() - 0.5) * 55;
+          e.shotsLeft = e.isElite ? 3 : 2; AUDIO.playSfx('dive', 0.4);
+          diveTimer = Math.max(0.32, (1.20 - threatLv * 0.06) / diffCfg.diveRate);
+        }
+        if (formFireTimer <= 0 && pickF) {
+          const sh = pickF;
         fireEnemyAimed(sh.x, sh.y + 12, 0.98, 0, sh.isElite ? 2 : 0);
         if (sh.isElite) { fireEnemyAimed(sh.x, sh.y + 12, 0.95, -0.18, 1); fireEnemyAimed(sh.x, sh.y + 12, 0.95, 0.18, 1); }
         formFireTimer = Math.max(0.38, 1.30 - threatLv * 0.06) + Math.random() * 0.35;
+        }
       }
     }
 

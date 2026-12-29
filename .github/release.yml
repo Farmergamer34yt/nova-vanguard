@@ -1,0 +1,20 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: 🚀 New Features & Content
+      labels:
+        - enhancement
+        - feature
+    - title: 🐛 Bug Fixes & Performance
+      labels:
+        - bug
+        - performance
+    - title: 📦 Installers & Build Pipeline
+      labels:
+        - ci
+        - installer
+    - title: 📚 Other Changes
+      labels:
+        - "*"

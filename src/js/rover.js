@@ -72,7 +72,7 @@ window.NV_ROVER = (() => {
 
   // Runtime State
   let active = false, paused = false, godMode = false, camX = 0, tGlobal = 0, shakeT = 0;
-  let biome = BIOMES.acid, galaxyId = 'acid', zoneNum = 1;
+  let biome = BIOMES.acid, galaxyId = 'acid', zoneNum = 1, cachedSkyGrad = null, cachedSkyKey = '';
   let storyMission = null, onFinishCb = null;
   let mouseDown = false, mouseScreenX = W / 2, mouseScreenY = H / 2, useMouseAim = false;
 
@@ -633,9 +633,12 @@ window.NV_ROVER = (() => {
     ctx.setTransform(1, 0, 0, 1, sx, sy);
 
     // 1. Alien Planetary Sky + Parallax Mountains!
-    const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    grad.addColorStop(0, biome.sky1); grad.addColorStop(1, biome.sky2);
-    ctx.fillStyle = grad; ctx.fillRect(-16, -16, W + 32, H + 32);
+    if (cachedSkyKey !== galaxyId || !cachedSkyGrad) {
+      cachedSkyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      cachedSkyGrad.addColorStop(0, biome.sky1); cachedSkyGrad.addColorStop(1, biome.sky2);
+      cachedSkyKey = galaxyId;
+    }
+    ctx.fillStyle = cachedSkyGrad; ctx.fillRect(-16, -16, W + 32, H + 32);
 
     // Eclipsed moon in parallax sky
     ctx.fillStyle = '#0c0818'; ctx.strokeStyle = biome.top; ctx.lineWidth = 3;
@@ -733,11 +736,9 @@ window.NV_ROVER = (() => {
     const blink = rov.invuln > 0 && Math.floor(tGlobal * 16) % 2 === 0;
     if (!blink) {
       const rImg = SPR.getSprite(roverDef.sprite);
-      ctx.save();
-      ctx.translate(rx + rov.w / 2, ry + rov.h / 2);
-      if (rov.facing < 0) ctx.scale(-1, 1);
-      ctx.drawImage(rImg, -rov.w / 2, -rov.h / 2, rov.w, rov.h);
-      ctx.restore();
+      ctx.setTransform(rov.facing < 0 ? -1 : 1, 0, 0, 1, (rx + rov.w / 2 + sx) | 0, (ry + rov.h / 2 + sy) | 0);
+      ctx.drawImage(rImg, (-rov.w / 2) | 0, (-rov.h / 2) | 0, rov.w, rov.h);
+      ctx.setTransform(1, 0, 0, 1, sx, sy);
       // Aiming Turret Barrel showing exact 8-way aim!
       ctx.strokeStyle = ROVER_WEPS[rov.wep]?.color || '#ffe44d'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(rx + rov.w / 2, ry + 10);

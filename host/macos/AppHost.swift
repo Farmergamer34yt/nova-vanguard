@@ -334,7 +334,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
                     for case let fileURL as URL in en {
                         guard imgExts.contains(fileURL.pathExtension.lowercased()) else { continue }
                         let rel = fileURL.path.replacingOccurrences(of: base.path + "/", with: "")
-                        spriteMap[(rel as NSString).deletingPathExtension] = fileURL.absoluteString
+                        let key = (rel as NSString).deletingPathExtension
+                        if root.path.contains("Application Support"), let imgData = try? Data(contentsOf: fileURL) {
+                            let mime = fileURL.pathExtension.lowercased() == "jpg" ? "image/jpeg" : "image/\(fileURL.pathExtension.lowercased())"
+                            spriteMap[key] = "data:\(mime);base64,\(imgData.base64EncodedString())"
+                        } else {
+                            spriteMap[key] = fileURL.absoluteString
+                        }
                     }
                 }
             }
@@ -409,7 +415,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMe
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
     @objc func reloadCustomAssets(_ sender: Any?) { audio.stopBgm(); loadGamePage() }
     @objc func openCustomFolder(_ sender: Any?) {
-        NSWorkspace.shared.open(projectRoot?.appendingPathComponent("assets/custom", isDirectory: true) ?? resURL.appendingPathComponent("assets", isDirectory: true))
+        let appSupCustom = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("NovaVanguard/custom", isDirectory: true)
+        try? FileManager.default.createDirectory(at: appSupCustom, withIntermediateDirectories: true)
+        NSWorkspace.shared.open(projectRoot?.appendingPathComponent("assets/custom", isDirectory: true) ?? appSupCustom)
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {

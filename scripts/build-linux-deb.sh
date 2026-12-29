@@ -2,7 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="8.2.0"
+VERSION="${1:-8.2.1}"
+VERSION="${VERSION#v}"
 ARCH="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
 SRC_DIST="$ROOT/dist/NovaVanguard-Linux-x64"
 DEB_STAGE="$ROOT/dist/_deb_stage"
@@ -12,15 +13,12 @@ echo "============================================================"
 echo "  Building NOVA VANGUARD v${VERSION} — Linux .deb Installer"
 echo "============================================================"
 
-# 1. Build Linux native binary first
 "$ROOT/scripts/build-linux.sh"
 
-# Copy universal user-level install/uninstall helpers into portable tarball dir too
 cp "$ROOT/installers/linux/install.sh" "$SRC_DIST/install.sh"
 cp "$ROOT/installers/linux/uninstall.sh" "$SRC_DIST/uninstall.sh"
 chmod +x "$SRC_DIST/install.sh" "$SRC_DIST/uninstall.sh"
 
-# 2. Assemble Debian package tree
 rm -rf "$DEB_STAGE" "$DEB_OUT"
 mkdir -p "$DEB_STAGE/DEBIAN" \
          "$DEB_STAGE/usr/lib/nova-vanguard" \
@@ -71,7 +69,6 @@ set -e
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 EOF
-
 cat << 'EOF' > "$DEB_STAGE/DEBIAN/postrm"
 #!/bin/sh
 set -e
@@ -80,7 +77,6 @@ gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 EOF
 chmod 755 "$DEB_STAGE/DEBIAN/postinst" "$DEB_STAGE/DEBIAN/postrm"
 
-# 3. Package .deb + portable .tar.gz!
 dpkg-deb --build --root-owner-group "$DEB_STAGE" "$DEB_OUT"
 rm -rf "$DEB_STAGE"
 (cd "$ROOT/dist" && tar -czf NovaVanguard-Linux-x64.tar.gz NovaVanguard-Linux-x64)

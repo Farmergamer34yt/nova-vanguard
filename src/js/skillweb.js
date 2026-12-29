@@ -7,7 +7,7 @@ window.NV_SKILLWEB = (() => {
   let camX = 0, camY = 0, zoom = 0.72;
   let dragging = false, dragStartX = 0, dragStartY = 0, camStartX = 0, camStartY = 0, moved = false;
   let selectedId = 'core';
-  let animT = 0;
+  let animT = 0, renderAccum = 0, needsDraw = true;
   let onChangeCb = null;
 
   function getNodes() { return (CFG.SKILL_TREE && CFG.SKILL_TREE.nodes) || []; }
@@ -68,7 +68,7 @@ window.NV_SKILLWEB = (() => {
         d.skillNodes[node.id] = rk + 1;
         STORE.save();
         AUDIO.playSfx(node.keystone ? 'synergy' : 'buy', 1.0);
-        updateInspector();
+        needsDraw = true; updateInspector();
         if (onChangeCb) onChangeCb();
       };
     }
@@ -78,7 +78,7 @@ window.NV_SKILLWEB = (() => {
     if (!canvas || !ctx) return;
     const screenEl = document.getElementById('screen-tree');
     if (!screenEl || !screenEl.classList.contains('active')) return;
-    animT += dt;
+    animT += dt; renderAccum += dt; if (!needsDraw && renderAccum < 0.033) return; renderAccum = 0; needsDraw = false;
 
     const w = canvas.width, h = canvas.height;
     const d = STORE.get();
@@ -192,7 +192,7 @@ window.NV_SKILLWEB = (() => {
           if ((pt.x - nd.x) ** 2 + (pt.y - nd.y) ** 2 <= hitR * hitR) {
             selectedId = nd.id;
             AUDIO.playSfx('coin', 0.45);
-            updateInspector();
+            needsDraw = true; updateInspector();
             break;
           }
         }
@@ -200,7 +200,7 @@ window.NV_SKILLWEB = (() => {
     });
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
-      zoom = Math.max(0.38, Math.min(1.45, zoom * (e.deltaY > 0 ? 0.9 : 1.12)));
+      const before = screenToWorld(e.clientX, e.clientY); zoom = Math.max(0.38, Math.min(1.45, zoom * (e.deltaY > 0 ? 0.9 : 1.12))); const after = screenToWorld(e.clientX, e.clientY); camX += (before.x - after.x); camY += (before.y - after.y); needsDraw = true;
     }, { passive: false });
 
     const bIn = document.getElementById('btn-web-zin');
@@ -212,7 +212,7 @@ window.NV_SKILLWEB = (() => {
   }
 
   function open() {
-    updateInspector();
+    needsDraw = true; updateInspector();
   }
 
   return { init, open, render, updateInspector };
