@@ -372,3 +372,12 @@ html, body {
 .tab-bar.three-col { grid-template-columns: repeat(3, 1fr); }
 
 .camp-beta-bar { display:flex; align-items:center; justify-content:space-between; background:#091128; border:1px solid #2b447c; border-radius:7px; padding:6px 9px; margin-bottom:7px; }
+
+/* v9.2 CUTSCENE PORTRAITS & 6-COL CAMPAIGN TABS */
+.tab-bar.six-col { grid-template-columns: repeat(6, 1fr); }
+.tab-bar.six-col .tab-btn { font-size: 9px; padding: 6px 1px; }
+.cs-dialogue { cursor: pointer; }
+.cs-stage { cursor: pointer; }
+.cs-dial-row { display: flex; align-items: flex-start; gap: 11px; }
+#cs-portrait-canvas { width: 64px; height: 64px; border-radius: 8px; border: 2px solid #38e8ff; background: #050816; image-rendering: pixelated; flex-shrink: 0; }
+.cs-dial-col { flex: 1; min-width: 0; }

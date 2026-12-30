@@ -68,7 +68,7 @@ window.NV_ROVER = (() => {
 
   let active = false, paused = false, godMode = false, camX = 0, camY = SURFACE_Y - H * 0.65, tGlobal = 0, shakeT = 0;
   let biome = BIOMES.acid, galaxyId = 'acid', zoneNum = 1;
-  let storyMission = null, onFinishCb = null;
+  let storyMission = null, onFinishCb = null, bossNameOverride = null;
   let mouseDown = false, mouseScreenX = W / 2, mouseScreenY = H / 2, useMouseAim = false;
 
   let roverDef = null, bonuses = {};
@@ -221,6 +221,7 @@ window.NV_ROVER = (() => {
     zoneNum = (opts && opts.zone) || 1;
     storyMission = (opts && opts.storyMission) || null;
     onFinishCb = (opts && opts.onFinish) || null;
+    bossNameOverride = (opts && opts.bossNameOverride) || null;
     biome = BIOMES[galaxyId] || BIOMES.acid;
 
     const d = STORE.get();
@@ -235,7 +236,7 @@ window.NV_ROVER = (() => {
     rov.hp = rov.maxHp;
     rov.shields = (bonuses.rovShield || 0) + (bonuses.addShield || 0);
     rov.invuln = 1.4;
-    rov.wep = bonuses.rovStartSpread ? 'S' : (roverDef.startWep || 'M');
+    rov.wep = (opts && opts.startWepOverride) || (bonuses.rovStartSpread ? 'S' : (roverDef.startWep || 'M'));
     rov.wepLv = bonuses.rovStartSpread ? 3 : 1;
     rov.fireCd = 0; rov.dashCd = 0; rov.dashTimer = 0; rov.artilleryCd = 0;
     rov.bombs = 2 + (bonuses.rovBombs || 0) + (bonuses.addNova || 0);
@@ -388,6 +389,7 @@ window.NV_ROVER = (() => {
 
     const prevBottom = rov.y + rov.h;
     rov.x += rov.vx * dt; rov.y += rov.vy * dt;
+    if (rov.onGround && Math.abs(rov.vx) > 40 && Math.random() < dt * 16) spawnPt(rov.x + (rov.facing > 0 ? 6 : rov.w - 6), rov.y + rov.h - 2, [biome.top, '#a8b8d8'], 1, 55);
 
     // Block against unbroken Secret Walls
     for (const sw of secretWalls) {
@@ -435,14 +437,14 @@ window.NV_ROVER = (() => {
 
     // 2D Smooth Camera (Horizontal + Vertical!)
     const targetCamX = bossTriggered ? bossGateX : Math.max(0, Math.min(WORLD_W - W, rov.x - W * 0.35 + rov.facing * 45));
-    const targetCamY = bossTriggered ? (SURFACE_Y - H * 0.72) : Math.max(0, Math.min(WORLD_H - H, rov.y - H * 0.56));
+    const targetCamY = bossTriggered ? Math.max(0, Math.min(SURFACE_Y - H * 0.66, rov.y - H * 0.50)) : Math.max(0, Math.min(WORLD_H - H, rov.y - H * 0.56));
     camX += (targetCamX - camX) * Math.min(1, dt * 6.8);
     camY += (targetCamY - camY) * Math.min(1, dt * 6.0);
 
     if (!bossTriggered && rov.x > bossGateX + 40 && rov.y < SURFACE_Y + 20) {
       bossTriggered = true;
       AUDIO.playSfx('boss_warn', 1.0); AUDIO.playBgm('bgm_rover_boss', 1.15);
-      addPop(bossGateX + W / 2, SURFACE_Y - 260, '⚠ SURFACE WARDEN DEPLOYED! ⚠', '#ff3355');
+      addPop(bossGateX + W / 2, SURFACE_Y - 260, `⚠ ${bossNameOverride || 'SURFACE WARDEN'} DEPLOYED! ⚠`, '#ff3355');
     }
 
     if ((keys[' '] || keys['j'] || keys['z'] || mouseDown) && rov.fireCd <= 0) fireRover();
@@ -599,7 +601,7 @@ window.NV_ROVER = (() => {
         sb.dead = true; bossDefeated = true; shakeT = 0.7; AUDIO.playSfx('boss_boom', 1.0);
         spawnPt(sb.x + sb.w / 2, sb.y + sb.h / 2, ['#ff1a3c', '#ffd447', '#00ffdd', '#fff'], 45, 280);
         runScore += 10000; earnStar(260 + zoneNum * 60);
-        addPop(sb.x, sb.y, 'SURFACE WARDEN DESTROYED! ENTER EXTRACTION POD →', '#44ff66');
+        addPop(sb.x, sb.y, `${bossNameOverride || 'SURFACE WARDEN'} DESTROYED! ENTER EXTRACTION POD →`, '#44ff66');
       }
     }
     if (bossDefeated && rov.x > WORLD_W - 140) { finishExpedition(true); return; }
@@ -609,6 +611,9 @@ window.NV_ROVER = (() => {
       b.life -= dt; if (b.r >= 7) b.vy += 420 * dt;
       b.x += b.vx * dt; b.y += b.vy * dt;
       if (b.life <= 0 || b.y > CAVE_FLOOR_Y + 20 || b.x < camX - 50 || b.x > camX + W + 50) { b.active = false; continue; }
+      let blocked = false;
+      for (let swi = 0; swi < secretWalls.length; swi++) { const sw = secretWalls[swi]; if (b.x > sw.x && b.x < sw.x + sw.w && b.y > sw.y && b.y < sw.y + sw.h) { b.active = false; blocked = true; break; } }
+      if (blocked) continue;
       if (b.x > rov.x + 4 && b.x < rov.x + rov.w - 4 && b.y > rov.y + 4 && b.y < rov.y + rov.h - 4) { b.active = false; damageRover(1); }
     }
     for (let i = 0; i < MAX_PT; i++) { const p = ptPool[i]; if (!p.active) continue; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; if (p.life <= 0) p.active = false; }
@@ -705,9 +710,21 @@ window.NV_ROVER = (() => {
       ctx.fillStyle = '#00ffdd'; ctx.fillRect(jx, jy, jp.w, 8);
       ctx.fillStyle = '#ffe038'; ctx.fillRect(jx + 4, jy - 4, jp.w - 8, 4);
     }
+    // Floating Biome Ambience (Fireflies / Embers / Snowflakes / Data Motes)
+    ctx.fillStyle = biome.top; ctx.globalAlpha = 0.36;
+    for (let m = 0; m < 18; m++) {
+      const mx = ((m * 173 - cx * 0.65 + tGlobal * (14 + (m % 3) * 8)) % W + W) % W;
+      const my = ((m * 97 - cy * 0.4 + Math.sin(tGlobal * 2 + m) * 24) % H + H) % H;
+      ctx.fillRect(mx | 0, my | 0, 2 + (m % 2), 2 + (m % 2));
+    }
+    ctx.globalAlpha = 1;
+    // Animated Rippling Hazard Pits
     for (const hz of hazards) {
       const hx = (hz.x - cx) | 0, hy = (hz.y - cy) | 0; if (hx + hz.w < -10 || hx > W + 10) continue;
       ctx.fillStyle = biome.haz; ctx.fillRect(hx, hy - 2, hz.w, 16);
+      ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.45;
+      for (let rx0 = 6; rx0 < hz.w - 10; rx0 += 20) ctx.fillRect(hx + rx0 + Math.sin(tGlobal * 6 + rx0) * 3, hy + 1, 10, 2);
+      ctx.globalAlpha = 1;
     }
     for (const pl of platforms) {
       const px = (pl.x - cx) | 0, py = (pl.y - cy) | 0; if (px + pl.w < -10 || px > W + 10 || py < -20 || py > H + 20) continue;
@@ -756,7 +773,7 @@ window.NV_ROVER = (() => {
           ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(90, 56, 360, 12);
           ctx.fillStyle = sb.phase === 2 ? '#ff1a3c' : '#ff7700'; ctx.fillRect(92, 58, (356 * Math.max(0, sb.hp / sb.maxHp)) | 0, 8);
           ctx.fillStyle = '#ffd447'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(`SURFACE WARDEN SIEGE-WALKER [PHASE ${sb.phase}/2]`, W / 2, 52);
+          ctx.fillText(`${bossNameOverride || 'SURFACE WARDEN SIEGE-WALKER'} [PHASE ${sb.phase}/2]`, W / 2, 52);
         }
       }
     }
@@ -767,7 +784,18 @@ window.NV_ROVER = (() => {
       ctx.fillStyle = '#00ffdd'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('EXTRACT →', ex, ey - 64);
     }
 
-    // 6. Player Rover + Aiming Turret!
+    // 6. Volumetric Rover Headlight Beam (especially atmospheric in Underground Caverns!) + Player Rover!
+    {
+      const hlx = (rov.x - cx + (rov.facing > 0 ? rov.w - 4 : 4)) | 0, hly = (rov.y - cy + 14) | 0;
+      const inDeep = rov.y > SURFACE_Y;
+      ctx.fillStyle = inDeep ? 'rgba(0, 255, 221, 0.16)' : 'rgba(255, 240, 180, 0.08)';
+      ctx.beginPath();
+      ctx.moveTo(hlx, hly - 5);
+      ctx.lineTo(hlx + rov.facing * 155, hly - 34);
+      ctx.lineTo(hlx + rov.facing * 155, hly + 28);
+      ctx.lineTo(hlx, hly + 5);
+      ctx.closePath(); ctx.fill();
+    }
     const rx = (rov.x - cx) | 0, ry = (rov.y - cy) | 0;
     if (!(rov.invuln > 0 && Math.floor(tGlobal * 16) % 2 === 0)) {
       ctx.save(); ctx.translate(rx + rov.w / 2, ry + rov.h / 2);

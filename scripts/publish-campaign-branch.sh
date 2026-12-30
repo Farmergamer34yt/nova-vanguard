@@ -25,7 +25,7 @@ chmod +x build.sh scripts/*.sh installers/linux/*.sh
 echo "[3/4] Committing Echoes of the Past Campaign Beta test build..."
 git add -A
 if ! git diff --cached --quiet; then
-  git commit -m "feat(campaign-beta): Echoes of the Past 20-Beat / 38-Level Campaign Test Build (Playable + Miner/Driver Placeholders)"
+  git commit -m "feat(campaign-beta): v9.2.0-campaign.2: Fix double cutscenes, restore updater.js, add X2 Fighter & Vanguard Waves, Boss Overrides & Next-Beat Handoff"
 fi
 
 echo "[4/4] Pushing ONLY to origin/$BRANCH (main stays untouched)..."

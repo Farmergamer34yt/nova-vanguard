@@ -23,7 +23,7 @@ window.NV_LABYRINTH = (() => {
   let active = false, paused = false, godMode = false;
   let floorNum = 1, tGlobal = 0, shakeT = 0;
   let camX = 0, camY = 0;
-  let onFinishCb = null, onDraftCb = null, singleFloorClear = false;
+  let onFinishCb = null, onDraftCb = null, singleFloorClear = false, bossNameOverride = null;
 
   let baseBonuses = {}, runBonuses = {};
   let runScore = 0, runCredits = 0, pelletsEaten = 0, totalPellets = 0, pelletsToOpenGate = 0;
@@ -47,6 +47,8 @@ window.NV_LABYRINTH = (() => {
   let blasts = [];      // { x, y, vx, vy, life, col }
   let decoys = [];      // { x, y, life }
   let particles = [];
+  let pacTrail = [];
+  let startGrace = 0;
   let popups = [];
   let boss = null;      // { spec, x, y, hp, maxHp, switches:[{x,y,on}], vulnerableTimer, laserAng, laserCd, flash }
   let portal = null;    // { x, y }
@@ -216,8 +218,9 @@ window.NV_LABYRINTH = (() => {
       switches.push({ x: (swCoords[s][0] + 0.5) * TILE, y: (swCoords[s][1] + 0.5) * TILE, on: false });
     }
     const bx0 = (GATE_C + 0.5) * TILE, by0 = ((BOSS_R0 + BOSS_R1) * 0.5 + 0.5) * TILE;
+    const effSpec = bossNameOverride ? { ...bSpec, name: bossNameOverride } : bSpec;
     boss = {
-      spec: bSpec, x: bx0, y: by0, originX: bx0, originY: by0,
+      spec: effSpec, x: bx0, y: by0, originX: bx0, originY: by0,
       hp: bSpec.coreHp + Math.floor((fl - 1) / 7),
       maxHp: bSpec.coreHp + Math.floor((fl - 1) / 7),
       switches, vulnerableTimer: 0, laserAng: 0, laserHot: 0,
@@ -231,6 +234,7 @@ window.NV_LABYRINTH = (() => {
     onFinishCb = (opts && opts.onFinish) || null;
     onDraftCb = (opts && opts.onDraft) || null;
     singleFloorClear = !!(opts && opts.singleFloorClear);
+    bossNameOverride = (opts && opts.bossNameOverride) || null;
 
     baseBonuses = STORE.getSkillTreeBonuses('labyrinth');
     runBonuses = {};
@@ -240,12 +244,13 @@ window.NV_LABYRINTH = (() => {
     pac.dashCd = 0; pac.dashTimer = 0; pac.blastCd = 0; pac.freezeTimer = 0; pac.speedBuff = 0;
     runScore = 0; runCredits = 0; ghostsEatenRun = 0; bossesDefeatedRun = 0; combo = 0; comboTimer = 0;
 
+    startGrace = 0.25; pacTrail = [];
     generateFloor(floorNum);
     AUDIO.playSfx('stage_start', 0.85);
     AUDIO.playBgm('bgm_labyrinth', 1.1);
 
-    if (effStat('labStartDraft') > 0 && onDraftCb) {
-      openMazeDraft('ARCHITECT OF MAZES // STARTING DRAFT');
+    if ((effStat('labStartDraft') > 0 || (opts && opts.forceStartDraft)) && onDraftCb) {
+      openMazeDraft((opts && opts.forceStartDraft) ? 'CAMPAIGN INFILTRATION // HACKER DRAFT' : 'ARCHITECT OF MAZES // STARTING DRAFT');
     }
   }
 
@@ -379,7 +384,8 @@ window.NV_LABYRINTH = (() => {
     else if (keys['w'] || keys['arrowup']) pac.wantDir = 3;
     else if (keys['s'] || keys['arrowdown']) pac.wantDir = 4;
 
-    if (wasJustPressed('shift') || wasJustPressed(' ')) triggerPhaseDash();
+    if (startGrace > 0) startGrace -= dt;
+    if (startGrace <= 0 && (wasJustPressed('shift') || wasJustPressed(' '))) triggerPhaseDash();
     if (wasJustPressed('e') || wasJustPressed('q')) triggerPlasmaChomp();
 
     // Move Player along grid with smooth corner assist!
@@ -685,7 +691,8 @@ window.NV_LABYRINTH = (() => {
       if (singleFloorClear) { AUDIO.playSfx('extract', 1.0); finishRun(true); return; }
       floorNum++;
       AUDIO.playSfx('extract', 1.0);
-      generateFloor(floorNum);
+      startGrace = 0.25; pacTrail = [];
+    generateFloor(floorNum);
       AUDIO.playBgm('bgm_labyrinth', 1.1);
       openMazeDraft(`FLOOR ${floorNum} REACHED // LABYRINTH DRAFT`);
       return;
@@ -697,6 +704,11 @@ window.NV_LABYRINTH = (() => {
     camX += (targetCamX - camX) * Math.min(1, dt * 8.5);
     camY += (targetCamY - camY) * Math.min(1, dt * 8.5);
 
+    if (pac.dashTimer > 0 || pac.frenzy > 0 || pac.speedBuff > 0) {
+      if (pacTrail.length > 10) pacTrail.shift();
+      pacTrail.push({ x: pac.x, y: pac.y, life: 0.22, col: pac.frenzy > 0 ? '#00ffdd' : '#ffe038' });
+    }
+    for (let i = pacTrail.length - 1; i >= 0; i--) if ((pacTrail[i].life -= dt) <= 0) pacTrail.splice(i, 1);
     for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; if ((p.life -= dt) <= 0) particles.splice(i, 1); }
     for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 26 * dt; if ((popups[i].life -= dt) <= 0) popups.splice(i, 1); }
   }
@@ -709,6 +721,13 @@ window.NV_LABYRINTH = (() => {
 
     ctx.fillStyle = '#030512';
     ctx.fillRect(-16, -16, W + 32, H + 32);
+    // Synthwave Neon Floor Grid
+    ctx.strokeStyle = 'rgba(30, 62, 138, 0.22)'; ctx.lineWidth = 1;
+    const gx0 = -(camX % TILE), gy0 = -(camY % TILE);
+    ctx.beginPath();
+    for (let x = gx0; x < W; x += TILE) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = gy0; y < H; y += TILE) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
 
     const cx = camX | 0, cy = camY | 0;
     const c0 = Math.max(0, (cx / TILE) | 0), c1 = Math.min(COLS - 1, ((cx + W) / TILE) | 0 + 1);
@@ -720,9 +739,10 @@ window.NV_LABYRINTH = (() => {
         const tv = grid[idx(c, r)];
         const px = c * TILE - cx, py = r * TILE - cy;
         if (tv === 1) {
-          ctx.fillStyle = '#0a1438'; ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
-          ctx.strokeStyle = inBossRoom && c >= BOSS_C0 && c <= BOSS_C1 && r >= BOSS_R0 && r <= BOSS_R1 ? '#ff2a55' : '#2b6cff';
-          ctx.lineWidth = 2; ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6);
+          const isBossWall = inBossRoom && c >= BOSS_C0 && c <= BOSS_C1 && r >= BOSS_R0 && r <= BOSS_R1;
+          ctx.fillStyle = isBossWall ? '#24091c' : '#0a143a'; ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+          ctx.strokeStyle = isBossWall ? '#ff2a55' : '#2b78ff'; ctx.lineWidth = 2; ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6);
+          ctx.strokeStyle = isBossWall ? 'rgba(255,160,180,0.28)' : 'rgba(56,232,255,0.22)'; ctx.lineWidth = 1; ctx.strokeRect(px + 7, py + 7, TILE - 14, TILE - 14);
         } else if (tv === 5) {
           ctx.fillStyle = 'rgba(42, 10, 48, 0.35)'; ctx.fillRect(px, py, TILE, TILE);
         } else if (tv === 4) {
@@ -734,6 +754,7 @@ window.NV_LABYRINTH = (() => {
           ctx.fillStyle = '#ffe89a'; ctx.fillRect(px + 14, py + 14, 4, 4);
         } else if (tv === 3) {
           const rad = 6 + Math.sin(tGlobal * 10) * 2;
+          ctx.fillStyle = 'rgba(0,255,221,0.22)'; ctx.beginPath(); ctx.arc(px + 16, py + 16, rad + 6, 0, 6.283); ctx.fill();
           ctx.fillStyle = '#00ffdd'; ctx.beginPath(); ctx.arc(px + 16, py + 16, rad, 0, 6.283); ctx.fill();
           ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 16, py + 16, rad * 0.45, 0, 6.283); ctx.fill();
         }
@@ -760,8 +781,11 @@ window.NV_LABYRINTH = (() => {
 
     // 3. Boss Chamber Switches, Boss Core & Next Floor Portal
     if (boss && !bossDefeated) {
+      const bbx = (boss.x - cx) | 0, bby = (boss.y - cy) | 0;
       for (const sw of boss.switches) {
         const swx = (sw.x - cx) | 0, swy = (sw.y - cy) | 0;
+        ctx.strokeStyle = sw.on ? 'rgba(0,255,221,0.65)' : 'rgba(255,42,85,0.28)'; ctx.lineWidth = sw.on ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.moveTo(swx, swy); ctx.lineTo(bbx, bby); ctx.stroke();
         ctx.fillStyle = sw.on ? '#00ffdd' : '#2a183c';
         ctx.strokeStyle = sw.on ? '#ffffff' : '#ff3355'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(swx, swy, 12, 0, 6.283); ctx.fill(); ctx.stroke();
@@ -820,7 +844,12 @@ window.NV_LABYRINTH = (() => {
       ctx.drawImage(g.state === 'SCARED' ? scaredImg : SPR.getSprite(g.sprite), gx - 14, gy - 14, 28, 26);
     }
 
-    // 5. Player Cyber-Chomper!
+    // 5. Cyber-Chomper Neon Afterimage Trail + Player!
+    for (const tr of pacTrail) {
+      ctx.fillStyle = tr.col; ctx.globalAlpha = Math.max(0, (tr.life / 0.22) * 0.38);
+      ctx.beginPath(); ctx.arc((tr.x - cx) | 0, (tr.y - cy) | 0, 11, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
     const px = (pac.x - cx) | 0, py = (pac.y - cy) | 0;
     const blink = pac.invuln > 0 && Math.floor(tGlobal * 16) % 2 === 0;
     if (!blink) {

@@ -30,12 +30,13 @@ window.NV_UI = (() => {
     updater:  document.getElementById('screen-updater'),
     nexus:    document.getElementById('screen-nexus'),
     campaign: document.getElementById('screen-campaign'),
-    placeholder: document.getElementById('screen-placeholder')
+    placeholder: document.getElementById('screen-placeholder'),
+    campvictory: document.getElementById('screen-camp-victory')
   };
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
   let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchLabCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
-  let lastLaunchMode = 'orbital', lastStoryObj = null, bugReturnToRun = false;
+  let lastLaunchMode = 'orbital', lastStoryObj = null, lastCampObj = null, bugReturnToRun = false;
   let draftChoices = [], onDraftPickCb = null, onDraftRerollCb = null, onDraftBanishCb = null, banishArmed = false;
   let previewPhase = 0, resetArmed = false;
 
@@ -731,7 +732,7 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    if (lastLaunchMode !== 'story') lastLaunchMode = summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
+    if (summary.campaignLevel) { lastLaunchMode = 'campaign'; lastCampObj = summary.campaignLevel; } else if (lastLaunchMode !== 'story') lastLaunchMode = summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
     document.getElementById('go-title').textContent = summary.victory ? (summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
     document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
     document.getElementById('go-stats').innerHTML = summary.isLabyrinth ? `
@@ -829,13 +830,14 @@ window.NV_UI = (() => {
     document.getElementById('btn-open-debug-top').onclick = () => toggleDebug(true);
     document.getElementById('btn-set-debug').onclick = () => toggleDebug(true);
     document.getElementById('btn-dbg-close').onclick = () => toggleDebug(false);
-    document.getElementById('btn-go-home').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('home'); };
+    document.getElementById('btn-go-home').onclick = () => { CAMP.clearActiveLevel(); AUDIO.playSfx('coin', 0.65); showScreen('home'); };
 
     document.getElementById('btn-launch').onclick = () => { lastLaunchMode = 'orbital'; lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchOrbitalCb) onLaunchOrbitalCb(); };
     document.getElementById('btn-launch-rover').onclick = () => { lastLaunchMode = 'rover'; lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); if (onLaunchRoverCb) onLaunchRoverCb(); };
     document.getElementById('btn-retry').onclick = () => {
       AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
-      if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
+      if (lastLaunchMode === 'campaign' && lastCampObj) CAMP.startCampaignLevel(lastCampObj, true);
+      else if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
       else if (lastLaunchMode === 'labyrinth' && onLaunchLabCb) onLaunchLabCb();
       else if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
       else if (onLaunchOrbitalCb) onLaunchOrbitalCb();

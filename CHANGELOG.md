@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.2.0] - 2026-12-29 — ECHOES OF THE PAST CAMPAIGN, SQUAD INTERLUDES, ILLUSTRATED CUTSCENES & VISUAL OVERHAUL
+- Launched the overarching 'ECHOES OF THE PAST' Campaign (3 Acts, 20 Beats, 38 Missions) on Main — uniting The Pilot, The Soldier, The Hacker, plus animated Miner & Driver previews!
+- Added 6 Heartfelt Personal Moment Squad Interludes (💬 BONDS tab + auto-triggered after key Beats) with 6 custom pixel-art Character Portraits & 10 Animated Illustrated Cutscene Backdrops (Citadel Lounge, Deep-Core Campfire, X2 Hangar Bay, Burning Metro, Neon Highway, Mainframe Grid, Sunrise Over Tomorrow).
+- Major Visual Glow-Up across all 3 modes: Live Engine Trail Cosmetics & Warp Star Streaks in Orbital; Volumetric Rover Headlight Cone, Tire Dust, Floating Biome Ambience & Rippling Hazards in Rover; Synthwave Circuit Grid, Double-Bevel Neon Walls, Speed-Trails & Switch-to-Boss Energy Lines in Labyrinth!
+- Story-accurate campaign progression: X2 Fighter Prototype activates on Beat 10+, Orbital Vanguard waves & beat-scaled starting drafts, escalating Rover starting weapons & exact story boss names.
+- Fixed 7 major bugs: eliminated double boss cutscenes during Campaign, fixed click-anywhere-to-advance cutscenes, fixed unrendered Engine Trail cosmetics, restored updater.js, blocked enemy bullets on Rover secret walls, refined Rover boss camera, and added Labyrinth start input grace.
+
 ## [9.1.0] - 2026-12-29 — 7 LABYRINTH BOSSES, CONVERGENCE CAMPAIGN TEASER & FIXED MULTI-OS RELEASES
 - Fixed Stale Release Assets: Build & publish scripts now purge older version .dmg / .deb / Setup.exe installers from dist/ before building and upload only exact current-version assets (no more old 8.2.0/8.2.1 DMGs mixed into new releases!).
 - Guaranteed Multi-OS Release Packaging & Rich Notes: All releases now publish full formatted RELEASE_NOTES.md details (never a blank compare link) and cleanly attach macOS (.dmg + .zip), Windows (Setup.exe + .zip), and Linux (.deb + .tar.gz).

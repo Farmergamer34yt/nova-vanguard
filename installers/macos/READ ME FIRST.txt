@@ -1,5 +1,5 @@
 ==================================================
-       NOVA VANGUARD v9.1.0 — macOS INSTALLER
+       NOVA VANGUARD v9.2.0 — macOS INSTALLER
 ==================================================
 
 HOW TO INSTALL:

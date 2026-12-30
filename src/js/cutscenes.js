@@ -9,11 +9,26 @@ window.NV_CUTSCENES = (() => {
   const textEl = document.getElementById('cs-text');
   const lootEl = document.getElementById('cs-loot-card');
   const stageCv = document.getElementById('cs-canvas');
+  const portCv = document.getElementById('cs-portrait-canvas');
   const btnNext = document.getElementById('btn-cs-next');
   const btnSkip = document.getElementById('btn-cs-skip');
+  const csStageEl = document.querySelector('.cs-stage');
+  const csDialEl  = document.querySelector('.cs-dialogue');
 
   let active = false, lines = [], idx = 0, charIdx = 0, typeTimer = 0, animT = 0;
   let meta = {}, onDoneCb = null;
+
+  function detectSpeakerPortrait(speakerName) {
+    const s = String(speakerName || '').toUpperCase();
+    if (s.includes('PILOT'))   return 'portraits/pilot';
+    if (s.includes('SOLDIER')) return 'portraits/soldier';
+    if (s.includes('HACKER'))  return 'portraits/hacker';
+    if (s.includes('MINER'))   return 'portraits/miner';
+    if (s.includes('DRIVER'))  return 'portraits/driver';
+    if (s.includes('SQUAD') || s.includes('VEX') || s.includes('COMMAND')) return 'portraits/squad';
+    if (meta.sprite) return meta.sprite;
+    return 'portraits/squad';
+  }
 
   function play(opts, onDone) {
     const d = STORE.get();
@@ -82,204 +97,250 @@ window.NV_CUTSCENES = (() => {
     if (cb) cb();
   }
 
+  // 10 LUSH ANIMATED ILLUSTRATED BACKDROPS!
+  function drawBackdrop(g, w, h, bd, t) {
+    if (bd === 'citadel_lounge') {
+      // Warm Observatory Briefing Room overlooking drifting stars + glowing holo-table
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#070c22'); gr.addColorStop(1, '#18142e');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      // Tall arched viewport windows showing stars & faint aurora
+      for (let x = 26; x < w - 30; x += 112) {
+        g.fillStyle = '#040716'; g.fillRect(x, 14, 86, 128);
+        g.strokeStyle = '#38589a'; g.lineWidth = 2; g.strokeRect(x, 14, 86, 128);
+      }
+      g.fillStyle = 'rgba(255,255,255,0.6)';
+      for (let k = 0; k < 34; k++) g.fillRect((k * 47 + t * 12) % w, 18 + (k * 23) % 116, 2, 2);
+      // Floor & Central Warm Holo-Table
+      g.fillStyle = '#121830'; g.fillRect(0, h - 58, w, 58);
+      g.fillStyle = '#1e2c52'; g.fillRect(120, h - 52, w - 240, 14);
+      g.fillStyle = 'rgba(0,255,221,0.18)';
+      g.beginPath(); g.moveTo(180, h - 52); g.lineTo(w - 180, h - 52); g.lineTo(w - 150, h - 108); g.lineTo(150, h - 108); g.closePath(); g.fill();
+      // Rotating wireframe planet hologram
+      g.strokeStyle = '#00ffdd'; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(w / 2, h - 82 + Math.sin(t * 3) * 3, 22, 0, 6.283); g.stroke();
+      g.beginPath(); g.ellipse(w / 2, h - 82 + Math.sin(t * 3) * 3, 22, 8, 0, 0, 6.283); g.stroke();
+    } else if (bd === 'campfire_core') {
+      // Deep Underground Cavern Campfire Moment (All 5 Heroes around warm drill lantern!)
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#0a0714'); gr.addColorStop(1, '#1c1026');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      // Glowing crystal formations in dark cave walls
+      const cCols = ['#00ffdd', '#a855ff', '#ff44ee'];
+      for (let k = 0; k < 8; k++) {
+        const cx = 24 + k * 62, cy = 22 + (k % 3) * 18;
+        g.fillStyle = cCols[k % 3]; g.globalAlpha = 0.45 + 0.25 * Math.sin(t * 3 + k);
+        g.beginPath(); g.moveTo(cx, cy - 12); g.lineTo(cx + 8, cy + 4); g.lineTo(cx - 8, cy + 4); g.closePath(); g.fill();
+      }
+      g.globalAlpha = 1;
+      g.fillStyle = '#181224'; g.fillRect(0, h - 46, w, 46);
+      // Warm flickering amber lantern / campfire glow in center!
+      const rad = 68 + Math.sin(t * 14) * 6;
+      const cg = g.createRadialGradient(w / 2, h - 48, 4, w / 2, h - 48, rad);
+      cg.addColorStop(0, 'rgba(255,220,90,0.9)'); cg.addColorStop(0.4, 'rgba(255,110,30,0.45)'); cg.addColorStop(1, 'rgba(255,90,20,0)');
+      g.fillStyle = cg; g.beginPath(); g.arc(w / 2, h - 48, rad, 0, 6.283); g.fill();
+      // Rising cozy embers
+      g.fillStyle = '#ffd447';
+      for (let k = 0; k < 14; k++) {
+        const ey = h - 48 - ((t * 38 + k * 19) % 120);
+        const ex = w / 2 + Math.sin(t * 2.5 + k * 1.7) * 28;
+        g.fillRect(ex, ey, 2.5, 2.5);
+      }
+    } else if (bd === 'hangar_bay') {
+      // X2 Fighter Prototype Hangar Bay with welding sparks & spotlights!
+      g.fillStyle = '#0c1020'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#243054'; g.lineWidth = 3;
+      for (let x = 30; x < w; x += 80) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h - 44); g.stroke(); }
+      // Overhead hangar spotlights
+      g.fillStyle = 'rgba(56,232,255,0.10)';
+      g.beginPath(); g.moveTo(140, 0); g.lineTo(70, h - 44); g.lineTo(220, h - 44); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(340, 0); g.lineTo(260, h - 44); g.lineTo(410, h - 44); g.closePath(); g.fill();
+      // Hangar deck + caution stripes
+      g.fillStyle = '#1b2238'; g.fillRect(0, h - 44, w, 44);
+      g.fillStyle = '#ffd447'; for (let x = 0; x < w; x += 32) g.fillRect(x, h - 44, 16, 5);
+      // X2 Fighter Prototype gleaming on center pad!
+      const x2 = SPR.getSprite('ships/omega'); g.imageSmoothingEnabled = false;
+      g.drawImage(x2, w / 2 - 44, h - 120 + Math.sin(t * 2.4) * 3, 88, 76);
+      // Repair sparks
+      g.fillStyle = '#ffe44d';
+      for (let k = 0; k < 8; k++) {
+        const sp = (t * 2.2 + k * 0.37) % 1;
+        g.fillRect(w / 2 + 24 + sp * (k % 2 ? 32 : -32), h - 82 + sp * sp * 36, 2.5, 2.5);
+      }
+    } else if (bd === 'metro_burning') {
+      // Burning Neon City Skyline under Static Illusion Beams!
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#1a0616'); gr.addColorStop(1, '#3a1018');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      // Sky beams projecting nostalgic illusions
+      g.fillStyle = 'rgba(255,68,238,0.16)';
+      for (let k = 0; k < 3; k++) { const bx = 80 + k * 155 + Math.sin(t + k) * 18; g.fillRect(bx, 0, 28, h); }
+      // City silhouettes
+      g.fillStyle = '#0e0818';
+      const blds = [[10,90,48],[64,62,42],[112,108,56],[174,74,46],[228,54,58],[292,92,48],[346,66,52],[404,88,66]];
+      for (const [bx, by, bw] of blds) {
+        g.fillRect(bx, by, bw, h - by);
+        g.fillStyle = '#ff9922'; g.fillRect(bx + 8, by + 12, 6, 6); g.fillRect(bx + 22, by + 26, 6, 6);
+        g.fillStyle = '#0e0818';
+      }
+      // Rising embers
+      g.fillStyle = '#ff6622';
+      for (let k = 0; k < 18; k++) g.fillRect((k * 53 + t * 22) % w, h - ((t * 50 + k * 27) % h), 3, 3);
+    } else if (bd === 'neon_highway') {
+      // Retro Synthwave Expressways under an OutRun Sunset!
+      g.fillStyle = '#0d0420'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#ff2a6d'; g.beginPath(); g.arc(w / 2, 92, 44, Math.PI, 0); g.fill();
+      g.fillStyle = '#ffd447'; g.beginPath(); g.arc(w / 2, 92, 34, Math.PI, 0); g.fill();
+      g.fillStyle = '#140c2c'; g.beginPath(); g.moveTo(w / 2 - 46, 94); g.lineTo(w / 2 + 46, 94); g.lineTo(w - 10, h); g.lineTo(10, h); g.closePath(); g.fill();
+      g.strokeStyle = '#ff00cc'; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(w / 2 - 46, 94); g.lineTo(10, h); g.moveTo(w / 2 + 46, 94); g.lineTo(w - 10, h); g.stroke();
+      g.strokeStyle = '#00ffdd'; g.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        const p = (t * 1.4 + i / 6) % 1, y = 94 + p * p * (h - 94), hw = 46 + p * p * (w / 2 - 56);
+        g.beginPath(); g.moveTo(w / 2 - hw * 0.33, y); g.lineTo(w / 2 - hw * 0.33, y + 7 * p);
+        g.moveTo(w / 2 + hw * 0.33, y); g.lineTo(w / 2 + hw * 0.33, y + 7 * p); g.stroke();
+      }
+    } else if (bd === 'mainframe_grid') {
+      // Digital Synthwave Matrix Rain + Neon Maze Nodes!
+      g.fillStyle = '#040616'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(43,122,255,0.28)'; g.lineWidth = 1.5;
+      for (let x = 20; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (let y = (t * 28) % 32; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      // Falling green/gold matrix code drops
+      g.fillStyle = '#00ffdd'; g.font = 'bold 10px monospace';
+      for (let k = 0; k < 16; k++) g.fillText((k + Math.floor(t * 6)) % 2 === 0 ? '01' : '10', 14 + k * 30, ((t * 80 + k * 41) % h));
+    } else if (bd === 'dawn_tomorrow') {
+      // VIBRANT GOLDEN SUNRISE OVER LIBERATED EARTH (EPILOGUE!)
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#142a5c'); gr.addColorStop(0.55, '#c44b6c'); gr.addColorStop(1, '#ffd466');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      // Rising Golden Sun
+      const sy = h - 42 - Math.min(28, t * 4);
+      g.fillStyle = '#fff5b8'; g.beginPath(); g.arc(w / 2, sy, 48, 0, 6.283); g.fill();
+      // Drifting sunlit clouds
+      g.fillStyle = 'rgba(255,245,220,0.45)';
+      for (let k = 0; k < 5; k++) {
+        const cx = ((k * 115 + t * 14) % (w + 100)) - 50, cy = 44 + (k % 3) * 32;
+        g.beginPath(); g.ellipse(cx, cy, 46, 12, 0, 0, 6.283); g.fill();
+      }
+      // Peaceful horizon hills + silhouette of all 5 heroes celebrating!
+      g.fillStyle = '#18243c';
+      g.beginPath(); g.moveTo(0, h); g.lineTo(0, h - 38); g.quadraticCurveTo(w / 2, h - 68, w, h - 36); g.lineTo(w, h); g.closePath(); g.fill();
+    } else {
+      // Default High-Speed Static Orbit / Starfield Backdrop
+      g.fillStyle = meta.bg || '#050816'; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(255,255,255,0.48)';
+      for (let k = 0; k < 32; k++) g.fillRect((k * 73 + t * (60 + (k % 3) * 38)) % w, (k * 37) % h, 2 + (k % 2), 2);
+      // Subtle static glitch scanlines when theme is nostalgic static
+      if (bd === 'orbit_static' || bd === 'eclipse_climax') {
+        g.fillStyle = 'rgba(255,68,238,0.12)';
+        g.fillRect(0, (t * 95) % h, w, 4);
+      }
+    }
+  }
+
   function tick(dt) {
     if (!active) return;
     animT += dt;
     const ln = lines[idx];
     if (ln && charIdx < ln.text.length) {
       typeTimer += dt;
-      while (typeTimer >= 0.022 && charIdx < ln.text.length) {
-        typeTimer -= 0.022;
+      while (typeTimer >= 0.020 && charIdx < ln.text.length) {
+        typeTimer -= 0.020;
         charIdx++;
         textEl.textContent = ln.text.slice(0, charIdx);
-        if (charIdx % 4 === 0) AUDIO.playSfx('cutscene_blip', 0.25);
+        if (charIdx % 4 === 0) AUDIO.playSfx('cutscene_blip', 0.24);
       }
     }
 
-    // Render dramatic animated cinema visual on cs-canvas
-    const g = stageCv.getContext('2d');
-    const w = stageCv.width, h = stageCv.height;
-    g.fillStyle = meta.bg || '#050816';
-    g.fillRect(0, 0, w, h);
-
-    // Scrolling speed-lines / stars
-    g.fillStyle = 'rgba(255,255,255,0.45)';
-    for (let k = 0; k < 28; k++) {
-      const sx = ((k * 73 + animT * (60 + (k % 3) * 40)) % w);
-      const sy = (k * 37) % h;
-      g.fillRect(sx, sy, 2 + (k % 2), 2);
+    // 1. Render Active Speaker Character Portrait beside the Dialogue Box!
+    if (portCv && ln) {
+      const pg = portCv.getContext('2d');
+      pg.clearRect(0, 0, portCv.width, portCv.height);
+      const pKey = ln.portrait || detectSpeakerPortrait(ln.speaker);
+      const pImg = SPR.getSprite(pKey);
+      const talking = charIdx < ln.text.length;
+      const bob = talking ? Math.sin(animT * 24) * 2.2 : 0;
+      pg.imageSmoothingEnabled = false;
+      const nw = pImg.naturalWidth || pImg.width || 64, nh = pImg.naturalHeight || pImg.height || 64;
+      const sc = Math.min(58 / nw, 58 / nh);
+      pg.drawImage(pImg, (portCv.width - nw * sc) / 2, (portCv.height - nh * sc) / 2 + bob, nw * sc, nh * sc);
+      portCv.style.borderColor = ln.color || '#38e8ff';
     }
 
-    if (meta.mode === 'rover') {
-      // NEXT UPDATE ROVER TEASER ANIMATION!
-      g.fillStyle = '#181430';
-      g.fillRect(0, h - 42, w, 42);
-      g.strokeStyle = '#6c56a8'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(0, h - 42); g.lineTo(w, h - 42); g.stroke();
-      // Eclipsed moon
-      g.fillStyle = '#0e0a1e'; g.strokeStyle = '#ffd447'; g.lineWidth = 3;
-      g.beginPath(); g.arc(w - 72, 48, 30, 0, 6.283); g.fill(); g.stroke();
-      // Rolling Rover
-      const rx = ((animT * 38) % (w + 90)) - 45;
-      const ry = h - 70 + Math.sin(animT * 14) * 1.6;
-      // Headlight cone
-      g.fillStyle = 'rgba(0,255,221,0.16)';
-      g.beginPath(); g.moveTo(rx + 62, ry + 20); g.lineTo(rx + 185, ry - 4); g.lineTo(rx + 185, ry + 34); g.closePath(); g.fill();
-      // Radar ping rings
-      const pr = (animT * 45) % 55;
-      g.strokeStyle = `rgba(0,255,221,${1 - pr / 55})`; g.lineWidth = 2;
-      g.beginPath(); g.arc(rx + 46, ry + 4, pr, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
-      const rv = SPR.getSprite('items/rover_teaser');
-      g.imageSmoothingEnabled = false;
-      g.drawImage(rv, rx, ry, 72, 48);
-    } else if (meta.mode === 'convergence_teaser') {
-      // OVERARCHING MULTI-MODE CAMPAIGN TEASER: THE CONVERGENCE SAGA!
-      g.fillStyle = '#050716'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = 'rgba(56,232,255,0.12)'; g.lineWidth = 1;
-      for (let gx = 24; gx < w; gx += 36) { g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, h); g.stroke(); }
-      for (let gy = 24; gy < h; gy += 36) { g.beginPath(); g.moveTo(0, gy); g.lineTo(w, gy); g.stroke(); }
+    // 2. Render Main Cinema Stage Canvas!
+    const g = stageCv.getContext('2d'), w = stageCv.width, h = stageCv.height;
+    const bd = (ln && ln.backdrop) || meta.backdrop || 'orbit_static';
 
+    if (meta.mode === 'convergence_teaser') {
+      drawBackdrop(g, w, h, 'orbit_static', animT);
       const nodes = [
-        { x: 76,  y: 108, col: '#ff3355', lbl: 'ORBITAL',   spr: 'ships/omega' },
-        { x: 186, y: 108, col: '#00ffdd', lbl: 'ROVER',     spr: 'rovers/rov_pathfinder' },
+        { x: 76, y: 108, col: '#ff3355', lbl: 'ORBITAL', spr: 'ships/omega' },
+        { x: 186, y: 108, col: '#00ffdd', lbl: 'ROVER', spr: 'rovers/rov_pathfinder' },
         { x: 296, y: 108, col: '#ffe038', lbl: 'LABYRINTH', spr: 'labyrinth/boss_architect' },
-        { x: 406, y: 108, col: '#ff9922', lbl: 'SUBTERRA',  spr: 'items/subterra_drill' }
+        { x: 406, y: 108, col: '#ff9922', lbl: 'SUBTERRA', spr: 'items/subterra_drill' }
       ];
-
-      // Animated pulsing supply-line packets flowing between all 4 modes!
       for (let i = 0; i < nodes.length - 1; i++) {
         g.strokeStyle = 'rgba(0,255,221,0.45)'; g.lineWidth = 3;
         g.beginPath(); g.moveTo(nodes[i].x + 28, nodes[i].y); g.lineTo(nodes[i + 1].x - 28, nodes[i + 1].y); g.stroke();
         const prog = ((animT * 0.9 + i * 0.25) % 1);
-        const px = nodes[i].x + 28 + prog * (nodes[i + 1].x - nodes[i].x - 56);
-        g.fillStyle = '#ffd447'; g.beginPath(); g.arc(px, nodes[i].y, 4.5, 0, 6.283); g.fill();
+        g.fillStyle = '#ffd447'; g.beginPath(); g.arc(nodes[i].x + 28 + prog * (nodes[i + 1].x - nodes[i].x - 56), nodes[i].y, 4.5, 0, 6.283); g.fill();
       }
-
       for (let i = 0; i < nodes.length; i++) {
-        const nd = nodes[i];
-        const activePulse = (Math.floor(animT * 1.4) % 4 === i);
-        g.fillStyle = '#0b122b'; g.strokeStyle = nd.col; g.lineWidth = activePulse ? 3.5 : 2;
+        const nd = nodes[i], ap = (Math.floor(animT * 1.4) % 4 === i);
+        g.fillStyle = '#0b122b'; g.strokeStyle = nd.col; g.lineWidth = ap ? 3.5 : 2;
         g.beginPath(); g.arc(nd.x, nd.y, 28, 0, 6.283); g.fill(); g.stroke();
-        const img = SPR.getSprite(nd.spr); g.imageSmoothingEnabled = false;
-        g.drawImage(img, nd.x - 18, nd.y - 16, 36, 32);
-        g.fillStyle = nd.col; g.font = 'bold 9.5px monospace'; g.textAlign = 'center';
-        g.fillText(nd.lbl, nd.x, nd.y + 44);
+        g.imageSmoothingEnabled = false; g.drawImage(SPR.getSprite(nd.spr), nd.x - 18, nd.y - 16, 36, 32);
+        g.fillStyle = nd.col; g.font = 'bold 9.5px monospace'; g.textAlign = 'center'; g.fillText(nd.lbl, nd.x, nd.y + 44);
       }
+      return;
+    }
 
-      g.fillStyle = '#ffd447'; g.font = 'bold 11px monospace'; g.textAlign = 'center';
-      g.fillText('THE CONVERGENCE CAMPAIGN // ALL 4 MODES LINKED IN ONE WAR', w / 2, 24);
-    } else if (meta.mode === 'subterra_teaser') {
-      // NEXT GAME TEASER: PROJECT SUBTERRA (Deep Underground Gem Excavator!)
+    if (meta.mode === 'subterra_teaser') {
       g.fillStyle = '#0e0a18'; g.fillRect(0, 0, w, h);
-      // Geological strata layers
-      g.fillStyle = '#2d1c16'; g.fillRect(0, 26, w, 52);
-      g.fillStyle = '#26142e'; g.fillRect(0, 78, w, 66);
-      g.fillStyle = '#140c24'; g.fillRect(0, 144, w, 76);
-      // Carved subterranean tunnel
+      g.fillStyle = '#2d1c16'; g.fillRect(0, 26, w, 52); g.fillStyle = '#26142e'; g.fillRect(0, 78, w, 66); g.fillStyle = '#140c24'; g.fillRect(0, 144, w, 76);
       const digX = ((animT * 75) % (w - 80)) + 40;
-      g.fillStyle = '#05040a';
-      g.fillRect(24, 92, digX + 16, 44);
-      // Glowing embedded gems ahead in the rock!
+      g.fillStyle = '#05040a'; g.fillRect(24, 92, digX + 16, 44);
       const gCols = ['#00ffdd', '#ff44ee', '#ffd447', '#7dff2b'];
-      for (let k = 0; k < 6; k++) {
-        const gx = 90 + k * 66, gy = (k % 2 === 0 ? 54 : 172);
-        g.fillStyle = gCols[k % 4];
-        g.beginPath(); g.moveTo(gx, gy - 8); g.lineTo(gx + 7, gy); g.lineTo(gx, gy + 8); g.lineTo(gx - 7, gy); g.closePath(); g.fill();
-      }
-      // Sonar radar ring pulsing from the Drill Rig
-      const sr = (animT * 60) % 72;
-      g.strokeStyle = `rgba(0,255,221,${1 - sr / 72})`; g.lineWidth = 2;
-      g.beginPath(); g.arc(digX, 114, sr, -0.8, 0.8); g.stroke();
-      // Subterranean Monster lurking behind in tunnel!
-      const mon = SPR.getSprite('enemies/acid_hulk'); g.imageSmoothingEnabled = false;
-      g.drawImage(mon, Math.max(26, digX - 88), 98, 30, 26);
-      // Deep-Core Excavator Drill!
-      const dr = SPR.getSprite('items/subterra_drill');
-      g.save(); g.translate(digX, 114); g.rotate(-Math.PI / 2);
-      g.drawImage(dr, -20, -20, 40, 40);
-      g.restore();
-      g.fillStyle = '#ffd447'; g.font = 'bold 10.5px monospace'; g.textAlign = 'center';
-      g.fillText('NEXT GAME COMING: PROJECT SUBTERRA // DEEP GEM EXCAVATOR', w / 2, h - 8);
-    } else if (meta.mode === 'arcade_nexus') {
-      // ANIMATED MULTI-SCENE TEASER:
-      // Line 0: Rover Deep-Core Expansion | Line 1-2: Project Labyrinth (Pac-Man Roguelike) | Line 3: Retro Multiverse!
-      if (idx === 0) {
-        // Subterranean Rover Deep-Core Cave
-        g.fillStyle = '#07141f'; g.fillRect(0, 0, w, h);
-        g.fillStyle = '#183328'; g.fillRect(0, h - 42, w, 42);
-        g.fillStyle = '#7dff2b'; g.fillRect(0, h - 44, w, 4);
-        for (let k = 0; k < 7; k++) {
-          const sx = ((k * 80 - animT * 45) % (w + 80) + w + 80) % (w + 80) - 40;
-          g.fillStyle = '#1f4f78'; g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx + 26, 0); g.lineTo(sx + 13, 36 + (k % 3) * 14); g.closePath(); g.fill();
-        }
-        const rx = 110 + Math.sin(animT * 2.5) * 28, ry = h - 78 + Math.sin(animT * 14) * 1.5;
-        g.fillStyle = '#ff8822'; g.fillRect(rx + 66, ry + 18, 120 + Math.sin(animT * 24) * 14, 7);
-        g.fillStyle = '#ffffff'; g.fillRect(rx + 66, ry + 20, 120, 3);
-        const dr = SPR.getSprite('rovers/rov_drillrig'); g.imageSmoothingEnabled = false;
-        g.drawImage(dr, rx, ry, 72, 48);
-        const ch = SPR.getSprite('rovers/chest'); g.drawImage(ch, rx + 205, h - 72, 34, 28);
-      } else {
-        // Glowing Neon Blue Pac-Man Roguelike Labyrinth!
-        g.fillStyle = '#040514'; g.fillRect(0, 0, w, h);
-        g.strokeStyle = '#2b7aff'; g.lineWidth = 3;
-        g.strokeRect(18, 22, w - 36, h - 44);
-        g.strokeRect(56, 56, 110, 40); g.strokeRect(198, 56, 84, 40); g.strokeRect(314, 56, 110, 40);
-        g.strokeRect(56, 126, 150, 36); g.strokeRect(274, 126, 150, 36);
+      for (let k = 0; k < 6; k++) { const gx = 90 + k * 66, gy = (k % 2 === 0 ? 54 : 172); g.fillStyle = gCols[k % 4]; g.fillRect(gx - 5, gy - 5, 10, 10); }
+      const sr = (animT * 60) % 72; g.strokeStyle = `rgba(0,255,221,${1 - sr / 72})`; g.lineWidth = 2; g.beginPath(); g.arc(digX, 114, sr, -0.8, 0.8); g.stroke();
+      g.imageSmoothingEnabled = false; g.drawImage(SPR.getSprite('enemies/acid_hulk'), Math.max(26, digX - 88), 98, 30, 26);
+      g.save(); g.translate(digX, 114); g.rotate(-Math.PI / 2); g.drawImage(SPR.getSprite('items/subterra_drill'), -20, -20, 40, 40); g.restore();
+      return;
+    }
 
-        // Chomp corridor at y = 111
-        const cy = 111;
-        const cycle = (animT * 0.24) % 1;
-        const powerOn = cycle > 0.52;
-        const px = powerOn ? (w - 40 - (cycle - 0.52) / 0.48 * (w - 80)) : (40 + (cycle / 0.52) * (w - 80));
+    // Draw the rich illustrated story backdrop!
+    drawBackdrop(g, w, h, bd, animT);
 
-        // Pellets along corridor
-        for (let x = 44; x <= w - 44; x += 24) {
-          if (!powerOn && x < px) continue;
-          if (powerOn && x > px) continue;
-          g.fillStyle = '#ffe89a'; g.fillRect(x - 2, cy - 2, 4, 4);
-        }
-        // Giant Pulsing Power Pellet on right
-        if (!powerOn) {
-          const pr = 6 + Math.sin(animT * 10) * 2;
-          g.fillStyle = '#00ffdd'; g.beginPath(); g.arc(w - 40, cy, pr, 0, 6.283); g.fill();
-        }
-        // Chomping Yellow Cyber-Chomper!
-        const mouth = 0.12 + Math.abs(Math.sin(animT * 14)) * 0.55;
-        const dirA = powerOn ? Math.PI : 0;
-        g.fillStyle = '#ffe038';
-        g.beginPath(); g.moveTo(px, cy);
-        g.arc(px, cy, 14, dirA + mouth, dirA + 6.283 - mouth); g.closePath(); g.fill();
-
-        // 3 Chasing / Frightened Retro Ghosts!
-        const gCols = ['#ff2a55', '#ff66dd', '#38e8ff'];
-        for (let k = 0; k < 3; k++) {
-          const gx = powerOn ? Math.max(36, px - 58 - k * 34) : Math.max(36, px - 55 - k * 34);
-          const col = powerOn ? (Math.floor(animT * 10) % 2 === 0 ? '#2b55ff' : '#ffffff') : gCols[k];
-          g.fillStyle = col;
-          g.beginPath(); g.arc(gx, cy - 2, 11, Math.PI, 0); g.lineTo(gx + 11, cy + 11); g.lineTo(gx - 11, cy + 11); g.closePath(); g.fill();
-          g.fillStyle = powerOn ? '#ff3355' : '#ffffff';
-          g.fillRect(gx - 6, cy - 5, 4, 4); g.fillRect(gx + 2, cy - 5, 4, 4);
-        }
-        if (idx >= 2) {
-          g.fillStyle = 'rgba(0,255,221,0.9)'; g.font = 'bold 11px monospace'; g.textAlign = 'center';
-          g.fillText('GALAGA  ×  CONTRA  ×  PAC-MAN  ×  [???]', w / 2, h - 8);
-        }
-      }
+    // If this is a Squad Personal Moment / Interlude, render the participating Squad Portraits on stage!
+    if (meta.cast && meta.cast.length > 0) {
+      const n = meta.cast.length, spacing = Math.min(92, (w - 40) / n);
+      const startX = w / 2 - ((n - 1) * spacing) / 2;
+      const activeKey = ln ? (ln.portrait || detectSpeakerPortrait(ln.speaker)) : '';
+      meta.cast.forEach((cid, ci) => {
+        const key = 'portraits/' + cid;
+        const isSpk = key === activeKey || (activeKey === 'portraits/squad');
+        const px = startX + ci * spacing;
+        const py = h - 72 + (isSpk ? -8 + Math.sin(animT * 10) * 2.5 : 0);
+        g.save();
+        g.globalAlpha = isSpk ? 1.0 : 0.52;
+        g.imageSmoothingEnabled = false;
+        const sz = isSpk ? 66 : 54;
+        g.drawImage(SPR.getSprite(key), px - sz / 2, py - sz / 2, sz, sz);
+        g.restore();
+      });
     } else if (meta.sprite) {
       const img = SPR.getSprite(meta.sprite);
       const isWall = meta.sprite.includes('astral_eclipse');
       const isDefeat = meta.kind === 'defeat';
       const shakeX = isDefeat ? (Math.random() - 0.5) * 9 : 0;
       const shakeY = isDefeat ? (Math.random() - 0.5) * 9 : Math.sin(animT * 3) * 5;
-      const drawW = isWall ? w - 16 : 150;
-      const drawH = isWall ? 102 : 95;
-
+      const drawW = isWall ? w - 16 : 150, drawH = isWall ? 102 : 95;
       g.save();
       g.globalAlpha = isDefeat ? Math.max(0.25, 1 - animT * 0.14) : 1;
       g.imageSmoothingEnabled = false;
       g.drawImage(img, (w - drawW) / 2 + shakeX, (h - drawH) / 2 + shakeY, drawW, drawH);
       g.restore();
-
       if (isDefeat) {
         for (let k = 0; k < 5; k++) {
           const ex = w * 0.25 + ((k * 97 + animT * 110) % (w * 0.5));
@@ -288,18 +349,15 @@ window.NV_CUTSCENES = (() => {
           g.strokeStyle = k % 2 === 0 ? '#ffe44d' : '#ff1a3c'; g.lineWidth = 2.5;
           g.beginPath(); g.arc(ex, ey, er, 0, 6.283); g.stroke();
         }
-      } else {
-        // Dramatic Boss Aura Scanline
-        g.strokeStyle = meta.accent || '#ff1a3c'; g.globalAlpha = 0.35; g.lineWidth = 2;
-        const scanY = (animT * 110) % h;
-        g.beginPath(); g.moveTo(0, scanY); g.lineTo(w, scanY); g.stroke();
-        g.globalAlpha = 1;
       }
     }
   }
 
-  btnNext.onclick = () => advance();
-  btnSkip.onclick = () => finish();
+  // Click anywhere on dialogue box or stage to advance smoothly!
+  btnNext.onclick = (e) => { e.stopPropagation(); advance(); };
+  btnSkip.onclick = (e) => { e.stopPropagation(); finish(); };
+  if (csStageEl) csStageEl.onclick = () => advance();
+  if (csDialEl)  csDialEl.onclick  = () => advance();
 
   return { play, advance, finish, tick, isActive: () => active };
 })();

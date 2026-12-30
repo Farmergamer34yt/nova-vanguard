@@ -1,8 +1,8 @@
 {
   "id": "echoes_of_the_past",
   "title": "NOVA VANGUARD: ECHOES OF THE PAST",
-  "branch": "campaign-beta",
-  "buildTag": "v9.2.0-campaign.1 (TEST BUILD)",
+  "branch": "main",
+  "buildTag": "v9.2.0 (MAIN RELEASE)",
   "theme": "The alien invasion is a manifestation of destructive nostalgia \u2014 an irresistible static freeze-frame of 'the good old days' threatening to trap humanity forever while the real world crumbles.",
   "acts": [
     {
@@ -185,6 +185,11 @@
           "text": "Static interference on all tactical bands! Vanguard squad, break formation and engage!"
         },
         {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Wait... those tractor beams are projecting my old academy squadron... No\u2014focus!"
+        },
+        {
           "speaker": "BIOMASS LEVIATHAN",
           "color": "#7dff2b",
           "text": "Drown in the green ooze of past nostalgia, flyer!"
@@ -201,7 +206,12 @@
           "color": "#ff3355",
           "text": "Acid vanguard shattered! Picking up heavy industrial signatures deeper in orbit..."
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 1,
+      "x2Fighter": false,
+      "bossTitleOverride": "BIOMASS LEVIATHAN",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e02",
@@ -240,7 +250,12 @@
           "color": "#00ffdd",
           "text": "Telemetry beamed! Surface drops are hot \u2014 over to you, Soldier!"
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 1,
+      "x2Fighter": false,
+      "bossTitleOverride": "IRON DREADNOUGHT",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e03",
@@ -265,12 +280,17 @@
         {
           "speaker": "THE SOLDIER",
           "color": "#00ffdd",
-          "text": "Telemetry received! Dropping Rover into Sector 4 \u2014 citizens are still trapped in the illusion beams!"
+          "text": "Orbital telemetry received from Pilot! Dropping Rover into Metro Sector 4 \u2014 citizens are frozen in illusion beams!"
         },
         {
           "speaker": "THE DRIVER",
           "color": "#a855ff",
           "text": "Keep your eyes on the road! Nostalgia don't pay the repair bills!"
+        },
+        {
+          "speaker": "IGNIS COLOSSUS",
+          "color": "#ff6622",
+          "text": "BURN IN THE EMBER OF FORGOTTEN GLORY, SOLDIER!"
         }
       ],
       "outro": [
@@ -279,7 +299,10 @@
           "color": "#00ffdd",
           "text": "Sector 4 clear! Wait \u2014 seismic spikes dead ahead. A Siege-Walker is locking down the plaza!"
         }
-      ]
+      ],
+      "bossTitleOverride": "IGNIS COLOSSUS // SURFACE VANGUARD",
+      "roverWepStart": "M",
+      "backdrop": "metro_burning"
     },
     {
       "id": "e04",
@@ -318,7 +341,10 @@
           "color": "#44ff66",
           "text": "Evacuation corridor open! Miner, you're clear to drop into the subterranean shaft!"
         }
-      ]
+      ],
+      "bossTitleOverride": "SURFACE WARDEN SIEGE-WALKER",
+      "roverWepStart": "S",
+      "backdrop": "metro_burning"
     },
     {
       "id": "e05",
@@ -362,7 +388,9 @@
           "color": "#ff9922",
           "text": "Cryo Sentinel shattered. Another massive drill signature is boring right toward me..."
         }
-      ]
+      ],
+      "bossTitleOverride": "CRYO SENTINEL",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e06",
@@ -401,7 +429,9 @@
           "color": "#44ff66",
           "text": "Excavator neutralized! MacGuffin secured \u2014 Driver, the upper highways are lighting up!"
         }
-      ]
+      ],
+      "bossTitleOverride": "SUBTERRANEAN EXCAVATOR",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e07",
@@ -440,7 +470,9 @@
           "color": "#a855ff",
           "text": "Warden ate my exhaust! One more blockade before the highway exit!"
         }
-      ]
+      ],
+      "bossTitleOverride": "NEON WARDEN",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e08",
@@ -479,7 +511,9 @@
           "color": "#44ff66",
           "text": "Evacuation routes clear! Pilot, you're cleared for the orbital tracking payload drop!"
         }
-      ]
+      ],
+      "bossTitleOverride": "STREET OVERLORD BLITZ",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e09",
@@ -502,6 +536,11 @@
       "placeholderPlan": "",
       "intro": [
         {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Approaching orbital drop coordinates with the tracking payload... wait\u2014my HUD is flickering into old academy telemetry!"
+        },
+        {
           "speaker": "CRYSTAL EMPRESS",
           "color": "#66f0ff",
           "text": "Relive your finest dogfight forever in crystal glass!"
@@ -509,21 +548,26 @@
         {
           "speaker": "THE PILOT",
           "color": "#ff3355",
-          "text": "Tracking payload away! Wait... that wingman on radar... I should have saved him..."
+          "text": "That wingman... I should have saved him... No! Payload must reach the target!"
         }
       ],
       "outro": [
         {
           "speaker": "THE PILOT",
           "color": "#ff3355",
-          "text": "Empress is down, but the static fried my canopy! Losing altitude\u2014Mayday! Mayday!"
+          "text": "Crystal Empress shattered\u2014tracking unit deployed! Wait\u2014static blinded my canopy! Losing engines\u2014Mayday! Mayday!"
         },
         {
           "speaker": "THE DRIVER",
           "color": "#a855ff",
-          "text": "I've got your beacon, flyboy! Hang tight \u2014 coming in hot!"
+          "text": "I've got your crash beacon, flyboy! Revving up \u2014 nobody's getting left in the static!"
         }
-      ]
+      ],
+      "hasVanguardWave": false,
+      "startingDrafts": 2,
+      "x2Fighter": false,
+      "bossTitleOverride": "CRYSTAL EMPRESS",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e10",
@@ -567,7 +611,9 @@
           "color": "#00ffdd",
           "text": "Get it fueled! I'll hold the hangar doors!"
         }
-      ]
+      ],
+      "bossTitleOverride": "PHANTOM HYDRA",
+      "backdrop": "hangar_bay"
     },
     {
       "id": "e11",
@@ -606,7 +652,10 @@
           "color": "#00ffdd",
           "text": "Swarm pushed back! Heavy armor approaching Gate B \u2014 X2 needs two more minutes!"
         }
-      ]
+      ],
+      "bossTitleOverride": "HIVEMIND QUEEN // SWARM-WALKER",
+      "roverWepStart": "S",
+      "backdrop": "hangar_bay"
     },
     {
       "id": "e12",
@@ -645,7 +694,10 @@
           "color": "#44ff66",
           "text": "Hangar secure! Hacker, jack into their mainframe \u2014 we need to know what powers these illusions!"
         }
-      ]
+      ],
+      "bossTitleOverride": "BASTION VANGUARD WALKER",
+      "roverWepStart": "L",
+      "backdrop": "hangar_bay"
     },
     {
       "id": "e13",
@@ -684,7 +736,10 @@
           "color": "#ffe038",
           "text": "Layer 1 breached! Deeper subnet ahead \u2014 looks like a spider-web trap."
         }
-      ]
+      ],
+      "bossTitleOverride": "PHANTOM CARRIER NODE",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e14",
@@ -723,7 +778,10 @@
           "color": "#ffe038",
           "text": "Spider purged! Clock-cycle firewall detected on Layer 3..."
         }
-      ]
+      ],
+      "bossTitleOverride": "CYBER SPIDER",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e15",
@@ -762,7 +820,10 @@
           "color": "#ffe038",
           "text": "One more layer before the hive-mind core!"
         }
-      ]
+      ],
+      "bossTitleOverride": "CHRONO SENTINEL NODE",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e16",
@@ -801,7 +862,10 @@
           "color": "#00ffdd",
           "text": "Mainframe Layer 4 cleared! Miner, heads up \u2014 they're trying to seal the magma shafts!"
         }
-      ]
+      ],
+      "bossTitleOverride": "VOID DEVOURER",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e17",
@@ -840,7 +904,9 @@
           "color": "#ff9922",
           "text": "Magma Titan cracked! Something fast is tunneling in the dark right behind me!"
         }
-      ]
+      ],
+      "bossTitleOverride": "MAGMA CORE TITAN",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e18",
@@ -879,7 +945,9 @@
           "color": "#44ff66",
           "text": "Out of the magma zone! Pilot, the skies are yours \u2014 show us that X2 Fighter!"
         }
-      ]
+      ],
+      "bossTitleOverride": "GLOOM BURROWER",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e19",
@@ -902,6 +970,11 @@
       "placeholderPlan": "",
       "intro": [
         {
+          "speaker": "THE PILOT",
+          "color": "#38e8ff",
+          "text": "X2 Fighter Prototype online! Twin plasma barrels hot \u2014 time to fly for today instead of yesterday!"
+        },
+        {
           "speaker": "VOID KRAKEN",
           "color": "#a855ff",
           "text": "The void swallows all your unfulfilled dreams, pilot."
@@ -918,7 +991,12 @@
           "color": "#38e8ff",
           "text": "Void Kraken down! Pushing straight into the Citadel's solar guard!"
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 3,
+      "x2Fighter": true,
+      "bossTitleOverride": "VOID KRAKEN",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e20",
@@ -957,7 +1035,12 @@
           "color": "#38e8ff",
           "text": "Archon neutralized! One last herald between us and the Monolith!"
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 3,
+      "x2Fighter": true,
+      "bossTitleOverride": "SERAPH ARCHON",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e21",
@@ -996,7 +1079,12 @@
           "color": "#44ff66",
           "text": "Singularity collapsed! Hacker, we still can't dent the flagship's main shield \u2014 what did you find?!"
         }
-      ]
+      ],
+      "hasVanguardWave": false,
+      "startingDrafts": 3,
+      "x2Fighter": true,
+      "bossTitleOverride": "OMEGA SINGULARITY",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e22",
@@ -1035,7 +1123,10 @@
           "color": "#ffe038",
           "text": "Got the key! Wait... I see the BBEG's shield source code!"
         }
-      ]
+      ],
+      "bossTitleOverride": "CHRONO PHANTOM",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e23",
@@ -1071,10 +1162,18 @@
       "outro": [
         {
           "speaker": "THE HACKER",
-          "color": "#44ff66",
-          "text": "Broadcast sent! Miner \u2014 destroy that Memory Core MacGuffin at planetary depth!"
+          "color": "#ffe038",
+          "text": "Guys! Listen up! The BBEG's shield is literally made of regret code! Stop looking back or we can't hurt it!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Copy that, Hacker. Pushing the drill down to planetary bedrock to dismantle the Memory Core MacGuffin!"
         }
-      ]
+      ],
+      "bossTitleOverride": "LOGIC GATE KEEPER",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e24",
@@ -1113,7 +1212,9 @@
           "color": "#ff9922",
           "text": "Mantle breached! Only the Bedrock Leviathan guards the core chamber!"
         }
-      ]
+      ],
+      "bossTitleOverride": "TECTONIC CRUSHER",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e25",
@@ -1150,9 +1251,11 @@
         {
           "speaker": "THE MINER",
           "color": "#44ff66",
-          "text": "I'm at the Core Chamber! Act III begins \u2014 Driver, get the squad to the extraction point!"
+          "text": "Bedrock Leviathan down! I've reached the planetary Core Shaft \u2014 Act III begins! Driver, lead the convoy to extract the Soldier and breach the Core Base!"
         }
-      ]
+      ],
+      "bossTitleOverride": "BEDROCK LEVIATHAN",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e26",
@@ -1191,7 +1294,9 @@
           "color": "#a855ff",
           "text": "Spectre dusted! Massive armored juggernaut closing on the convoy!"
         }
-      ]
+      ],
+      "bossTitleOverride": "VELOCITY SPECTRE",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e27",
@@ -1230,7 +1335,9 @@
           "color": "#00ffdd",
           "text": "Nice driving! One more roadblock ahead \u2014 punch it!"
         }
-      ]
+      ],
+      "bossTitleOverride": "TURBO JUGGERNAUT",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e28",
@@ -1269,7 +1376,9 @@
           "color": "#44ff66",
           "text": "We're at the Core Base! Soldier, lay down cover fire!"
         }
-      ]
+      ],
+      "bossTitleOverride": "HIGHWAY RAVAGER",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e29",
@@ -1308,7 +1417,10 @@
           "color": "#00ffdd",
           "text": "Fortress Mech scrapped! Dread Artillery Walker incoming!"
         }
-      ]
+      ],
+      "bossTitleOverride": "AEGIS FORTRESS MECH",
+      "roverWepStart": "L",
+      "backdrop": "metro_burning"
     },
     {
       "id": "e30",
@@ -1347,7 +1459,10 @@
           "color": "#44ff66",
           "text": "Artillery neutralized! Hacker, breach the central neural core \u2014 NOW!"
         }
-      ]
+      ],
+      "bossTitleOverride": "DREAD ARTILLERY SIEGE-WALKER",
+      "roverWepStart": "F",
+      "backdrop": "metro_burning"
     },
     {
       "id": "e31",
@@ -1386,7 +1501,10 @@
           "color": "#44ff66",
           "text": "Alien mainframe OVERRIDDEN! Their regret shields are dropping across orbit!"
         }
-      ]
+      ],
+      "bossTitleOverride": "THE MAZE ARCHITECT",
+      "labStartDraft": true,
+      "backdrop": "mainframe_grid"
     },
     {
       "id": "e32",
@@ -1425,7 +1543,12 @@
           "color": "#38e8ff",
           "text": "Fleet Core destroyed! Eclipse Carrier Titan dead ahead!"
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 4,
+      "x2Fighter": true,
+      "bossTitleOverride": "SOLAR CHERUB FLEET CORE",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e33",
@@ -1464,7 +1587,12 @@
           "color": "#44ff66",
           "text": "Skies cleared! Soldier, Miner \u2014 finish things on the ground!"
         }
-      ]
+      ],
+      "hasVanguardWave": true,
+      "startingDrafts": 4,
+      "x2Fighter": true,
+      "bossTitleOverride": "ECLIPSE CARRIER TITAN",
+      "backdrop": "orbit_static"
     },
     {
       "id": "e34",
@@ -1503,7 +1631,10 @@
           "color": "#44ff66",
           "text": "Warmaster is scrap metal! Miner, pull the plug!"
         }
-      ]
+      ],
+      "bossTitleOverride": "COLOSSUS WARMASTER SIEGE-WALKER",
+      "roverWepStart": "T",
+      "backdrop": "metro_burning"
     },
     {
       "id": "e35",
@@ -1542,7 +1673,9 @@
           "color": "#44ff66",
           "text": "Memory Core SHATTERED! Whole facility is collapsing \u2014 Driver, GET US OUT!"
         }
-      ]
+      ],
+      "bossTitleOverride": "MEMORY CORE SENTINEL",
+      "backdrop": "campfire_core"
     },
     {
       "id": "e36",
@@ -1581,7 +1714,9 @@
           "color": "#a855ff",
           "text": "Surface exit in sight \u2014 Infernal Drift Warden is blocking the ramp!"
         }
-      ]
+      ],
+      "bossTitleOverride": "COLLAPSING COMPLEX ESCAPE",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e37",
@@ -1620,7 +1755,9 @@
           "color": "#44ff66",
           "text": "WE MADE IT TO THE SURFACE! Pilot \u2014 Astral Eclipse's shields are GONE! Finish it!"
         }
-      ]
+      ],
+      "bossTitleOverride": "INFERNAL DRIFT WARDEN",
+      "backdrop": "neon_highway"
     },
     {
       "id": "e38",
@@ -1643,6 +1780,21 @@
       "placeholderPlan": "",
       "intro": [
         {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Mainframe overridden \u2014 regret shields are OFFLINE!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Memory Core is dust!"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Entire squad is clear on the surface! Light it up, flyboy!"
+        },
+        {
           "speaker": "ASTRAL ECLIPSE // WORLD-EATER",
           "color": "#ffd447",
           "text": "Without your memories of yesterday, what are you?!"
@@ -1650,29 +1802,294 @@
         {
           "speaker": "THE PILOT",
           "color": "#ff3355",
-          "text": "We are the present! Hyper-beam, MAX POWER!"
-        },
-        {
-          "speaker": "THE SQUAD",
-          "color": "#00ffdd",
-          "text": "All systems linked \u2014 TAKE IT DOWN, PILOT!"
+          "text": "We are the present! X2 Fighter Hyper-Beam \u2014 MAX POWER!"
         }
       ],
       "outro": [
         {
           "speaker": "ASTRAL ECLIPSE // WORLD-EATER",
           "color": "#ffd447",
-          "text": "STATIC... FADING... TOMORROW... BEGINS..."
+          "text": "THE STATIC... BREAKS... TOMORROW... ARRIVES..."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "The retro static is clearing across the entire horizon! Reality is back!"
         },
         {
           "speaker": "THE PILOT",
-          "color": "#44ff66",
-          "text": "The static is gone! Look down \u2014 the real world is shining again!"
+          "color": "#ff3355",
+          "text": "That maneuver... I never would've dared try it back at the academy."
         },
         {
           "speaker": "THE SQUAD",
           "color": "#ffd447",
-          "text": "TO TOMORROW! \u2605 (CAMPAIGN BETA COMPLETE \u2014 THANK YOU FOR TESTING!)"
+          "text": "TO TOMORROW! \u2605"
+        }
+      ],
+      "hasVanguardWave": false,
+      "startingDrafts": 5,
+      "x2Fighter": true,
+      "bossTitleOverride": "ASTRAL ECLIPSE // WORLD-EATER",
+      "backdrop": "eclipse_climax",
+      "outroBackdrop": "dawn_tomorrow"
+    }
+  ],
+  "interludes": [
+    {
+      "id": "bond_1",
+      "afterLevel": "e04",
+      "act": 1,
+      "title": "INTERLUDE I: LEADERBOARDS & TRENCHES",
+      "subtitle": "Pilot & Soldier \u2022 Nova Citadel Lounge",
+      "backdrop": "citadel_lounge",
+      "cast": [
+        "pilot",
+        "soldier"
+      ],
+      "color": "#38e8ff",
+      "lines": [
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "You've been staring at that cracked arcade scoreboard photo for twenty minutes, kid. Your coffee's cold."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "2042 Academy Finals. Three seconds shy of a perfect clear... and my wingman covered my six on the last wave. I never even thanked him before the static hit."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Heh. Look at my rover's dashboard \u2014 I still keep my old platoon's dog tags taped over the radar. Every time things get loud, I hear their old orders in my head."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Those alien beams felt so real up there, Sarge. Like if I just turned around, I could fly that day over again."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "That's how the static gets you. You can't re-fly yesterday, ace. But you kept my metro sector alive today. Let's make sure the rest of this squad makes it home."
+        }
+      ]
+    },
+    {
+      "id": "bond_2",
+      "afterLevel": "e08",
+      "act": 1,
+      "title": "INTERLUDE II: MIRRORS & FOSSILS",
+      "subtitle": "Driver & Miner \u2022 Lift Bay Overpass",
+      "backdrop": "neon_highway",
+      "cast": [
+        "driver",
+        "miner"
+      ],
+      "color": "#ff9922",
+      "lines": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "You tore off your own rearview mirror before that last run, Driver. Bold move."
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Every time I glanced up at it, the static showed me the people I walked away from. Easier to floor the gas when you don't have to look back."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Running forward and running away can look awfully similar from the outside. I should know \u2014 I spent ten years digging up buried eras just so I wouldn't have to build a life in this one."
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Whoa, easy with the philosophy, rock-hound. We're supposed to be the cool action heroes."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Heh. Fair enough. Next time we hit the surface, save me a passenger seat. Maybe we both learn to look through the windshield together."
+        }
+      ]
+    },
+    {
+      "id": "bond_3",
+      "afterLevel": "e10",
+      "act": 2,
+      "title": "INTERLUDE III: KEYS TO THE X2",
+      "subtitle": "Pilot, Driver & Soldier \u2022 Prototype Hangar Bay",
+      "backdrop": "hangar_bay",
+      "cast": [
+        "pilot",
+        "driver",
+        "soldier"
+      ],
+      "color": "#ffd447",
+      "lines": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "I froze up there... Crystal Empress showed me his fighter wing, and I completely lost focus. I almost got myself killed \u2014 and nearly dragged you into the wreck."
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "Hey. Look at me, flyboy. You didn't drag me anywhere. I drove straight into that static storm because you're my squad."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Driver's right. Old me would've chewed you out for breaking protocol and sent you to the bench. New me? Catch."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Wait... are these the ignition codes to the X2 Fighter Prototype?!"
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "We're holding the hangar doors while it powers up. Don't fly it for a ghost, Pilot \u2014 fly it for the four idiots down here cheering for you."
+        }
+      ]
+    },
+    {
+      "id": "bond_4",
+      "afterLevel": "e16",
+      "act": 2,
+      "title": "INTERLUDE IV: OUT OF THE LOOP",
+      "subtitle": "Hacker & Pilot \u2022 Citadel Server Deck",
+      "backdrop": "mainframe_grid",
+      "cast": [
+        "hacker",
+        "pilot"
+      ],
+      "color": "#ffe038",
+      "lines": [
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Four layers deep in their synthwave labyrinth... honestly? Part of me wanted to stay in there."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "You? You were trash-talking the Phantom Carrier five minutes ago!"
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Sarcasm is my firewall, genius. Old 8-bit code is safe. Every pattern is predictable. Nobody changes, nobody disappoints you, nobody leaves."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Yeah... real people are messy. Half the time we're crashing into things or yelling over comms. Still beats flying solo in a simulator."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "...Don't tell Soldier I said this, okay? But having a real squad on my headset actually beats a high score. Now let's crack this Regret Shield."
+        }
+      ]
+    },
+    {
+      "id": "bond_5",
+      "afterLevel": "e25",
+      "act": 2,
+      "title": "INTERLUDE V: CAMPFIRE AT PLANETARY DEPTH",
+      "subtitle": "Full Vanguard Squad \u2022 Deep Core Campfire (Before Act III)",
+      "backdrop": "campfire_core",
+      "cast": [
+        "pilot",
+        "soldier",
+        "hacker",
+        "miner",
+        "driver"
+      ],
+      "color": "#ffd447",
+      "lines": [
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Grab a crate around the drill lantern. Hacker says Astral Eclipse's shield feeds on regret \u2014 so before we push into Act III, we drop our baggage right here."
+        },
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "I'll go first. I can't rewrite the academy dogfight. I'm done chasing yesterday's score \u2014 I'm flying for tomorrow."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "My old war manual goes in the fire. I trust this squad \u2014 every wild drift, hack, and drill you crazy kids pull."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "Logging out of my nostalgia loop for good. Live sensors only from here on out."
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "No more rearview mirror. Eyes forward \u2014 and when that core blows, I'm driving EVERY SINGLE ONE of you back to the sun."
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "And I'm smashing the Memory Core box. The past belongs in memory, not in chains. Let's finish this war!"
+        }
+      ]
+    },
+    {
+      "id": "bond_6",
+      "afterLevel": "e38",
+      "act": 3,
+      "title": "EPILOGUE: SUNRISE OVER TOMORROW",
+      "subtitle": "Full Vanguard Squad \u2022 Dawn Over Liberated Earth",
+      "backdrop": "dawn_tomorrow",
+      "cast": [
+        "pilot",
+        "soldier",
+        "hacker",
+        "miner",
+        "driver"
+      ],
+      "color": "#44ff66",
+      "lines": [
+        {
+          "speaker": "THE PILOT",
+          "color": "#ff3355",
+          "text": "Look at that sky... no scanline static, no false illusions. Just real sunlight."
+        },
+        {
+          "speaker": "THE SOLDIER",
+          "color": "#00ffdd",
+          "text": "Not bad for a bunch of misfits stuck in yesterday. Every sector is reporting green."
+        },
+        {
+          "speaker": "THE HACKER",
+          "color": "#ffe038",
+          "text": "So... does this mean we actually have to hang out offline now? Like, grab real pizza?"
+        },
+        {
+          "speaker": "THE DRIVER",
+          "color": "#a855ff",
+          "text": "My treat, nerd \u2014 if you survive my driving to the diner!"
+        },
+        {
+          "speaker": "THE MINER",
+          "color": "#ff9922",
+          "text": "Heh. Good memories aren't meant to freeze us in place. They're supposed to remind us why tomorrow is worth fighting for."
+        },
+        {
+          "speaker": "THE SQUAD",
+          "color": "#ffd447",
+          "text": "TO TOMORROW! \u2605"
         }
       ]
     }

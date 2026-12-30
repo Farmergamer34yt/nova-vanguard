@@ -242,11 +242,11 @@
     else if (LAB.isActive()) LAB.setPaused(true); else if (LAB.isActive()) LAB.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
       if (ROVER.isActive()) {
         if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
-        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
       }
       if (LAB.isActive()) {
         if (k === 'p') { LAB.setPaused(!LAB.isPaused()); return; }
-        if (k === 'escape' && LAB.isPaused()) { LAB.stop(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
+        if (k === 'escape' && LAB.isPaused()) { LAB.stop(); CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
       }
       if (CS.isActive()) {
         if (k === ' ' || k === 'enter') CS.advance();
@@ -261,7 +261,7 @@
       if (k === 'p' && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY')) paused = !paused;
       if ((k === 'e' || k === 'q') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerActiveSkill();
       if ((k === 'b' || k === 'shift') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerNovaBomb();
-      if (k === 'escape' && paused) { paused = false; csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
+      if (k === 'escape' && paused) { paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
     }
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -596,7 +596,7 @@
   // =========================================================
   function selectGalaxyByIdx(idx) { curGalaxyIdx = idx % CFG.GALAXIES.length; curGalaxy = CFG.GALAXIES[curGalaxyIdx]; }
 
-  function startNewRun() {
+  function startNewRun(campaignMode = false) {
     const d = STORE.get();
     mode = d.mode || 'ODYSSEY';
     diffCfg = CFG.DIFFICULTIES[d.difficulty] || CFG.DIFFICULTIES.VETERAN || Object.values(CFG.DIFFICULTIES)[0];
@@ -638,6 +638,7 @@
     csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = '';
     csWrap.classList.remove('hidden');
 
+    if (campaignMode) return;
     if (skillB.startDraft > 0) openDraftModal('APEX ARSENAL // BONUS STARTING DRAFT', false, () => beginCurrentModeStage());
     else beginCurrentModeStage();
   }
@@ -776,19 +777,23 @@
   // BOSS STAGE WITH CINEMATIC INTRO CUTSCENE + ADAPTIVE HP SCALING + UNIQUE FULL SCORE CROSSFADE!
   function startBossStage(targetIdx) {
     bCount = 0; ebCount = 0; enemies.length = 0; fireZones.length = 0; chains.length = 0;
+    const campLv = CAMP.getActiveLevel();
     const spec = CFG.BOSSES[targetIdx % CFG.BOSSES.length];
-    const bgIdx = CFG.GALAXIES.findIndex(g => g.id === spec.galaxy);
+    const galTarget = (campLv && campLv.galaxy) ? campLv.galaxy : spec.galaxy;
+    const bgIdx = CFG.GALAXIES.findIndex(g => g.id === galTarget);
     if (bgIdx >= 0) selectGalaxyByIdx(bgIdx);
 
     const launchBattle = () => {
-      state = 'BOSS_INTRO'; stateTimer = 2.0;
+      state = 'BOSS_INTRO'; stateTimer = 1.9;
       boss = BOSSES.createBoss(targetIdx, diffCfg, W, eclipseLoop, bossAdaptMult, curAscObj);
+      if (campLv && campLv.bossTitleOverride) boss.spec = { ...boss.spec, name: campLv.bossTitleOverride };
       if (dailyMut === 'synergy_chaos') { boss.hp = Math.round(boss.hp * 1.5); boss.maxHp = boss.hp; }
       AUDIO.playSfx('boss_warn', 1.0);
       AUDIO.playBgm(boss.spec.bgm, 1.3);
     };
 
-    if (spec.intro && spec.intro.length > 0) {
+    // Never double-play original boss intro cutscenes when Echoes Campaign cutscenes are active!
+    if (!campLv && spec.intro && spec.intro.length > 0) {
       state = 'CUTSCENE';
       CS.play({
         cutsceneId: 'intro_' + spec.id,
@@ -850,16 +855,18 @@
 
   function onBossDeathAnimFinished(defeatedSpec) {
     bossCounter++;
+    const campLv = CAMP.getActiveLevel();
+    if (campLv && campLv.mode === 'ORBITAL') {
+      // Skip original bosses.json defeat cutscene — Echoes of the Past plays its own story outro!
+      csWrap.classList.add('hidden');
+      state = 'MENU';
+      CAMP.handleCampaignVictory(campLv);
+      return;
+    }
+
     const brDef = CFG.BOSS_RELICS.find(x => x.id === defeatedSpec.exclusiveRelic) || null;
 
     const afterCutscene = () => {
-      const campLv = CAMP.getActiveLevel();
-      if (campLv && campLv.mode === 'ORBITAL') {
-        csWrap.classList.add('hidden');
-        state = 'MENU';
-        CAMP.handleCampaignVictory(campLv);
-        return;
-      }
       if (activeStoryMission && activeStoryMission.mode === 'SPACE') {
         const sm = activeStoryMission; activeStoryMission = null;
         const firstDone = STORE.completeStoryMission(sm.id);
@@ -1087,7 +1094,7 @@
     UI.showGameOver({
       victory, score, stage, kills: runKills, maxCombo, adaptMult: bossAdaptMult, bossesSlain: runBosses,
       ascension: curAscObj.lv, ascUnlocked: victory ? d.maxAscension : 0,
-      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build, storyReward, isRover: false
+      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build, storyReward, isRover: false, campaignLevel: CAMP.getActiveLevel()
     });
   }
 
@@ -1522,6 +1529,15 @@
     }
 
     if (state === 'PLAYING' && mode !== 'ENDLESS' && enemies.length === 0) {
+      const campLv = CAMP.getActiveLevel();
+      if (campLv && campLv.mode === 'ORBITAL') {
+        earnStarlight(40); STORE.save();
+        openDraftModal(`VANGUARD CLEARED // PREP FOR ${campLv.bossName.toUpperCase()}`, true, () => {
+          bossCounter = campLv.orbitalBossIdx || 0;
+          startBossStage(bossCounter);
+        });
+        return;
+      }
       const d = STORE.get();
       if (stage > d.stats.maxStageCleared) d.stats.maxStageCleared = stage;
       d.stats.stagesClearedTotal = (d.stats.stagesClearedTotal || 0) + 1;
@@ -1578,6 +1594,17 @@
     const sy1 = starSlowY | 0, sy2 = starFastY | 0;
     ctx.drawImage(TEX.starSlow, 0, sy1 - H); ctx.drawImage(TEX.starSlow, 0, sy1);
     if (activeTier >= 1) { ctx.drawImage(TEX.starFast, 0, sy2 - H); ctx.drawImage(TEX.starFast, 0, sy2); }
+    if (activeTier >= 2 && (state === 'STAGE_INTRO' || state === 'BOSS_INTRO' || state === 'BONUS_INTRO' || player.overdriveTimer > 0)) {
+      ctx.strokeStyle = player.overdriveTimer > 0 ? 'rgba(56,232,255,0.45)' : 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let ws = 0; ws < 14; ws++) {
+        const wx = (ws * 41 + 17) % W;
+        const wy = ((globalTime * 720 + ws * 97) % (H + 80)) - 40;
+        ctx.moveTo(wx, wy); ctx.lineTo(wx, wy + 34);
+      }
+      ctx.stroke();
+    }
 
     // Animated Retro-Galaga Patrol behind the Dungeon Main Menu!
     if (state === 'MENU' || state === 'DRAFT' || state === 'EVENT' || state === 'CUTSCENE') {
@@ -1637,7 +1664,18 @@
         } else {
           const sz = Math.round((player.dual ? 35 : 40) * st.shipScale);
           const origins = player.dual ? [player.x - 16, player.x + 16] : [player.x];
-          for (const ox of origins) { queueGlow(player.fortressTimer > 0 ? TEX.glowAmber : TEX.glowAmber, ox, player.y + 18, 18, 0.55); drawSpriteFitted(playerImg, ox, player.y, sz, sz, 0); }
+          const trailCos = getCosmetic('trails');
+          const tCols = (trailCos && trailCos.colors) ? trailCos.colors : ['#ff7700', '#ffe44d'];
+          const tLen = 14 + Math.sin(globalTime * 42) * 5 + (player.overdriveTimer > 0 ? 10 : 0);
+          for (const ox of origins) {
+            ctx.fillStyle = tCols[0]; ctx.globalAlpha = 0.72;
+            ctx.beginPath(); ctx.moveTo(ox - 5, player.y + 13); ctx.lineTo(ox + 5, player.y + 13); ctx.lineTo(ox, player.y + 15 + tLen); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = tCols[1] || '#ffffff'; ctx.globalAlpha = 0.92;
+            ctx.beginPath(); ctx.moveTo(ox - 2.5, player.y + 13); ctx.lineTo(ox + 2.5, player.y + 13); ctx.lineTo(ox, player.y + 13 + tLen * 0.62); ctx.closePath(); ctx.fill();
+            ctx.globalAlpha = 1;
+            queueGlow(player.fortressTimer > 0 ? TEX.glowAmber : TEX.glowCyan, ox, player.y + 18, 18, 0.52);
+            drawSpriteFitted(playerImg, ox, player.y, sz, sz, 0);
+          }
           if (build.cls.id === 'mirrortwin') {
             ctx.globalAlpha = 0.55; drawSpriteFitted(playerImg, W - player.x, player.y, sz, sz, 0);
             if (player.triMirrorTimer > 0) { drawSpriteFitted(playerImg, Math.max(24, player.x - 75), player.y, sz * 0.85, sz * 0.85, 0); drawSpriteFitted(playerImg, Math.min(W - 24, player.x + 75), player.y, sz * 0.85, sz * 0.85, 0); }
@@ -1826,11 +1864,36 @@
     syncCredits: () => UI.syncCredits(),
     orbital: (lv) => {
       ROVER.stop(); LAB.stop(); activeStoryMission = null;
-      startNewRun();
+      startNewRun(true);
       const gIdx = CFG.GALAXIES.findIndex(g => g.id === lv.galaxy);
       selectGalaxyByIdx(gIdx >= 0 ? gIdx : 0);
-      bossCounter = lv.orbitalBossIdx || 0;
-      startBossStage(bossCounter);
+      stage = Math.max(1, Math.ceil((lv.beat || 1) / 2));
+
+      // Story-accurate X2 Fighter Prototype from Beat 10 onward!
+      if (lv.x2Fighter) {
+        player.dual = true;
+        player.shieldHp = Math.min(6, Math.max(player.shieldHp, 2) + 1);
+        player.shieldTimer = 30;
+        spawnPopup(W / 2, H / 2 - 48, '★ X2 FIGHTER PROTOTYPE ACTIVE! ★', '#ffd447', 15, 2.0, true);
+      }
+
+      const beginBattle = () => {
+        if (lv.hasVanguardWave) {
+          startCombatStage(false);
+        } else {
+          bossCounter = lv.orbitalBossIdx || 0;
+          startBossStage(bossCounter);
+        }
+      };
+
+      // Chain starting campaign drafts cleanly so later beats feel appropriately powered!
+      const nDrafts = lv.startingDrafts || 0;
+      const runDraftChain = (left, total) => {
+        if (left <= 0) { beginBattle(); return; }
+        const idx = total - left + 1;
+        openDraftModal(`${lv.x2Fighter ? 'X2 FIGHTER' : 'VANGUARD'} LOADOUT (${idx}/${total})`, lv.beat >= 10, () => runDraftChain(left - 1, total));
+      };
+      runDraftChain(nDrafts, nDrafts);
     },
     rover: (lv) => {
       LAB.stop(); activeStoryMission = null;
@@ -1839,10 +1902,12 @@
       ROVER.start({
         galaxyId: lv.galaxy || 'acid',
         zone: lv.roverZone || 1,
+        bossNameOverride: lv.bossTitleOverride || lv.bossName,
+        startWepOverride: lv.roverWepStart || null,
         onFinish: (res) => {
           csWrap.classList.add('hidden');
           if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
-          else { CAMP.clearActiveLevel(); state = 'GAME_OVER'; UI.showGameOver({ ...res, isRover: true }); }
+          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, isRover: true, campaignLevel: lv }); }
         }
       });
     },
@@ -1853,11 +1918,13 @@
       LAB.start({
         floor: lv.labFloor || 1,
         singleFloorClear: true,
+        bossNameOverride: lv.bossTitleOverride || lv.bossName,
+        forceStartDraft: !!lv.labStartDraft,
         onDraft: (title, picks, cb) => UI.showLabyrinthDraft(title, picks, cb),
         onFinish: (res) => {
           csWrap.classList.add('hidden');
           if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
-          else { CAMP.clearActiveLevel(); state = 'GAME_OVER'; UI.showGameOver(res); }
+          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel: lv }); }
         }
       });
     }

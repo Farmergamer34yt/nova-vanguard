@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="${1:-v9.1.0}"
+VERSION="${1:-v9.2.0}"
 VER_NUM="${VERSION#v}"
 REPO_NAME="${2:-nova-vanguard}"
 
@@ -36,7 +36,7 @@ echo "[2/5] Committing changes..."
 if [ ! -d ".git" ]; then git init -b main; fi
 git add -A
 if ! git diff --cached --quiet; then
-  git commit -m "release($VERSION): Nova Vanguard $VERSION — 7 Labyrinth Bosses, Convergence Teaser & Multi-OS Release Fixes"
+  git commit -m "release($VERSION): Nova Vanguard $VERSION — Echoes of the Past Campaign, Squad Interludes, Illustrated Cutscenes, Mode Visual Glow-Ups & Bug Fixes"
 fi
 
 echo "[3/5] Pushing main & tag $VERSION..."
