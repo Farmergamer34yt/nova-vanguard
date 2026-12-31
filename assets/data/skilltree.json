@@ -2733,5 +2733,1688 @@
         "lv5"
       ]
     ]
+  },
+  "subterra": {
+    "coreId": "core_sub",
+    "branches": [
+      {
+        "id": "bore",
+        "name": "BORE & TREADS",
+        "color": "#ffd447",
+        "deg": -90.0
+      },
+      {
+        "id": "thermal",
+        "name": "THERMAL & HULL",
+        "color": "#ff7a1a",
+        "deg": 0.0
+      },
+      {
+        "id": "seismic",
+        "name": "SEISMIC WARFARE",
+        "color": "#00ffdd",
+        "deg": 90.0
+      },
+      {
+        "id": "prospect",
+        "name": "SONAR & LOOT",
+        "color": "#a855ff",
+        "deg": 180.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "core_sub",
+        "branch": "core",
+        "name": "SUBTERRA NEXUS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Project Subterra web. +8% drill speed.",
+        "fx": {
+          "subDrill": 0.08
+        }
+      },
+      {
+        "id": "sa1",
+        "branch": "bore",
+        "name": "Hardened Bit",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_sub"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+9% drill speed.",
+        "fx": {
+          "subDrill": 0.09
+        }
+      },
+      {
+        "id": "sa2",
+        "branch": "bore",
+        "name": "Oiled Treads",
+        "max": 2,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "sa1",
+          "sd3"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+7% tunnel speed.",
+        "fx": {
+          "subSpd": 0.07
+        }
+      },
+      {
+        "id": "sa3",
+        "branch": "bore",
+        "name": "Overclock [Shift]",
+        "max": 3,
+        "cost": 320,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "sa2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "-14% Overclock cooldown.",
+        "fx": {
+          "subDashCdr": 0.14
+        }
+      },
+      {
+        "id": "sa4",
+        "branch": "bore",
+        "name": "Long Overclock",
+        "max": 2,
+        "cost": 440,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "sa2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Overclock bores 1 tile further.",
+        "fx": {
+          "subDashLen": 1
+        }
+      },
+      {
+        "id": "sa5",
+        "branch": "bore",
+        "name": "Fault Rider",
+        "max": 2,
+        "cost": 560,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "sa3",
+          "sa4",
+          "sd6"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+10% drill and tunnel speed.",
+        "fx": {
+          "subDrill": 0.1,
+          "subSpd": 0.1
+        }
+      },
+      {
+        "id": "sa6",
+        "branch": "bore",
+        "name": "Molten Edge",
+        "max": 2,
+        "cost": 680,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "sa5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Overclock deals +50% damage.",
+        "fx": {
+          "subDashDmg": 0.5
+        }
+      },
+      {
+        "id": "sa7",
+        "branch": "bore",
+        "name": "Clean Bore",
+        "max": 1,
+        "cost": 820,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "sa5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Overclock builds no heat.",
+        "fx": {
+          "subDashCool": 1
+        }
+      },
+      {
+        "id": "sa8",
+        "branch": "bore",
+        "name": "KEYSTONE: WORLD-PIERCER",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "sa6",
+          "sa7"
+        ],
+        "color": "#ffd447",
+        "keystone": true,
+        "desc": "+35% drill speed, +2 Overclock tiles, +100% Overclock damage!",
+        "fx": {
+          "subDrill": 0.35,
+          "subDashLen": 2,
+          "subDashDmg": 1
+        }
+      },
+      {
+        "id": "sb1",
+        "branch": "thermal",
+        "name": "Heat Sinks",
+        "max": 3,
+        "cost": 150,
+        "x": 92,
+        "y": 0,
+        "req": [
+          "core_sub"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Drill builds 9% less heat.",
+        "fx": {
+          "subHeat": 0.09
+        }
+      },
+      {
+        "id": "sb2",
+        "branch": "thermal",
+        "name": "Vent Ports",
+        "max": 3,
+        "cost": 230,
+        "x": 172,
+        "y": 0,
+        "req": [
+          "sb1",
+          "sa3"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Heat vents 20% faster.",
+        "fx": {
+          "subCool": 0.2
+        }
+      },
+      {
+        "id": "sb3",
+        "branch": "thermal",
+        "name": "Reinforced Hull",
+        "max": 2,
+        "cost": 330,
+        "x": 250,
+        "y": -56,
+        "req": [
+          "sb2"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "+1 max HP.",
+        "fx": {
+          "subHp": 1
+        }
+      },
+      {
+        "id": "sb4",
+        "branch": "thermal",
+        "name": "Lava Skin",
+        "max": 1,
+        "cost": 430,
+        "x": 250,
+        "y": 56,
+        "req": [
+          "sb2"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Lava no longer damages your rig.",
+        "fx": {
+          "subLava": 1
+        }
+      },
+      {
+        "id": "sb5",
+        "branch": "thermal",
+        "name": "Strata Shield",
+        "max": 2,
+        "cost": 550,
+        "x": 330,
+        "y": 0,
+        "req": [
+          "sb3",
+          "sb4",
+          "sa6"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Start each dig with +1 shield.",
+        "fx": {
+          "subShield": 1
+        }
+      },
+      {
+        "id": "sb6",
+        "branch": "thermal",
+        "name": "Field Welds",
+        "max": 1,
+        "cost": 680,
+        "x": 412,
+        "y": -56,
+        "req": [
+          "sb5"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Repair 1 HP every 14 monster kills.",
+        "fx": {
+          "subRegen": 14
+        }
+      },
+      {
+        "id": "sb7",
+        "branch": "thermal",
+        "name": "Quick Restart",
+        "max": 1,
+        "cost": 820,
+        "x": 412,
+        "y": 56,
+        "req": [
+          "sb5"
+        ],
+        "color": "#ff7a1a",
+        "keystone": false,
+        "desc": "Overheating recovers twice as fast.",
+        "fx": {
+          "subRestart": 1
+        }
+      },
+      {
+        "id": "sb8",
+        "branch": "thermal",
+        "name": "KEYSTONE: CORE FURNACE",
+        "max": 1,
+        "cost": 1300,
+        "x": 500,
+        "y": 0,
+        "req": [
+          "sb6",
+          "sb7"
+        ],
+        "color": "#ff7a1a",
+        "keystone": true,
+        "desc": "+2 HP, +1 shield, 25% less heat!",
+        "fx": {
+          "subHp": 2,
+          "subShield": 1,
+          "subHeat": 0.25
+        }
+      },
+      {
+        "id": "sc1",
+        "branch": "seismic",
+        "name": "Resonance",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": 92,
+        "req": [
+          "core_sub"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+10% Pressure Wave damage.",
+        "fx": {
+          "subWave": 0.1
+        }
+      },
+      {
+        "id": "sc2",
+        "branch": "seismic",
+        "name": "Wave Reach",
+        "max": 3,
+        "cost": 240,
+        "x": 0,
+        "y": 172,
+        "req": [
+          "sc1",
+          "sb3"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+1 Pressure Wave range.",
+        "fx": {
+          "subWaveRange": 1
+        }
+      },
+      {
+        "id": "sc3",
+        "branch": "seismic",
+        "name": "Rapid Hammer",
+        "max": 2,
+        "cost": 340,
+        "x": 56,
+        "y": 250,
+        "req": [
+          "sc2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+12% Pressure Wave fire rate.",
+        "fx": {
+          "subWaveRof": 0.12
+        }
+      },
+      {
+        "id": "sc4",
+        "branch": "seismic",
+        "name": "Rockslide",
+        "max": 2,
+        "cost": 450,
+        "x": -56,
+        "y": 250,
+        "req": [
+          "sc2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+25% boulder damage.",
+        "fx": {
+          "subBoulder": 0.25
+        }
+      },
+      {
+        "id": "sc5",
+        "branch": "seismic",
+        "name": "Titan Slayer",
+        "max": 2,
+        "cost": 570,
+        "x": 0,
+        "y": 330,
+        "req": [
+          "sc3",
+          "sc4",
+          "sb6"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+12% boss damage.",
+        "fx": {
+          "subBossDmg": 0.12
+        }
+      },
+      {
+        "id": "sc6",
+        "branch": "seismic",
+        "name": "Hard Hat",
+        "max": 1,
+        "cost": 700,
+        "x": 56,
+        "y": 412,
+        "req": [
+          "sc5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Your own rockslides never hurt you.",
+        "fx": {
+          "subBoulderSafe": 1
+        }
+      },
+      {
+        "id": "sc7",
+        "branch": "seismic",
+        "name": "Aftershock",
+        "max": 1,
+        "cost": 860,
+        "x": -56,
+        "y": 412,
+        "req": [
+          "sc5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Waves stun monsters twice as long.",
+        "fx": {
+          "subStun": 1
+        }
+      },
+      {
+        "id": "sc8",
+        "branch": "seismic",
+        "name": "KEYSTONE: TECTONIC FURY",
+        "max": 1,
+        "cost": 1350,
+        "x": 0,
+        "y": 500,
+        "req": [
+          "sc6",
+          "sc7"
+        ],
+        "color": "#00ffdd",
+        "keystone": true,
+        "desc": "Waves fire both ways and deal +30% damage!",
+        "fx": {
+          "subTwin": 1,
+          "subWave": 0.3
+        }
+      },
+      {
+        "id": "sd1",
+        "branch": "prospect",
+        "name": "Sonar Tuning [E]",
+        "max": 3,
+        "cost": 150,
+        "x": -92,
+        "y": 0,
+        "req": [
+          "core_sub"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "-12% Sonar cooldown.",
+        "fx": {
+          "subSonar": 0.12
+        }
+      },
+      {
+        "id": "sd2",
+        "branch": "prospect",
+        "name": "Wide Ping",
+        "max": 3,
+        "cost": 240,
+        "x": -172,
+        "y": 0,
+        "req": [
+          "sd1",
+          "sc3"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+1 Sonar radius.",
+        "fx": {
+          "subSonarR": 1
+        }
+      },
+      {
+        "id": "sd3",
+        "branch": "prospect",
+        "name": "Bright Lamp",
+        "max": 2,
+        "cost": 340,
+        "x": -250,
+        "y": 56,
+        "req": [
+          "sd2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+1 lamp radius.",
+        "fx": {
+          "subLight": 1
+        }
+      },
+      {
+        "id": "sd4",
+        "branch": "prospect",
+        "name": "Gem Appraiser",
+        "max": 2,
+        "cost": 460,
+        "x": -250,
+        "y": -56,
+        "req": [
+          "sd2"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "+12% Starlight from digging.",
+        "fx": {
+          "subLoot": 0.12
+        }
+      },
+      {
+        "id": "sd5",
+        "branch": "prospect",
+        "name": "Surveyor",
+        "max": 2,
+        "cost": 580,
+        "x": -330,
+        "y": 0,
+        "req": [
+          "sd3",
+          "sd4",
+          "sc6"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Boss gate needs 10% fewer gems.",
+        "fx": {
+          "subQuota": 0.1
+        }
+      },
+      {
+        "id": "sd6",
+        "branch": "prospect",
+        "name": "Magnetized Hopper",
+        "max": 1,
+        "cost": 700,
+        "x": -412,
+        "y": 56,
+        "req": [
+          "sd5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Pulls gems from 1 tile away.",
+        "fx": {
+          "subMagnet": 1
+        }
+      },
+      {
+        "id": "sd7",
+        "branch": "prospect",
+        "name": "Head Start",
+        "max": 1,
+        "cost": 860,
+        "x": -412,
+        "y": -56,
+        "req": [
+          "sd5"
+        ],
+        "color": "#a855ff",
+        "keystone": false,
+        "desc": "Begin free-play digs with a draft.",
+        "fx": {
+          "subStartDraft": 1
+        }
+      },
+      {
+        "id": "sd8",
+        "branch": "prospect",
+        "name": "KEYSTONE: MOTHERLODE",
+        "max": 1,
+        "cost": 1350,
+        "x": -500,
+        "y": 0,
+        "req": [
+          "sd6",
+          "sd7"
+        ],
+        "color": "#a855ff",
+        "keystone": true,
+        "desc": "+40% Starlight, 15% smaller gem quota, +2 Sonar radius!",
+        "fx": {
+          "subLoot": 0.4,
+          "subQuota": 0.15,
+          "subSonarR": 2
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_sub",
+        "sa1"
+      ],
+      [
+        "sa1",
+        "sa2"
+      ],
+      [
+        "sa2",
+        "sa3"
+      ],
+      [
+        "sa2",
+        "sa4"
+      ],
+      [
+        "sa3",
+        "sa5"
+      ],
+      [
+        "sa4",
+        "sa5"
+      ],
+      [
+        "sa5",
+        "sa6"
+      ],
+      [
+        "sa5",
+        "sa7"
+      ],
+      [
+        "sa6",
+        "sa8"
+      ],
+      [
+        "sa7",
+        "sa8"
+      ],
+      [
+        "core_sub",
+        "sb1"
+      ],
+      [
+        "sb1",
+        "sb2"
+      ],
+      [
+        "sb2",
+        "sb3"
+      ],
+      [
+        "sb2",
+        "sb4"
+      ],
+      [
+        "sb3",
+        "sb5"
+      ],
+      [
+        "sb4",
+        "sb5"
+      ],
+      [
+        "sb5",
+        "sb6"
+      ],
+      [
+        "sb5",
+        "sb7"
+      ],
+      [
+        "sb6",
+        "sb8"
+      ],
+      [
+        "sb7",
+        "sb8"
+      ],
+      [
+        "core_sub",
+        "sc1"
+      ],
+      [
+        "sc1",
+        "sc2"
+      ],
+      [
+        "sc2",
+        "sc3"
+      ],
+      [
+        "sc2",
+        "sc4"
+      ],
+      [
+        "sc3",
+        "sc5"
+      ],
+      [
+        "sc4",
+        "sc5"
+      ],
+      [
+        "sc5",
+        "sc6"
+      ],
+      [
+        "sc5",
+        "sc7"
+      ],
+      [
+        "sc6",
+        "sc8"
+      ],
+      [
+        "sc7",
+        "sc8"
+      ],
+      [
+        "core_sub",
+        "sd1"
+      ],
+      [
+        "sd1",
+        "sd2"
+      ],
+      [
+        "sd2",
+        "sd3"
+      ],
+      [
+        "sd2",
+        "sd4"
+      ],
+      [
+        "sd3",
+        "sd5"
+      ],
+      [
+        "sd4",
+        "sd5"
+      ],
+      [
+        "sd5",
+        "sd6"
+      ],
+      [
+        "sd5",
+        "sd7"
+      ],
+      [
+        "sd6",
+        "sd8"
+      ],
+      [
+        "sd7",
+        "sd8"
+      ],
+      [
+        "sa3",
+        "sb2"
+      ],
+      [
+        "sb3",
+        "sc2"
+      ],
+      [
+        "sc3",
+        "sd2"
+      ],
+      [
+        "sd3",
+        "sa2"
+      ],
+      [
+        "sa6",
+        "sb5"
+      ],
+      [
+        "sb6",
+        "sc5"
+      ],
+      [
+        "sc6",
+        "sd5"
+      ],
+      [
+        "sd6",
+        "sa5"
+      ]
+    ]
+  },
+  "drift": {
+    "coreId": "core_dri",
+    "branches": [
+      {
+        "id": "engine",
+        "name": "ENGINE & GRIP",
+        "color": "#ff44ee",
+        "deg": -90.0
+      },
+      {
+        "id": "nitro",
+        "name": "DRIFT & NITRO",
+        "color": "#ffd447",
+        "deg": 0.0
+      },
+      {
+        "id": "pursuit",
+        "name": "PURSUIT WARFARE",
+        "color": "#ff3355",
+        "deg": 90.0
+      },
+      {
+        "id": "convoy",
+        "name": "ARMOR & LOOT",
+        "color": "#00ffdd",
+        "deg": 180.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "core_dri",
+        "branch": "core",
+        "name": "DRIFT NEXUS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Arcade Drift web. +2% top speed.",
+        "fx": {
+          "drSpd": 0.02
+        }
+      },
+      {
+        "id": "da1",
+        "branch": "engine",
+        "name": "Tuned Engine",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_dri"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+2% top speed.",
+        "fx": {
+          "drSpd": 0.02
+        }
+      },
+      {
+        "id": "da2",
+        "branch": "engine",
+        "name": "Tire Compound",
+        "max": 3,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "da1",
+          "dd3"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+6% steering grip.",
+        "fx": {
+          "drGrip": 0.06
+        }
+      },
+      {
+        "id": "da3",
+        "branch": "engine",
+        "name": "Quick Launch",
+        "max": 2,
+        "cost": 320,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "da2"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+15% acceleration.",
+        "fx": {
+          "drAcc": 0.15
+        }
+      },
+      {
+        "id": "da4",
+        "branch": "engine",
+        "name": "Shock Absorbers",
+        "max": 2,
+        "cost": 440,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "da2"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "Keep 15% more speed after a crash.",
+        "fx": {
+          "drTough": 0.15
+        }
+      },
+      {
+        "id": "da5",
+        "branch": "engine",
+        "name": "Racing Line",
+        "max": 2,
+        "cost": 560,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "da3",
+          "da4",
+          "dd6"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+4% speed and +6% grip.",
+        "fx": {
+          "drSpd": 0.04,
+          "drGrip": 0.06
+        }
+      },
+      {
+        "id": "da6",
+        "branch": "engine",
+        "name": "Off-Road Kit",
+        "max": 1,
+        "cost": 680,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "da5"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "Leaving the road slows you far less.",
+        "fx": {
+          "drOffroad": 1
+        }
+      },
+      {
+        "id": "da7",
+        "branch": "engine",
+        "name": "Downforce",
+        "max": 1,
+        "cost": 820,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "da5"
+        ],
+        "color": "#ff44ee",
+        "keystone": false,
+        "desc": "+12% grip.",
+        "fx": {
+          "drGrip": 0.12
+        }
+      },
+      {
+        "id": "da8",
+        "branch": "engine",
+        "name": "KEYSTONE: ESCAPE VELOCITY",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "da6",
+          "da7"
+        ],
+        "color": "#ff44ee",
+        "keystone": true,
+        "desc": "+8% top speed, +15% grip, +25% acceleration!",
+        "fx": {
+          "drSpd": 0.08,
+          "drGrip": 0.15,
+          "drAcc": 0.25
+        }
+      },
+      {
+        "id": "db1",
+        "branch": "nitro",
+        "name": "Drift Charge",
+        "max": 3,
+        "cost": 150,
+        "x": 92,
+        "y": 0,
+        "req": [
+          "core_dri"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Drifts charge 9% faster.",
+        "fx": {
+          "drDrift": 0.09
+        }
+      },
+      {
+        "id": "db2",
+        "branch": "nitro",
+        "name": "Fuel Injector",
+        "max": 3,
+        "cost": 230,
+        "x": 172,
+        "y": 0,
+        "req": [
+          "db1",
+          "da3"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+9% nitro gains.",
+        "fx": {
+          "drNitro": 0.09
+        }
+      },
+      {
+        "id": "db3",
+        "branch": "nitro",
+        "name": "Long Burn",
+        "max": 2,
+        "cost": 330,
+        "x": 250,
+        "y": -56,
+        "req": [
+          "db2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Nitro drains 9% slower.",
+        "fx": {
+          "drNitroEff": 0.09
+        }
+      },
+      {
+        "id": "db4",
+        "branch": "nitro",
+        "name": "Slipstream",
+        "max": 2,
+        "cost": 430,
+        "x": 250,
+        "y": 56,
+        "req": [
+          "db2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Drafting charges 50% faster.",
+        "fx": {
+          "drSlip": 0.5
+        }
+      },
+      {
+        "id": "db5",
+        "branch": "nitro",
+        "name": "Full Tank",
+        "max": 2,
+        "cost": 550,
+        "x": 330,
+        "y": 0,
+        "req": [
+          "db3",
+          "db4",
+          "da6"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Start with +25 nitro.",
+        "fx": {
+          "drNitroStart": 25
+        }
+      },
+      {
+        "id": "db6",
+        "branch": "nitro",
+        "name": "Perfect Form",
+        "max": 1,
+        "cost": 680,
+        "x": 412,
+        "y": -56,
+        "req": [
+          "db5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Perfect drifts also restore 1 rocket.",
+        "fx": {
+          "drPerfectRocket": 1
+        }
+      },
+      {
+        "id": "db7",
+        "branch": "nitro",
+        "name": "Overburn",
+        "max": 1,
+        "cost": 820,
+        "x": 412,
+        "y": 56,
+        "req": [
+          "db5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "+8% nitro top speed.",
+        "fx": {
+          "drNitroPow": 0.08
+        }
+      },
+      {
+        "id": "db8",
+        "branch": "nitro",
+        "name": "KEYSTONE: INFINITE DRIFT",
+        "max": 1,
+        "cost": 1300,
+        "x": 500,
+        "y": 0,
+        "req": [
+          "db6",
+          "db7"
+        ],
+        "color": "#ffd447",
+        "keystone": true,
+        "desc": "+30% drift charge, +25% nitro gains, 20% slower drain!",
+        "fx": {
+          "drDrift": 0.3,
+          "drNitro": 0.25,
+          "drNitroEff": 0.2
+        }
+      },
+      {
+        "id": "dc1",
+        "branch": "pursuit",
+        "name": "Ram Plate",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": 92,
+        "req": [
+          "core_dri"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+10% ram damage.",
+        "fx": {
+          "drRam": 0.1
+        }
+      },
+      {
+        "id": "dc2",
+        "branch": "pursuit",
+        "name": "Extra Rockets [B]",
+        "max": 2,
+        "cost": 240,
+        "x": 0,
+        "y": 172,
+        "req": [
+          "dc1",
+          "db3"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+1 rocket capacity.",
+        "fx": {
+          "drRocket": 1
+        }
+      },
+      {
+        "id": "dc3",
+        "branch": "pursuit",
+        "name": "EMP Coils [E]",
+        "max": 3,
+        "cost": 340,
+        "x": 56,
+        "y": 250,
+        "req": [
+          "dc2"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "-10% EMP cooldown.",
+        "fx": {
+          "drEmpCdr": 0.1
+        }
+      },
+      {
+        "id": "dc4",
+        "branch": "pursuit",
+        "name": "Warheads",
+        "max": 2,
+        "cost": 450,
+        "x": -56,
+        "y": 250,
+        "req": [
+          "dc2"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+18% rocket damage.",
+        "fx": {
+          "drRocketDmg": 0.18
+        }
+      },
+      {
+        "id": "dc5",
+        "branch": "pursuit",
+        "name": "Boss Hunter",
+        "max": 2,
+        "cost": 570,
+        "x": 0,
+        "y": 330,
+        "req": [
+          "dc3",
+          "dc4",
+          "db6"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+12% boss damage.",
+        "fx": {
+          "drBossDmg": 0.12
+        }
+      },
+      {
+        "id": "dc6",
+        "branch": "pursuit",
+        "name": "Deep Stun",
+        "max": 1,
+        "cost": 700,
+        "x": 56,
+        "y": 412,
+        "req": [
+          "dc5"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "EMP stuns bosses 1s longer.",
+        "fx": {
+          "drEmpStun": 1
+        }
+      },
+      {
+        "id": "dc7",
+        "branch": "pursuit",
+        "name": "Wrecker",
+        "max": 1,
+        "cost": 860,
+        "x": -56,
+        "y": 412,
+        "req": [
+          "dc5"
+        ],
+        "color": "#ff3355",
+        "keystone": false,
+        "desc": "+15% ram damage.",
+        "fx": {
+          "drRam": 0.15
+        }
+      },
+      {
+        "id": "dc8",
+        "branch": "pursuit",
+        "name": "KEYSTONE: ROAD WARLORD",
+        "max": 1,
+        "cost": 1350,
+        "x": 0,
+        "y": 500,
+        "req": [
+          "dc6",
+          "dc7"
+        ],
+        "color": "#ff3355",
+        "keystone": true,
+        "desc": "+35% ram, +35% rocket damage, +1 rocket!",
+        "fx": {
+          "drRam": 0.35,
+          "drRocketDmg": 0.35,
+          "drRocket": 1
+        }
+      },
+      {
+        "id": "dd1",
+        "branch": "convoy",
+        "name": "Roll Cage",
+        "max": 2,
+        "cost": 150,
+        "x": -92,
+        "y": 0,
+        "req": [
+          "core_dri"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+1 max HP.",
+        "fx": {
+          "drHp": 1
+        }
+      },
+      {
+        "id": "dd2",
+        "branch": "convoy",
+        "name": "Phase Bumper",
+        "max": 2,
+        "cost": 240,
+        "x": -172,
+        "y": 0,
+        "req": [
+          "dd1",
+          "dc3"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Start with +1 shield.",
+        "fx": {
+          "drShield": 1
+        }
+      },
+      {
+        "id": "dd3",
+        "branch": "convoy",
+        "name": "Star Magnet",
+        "max": 2,
+        "cost": 340,
+        "x": -250,
+        "y": 56,
+        "req": [
+          "dd2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Wider pickup radius.",
+        "fx": {
+          "drMagnet": 0.08
+        }
+      },
+      {
+        "id": "dd4",
+        "branch": "convoy",
+        "name": "Bounty Plates",
+        "max": 3,
+        "cost": 460,
+        "x": -250,
+        "y": -56,
+        "req": [
+          "dd2"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "+12% Starlight from driving.",
+        "fx": {
+          "drLoot": 0.12
+        }
+      },
+      {
+        "id": "dd5",
+        "branch": "convoy",
+        "name": "Mirage Sensors",
+        "max": 1,
+        "cost": 580,
+        "x": -330,
+        "y": 0,
+        "req": [
+          "dd3",
+          "dd4",
+          "dc6"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Mirage barriers are outlined.",
+        "fx": {
+          "drMirage": 1
+        }
+      },
+      {
+        "id": "dd6",
+        "branch": "convoy",
+        "name": "Pit Crew",
+        "max": 1,
+        "cost": 700,
+        "x": -412,
+        "y": 56,
+        "req": [
+          "dd5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Every 9 wrecks repairs 1 HP.",
+        "fx": {
+          "drRegen": 9
+        }
+      },
+      {
+        "id": "dd7",
+        "branch": "convoy",
+        "name": "Head Start",
+        "max": 1,
+        "cost": 860,
+        "x": -412,
+        "y": -56,
+        "req": [
+          "dd5"
+        ],
+        "color": "#00ffdd",
+        "keystone": false,
+        "desc": "Begin free-play drives with a draft.",
+        "fx": {
+          "drStartDraft": 1
+        }
+      },
+      {
+        "id": "dd8",
+        "branch": "convoy",
+        "name": "KEYSTONE: CONVOY LEADER",
+        "max": 1,
+        "cost": 1350,
+        "x": -500,
+        "y": 0,
+        "req": [
+          "dd6",
+          "dd7"
+        ],
+        "color": "#00ffdd",
+        "keystone": true,
+        "desc": "+2 HP, +1 shield, +35% Starlight!",
+        "fx": {
+          "drHp": 2,
+          "drShield": 1,
+          "drLoot": 0.35
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_dri",
+        "da1"
+      ],
+      [
+        "da1",
+        "da2"
+      ],
+      [
+        "da2",
+        "da3"
+      ],
+      [
+        "da2",
+        "da4"
+      ],
+      [
+        "da3",
+        "da5"
+      ],
+      [
+        "da4",
+        "da5"
+      ],
+      [
+        "da5",
+        "da6"
+      ],
+      [
+        "da5",
+        "da7"
+      ],
+      [
+        "da6",
+        "da8"
+      ],
+      [
+        "da7",
+        "da8"
+      ],
+      [
+        "core_dri",
+        "db1"
+      ],
+      [
+        "db1",
+        "db2"
+      ],
+      [
+        "db2",
+        "db3"
+      ],
+      [
+        "db2",
+        "db4"
+      ],
+      [
+        "db3",
+        "db5"
+      ],
+      [
+        "db4",
+        "db5"
+      ],
+      [
+        "db5",
+        "db6"
+      ],
+      [
+        "db5",
+        "db7"
+      ],
+      [
+        "db6",
+        "db8"
+      ],
+      [
+        "db7",
+        "db8"
+      ],
+      [
+        "core_dri",
+        "dc1"
+      ],
+      [
+        "dc1",
+        "dc2"
+      ],
+      [
+        "dc2",
+        "dc3"
+      ],
+      [
+        "dc2",
+        "dc4"
+      ],
+      [
+        "dc3",
+        "dc5"
+      ],
+      [
+        "dc4",
+        "dc5"
+      ],
+      [
+        "dc5",
+        "dc6"
+      ],
+      [
+        "dc5",
+        "dc7"
+      ],
+      [
+        "dc6",
+        "dc8"
+      ],
+      [
+        "dc7",
+        "dc8"
+      ],
+      [
+        "core_dri",
+        "dd1"
+      ],
+      [
+        "dd1",
+        "dd2"
+      ],
+      [
+        "dd2",
+        "dd3"
+      ],
+      [
+        "dd2",
+        "dd4"
+      ],
+      [
+        "dd3",
+        "dd5"
+      ],
+      [
+        "dd4",
+        "dd5"
+      ],
+      [
+        "dd5",
+        "dd6"
+      ],
+      [
+        "dd5",
+        "dd7"
+      ],
+      [
+        "dd6",
+        "dd8"
+      ],
+      [
+        "dd7",
+        "dd8"
+      ],
+      [
+        "da3",
+        "db2"
+      ],
+      [
+        "db3",
+        "dc2"
+      ],
+      [
+        "dc3",
+        "dd2"
+      ],
+      [
+        "dd3",
+        "da2"
+      ],
+      [
+        "da6",
+        "db5"
+      ],
+      [
+        "db6",
+        "dc5"
+      ],
+      [
+        "dc6",
+        "dd5"
+      ],
+      [
+        "dd6",
+        "da5"
+      ]
+    ]
   }
 }

@@ -11,6 +11,9 @@
   const UI     = window.NV_UI;
   const ROVER  = window.NV_ROVER;
   const LAB    = window.NV_LABYRINTH;
+  const SUB    = window.NV_SUBTERRA;
+  const DRI    = window.NV_DRIFT;
+  const PAD    = window.NV_GAMEPAD;
   const CAMP   = window.NV_CAMPAIGN;
   const TEX    = SPR.TEX;
 
@@ -96,7 +99,7 @@
     b.scytheSide = (o && o.scytheSide) || 1; b.tickCd = 0; b.lastHitId = -1; b.splitDone = !!(o && o.splitDone);
     return b;
   }
-  function killBullet(idx) { const last = --bCount; if (idx < last) { const t = bPool[idx]; bPool[idx] = bPool[last]; bPool[last] = t; } }
+  function killBullet(idx) { if (idx >= bCount) return; const last = --bCount; if (idx < last) { const t = bPool[idx]; bPool[idx] = bPool[last]; bPool[last] = t; } }
 
   const MAX_EBULLETS = 240;
   const ebPool = Array.from({ length: MAX_EBULLETS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 5.5, spr: 0, bounce: false, homing: false, curve: 0, hp: 0, life: 7.5, grazed: false }));
@@ -107,7 +110,8 @@
     b.x = x; b.y = y; b.vx = vx; b.vy = vy; b.r = r; b.spr = spr;
     b.bounce = bounce; b.homing = homing; b.curve = curve; b.hp = hp; b.life = life; b.grazed = false;
   }
-  function killEBullet(idx) { const last = --ebCount; if (idx < last) { const t = ebPool[idx]; ebPool[idx] = ebPool[last]; ebPool[last] = t; } }
+  // Dying or bombing clears the pool mid-loop, so stale indexes must be ignored (ebCount once hit -1 and froze the game)
+  function killEBullet(idx) { if (idx >= ebCount) return; const last = --ebCount; if (idx < last) { const t = ebPool[idx]; ebPool[idx] = ebPool[last]; ebPool[last] = t; } }
 
   const MAX_PARTICLES = 180;
   const particles = Array.from({ length: MAX_PARTICLES }, () => ({ active: false, x: 0, y: 0, vx: 0, vy: 0, size: 2, color: '#fff', life: 0, maxLife: 1 }));
@@ -229,47 +233,70 @@
   // =========================================================
   const keys = {}, justPressed = new Set();
   const wasJustPressed = (k) => justPressed.has(k);
-  window.addEventListener('keydown', e => {
-    const k = e.key.toLowerCase();
-    if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'spacebar'].includes(k)) e.preventDefault();
-    AUDIO.ensureWebAudio();
-    const wasDown = keys[k]; keys[k] = true;
-    if (!wasDown) justPressed.add(k);
+  // Self-contained arcade engines share one contract: start/stop/update/draw/isActive/setPaused
+  const ARCADES = [ROVER, LAB, SUB, DRI];
+  const activeArcade = () => ARCADES.find(m => m.isActive()) || null;
+  const stopArcades = () => { for (const m of ARCADES) m.stop(); };
+  const inOrbit = () => state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY';
+  function abortToHome() {
+    stopArcades(); paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home');
+  }
 
-    if (!wasDown) {
-      if (e.key === 'F9') { UI.toggleDebug(); return; }
-      if (e.key === 'F8') { const inRun = ROVER.isActive() || LAB.isActive() || state === 'PLAYING' || state === 'BOSS_PLAY' || state === 'BONUS_PLAY'; if (ROVER.isActive()) ROVER.setPaused(true);
-    else if (LAB.isActive()) LAB.setPaused(true); else if (LAB.isActive()) LAB.setPaused(true); else if (inRun) paused = true; UI.openBugReport(inRun); return; }
-      if (ROVER.isActive()) {
-        if (k === 'p') { ROVER.setPaused(!ROVER.isPaused()); return; }
-        if (k === 'escape' && ROVER.isPaused()) { ROVER.stop(); CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
-      }
-      if (LAB.isActive()) {
-        if (k === 'p') { LAB.setPaused(!LAB.isPaused()); return; }
-        if (k === 'escape' && LAB.isPaused()) { LAB.stop(); CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); return; }
-      }
-      if (CS.isActive()) {
-        if (k === ' ' || k === 'enter') CS.advance();
-        else if (k === 'escape') CS.finish();
-        return;
-      }
-      if (UI.isDraftOpen()) {
-        if (k === '1') UI.pickDraftIndex(0); else if (k === '2') UI.pickDraftIndex(1);
-        else if (k === '3') UI.pickDraftIndex(2); else if (k === '4') UI.pickDraftIndex(3);
-        return;
-      }
-      if (k === 'p' && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY')) paused = !paused;
-      if ((k === 'e' || k === 'q') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerActiveSkill();
-      if ((k === 'b' || k === 'shift') && (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') && !paused) triggerNovaBomb();
-      if (k === 'escape' && paused) { paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home'); }
+  // Key rebinding: a player's key is translated to the canonical key the engines read.
+  // Arrow keys always work, and a canonical key that was rebound away is ignored.
+  const BINDABLE = ['a', 'd', 'w', 's', ' ', 'k', 'e', 'shift', 'b', 'p'];
+  function translateKey(k) {
+    const binds = STORE.get().settings.keyBinds || {};
+    for (const canon of BINDABLE) if (binds[canon] === k) return canon;
+    if (BINDABLE.includes(k) && binds[k] && binds[k] !== k) return null;
+    return k;
+  }
+  const isTyping = (el) => !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type !== 'checkbox' && el.type !== 'range'));
+
+  // raw = physical key (menus, dialogue), k = canonical action key (gameplay)
+  function pressKey(raw, k = raw) {
+    const wasDown = k !== null && keys[k];
+    if (k !== null) { keys[k] = true; if (!wasDown) justPressed.add(k); }
+    if (wasDown) return;
+    if (raw === 'f9') { UI.toggleDebug(); return; }
+    if (raw === 'f8') {
+      const arc = activeArcade(), inRun = !!arc || inOrbit();
+      if (arc) arc.setPaused(true); else if (inRun) paused = true;
+      UI.openBugReport(inRun); return;
     }
+    if (CS.isActive()) {
+      if (raw === ' ' || raw === 'enter') CS.advance();
+      else if (raw === 'escape') CS.finish();
+      return;
+    }
+    if (UI.isDraftOpen()) { if (raw >= '1' && raw <= '4') UI.pickDraftIndex(Number(raw) - 1); return; }
+    const arc = activeArcade();
+    if (arc) {
+      if (k === 'p') arc.setPaused(!arc.isPaused());
+      else if (raw === 'escape') { if (arc.isPaused()) abortToHome(); else arc.setPaused(true); }
+      return;
+    }
+    if (k === 'p' && inOrbit()) paused = !paused;
+    if ((k === 'e' || k === 'q') && inOrbit() && !paused) triggerActiveSkill();
+    if ((k === 'b' || k === 'shift') && inOrbit() && !paused) triggerNovaBomb();
+    if (raw === 'escape') { if (paused) abortToHome(); else if (inOrbit()) paused = true; }
+  }
+  function releaseKey(k) { if (k !== null) keys[k] = false; }
+
+  window.addEventListener('keydown', e => {
+    if (isTyping(e.target)) return; // bug reports and save codes need their spaces and letters
+    const raw = e.key === 'Spacebar' ? ' ' : e.key.toLowerCase();
+    if (UI.isCapturingKey()) { e.preventDefault(); UI.captureKey(raw); return; }
+    if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' '].includes(raw)) e.preventDefault();
+    if (e.metaKey || e.ctrlKey) return;
+    AUDIO.ensureWebAudio();
+    pressKey(raw, translateKey(raw));
   });
-  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  window.addEventListener('keyup', e => { const raw = e.key === 'Spacebar' ? ' ' : e.key.toLowerCase(); releaseKey(translateKey(raw)); if (raw === 'meta') for (const k in keys) keys[k] = false; });
   window.addEventListener('blur', () => {
     for (const k in keys) keys[k] = false; justPressed.clear();
-    if (ROVER.isActive()) ROVER.setPaused(true);
-    else if (LAB.isActive()) LAB.setPaused(true);
-    else if (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY') paused = true;
+    const arc = activeArcade();
+    if (arc) arc.setPaused(true); else if (inOrbit()) paused = true;
   });
 
   // =========================================================
@@ -357,6 +384,12 @@
   function triggerActiveSkill() {
     if (!build || player.activeCd > 0) return;
     const cls = build.cls, st = cachedStats;
+    if (x2Active) { // X2 Fighter Prototype signature: replaces the class skill from Beat 10 on
+      player.activeCd = player.activeMaxCd = Math.max(6, 11 * (1 - st.skillCdr));
+      player.beamT = 1.3; player.invuln = Math.max(player.invuln, 1.3); addShake(9, 1.2); screenFlash('#00ffdd', 0.3);
+      AUDIO.playSfx('hyper_beam', 1.0); spawnPopup(player.x, player.y - 44, 'HYPER-BEAM: MAX POWER!', '#ffd447', 15, 1.3, true);
+      return;
+    }
     player.activeCd = Math.max(3.5, cls.activeCd * (1 - st.skillCdr));
     player.activeMaxCd = player.activeCd;
     AUDIO.playSfx(cls.id === 'swarm' ? 'swarm_shift' : 'skill', 0.9);
@@ -596,7 +629,9 @@
   // =========================================================
   function selectGalaxyByIdx(idx) { curGalaxyIdx = idx % CFG.GALAXIES.length; curGalaxy = CFG.GALAXIES[curGalaxyIdx]; }
 
+  let x2Active = false;
   function startNewRun(campaignMode = false) {
+    x2Active = false; player.beamT = 0;
     const d = STORE.get();
     mode = d.mode || 'ODYSSEY';
     diffCfg = CFG.DIFFICULTIES[d.difficulty] || CFG.DIFFICULTIES.VETERAN || Object.values(CFG.DIFFICULTIES)[0];
@@ -787,6 +822,15 @@
       state = 'BOSS_INTRO'; stateTimer = 1.9;
       boss = BOSSES.createBoss(targetIdx, diffCfg, W, eclipseLoop, bossAdaptMult, curAscObj);
       if (campLv && campLv.bossTitleOverride) boss.spec = { ...boss.spec, name: campLv.bossTitleOverride };
+      if (campLv) {
+        if (campLv.bossSprite) boss.spec = { ...boss.spec, sprite: campLv.bossSprite, subtitle: campLv.bossSignature === 'cherub' ? 'HALO LATTICE • TWIN WINGS • RADIANCE' : (campLv.bossSignature === 'carrier' ? 'FIGHTER WINGS • FLAK RAKES • BLINK DRIVE' : boss.spec.subtitle) };
+        boss.signature = campLv.bossSignature || null;
+        if (CAMP.hasEffort('regret_code')) { boss.hp = Math.round(boss.hp * 0.88); boss.maxHp = boss.hp; }
+        if (boss.isWall && CAMP.hasEffort('shield_drop')) {
+          for (const pt of boss.parts) if (pt.kind === 'pylon') pt.hp = Math.round(pt.hp * 0.5);
+          spawnPopup(W / 2, H / 2 + 80, 'REGRET SHIELD SHATTERED BY THE HACKER!', '#00ffdd', 13, 2.6, true);
+        }
+      }
       if (dailyMut === 'synergy_chaos') { boss.hp = Math.round(boss.hp * 1.5); boss.maxHp = boss.hp; }
       AUDIO.playSfx('boss_warn', 1.0);
       AUDIO.playBgm(boss.spec.bgm, 1.3);
@@ -808,6 +852,21 @@
       }, launchBattle);
     } else {
       launchBattle();
+    }
+  }
+
+  // Extra attack layers so the two late campaign bosses don't fight like their base patterns
+  function updateSignature(b, dt) {
+    b.sigCd = (b.sigCd === undefined ? 4 : b.sigCd) - dt;
+    if (b.signature === 'cherub') {
+      // Counter-rotating halo of light with one moving gap
+      if (b.sigCd <= 0) { b.sigCd = b.phase >= 3 ? 3.4 : 4.8; const gap = Math.random() * 6.283, n = 22; AUDIO.playSfx('prism', 0.7); spawnRing(b.x, b.y, 130, 'ringGold', 0.4);
+        for (let k = 0; k < n; k++) { const a = k / n * 6.283; let df = Math.abs(((a - gap + 9.4248) % 6.2832) - 3.1416); if (df < 0.42) continue; fireEnemyRadial(b.x, b.y, a, 135, 4, { curve: b.phase % 2 ? 0.35 : -0.35 }); } }
+    } else if (b.signature === 'carrier') {
+      // Hangar bays launch fighter wings, then flak rakes the flanks
+      if (b.sigCd <= 0) { b.sigCd = b.phase >= 3 ? 4.2 : 5.6; AUDIO.playSfx('dive', 0.8); spawnPopup(b.x, b.y + 58, 'LAUNCHING FIGHTERS!', '#ff3355', 12, 1, true);
+        for (const s of [-1, 1]) { for (let k = 0; k < 1 + (b.phase > 1 ? 1 : 0); k++) if (enemies.length < 14) enemies.push({ uid: nextUid++, kind: 'glitch_dart', sprite: 'enemies/glitch_dart', isElite: false, affix: null, hp: 5, maxHp: 5, pts: 180, starVal: 4, col: 4, row: 2, homeX: b.x + s * 90, homeY: b.y + 30, x: b.x + s * (60 + k * 30), y: b.y + 20, angle: Math.PI, mode: 'DIVING', t: 1, diveT: 0.4, diveOriginX: b.x, diveOriginY: b.y, diveTargetX: player.x, shotsLeft: 2, fireCd: 1, blinkCd: 2, flash: 0, burnTimer: 0, chillTimer: 0, acidTimer: 0, markedTimer: 0 });
+          for (let k = 0; k < 4; k++) fireEnemyRadial(b.x + s * 100, b.y + 10, Math.PI / 2 + s * (0.1 + k * 0.13), 185 + k * 12, 1); } }
     }
   }
 
@@ -1125,7 +1184,7 @@
       for (let i = 0; i < atmoDots.length; i++) { atmoDots[i].y += atmoDots[i].sp * warpMult * dt; if (atmoDots[i].y > H + 10) { atmoDots[i].y = -10; atmoDots[i].x = Math.random() * W; } }
     }
 
-    if (paused || CS.isActive() || UI.isDebugOpen() || state === 'MENU' || state === 'DRAFT' || state === 'EVENT' || state === 'CUTSCENE' || state === 'GAME_OVER') return;
+    if (!build || paused || CS.isActive() || UI.isDebugOpen() || state === 'MENU' || state === 'DRAFT' || state === 'EVENT' || state === 'CUTSCENE' || state === 'GAME_OVER') return;
 
     timeScale = player.timeTimer > 0 ? (build && build.cls.id === 'chrono' ? 0.22 : 0.38) : 1.0;
     const edt = dt * timeScale;
@@ -1401,6 +1460,7 @@
     // Enemy Bullets + Swarm Unit Collisions + Graze
     const hitR = player.dual ? 24 : player.hitbox, grazeR2 = (hitR + 24) * (hitR + 24);
     for (let i = ebCount - 1; i >= 0; i--) {
+      if (i >= ebCount) continue;
       const b = ebPool[i]; b.life -= edt; if (b.life <= 0) { killEBullet(i); continue; }
       if (b.homing && canControl) {
         const des = Math.atan2(player.y - b.y, player.x - b.x), cur = Math.atan2(b.vy, b.vx);
@@ -1508,9 +1568,19 @@
       if ((state === 'PLAYING' || state === 'BOSS_PLAY') && e.t >= 0 && Math.abs(e.x - player.x) < (hitR + 14) && Math.abs(e.y - player.y) < 19) hitPlayer(e);
     }
 
+    if (player.beamT > 0) {
+      player.beamT -= dt; const bd = 26 * st.dmgMult * dt;
+      for (let i = 0; i < enemies.length; i++) { const e = enemies[i]; if (!e.dead && e.t >= 0 && e.y < player.y && Math.abs(e.x - player.x) < 40) { e.hp -= bd * 1.6; if (e.hp <= 0) e.dead = true; } }
+      for (let i = ebCount - 1; i >= 0; i--) if (Math.abs(ebPool[i].x - player.x) < 40 && ebPool[i].y < player.y) killEBullet(i);
+      if (boss && !boss.dying && state === 'BOSS_PLAY') {
+        for (const pt of boss.parts) if (pt.hp > 0 && Math.abs(boss.x + pt.ox - player.x) < 46) pt.hp -= bd * 1.4;
+        if (Math.abs(boss.x - player.x) < (boss.isWall ? 230 : 70) && !BOSSES.hasShieldedPylons(boss)) damageBossCore(bd);
+      }
+    }
     processEnemyDeaths();
 
     if (boss && state === 'BOSS_PLAY') {
+      if (boss.signature && !boss.dying) updateSignature(boss, edt);
       const bStat = BOSSES.updateBoss(boss, dt, edt, {
         W, H, player, diffCfg, fireBullet: fireEnemyAimed, fireRadial: fireEnemyRadial,
         hitPlayer: () => hitPlayer(null), onBossKilled: () => handleBossDefeated(),
@@ -1646,10 +1716,10 @@
     for (let i = 0; i < ghostAllies.length; i++) { const g = ghostAllies[i], s = g.giant ? 28 : 19; ctx.globalAlpha = 0.85; drawSpriteFitted(ghostImg, g.x, g.y, s, s, 0); ctx.globalAlpha = 1; }
 
     // PLAYER SHIP OR SWARM MINI-FLEET RENDER!
-    const skin = getCosmetic('skins'), playerImg = SPR.getActiveShipSprite(skin, build ? build.veh : null);
+    const skin = getCosmetic('skins'), playerImg = x2Active ? SPR.getSprite('ships/x2_fighter') : SPR.getActiveShipSprite(skin, build ? build.veh : null);
     const st = cachedStats;
     if (state !== 'GAME_OVER' && state !== 'PLAYER_DEAD' && st) {
-      const blink = player.invuln > 0 && player.fortressTimer <= 0 && Math.floor(globalTime * 16) % 2 === 0;
+      const blink = !(player.beamT > 0) && player.invuln > 0 && player.fortressTimer <= 0 && Math.floor(globalTime * 16) % 2 === 0;
       if (!blink) {
         if (st.fx.frostAura) { ctx.strokeStyle = 'rgba(102,240,255,0.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(player.x, player.y, st.fx.frostAura, 0, 6.283185); ctx.stroke(); }
         if (st.fx.burnAura) { ctx.strokeStyle = 'rgba(255,85,0,0.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(player.x, player.y, st.fx.burnAura, 0, 6.283185); ctx.stroke(); }
@@ -1662,8 +1732,13 @@
             drawSpriteFitted(su, u.x, u.y, 20, 17, 0);
           }
         } else {
-          const sz = Math.round((player.dual ? 35 : 40) * st.shipScale);
-          const origins = player.dual ? [player.x - 16, player.x + 16] : [player.x];
+          const sz = Math.round((x2Active ? 50 : (player.dual ? 35 : 40)) * st.shipScale);
+          const origins = (player.dual && !x2Active) ? [player.x - 16, player.x + 16] : [player.x];
+          if (player.beamT > 0) {
+            const bw = 34 + Math.sin(globalTime * 60) * 6;
+            ctx.fillStyle = '#00ffdd'; ctx.globalAlpha = 0.35; ctx.fillRect(player.x - bw, 0, bw * 2, player.y - 14); ctx.globalAlpha = 0.75; ctx.fillRect(player.x - bw * 0.55, 0, bw * 1.1, player.y - 14);
+            ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.95; ctx.fillRect(player.x - bw * 0.25, 0, bw * 0.5, player.y - 14); ctx.globalAlpha = 1;
+          }
           const trailCos = getCosmetic('trails');
           const tCols = (trailCos && trailCos.colors) ? trailCos.colors : ['#ff7700', '#ffe44d'];
           const tLen = 14 + Math.sin(globalTime * 42) * 5 + (player.overdriveTimer > 0 ? 10 : 0);
@@ -1764,7 +1839,7 @@
       ctx.fillStyle = ready ? build.cls.color : '#2e4578'; ctx.fillRect(bx, by, (bw * frac) | 0, 14);
       ctx.strokeStyle = ready ? '#fff' : '#3d5894'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, 14);
       ctx.textAlign = 'center'; ctx.font = 'bold 9.5px monospace'; ctx.fillStyle = ready ? '#040915' : '#dceaff';
-      ctx.fillText(ready ? `[E] ${build.cls.activeName.toUpperCase()}` : `[E] ${player.activeCd.toFixed(1)}s`, W / 2, by + 10.5);
+      ctx.fillText(ready ? `[E] ${x2Active ? 'HYPER-BEAM MAX POWER' : build.cls.activeName.toUpperCase()}` : `[E] ${player.activeCd.toFixed(1)}s`, W / 2, by + 10.5);
     }
 
     ctx.textAlign = 'right'; ctx.font = 'bold 10px monospace'; ctx.fillStyle = '#ff5c7c'; ctx.fillText('NOVA [B]', W - 14, H - 25);
@@ -1822,6 +1897,23 @@
     });
   }
 
+  // Shared launcher for the Miner and Driver engines, used by free play and the campaign
+  function launchArcade(name, engine, o, campaignLevel = null) {
+    stopArcades(); state = name; paused = false; activeStoryMission = null;
+    csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
+    engine.start({
+      ...o,
+      onDraft: (title, picks, cb) => UI.showModeDraft(name, title, picks, cb),
+      onFinish: (res) => {
+        csWrap.classList.add('hidden');
+        if (campaignLevel && res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(campaignLevel); }
+        else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel }); }
+      }
+    });
+  }
+  const launchSubterra = () => launchArcade('SUBTERRA', SUB, { depth: 1 });
+  const launchDrift = () => launchArcade('DRIFT', DRI, { sector: 1 });
+
   function launchStoryChapter(m) {
     if (m.mode === 'ROVER') {
       launchRoverExpedition(m.galaxy, m);
@@ -1837,10 +1929,10 @@
   }
 
   const debugApi = {
-    getTelemetry: () => ({ fps: fpsAvg, mode: LAB.isActive() ? 'LABYRINTH' : (ROVER.isActive() ? 'ROVER' : mode), stage }),
+    getTelemetry: () => ({ fps: fpsAvg, mode: activeArcade() ? activeArcade().getHudContext().mode : mode, stage }),
     getState: () => ({ godMode }),
-    toggleGodMode: () => { godMode = !godMode; ROVER.setGodMode(godMode); LAB.setGodMode(godMode); },
-    killAll: () => { if (ROVER.isActive()) ROVER.killAll(); if (LAB.isActive()) LAB.killAll(); for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
+    toggleGodMode: () => { godMode = !godMode; for (const m of ARCADES) m.setGodMode(godMode); },
+    killAll: () => { const arc = activeArcade(); if (arc) { arc.killAll(); return; } for (let i = 0; i < enemies.length; i++) enemies[i].dead = true; if (boss && !boss.dying) handleBossDefeated(); },
     triggerDraft: () => { if (!build) startNewRun(); UI.hideOverlay(); openDraftModal('DEBUG // FREE DRAFT', true, () => { state = boss ? 'BOSS_PLAY' : 'PLAYING'; }); },
     openMerchant: () => { if (!build) startNewRun(); UI.hideOverlay(); openMerchant(); },
     grantRandomPowers: (n) => {
@@ -1852,8 +1944,11 @@
       cachedStats = ROGUE.computeStats(build, combo, player, dailyMut);
     },
     jumpGalaxy: (idx) => { if (!build) startNewRun(); UI.hideOverlay(); selectGalaxyByIdx(idx); startCombatStage(false); },
-    spawnBoss: (idx) => { ROVER.stop(); LAB.stop(); if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); },
-    spawnLabBoss: (fl) => { if (!LAB.isActive()) launchLabyrinthRun(); LAB.jumpToBossFloor(fl); }
+    spawnBoss: (idx) => { stopArcades(); if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); },
+    spawnLabBoss: (fl) => { if (!LAB.isActive()) launchLabyrinthRun(); LAB.jumpToBossFloor(fl); },
+    launchSubterra, launchDrift,
+    spawnSubBoss: (id, n) => { launchArcade('SUBTERRA', SUB, { depth: n, bossId: id, single: true }); SUB.jumpToBoss(); },
+    spawnDriftBoss: (id, n) => { launchArcade('DRIFT', DRI, { sector: n, bossId: id, single: true, event: id === 'spectre' ? 'convoy' : (id === 'ravager' ? 'bridge' : null) }); DRI.jumpToBoss(); }
   };
 
   ROVER.bindMouse(canvas);
@@ -1863,7 +1958,7 @@
     hideOverlay: () => UI.hideOverlay(),
     syncCredits: () => UI.syncCredits(),
     orbital: (lv) => {
-      ROVER.stop(); LAB.stop(); activeStoryMission = null;
+      stopArcades(); activeStoryMission = null;
       startNewRun(true);
       const gIdx = CFG.GALAXIES.findIndex(g => g.id === lv.galaxy);
       selectGalaxyByIdx(gIdx >= 0 ? gIdx : 0);
@@ -1871,7 +1966,7 @@
 
       // Story-accurate X2 Fighter Prototype from Beat 10 onward!
       if (lv.x2Fighter) {
-        player.dual = true;
+        x2Active = true; player.dual = true;
         player.shieldHp = Math.min(6, Math.max(player.shieldHp, 2) + 1);
         player.shieldTimer = 30;
         spawnPopup(W / 2, H / 2 - 48, '★ X2 FIGHTER PROTOTYPE ACTIVE! ★', '#ffd447', 15, 2.0, true);
@@ -1896,7 +1991,7 @@
       runDraftChain(nDrafts, nDrafts);
     },
     rover: (lv) => {
-      LAB.stop(); activeStoryMission = null;
+      stopArcades(); activeStoryMission = null;
       state = 'ROVER'; paused = false;
       csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
       ROVER.start({
@@ -1904,6 +1999,10 @@
         zone: lv.roverZone || 1,
         bossNameOverride: lv.bossTitleOverride || lv.bossName,
         startWepOverride: lv.roverWepStart || null,
+        startWepLv: Math.min(4, 1 + Math.floor((lv.roverZone || 1) / 2)),
+        bossKind: lv.roverBoss || null,
+        bonusShield: CAMP.hasEffort('telemetry') ? 1 : 0,
+        radarIntel: CAMP.hasEffort('telemetry'),
         onFinish: (res) => {
           csWrap.classList.add('hidden');
           if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
@@ -1911,8 +2010,16 @@
         }
       });
     },
+    subterra: (lv) => launchArcade('SUBTERRA', SUB, {
+      single: true, depth: Math.max(1, Math.ceil(lv.beat / 3)), bossId: lv.subterraBoss, biome: lv.subterraBiome, gemQuota: lv.gemQuota,
+      startDraft: lv.startDraft, bonusShield: CAMP.hasEffort('barricade') ? 1 : 0
+    }, lv),
+    drift: (lv) => launchArcade('DRIFT', DRI, {
+      single: true, sector: Math.max(1, Math.ceil(lv.beat / 3)), bossId: lv.driftBoss, theme: lv.driftTheme, distance: lv.driftDistance, event: lv.driftEvent,
+      startDraft: lv.startDraft, bonusShield: CAMP.hasEffort('barricade') ? 1 : 0, bonusNitro: CAMP.hasEffort('bedrock') ? 35 : 0
+    }, lv),
     labyrinth: (lv) => {
-      ROVER.stop(); activeStoryMission = null;
+      stopArcades(); activeStoryMission = null;
       state = 'LABYRINTH'; paused = false;
       csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
       LAB.start({
@@ -1930,33 +2037,53 @@
     }
   });
 
-  UI.init(
-    () => { CAMP.clearActiveLevel(); ROVER.stop(); LAB.stop(); activeStoryMission = null; startNewRun(); },
-    () => { CAMP.clearActiveLevel(); LAB.stop(); launchRoverExpedition(); },
-    () => { CAMP.clearActiveLevel(); launchLabyrinthRun(); },
-    (m) => { ROVER.stop(); LAB.stop(); launchStoryChapter(m); },
-    () => applySettings(),
-    debugApi
-  );
+  UI.init({
+    orbital: () => { CAMP.clearActiveLevel(); stopArcades(); activeStoryMission = null; startNewRun(); },
+    rover: () => { CAMP.clearActiveLevel(); stopArcades(); launchRoverExpedition(); },
+    labyrinth: () => { CAMP.clearActiveLevel(); stopArcades(); launchLabyrinthRun(); },
+    subterra: () => { CAMP.clearActiveLevel(); launchSubterra(); },
+    drift: () => { CAMP.clearActiveLevel(); launchDrift(); },
+    story: (m) => { CAMP.clearActiveLevel(); stopArcades(); launchStoryChapter(m); },
+    settings: () => applySettings()
+  }, debugApi);
+
+  PAD.init({
+    press: (k) => pressKey(k), release: (k) => releaseKey(k),
+    context: () => {
+      if (CS.isActive()) return 'CUTSCENE';
+      if (UI.isMenuOpen() || UI.isDebugOpen()) return 'MENU';
+      const arc = activeArcade(); return arc ? arc.getHudContext().mode : (inOrbit() || state.endsWith('_INTRO') ? 'ORBITAL' : 'MENU');
+    },
+    isPaused: () => { const arc = activeArcade(); return arc ? arc.isPaused() : paused; },
+    stickAim: (a) => { if (ROVER.isActive()) ROVER.setStickAim(a); }
+  });
+
+  // Echoes of the Past: the enemy's nostalgic static tints campaign missions until the Miner breaks the Memory Core.
+  // Slow, low-contrast drift only (no flicker), and off entirely when Screen Shake is OFF.
+  function drawNostalgicStatic() {
+    if (!CAMP.getActiveLevel() || CAMP.hasEffort('clear_static') || shakeMult <= 0 || CS.isActive() || UI.isMenuOpen()) return;
+    const s = performance.now() / 1000;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,68,238,0.045)' : 'rgba(0,255,221,0.04)'; ctx.fillRect(0, ((s * (14 + i * 5) + i * 160) % (H + 60)) - 60, W, 26 + i * 6); }
+  }
 
   let last = performance.now();
   function loop(now) {
+    requestAnimationFrame(loop); // queued first: one bad frame must never freeze the whole game
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (LAB.isActive()) {
-      LAB.update(dt, keys, wasJustPressed);
-      LAB.draw(ctx);
-      UI.tickPreview(dt);
-    } else if (ROVER.isActive()) {
-      ROVER.update(dt, keys, wasJustPressed);
-      ROVER.draw(ctx);
+    PAD.poll(dt);
+    const arc = activeArcade();
+    if (arc) {
+      arc.update(dt, keys, wasJustPressed);
+      arc.draw(ctx);
       UI.tickPreview(dt);
     } else {
       update(dt);
       draw();
     }
+    drawNostalgicStatic();
     justPressed.clear();
-    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 })();

@@ -381,3 +381,10 @@ html, body {
 .cs-dial-row { display: flex; align-items: flex-start; gap: 11px; }
 #cs-portrait-canvas { width: 64px; height: 64px; border-radius: 8px; border: 2px solid #38e8ff; background: #050816; image-rendering: pixelated; flex-shrink: 0; }
 .cs-dial-col { flex: 1; min-width: 0; }
+
+/* v9.5 SUBTERRA + DRIFT LAUNCH ROW, GAMEPAD FOCUS */
+.duo-launch-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.duo-launch-row .btn-launch { padding: 11px 4px; font-size: 11.5px; letter-spacing: 0.6px; }
+.btn-sub-launch { background: linear-gradient(90deg, #8a3a08, #ff7a1a, #ffb347) !important; border-color: #ffb347 !important; color: #140800 !important; }
+.btn-dri-launch { background: linear-gradient(90deg, #6a1ab8, #ff2dbe, #ff7ad8) !important; border-color: #ff7ad8 !important; color: #16001a !important; }
+.pad-focus { outline: 3px solid #ffffff !important; outline-offset: 2px; }

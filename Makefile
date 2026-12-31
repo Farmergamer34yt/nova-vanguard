@@ -1,4 +1,4 @@
-.PHONY: all build installer run install clean publish custom
+.PHONY: dev test all build installer run install clean publish custom
 
 all: build
 
@@ -18,7 +18,13 @@ install: build
 
 publish:
 	@chmod +x scripts/publish-github.sh
-	@./scripts/publish-github.sh v9.2.0
+	@./scripts/publish-github.sh v9.5.0
+
+dev:
+	@node tools/dev-server.mjs
+
+test:
+	@node tools/smoke-test.mjs
 
 custom:
 	@if [ "$$(uname -s)" = "Darwin" ]; then open assets/custom; else xdg-open assets/custom; fi

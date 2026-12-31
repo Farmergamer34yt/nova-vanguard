@@ -83,7 +83,7 @@ window.NV_SKILLWEB = (() => {
     const tree = getTreeObj(), nodes = tree.nodes || [], edges = tree.edges || [];
     const map = {}; for (let i = 0; i < nodes.length; i++) map[nodes[i].id] = nodes[i];
 
-    ctx.fillStyle = activeTree === 'rover' ? '#070f0c' : (activeTree === 'labyrinth' ? '#06071a' : '#040714');
+    ctx.fillStyle = { rover: '#070f0c', labyrinth: '#06071a', subterra: '#0f0a06', drift: '#0d0418' }[activeTree] || '#040714';
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();

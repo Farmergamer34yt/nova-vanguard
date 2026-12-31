@@ -1,0 +1,332 @@
+{
+  "cars": [
+    {
+      "id": "comet",
+      "name": "Comet GT",
+      "cost": 0,
+      "sprite": "drift/car_comet",
+      "color": "#a855ff",
+      "hp": 5,
+      "speed": 1.0,
+      "grip": 1.0,
+      "nitro": 1.0,
+      "trait": "Balanced synthwave coupe. Great first ride.",
+      "fx": {}
+    },
+    {
+      "id": "ronin",
+      "name": "Ronin RS",
+      "cost": 500,
+      "sprite": "drift/car_ronin",
+      "color": "#ff2a4a",
+      "hp": 4,
+      "speed": 1.05,
+      "grip": 1.2,
+      "nitro": 1.0,
+      "trait": "Drift specialist: +20% grip, drifts charge 30% faster.",
+      "fx": {
+        "drDrift": 0.3
+      }
+    },
+    {
+      "id": "bulwark",
+      "name": "Bulwark Hauler",
+      "cost": 650,
+      "sprite": "drift/car_bulwark",
+      "color": "#7dff2b",
+      "hp": 8,
+      "speed": 0.94,
+      "grip": 0.92,
+      "nitro": 1.0,
+      "trait": "Armored: 8 HP, +40% ram damage, keeps speed after crashes.",
+      "fx": {
+        "drRam": 0.4,
+        "drTough": 0.3
+      }
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage EV",
+      "cost": 800,
+      "sprite": "drift/car_mirage",
+      "color": "#00ffdd",
+      "hp": 5,
+      "speed": 1.0,
+      "grip": 1.08,
+      "nitro": 1.0,
+      "trait": "EMP coils: -35% EMP cooldown, sensors outline mirages.",
+      "fx": {
+        "drEmpCdr": 0.35,
+        "drMirage": 1
+      }
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse Hypercar",
+      "cost": 1200,
+      "sprite": "drift/car_eclipse",
+      "color": "#ffd447",
+      "hp": 5,
+      "speed": 1.1,
+      "grip": 1.1,
+      "nitro": 1.3,
+      "trait": "Top-end monster: +10% speed, 30% bigger nitro gains.",
+      "fx": {
+        "drNitro": 0.3
+      }
+    }
+  ],
+  "powerups": [
+    {
+      "id": "dp_speed",
+      "name": "Turbo Manifold",
+      "icon": "\u26a1",
+      "color": "#ffe038",
+      "rarity": "COMMON",
+      "desc": "+8% top speed.",
+      "fx": {
+        "drSpd": 0.08
+      }
+    },
+    {
+      "id": "dp_grip",
+      "name": "Slick Compound",
+      "icon": "\u25cd",
+      "color": "#38e8ff",
+      "rarity": "COMMON",
+      "desc": "+18% steering grip.",
+      "fx": {
+        "drGrip": 0.18
+      }
+    },
+    {
+      "id": "dp_drift",
+      "name": "Drift Capacitor",
+      "icon": "\u21af",
+      "color": "#ff44ee",
+      "rarity": "COMMON",
+      "desc": "Drifts charge 30% faster.",
+      "fx": {
+        "drDrift": 0.3
+      }
+    },
+    {
+      "id": "dp_nitro",
+      "name": "Nitro Injector",
+      "icon": "\u2668",
+      "color": "#ff7a1a",
+      "rarity": "COMMON",
+      "desc": "+35% nitro from every source.",
+      "fx": {
+        "drNitro": 0.35
+      }
+    },
+    {
+      "id": "dp_tank",
+      "name": "Reserve Tank",
+      "icon": "\u25ae",
+      "color": "#ffd447",
+      "rarity": "RARE",
+      "desc": "Nitro drains 25% slower.",
+      "fx": {
+        "drNitroEff": 0.25
+      }
+    },
+    {
+      "id": "dp_ram",
+      "name": "Ram Plate",
+      "icon": "\u25b2",
+      "color": "#ff3355",
+      "rarity": "COMMON",
+      "desc": "+35% ram damage.",
+      "fx": {
+        "drRam": 0.35
+      }
+    },
+    {
+      "id": "dp_emp",
+      "name": "EMP Overcharge",
+      "icon": "\u25ce",
+      "color": "#00ffdd",
+      "rarity": "RARE",
+      "desc": "-30% EMP cooldown and a longer boss stun.",
+      "fx": {
+        "drEmpCdr": 0.3,
+        "drEmpStun": 1
+      }
+    },
+    {
+      "id": "dp_rocket",
+      "name": "Roof Rockets",
+      "icon": "\u27b9",
+      "color": "#ff9922",
+      "rarity": "COMMON",
+      "desc": "+2 rocket capacity and faster reload.",
+      "fx": {
+        "drRocket": 2
+      }
+    },
+    {
+      "id": "dp_rdmg",
+      "name": "Shaped Warheads",
+      "icon": "\u2737",
+      "color": "#ffb347",
+      "rarity": "RARE",
+      "desc": "+60% rocket damage.",
+      "fx": {
+        "drRocketDmg": 0.6
+      }
+    },
+    {
+      "id": "dp_armor",
+      "name": "Roll Cage",
+      "icon": "\u271a",
+      "color": "#44ff66",
+      "rarity": "RARE",
+      "desc": "+1 max HP and repair 2 HP right now.",
+      "fx": {
+        "drHp": 1,
+        "addHeal": 2
+      }
+    },
+    {
+      "id": "dp_shield",
+      "name": "Phase Bumper",
+      "icon": "\u25c8",
+      "color": "#38e8ff",
+      "rarity": "COMMON",
+      "desc": "+2 shields.",
+      "fx": {
+        "addShieldNow": 2
+      }
+    },
+    {
+      "id": "dp_magnet",
+      "name": "Star Magnet",
+      "icon": "\u2726",
+      "color": "#ff44ee",
+      "rarity": "COMMON",
+      "desc": "Wider pickup radius.",
+      "fx": {
+        "drMagnet": 0.2
+      }
+    },
+    {
+      "id": "dp_slip",
+      "name": "Slipstream Scoop",
+      "icon": "\u224b",
+      "color": "#9deaff",
+      "rarity": "RARE",
+      "desc": "Drafting behind vehicles charges twice as fast.",
+      "fx": {
+        "drSlip": 1
+      }
+    },
+    {
+      "id": "dp_eyes",
+      "name": "Eyes Forward",
+      "icon": "\u25c9",
+      "color": "#ffffff",
+      "rarity": "EPIC",
+      "desc": "Mirages are outlined and driving through them refuels nitro.",
+      "fx": {
+        "drMirage": 1,
+        "drMirageNitro": 12
+      }
+    },
+    {
+      "id": "dp_boss",
+      "name": "Pursuit Protocol",
+      "icon": "\u2620",
+      "color": "#ff3355",
+      "rarity": "EPIC",
+      "desc": "+40% damage to Drift bosses.",
+      "fx": {
+        "drBossDmg": 0.4
+      }
+    },
+    {
+      "id": "dp_heal",
+      "name": "No Rearview",
+      "icon": "\u2665",
+      "color": "#ff66aa",
+      "rarity": "EPIC",
+      "desc": "Every 6 vehicles wrecked repairs 1 HP.",
+      "fx": {
+        "drRegen": 6
+      }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "warden",
+      "name": "NEON WARDEN",
+      "sprite": "drift/boss_warden",
+      "color": "#00ffdd",
+      "galaxy": "cyber",
+      "hp": 60,
+      "bounty": 320,
+      "challenge": "DODGE LIT LANES, THEN NITRO-RAM ITS REAR!"
+    },
+    {
+      "id": "blitz",
+      "name": "STREET OVERLORD BLITZ",
+      "sprite": "drift/boss_blitz",
+      "color": "#ff7a1a",
+      "galaxy": "cyber",
+      "hp": 74,
+      "bounty": 380,
+      "challenge": "DRAFT BEHIND IT TO CHARGE NITRO, THEN RAM THE EXHAUST!"
+    },
+    {
+      "id": "hydra",
+      "name": "PHANTOM HYDRA",
+      "sprite": "drift/boss_hydra",
+      "color": "#a855ff",
+      "galaxy": "void",
+      "hp": 66,
+      "bounty": 450,
+      "challenge": "MIRAGES FLICKER \u2014 RAM THE HYDRA THAT STAYS SOLID!"
+    },
+    {
+      "id": "spectre",
+      "name": "VELOCITY SPECTRE",
+      "sprite": "drift/boss_spectre",
+      "color": "#9deaff",
+      "galaxy": "cyber",
+      "hp": 74,
+      "bounty": 560,
+      "challenge": "INTERCEPT PHANTOM RACERS BEFORE THEY REACH THE CONVOY!"
+    },
+    {
+      "id": "juggernaut",
+      "name": "TURBO JUGGERNAUT",
+      "sprite": "drift/boss_juggernaut",
+      "color": "#ff3355",
+      "galaxy": "forge",
+      "hp": 80,
+      "bounty": 620,
+      "challenge": "CHAIN 3 PERFECT DRIFTS TO BREAK ITS TEMPORAL SHIELD!"
+    },
+    {
+      "id": "ravager",
+      "name": "HIGHWAY RAVAGER",
+      "sprite": "drift/boss_ravager",
+      "color": "#ff2a4a",
+      "galaxy": "void",
+      "hp": 90,
+      "bounty": 700,
+      "challenge": "ROCKET THE WHEELS [B], THEN RAM THE EXPOSED CHASSIS!"
+    },
+    {
+      "id": "infernal",
+      "name": "INFERNAL DRIFT WARDEN",
+      "sprite": "drift/boss_infernal",
+      "color": "#ffb02e",
+      "galaxy": "forge",
+      "hp": 100,
+      "bounty": 900,
+      "challenge": "THREAD THE FIRE WALLS AND HIT IT WITH EVERYTHING!"
+    }
+  ]
+}

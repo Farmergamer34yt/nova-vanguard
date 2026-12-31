@@ -30,12 +30,18 @@ window.NV_UI = (() => {
     updater:  document.getElementById('screen-updater'),
     nexus:    document.getElementById('screen-nexus'),
     campaign: document.getElementById('screen-campaign'),
-    placeholder: document.getElementById('screen-placeholder'),
+    subterra: document.getElementById('screen-subterra'),
+    drift:    document.getElementById('screen-drift'),
+    credits:  document.getElementById('screen-credits'),
+    controls: document.getElementById('screen-controls'),
+    mods:     document.getElementById('screen-mods'),
+    savecode: document.getElementById('screen-savecode'),
     campvictory: document.getElementById('screen-camp-victory')
   };
 
   let curHTab = 'classes', curMTab = 'bounties', curCTab = 'treasures';
   let onLaunchOrbitalCb = null, onLaunchRoverCb = null, onLaunchLabCb = null, onLaunchStoryCb = null, onSettingsChangedCb = null, debugApi = null;
+  let launch = {}, capturing = null;
   let lastLaunchMode = 'orbital', lastStoryObj = null, lastCampObj = null, bugReturnToRun = false;
   let draftChoices = [], onDraftPickCb = null, onDraftRerollCb = null, onDraftBanishCb = null, banishArmed = false;
   let previewPhase = 0, resetArmed = false;
@@ -56,6 +62,12 @@ window.NV_UI = (() => {
     else if (name === 'bug') renderBugReporter();
     else if (name === 'updater') renderUpdater();
     else if (name === 'campaign') CAMP.renderHub();
+    else if (name === 'subterra') renderGarage('subterra');
+    else if (name === 'drift') renderGarage('drift');
+    else if (name === 'controls') renderControls();
+    else if (name === 'mods') renderMods();
+    else if (name === 'savecode') renderSaveCode();
+    if (name !== 'controls') capturing = null;
   }
 
   function hideOverlay() { PREV.clearAll(); overlay.classList.remove('visible'); }
@@ -73,10 +85,10 @@ window.NV_UI = (() => {
   function runBootSequence() {
     const bar = document.getElementById('boot-bar'), st = document.getElementById('boot-status');
     const steps = [
-      [25, 'Warming Orbital Assault & Contra Rover Engines...'],
-      [55, 'Mapping 61-Node Constellation Web & 140 Power-Ups...'],
-      [82, 'Loading 23 Multi-Movement Scores & 12 Story Chapters...'],
-      [100, 'NOVA VANGUARD v8.0 ONLINE!']
+      [25, 'Warming Orbital, Rover, Labyrinth, Subterra & Drift engines...'],
+      [55, 'Mapping 5 Skill Webs & 188 Power-Ups...'],
+      [82, 'Loading 31 Scores & 38 Campaign Missions...'],
+      [100, 'NOVA VANGUARD v9.5 ONLINE!']
     ];
     let idx = 0;
     function step() {
@@ -105,7 +117,7 @@ window.NV_UI = (() => {
     const cls = getActiveClass(), veh = getActiveVehicle(), rov = getActiveRover(), mast = STORE.getClassMastery(cls.id);
     document.getElementById('home-ship-name').textContent = `${cls.name.toUpperCase()} • ${veh.name.toUpperCase()}`;
     document.getElementById('home-loadout-sub').textContent = `Rover: ${rov ? rov.name : 'MK-I Pathfinder'} • Class Mastery Lv.${mast.lv}`;
-    document.getElementById('home-cos-sub').textContent = `3 Full Modes • 107 Skill Nodes • Full Modding`;
+    document.getElementById('home-cos-sub').textContent = `5 Full Modes • 173 Skill Nodes • 38 Missions`;
     document.getElementById('home-story-prog').textContent = `${d.completedStory.length}/${CFG.STORY_MISSIONS.length}`;
     const cTot = ((CFG.CAMPAIGN_ECHOES && CFG.CAMPAIGN_ECHOES.levels) || []).length;
     const cDone = (d.campaignEchoesDone || []).length;
@@ -120,7 +132,7 @@ window.NV_UI = (() => {
                  || CFG.ROVERS.some(r => !d.ownedRovers.includes(r.id) && d.credits >= r.cost);
     document.getElementById('badge-hangar').classList.toggle('show', canBuyH);
 
-    const stAll = CFG.SKILL_TREE || {}; const webNodes = [...((stAll.orbital&&stAll.orbital.nodes)||[]), ...((stAll.rover&&stAll.rover.nodes)||[]), ...((stAll.labyrinth&&stAll.labyrinth.nodes)||[])];
+    const webNodes = Object.values(CFG.SKILL_TREE || {}).flatMap(tr => tr.nodes || []);
     const canBuyTree = webNodes.some(nd => {
       const rk = nd.id.startsWith('core_') ? 1 : (d.skillNodes[nd.id] || 0);
       const reqOk = !nd.req || nd.req.some(r => r.startsWith('core_') || (d.skillNodes[r] || 0) > 0);
@@ -478,40 +490,91 @@ window.NV_UI = (() => {
 
   // IN-APP BUG REPORTER
 
-  function playConvergenceTeaser() {
-    AUDIO.playSfx('nexus_chime', 0.95);
-    CS.play({
-      title: '🌌 CLASSIFIED WAR BRIEF // THE CONVERGENCE CAMPAIGN',
-      accent: '#ffd447',
-      mode: 'convergence_teaser',
-      bgm: 'bgm_cutscene',
-      sfx: 'nexus_chime',
-      force: true,
-      lines: [
-        { speaker: 'ADMIRAL VEX (NOVA CITADEL)', color: '#ffd447', text: 'Vanguard, the Eclipse Armada is no longer fighting on a single front. Their network spans Orbit, Planetary Surfaces, Cyber Labyrinths, and the Deep Crust!' },
-        { speaker: 'ADMIRAL VEX (NOVA CITADEL)', color: '#00ffdd', text: 'COMING SOON: THE CONVERGENCE CAMPAIGN — One overarching multi-mode Galactic War connecting Orbital Assault, Planetary Rover, Project Labyrinth, and Project Subterra!' },
-        { speaker: 'TACTICAL AI', color: '#ff44ee', text: 'Break an Orbital Blockade to drop Rover supply crates; hack a Labyrinth Boss Core to weaken Orbital Shields; excavate Subterra Relics to forge Omega Superweapons!' },
-        { speaker: 'NOVA VANGUARD COMMAND', color: '#38e8ff', text: 'Every mode you master fuels the unified War Map. Prepare all 3 Skill Webs—the Convergence begins soon!' }
-      ]
-    }, () => { if (overlay.classList.contains('visible')) AUDIO.playBgm('bgm_menu', 1.0); });
+  // LAUNCHPADS: one renderer for the Miner's rigs and the Driver's cars
+  const GARAGE = {
+    subterra: { list: () => CFG.SUBTERRA.rigs, owned: 'ownedRigs', eq: 'equippedRig', box: 'rig-list', tag: r => `HP:${r.hp} DRILL:${r.drill.toFixed(2)}` },
+    drift:    { list: () => CFG.DRIFT.cars,    owned: 'ownedCars', eq: 'equippedCar', box: 'car-list', tag: c => `HP:${c.hp} SPD:${c.speed.toFixed(2)} GRIP:${c.grip.toFixed(2)}` }
+  };
+  function renderGarage(kind) {
+    const G = GARAGE[kind], d = STORE.get(); syncCredits();
+    const box = document.getElementById(G.box); box.innerHTML = '';
+    for (const it of G.list()) {
+      const owned = d[G.owned].includes(it.id), eq = d[G.eq] === it.id;
+      const row = document.createElement('div'); row.className = 'loadout-row' + (eq ? ' equipped' : '');
+      const sw = document.createElement('div'); sw.className = 'item-swatch'; sw.style.borderColor = it.color;
+      const cv = document.createElement('canvas'); cv.width = 42; cv.height = 34; const g = cv.getContext('2d'), img = SPR.getSprite(it.sprite); g.imageSmoothingEnabled = false;
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, sc = Math.min(40 / iw, 32 / ih); g.drawImage(img, (42 - iw * sc) / 2, (34 - ih * sc) / 2, iw * sc, ih * sc); sw.appendChild(cv);
+      const inf = document.createElement('div'); inf.className = 'loadout-body';
+      inf.innerHTML = `<div class="loadout-title" style="color:${it.color}">${it.name} <span class="loadout-tag">${G.tag(it)}</span></div><div class="loadout-meta">${it.trait}</div>`;
+      const act = document.createElement('div'); act.className = 'loadout-act'; const btn = document.createElement('button');
+      if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ ACTIVE'; btn.disabled = true; }
+      else if (owned) { btn.className = 'item-btn'; btn.textContent = 'SELECT'; btn.onclick = () => { d[G.eq] = it.id; STORE.save(); AUDIO.playSfx('coin', 0.7); renderGarage(kind); }; }
+      else { btn.className = 'item-btn' + (d.credits >= it.cost ? '' : ' btn-locked'); btn.textContent = `${it.cost} ✦`; btn.disabled = d.credits < it.cost; btn.onclick = () => { d.credits -= it.cost; d[G.owned].push(it.id); d[G.eq] = it.id; STORE.save(); AUDIO.playSfx('buy', 1.0); renderGarage(kind); }; }
+      act.appendChild(btn); row.appendChild(sw); row.appendChild(inf); row.appendChild(act); box.appendChild(row);
+    }
+    if (kind === 'subterra') document.getElementById('gem-vault').innerHTML = window.NV_SUBTERRA.GEMS.map(gm => `<span class="build-pill" style="color:${gm.col};border-color:${gm.col}">♦ ${gm.name}: ${(d.gemVault || {})[gm.id] || 0}</span>`).join('');
   }
 
-  function playArcadeNexusTeaser() {
-    AUDIO.playSfx('drill_rumble', 0.9);
-    CS.play({
-      title: '⛏ CLASSIFIED SIGNAL // PROJECT SUBTERRA (NEXT GAME)',
-      accent: '#ffaa33',
-      mode: 'subterra_teaser',
-      bgm: 'bgm_cutscene',
-      sfx: 'drill_rumble',
-      force: true,
-      lines: [
-        { speaker: 'SEISMIC ARRAY 07', color: '#ffaa33', text: 'Deep-crust resonance detected 4,000 meters beneath Crater Prime... Massive crystal geodes & subterranean monster lairs confirmed!' },
-        { speaker: 'CHIEF ENGINEER KAI', color: '#00ffdd', text: 'Introducing ARCADE 04: PROJECT SUBTERRA — A brand-new digging gem-hunter roguelike inspired by classic underground arcade action, built to play completely its own way!' },
-        { speaker: 'CHIEF ENGINEER KAI', color: '#ffd447', text: 'Carve custom tunnels through layered geology, ping Seismic Sonar to locate rare gems, trigger Pressure-Wave collapses on pursuing burrowers, and manage your Drill Heat!' },
-        { speaker: 'NOVA VANGUARD COMMAND', color: '#ff44ee', text: 'Orbital Galaga × Contra Rover Worlds × Project Labyrinth × Project Subterra... Every mode shares your Citadel, Cosmetics & Starlight!' }
-      ]
-    }, () => { if (overlay.classList.contains('visible')) AUDIO.playBgm('bgm_menu', 1.0); });
+  // KEY REBINDING
+  const BINDS = [['a', 'Move Left'], ['d', 'Move Right'], ['w', 'Up / Aim Up / Nitro'], ['s', 'Down / Brake'], [' ', 'Fire / Pressure Wave / Drift'], ['k', 'Rover Jump'], ['shift', 'Dash / Overclock / Nitro'], ['e', 'Skill / Sonar / EMP'], ['b', 'Bomb / Mortar / Rocket'], ['p', 'Pause']];
+  const RESERVED = ['escape', 'enter', 'tab', 'f8', 'f9', 'meta', 'control', 'alt', '1', '2', '3', '4', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'q', 'j', 'i', 'l', 'z'];
+  const keyName = (k) => k === ' ' ? 'SPACE' : k.toUpperCase();
+  function renderControls() {
+    const s = STORE.get().settings, box = document.getElementById('bind-list'); box.innerHTML = '';
+    for (const [canon, label] of BINDS) {
+      const row = document.createElement('div'); row.className = 'set-row'; const btn = document.createElement('button'); btn.className = 'item-btn'; btn.style.width = '118px';
+      btn.textContent = capturing === canon ? 'PRESS A KEY…' : keyName(s.keyBinds[canon] || canon);
+      btn.onclick = () => { btn.blur(); capturing = canon; renderControls(); };
+      row.innerHTML = `<span>${label}</span>`; row.appendChild(btn); box.appendChild(row);
+    }
+    const ch = document.getElementById('chk-split-jump'); ch.checked = !!s.roverSplitJump; ch.onchange = () => { s.roverSplitJump = ch.checked; STORE.save(); };
+    const gp = document.getElementById('chk-gamepad'); gp.checked = s.gamepadOn !== false; gp.onchange = () => { s.gamepadOn = gp.checked; STORE.save(); };
+    document.getElementById('btn-bind-reset').onclick = () => { s.keyBinds = {}; capturing = null; STORE.save(); AUDIO.playSfx('coin', 0.6); renderControls(); };
+  }
+  function captureKey(raw) {
+    const msg = document.getElementById('bind-msg'), s = STORE.get().settings, canon = capturing;
+    if (raw === 'escape') { capturing = null; msg.textContent = ''; renderControls(); return; }
+    if (RESERVED.includes(raw)) { msg.textContent = `${keyName(raw)} is reserved. Pick another key, or ESC to cancel.`; return; }
+    const clash = BINDS.find(([c]) => c !== canon && (s.keyBinds[c] || c) === raw);
+    if (clash) { s.keyBinds[clash[0]] = s.keyBinds[canon] || canon; msg.textContent = `Swapped with ${clash[1]}.`; } else msg.textContent = '';
+    s.keyBinds[canon] = raw;
+    for (const c of Object.keys(s.keyBinds)) if (s.keyBinds[c] === c) delete s.keyBinds[c];
+    capturing = null; STORE.save(); AUDIO.playSfx('buy', 0.7); renderControls();
+  }
+
+  // MOD MANAGER
+  function renderMods() {
+    const s = STORE.get().settings, box = document.getElementById('mods-list'); box.innerHTML = '';
+    const mods = CFG.LOADED_MODS || [];
+    if (!mods.length) box.innerHTML = '<div class="story-banner">No mod packs found. Drop a pack folder into <b>custom/mods/</b>, then reload.</div>';
+    const text = (tag, cls, str) => { const el = document.createElement(tag); el.className = cls; el.textContent = str; return el; };
+    mods.forEach((m, i) => {
+      const off = s.disabledMods.includes(m.id) || m.lockedOff, row = document.createElement('div'); row.className = 'loadout-row' + (off ? '' : ' equipped');
+      const body = document.createElement('div'); body.className = 'loadout-body'; // mod text is untrusted: textContent only
+      body.appendChild(text('div', 'loadout-title', `${i + 1}. ${m.name}  v${m.version}`)); body.appendChild(text('div', 'loadout-meta', `by ${m.author}${m.desc ? ' — ' + m.desc : ''}`));
+      const act = document.createElement('div'); act.className = 'loadout-act'; const btn = document.createElement('button');
+      btn.className = 'item-btn' + (off ? ' btn-locked' : ''); btn.textContent = m.lockedOff ? 'OFF (mod.json)' : (off ? 'ENABLE' : 'DISABLE'); btn.disabled = !!m.lockedOff;
+      btn.onclick = () => { s.disabledMods = off ? s.disabledMods.filter(x => x !== m.id) : [...s.disabledMods, m.id]; STORE.save(); AUDIO.playSfx('coin', 0.6); document.getElementById('mods-msg').textContent = 'Reload to apply changes.'; renderMods(); };
+      act.appendChild(btn); row.appendChild(body); row.appendChild(act); box.appendChild(row);
+    });
+  }
+
+  // SAVE EXPORT / IMPORT
+  let importArmed = false;
+  function renderSaveCode() {
+    const ta = document.getElementById('save-code'), msg = document.getElementById('save-code-msg'), imp = document.getElementById('btn-code-import');
+    const say = (t, ok = true) => { msg.textContent = t; msg.style.color = ok ? '#44ff66' : '#ff6680'; };
+    ta.value = ''; msg.textContent = ''; importArmed = false; imp.textContent = '⬆ LOAD THIS CODE';
+    ta.oninput = () => { importArmed = false; imp.textContent = '⬆ LOAD THIS CODE'; };
+    document.getElementById('btn-code-export').onclick = () => {
+      ta.value = STORE.exportCode(); ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      say(ok ? 'Copied! Paste this code into Nova Vanguard on another computer.' : 'Select the code above and copy it.');
+    };
+    imp.onclick = () => {
+      const obj = STORE.parseCode(ta.value); if (!obj) { say('That is not a valid Nova Vanguard save code.', false); return; }
+      if (!importArmed) { importArmed = true; imp.textContent = '⚠ CLICK AGAIN TO REPLACE SAVE'; say(`Code holds ${Number(obj.credits).toLocaleString()} ✦ and ${(obj.campaignEchoesDone || []).length} campaign missions. It will replace this save.`); return; }
+      if (STORE.importCode(ta.value)) { AUDIO.syncSettings(STORE.get().settings); launch.settings(); AUDIO.playSfx('victory', 0.9); syncCredits(); renderSaveCode(); say('Save loaded.'); }
+    };
   }
 
   function drawSubterraPreview(cv, phase, isBig) {
@@ -638,6 +701,13 @@ window.NV_UI = (() => {
       { label: '🛒 OPEN BLACK MARKET', fn: () => { toggleDebug(false); debugApi.openMerchant(); } },
       { label: '🎲 +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) }
     ]);
+    addSec('SUBTERRA & DRIFT BOSSES');
+    addGrid([
+      { label: '⛏ LAUNCH SUBTERRA', fn: () => { toggleDebug(false); hideOverlay(); launch.subterra(); } },
+      { label: '🏎 LAUNCH DRIFT', fn: () => { toggleDebug(false); hideOverlay(); launch.drift(); } },
+      ...CFG.SUBTERRA.bosses.map((b, i) => ({ label: `⛏ ${b.name}`, fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnSubBoss(b.id, i + 1); } })),
+      ...CFG.DRIFT.bosses.map((b, i) => ({ label: `🏎 ${b.name}`, fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnDriftBoss(b.id, i + 1); } }))
+    ]);
     addSec('JUMP TO LABYRINTH BOSS CHAMBER (FL.1–FL.7)');
     addGrid(((CFG.LABYRINTH && CFG.LABYRINTH.bosses) || []).map((b) => ({
       label: `FL.${b.floor} ${b.name.replace('THE ', '')}`,
@@ -677,15 +747,22 @@ window.NV_UI = (() => {
   }
 
 
-  function showLabyrinthDraft(title, picks, onPick) {
+  const DRAFT_SKIN = {
+    LABYRINTH: { badge: 'MAZE POWER',  sub: 'Labyrinth', bar: '🟡 PROJECT LABYRINTH // MAZE VAULT', hint: 'MAZE VAULT REWARD' },
+    SUBTERRA:  { badge: 'DRILL POWER', sub: 'Subterra',  bar: '⛏ PROJECT SUBTERRA // BURIED CACHE', hint: 'EXCAVATION REWARD' },
+    DRIFT:     { badge: 'CAR MOD',     sub: 'Drift',     bar: '🏎 ARCADE DRIFT // ROADSIDE GARAGE', hint: 'HIGHWAY REWARD' }
+  };
+  const showLabyrinthDraft = (title, picks, onPick) => showModeDraft('LABYRINTH', title, picks, onPick);
+  function showModeDraft(modeId, title, picks, onPick) {
+    const skin = DRAFT_SKIN[modeId];
     PREV.clearAll();
-    draftChoices = picks.map(p => ({ kind: 'lab', id: p.id, name: p.name, icon: p.icon, color: p.color, rarity: p.rarity, badge: 'MAZE POWER', desc: p.desc, raw: p }));
+    draftChoices = picks.map(p => ({ kind: 'lab', id: p.id, name: p.name, icon: p.icon, color: p.color, rarity: p.rarity, badge: skin.badge, desc: p.desc, raw: p }));
     onDraftPickCb = (chosen) => { if (onPick) onPick(chosen.raw || chosen); };
     onDraftRerollCb = null; onDraftBanishCb = null; banishArmed = false;
 
     document.getElementById('draft-title').textContent = title;
-    document.getElementById('draft-sub').textContent = 'Pick 1 Labyrinth Power-Up (Click or press [1]–[3])';
-    document.getElementById('draft-build-bar').innerHTML = '<span class="build-pill syn">🟡 PROJECT LABYRINTH // MAZE VAULT</span>';
+    document.getElementById('draft-sub').textContent = `Pick 1 ${skin.sub} Power-Up (Click or press [1]–[3])`;
+    document.getElementById('draft-build-bar').innerHTML = `<span class="build-pill syn">${skin.bar}</span>`;
     const wrap = document.getElementById('draft-cards'); wrap.innerHTML = '';
     draftChoices.forEach((c, idx) => {
       const btn = document.createElement('button'); btn.className = `draft-card rarity-${c.rarity}`;
@@ -702,7 +779,7 @@ window.NV_UI = (() => {
     });
     document.getElementById('btn-draft-reroll').disabled = true;
     document.getElementById('btn-draft-banish').disabled = true;
-    document.getElementById('draft-synergy-hint').textContent = 'MAZE VAULT REWARD';
+    document.getElementById('draft-synergy-hint').textContent = skin.hint;
     overlay.classList.add('visible');
     for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === 'draft');
   }
@@ -732,10 +809,15 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    if (summary.campaignLevel) { lastLaunchMode = 'campaign'; lastCampObj = summary.campaignLevel; } else if (lastLaunchMode !== 'story') lastLaunchMode = summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
-    document.getElementById('go-title').textContent = summary.victory ? (summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
+    if (summary.campaignLevel) { lastLaunchMode = 'campaign'; lastCampObj = summary.campaignLevel; } else if (lastLaunchMode !== 'story') lastLaunchMode = summary.isSubterra ? 'subterra' : summary.isDrift ? 'drift' : summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
+    document.getElementById('go-title').textContent = summary.victory ? (summary.isSubterra ? '★ DIG SITE CLEARED! ★' : summary.isDrift ? '★ HIGHWAY CLEARED! ★' : summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
     document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
-    document.getElementById('go-stats').innerHTML = summary.isLabyrinth ? `
+    const stat = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+    document.getElementById('go-stats').innerHTML = summary.isSubterra
+      ? stat('SCORE', summary.score.toLocaleString()) + stat('DEPTH', summary.depth) + stat('GEMS UNEARTHED', summary.gems) + stat('BOSSES SHATTERED', summary.bossesSlain)
+      : summary.isDrift
+      ? stat('SCORE', summary.score.toLocaleString()) + stat('SECTOR', summary.sector) + stat('VEHICLES WRECKED', summary.wrecks) + stat('BEST DRIFT CHAIN', 'x' + summary.bestChain)
+      : summary.isLabyrinth ? `
       <div><span>SCORE</span><b>${summary.score.toLocaleString()}</b></div>
       <div><span>MAZE FLOOR</span><b>FLOOR ${summary.floorNum}</b></div>
       <div><span>GHOSTS EATEN</span><b>${summary.ghostsEaten}</b></div>
@@ -771,7 +853,7 @@ window.NV_UI = (() => {
     if (!overlay.classList.contains('visible')) return;
     PREV.tick(dt, true);
     WEB.render(dt);
-    CAMP.tickPlaceholder(dt);
+    CAMP.tickCredits(dt);
     previewPhase += dt;
     if (screens.nexus.classList.contains('active')) {
       drawSubterraPreview(document.getElementById('nexus-maze-canvas'), previewPhase, true);
@@ -798,18 +880,20 @@ window.NV_UI = (() => {
     }
   }
 
-  function init(onLaunchOrbital, onLaunchRover, onLaunchLab, onLaunchStory, onSettingsChanged, dbg) {
-    onLaunchOrbitalCb = onLaunchOrbital; onLaunchRoverCb = onLaunchRover; onLaunchLabCb = onLaunchLab; onLaunchStoryCb = onLaunchStory;
-    onSettingsChangedCb = onSettingsChanged; debugApi = dbg;
+  function init(hooks, dbg) {
+    launch = hooks; onLaunchOrbitalCb = hooks.orbital; onLaunchRoverCb = hooks.rover; onLaunchLabCb = hooks.labyrinth; onLaunchStoryCb = hooks.story;
+    onSettingsChangedCb = hooks.settings; debugApi = dbg;
 
     WEB.init(document.getElementById('skillweb-canvas'), () => syncCredits());
 
     document.getElementById('btn-open-play').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('play'); };
     document.getElementById('btn-open-nexus').onclick = () => { AUDIO.playSfx('nexus_chime', 0.7); showScreen('nexus'); };
-    document.getElementById('btn-nexus-play-cs').onclick = () => playArcadeNexusTeaser();
-    document.getElementById('btn-nex-teaser').onclick = () => playArcadeNexusTeaser();
-    document.getElementById('btn-nex-conv').onclick = () => playConvergenceTeaser();
-    document.getElementById('btn-story-convergence').onclick = () => playConvergenceTeaser();
+    const go = (id, screen) => { document.getElementById(id).onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen(screen); }; };
+    go('btn-open-subterra', 'subterra'); go('btn-open-drift', 'drift'); go('btn-nex-subterra', 'subterra'); go('btn-nex-drift', 'drift'); go('btn-nexus-play-cs', 'subterra');
+    go('btn-nex-conv', 'campaign'); go('btn-story-convergence', 'campaign'); go('btn-set-controls', 'controls'); go('btn-set-savecode', 'savecode'); go('btn-set-modmgr', 'mods');
+    for (const id of ['btn-controls-back', 'btn-mods-back', 'btn-savecode-back']) go(id, 'settings'); go('btn-credits-back', 'campaign');
+    document.getElementById('btn-mods-folder').onclick = () => AUDIO.openCustom(); document.getElementById('btn-mods-reload').onclick = () => AUDIO.reloadAssets();
+    for (const m of ['subterra', 'drift']) document.getElementById('btn-launch-' + m).onclick = () => { lastLaunchMode = m; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); launch[m](); };
     document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
     document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
@@ -838,6 +922,7 @@ window.NV_UI = (() => {
       AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
       if (lastLaunchMode === 'campaign' && lastCampObj) CAMP.startCampaignLevel(lastCampObj, true);
       else if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
+      else if (lastLaunchMode === 'subterra' || lastLaunchMode === 'drift') launch[lastLaunchMode]();
       else if (lastLaunchMode === 'labyrinth' && onLaunchLabCb) onLaunchLabCb();
       else if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
       else if (onLaunchOrbitalCb) onLaunchOrbitalCb();
@@ -855,7 +940,7 @@ window.NV_UI = (() => {
   }
 
   return {
-    init, showScreen, hideOverlay, syncCredits, showDraft, showLabyrinthDraft, pickDraftIndex, showEventScreen, showGameOver,
+    init, showScreen, hideOverlay, syncCredits, showDraft, showLabyrinthDraft, showModeDraft, captureKey, isCapturingKey: () => capturing !== null, isMenuOpen: () => overlay.classList.contains('visible'), pickDraftIndex, showEventScreen, showGameOver,
     tickPreview, toggleDebug, openBugReport, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')

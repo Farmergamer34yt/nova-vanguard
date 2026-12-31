@@ -1,0 +1,330 @@
+{
+  "rigs": [
+    {
+      "id": "mole",
+      "name": "MK-I Mole",
+      "cost": 0,
+      "sprite": "subterra/rig_mole",
+      "color": "#ffd447",
+      "hp": 5,
+      "drill": 1.0,
+      "speed": 1.0,
+      "cool": 1.0,
+      "trait": "Balanced excavator. Reliable drill, steady coolant loop.",
+      "fx": {}
+    },
+    {
+      "id": "titan",
+      "name": "Titan Borer",
+      "cost": 500,
+      "sprite": "subterra/rig_titan",
+      "color": "#ff4455",
+      "hp": 7,
+      "drill": 1.35,
+      "speed": 0.88,
+      "cool": 0.9,
+      "trait": "Heavy bore head: +35% drill power, 7 HP, slower treads.",
+      "fx": {}
+    },
+    {
+      "id": "glacier",
+      "name": "Glacier Auger",
+      "cost": 650,
+      "sprite": "subterra/rig_glacier",
+      "color": "#9deaff",
+      "hp": 5,
+      "drill": 1.05,
+      "speed": 1.05,
+      "cool": 1.6,
+      "trait": "Cryo-jacketed drill sheds heat 60% faster and resists lava.",
+      "fx": {
+        "subLava": 1
+      }
+    },
+    {
+      "id": "magmoth",
+      "name": "Magmoth Rig",
+      "cost": 800,
+      "sprite": "subterra/rig_magmoth",
+      "color": "#ff5522",
+      "hp": 6,
+      "drill": 1.15,
+      "speed": 1.0,
+      "cool": 1.0,
+      "trait": "Forged for combat: +45% Pressure Wave damage, +2 wave range.",
+      "fx": {
+        "subWave": 0.45,
+        "subWaveRange": 2
+      }
+    },
+    {
+      "id": "quasar",
+      "name": "Quasar Digger",
+      "cost": 1200,
+      "sprite": "subterra/rig_quasar",
+      "color": "#a855ff",
+      "hp": 5,
+      "drill": 1.2,
+      "speed": 1.2,
+      "cool": 1.2,
+      "trait": "Prototype phase drill: +20% speed, wider sonar, faster Overclock.",
+      "fx": {
+        "subSonarR": 3,
+        "subDashCdr": 0.25
+      }
+    }
+  ],
+  "powerups": [
+    {
+      "id": "sp_drill",
+      "name": "Diamond Bit",
+      "icon": "\u26cf",
+      "color": "#ffd447",
+      "rarity": "COMMON",
+      "desc": "+30% drill speed through every stratum.",
+      "fx": {
+        "subDrill": 0.3
+      }
+    },
+    {
+      "id": "sp_tread",
+      "name": "Tunnel Treads",
+      "icon": "\u26a1",
+      "color": "#ffe038",
+      "rarity": "COMMON",
+      "desc": "+18% movement speed in open tunnels.",
+      "fx": {
+        "subSpd": 0.18
+      }
+    },
+    {
+      "id": "sp_cool",
+      "name": "Cryo Loop",
+      "icon": "\u2744",
+      "color": "#66f0ff",
+      "rarity": "COMMON",
+      "desc": "Drill builds 30% less heat.",
+      "fx": {
+        "subHeat": 0.3
+      }
+    },
+    {
+      "id": "sp_wave",
+      "name": "Resonant Hammer",
+      "icon": "\u25c9",
+      "color": "#00ffdd",
+      "rarity": "COMMON",
+      "desc": "+40% Pressure Wave damage.",
+      "fx": {
+        "subWave": 0.4
+      }
+    },
+    {
+      "id": "sp_range",
+      "name": "Long-Bore Wave",
+      "icon": "\u27a4",
+      "color": "#38e8ff",
+      "rarity": "COMMON",
+      "desc": "Pressure Waves travel 3 tiles further.",
+      "fx": {
+        "subWaveRange": 3
+      }
+    },
+    {
+      "id": "sp_sonar",
+      "name": "Deep Sonar",
+      "icon": "\u25ce",
+      "color": "#00ffdd",
+      "rarity": "RARE",
+      "desc": "-35% Sonar cooldown and +3 tiles of range.",
+      "fx": {
+        "subSonar": 0.35,
+        "subSonarR": 3
+      }
+    },
+    {
+      "id": "sp_magnet",
+      "name": "Gem Magnet",
+      "icon": "\u2726",
+      "color": "#ff44ee",
+      "rarity": "RARE",
+      "desc": "Pulls gems out of rock 1 tile away as you pass.",
+      "fx": {
+        "subMagnet": 1
+      }
+    },
+    {
+      "id": "sp_plate",
+      "name": "Hull Plating",
+      "icon": "\u271a",
+      "color": "#44ff66",
+      "rarity": "RARE",
+      "desc": "+1 max HP and repair 2 HP right now.",
+      "fx": {
+        "subHp": 1,
+        "addHeal": 2
+      }
+    },
+    {
+      "id": "sp_shield",
+      "name": "Strata Shield",
+      "icon": "\u25c8",
+      "color": "#38e8ff",
+      "rarity": "COMMON",
+      "desc": "+2 shields.",
+      "fx": {
+        "addShieldNow": 2
+      }
+    },
+    {
+      "id": "sp_boulder",
+      "name": "Rockslide Protocol",
+      "icon": "\u25a3",
+      "color": "#a9b4d0",
+      "rarity": "RARE",
+      "desc": "Falling boulders deal +75% damage and never hurt you.",
+      "fx": {
+        "subBoulder": 0.75,
+        "subBoulderSafe": 1
+      }
+    },
+    {
+      "id": "sp_over",
+      "name": "Overclock Core",
+      "icon": "\u00bb",
+      "color": "#ff7a1a",
+      "rarity": "RARE",
+      "desc": "-35% Overclock cooldown.",
+      "fx": {
+        "subDashCdr": 0.35
+      }
+    },
+    {
+      "id": "sp_twin",
+      "name": "Twin Resonance",
+      "icon": "\u2736",
+      "color": "#ff44ee",
+      "rarity": "EPIC",
+      "desc": "Pressure Waves also fire backwards.",
+      "fx": {
+        "subTwin": 1
+      }
+    },
+    {
+      "id": "sp_boss",
+      "name": "Fault-Line Charge",
+      "icon": "\u2620",
+      "color": "#ff3355",
+      "rarity": "EPIC",
+      "desc": "+45% damage to Subterra bosses.",
+      "fx": {
+        "subBossDmg": 0.45
+      }
+    },
+    {
+      "id": "sp_light",
+      "name": "Miner's Dawn",
+      "icon": "\u2600",
+      "color": "#ffe89a",
+      "rarity": "COMMON",
+      "desc": "+2 tiles of lamp radius.",
+      "fx": {
+        "subLight": 2
+      }
+    },
+    {
+      "id": "sp_loot",
+      "name": "Prospector's Eye",
+      "icon": "\u2666",
+      "color": "#ffd447",
+      "rarity": "RARE",
+      "desc": "+50% Starlight from gems and kills.",
+      "fx": {
+        "subLoot": 0.5
+      }
+    },
+    {
+      "id": "sp_heal",
+      "name": "Living Squad",
+      "icon": "\u2665",
+      "color": "#ff66aa",
+      "rarity": "EPIC",
+      "desc": "Repair 1 HP for every 8 monsters crushed or blasted.",
+      "fx": {
+        "subRegen": 8
+      }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "cryo",
+      "name": "CRYO SENTINEL",
+      "sprite": "subterra/boss_cryo",
+      "color": "#66f0ff",
+      "biome": "cryo",
+      "hp": 36,
+      "bounty": 300,
+      "challenge": "STRIKE AFTER ITS FROST RING \u2014 THE ICE ARMOR DROPS!"
+    },
+    {
+      "id": "excavator",
+      "name": "SUBTERRANEAN EXCAVATOR",
+      "sprite": "subterra/boss_excavator",
+      "color": "#ffd447",
+      "biome": "acid",
+      "hp": 40,
+      "bounty": 360,
+      "challenge": "BAIT ITS CHARGE INTO THE WALL, THEN HIT IT WHILE STUNNED!"
+    },
+    {
+      "id": "magma",
+      "name": "MAGMA CORE TITAN",
+      "sprite": "subterra/boss_magma",
+      "color": "#ff7a1a",
+      "biome": "forge",
+      "hp": 46,
+      "bounty": 430,
+      "challenge": "GRAB COOLANT CRYSTALS TO SHATTER ITS VOLCANIC ARMOR!"
+    },
+    {
+      "id": "gloom",
+      "name": "GLOOM BURROWER",
+      "sprite": "subterra/boss_gloom",
+      "color": "#a855ff",
+      "biome": "void",
+      "hp": 46,
+      "bounty": 500,
+      "challenge": "IT IS INVISIBLE \u2014 PING SONAR [E] TO EXPOSE IT!"
+    },
+    {
+      "id": "crusher",
+      "name": "TECTONIC CRUSHER",
+      "sprite": "subterra/boss_crusher",
+      "color": "#ff9a3a",
+      "biome": "forge",
+      "hp": 52,
+      "bounty": 590,
+      "challenge": "DODGE THE SLAM, THEN SHATTER ITS GROUNDED PISTONS!"
+    },
+    {
+      "id": "leviathan",
+      "name": "BEDROCK LEVIATHAN",
+      "sprite": "subterra/boss_leviathan",
+      "color": "#d99a5a",
+      "biome": "acid",
+      "hp": 60,
+      "bounty": 680,
+      "challenge": "BLAST THE GLOWING SEGMENTS \u2014 THE HEAD IS ARMORED!"
+    },
+    {
+      "id": "memory",
+      "name": "MEMORY CORE SENTINEL",
+      "sprite": "subterra/boss_memory",
+      "color": "#ff44ee",
+      "biome": "citadel",
+      "hp": 54,
+      "bounty": 900,
+      "challenge": "SEVER 4 NOSTALGIA TETHERS. NEVER RETRACE YOUR STEPS!"
+    }
+  ]
+}

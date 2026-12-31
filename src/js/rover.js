@@ -68,7 +68,9 @@ window.NV_ROVER = (() => {
 
   let active = false, paused = false, godMode = false, camX = 0, camY = SURFACE_Y - H * 0.65, tGlobal = 0, shakeT = 0;
   let biome = BIOMES.acid, galaxyId = 'acid', zoneNum = 1;
-  let storyMission = null, onFinishCb = null, bossNameOverride = null;
+  let storyMission = null, onFinishCb = null, bossNameOverride = null, bossKind = null, radarIntel = false;
+  let bossFx = []; // telegraphed boss hazards: { x, y, w, h, warn, t, vx, col }
+  let stickAim = null;
   let mouseDown = false, mouseScreenX = W / 2, mouseScreenY = H / 2, useMouseAim = false;
 
   let roverDef = null, bonuses = {};
@@ -207,10 +209,11 @@ window.NV_ROVER = (() => {
     platforms.push({ x: bossGateX + 230, y: SURFACE_Y - 220, w: 135, h: 16, layer: 'sky' });
     jumpPads.push({ x: bossGateX + 105, y: SURFACE_Y - 10, w: 38, power: 680 });
 
-    const bHp = Math.round((175 + zone * 80) * (1 + (STORE.get().ascension || 0) * 0.35));
+    const bHp = Math.round((175 + zone * 80) * ({ ignis: 1.3, hivemind: 0.85, bastion: 2, aegis: 2.6, artillery: 0.85, warmaster: 0.8 }[bossKind] || 1) * (1 + (STORE.get().ascension || 0) * 0.35));
     surfaceBoss = {
       x: WORLD_W - 125, y: SURFACE_Y - 108, w: 110, h: 108,
-      hp: bHp, maxHp: bHp, phase: 1, flash: 0, fireCd: 1.2, mortarCd: 2.5, jumpCd: 4.5, vy: 0, dead: false
+      hp: bHp, maxHp: bHp, phase: 1, flash: 0, fireCd: 1.2, mortarCd: 2.5, jumpCd: 4.5, vy: 0, dead: false,
+      cd: 2.4, st: 'idle', tm: 2, seq: 0, guard: false, buried: false
     };
     bossTriggered = false; bossDefeated = false;
   }
@@ -222,6 +225,7 @@ window.NV_ROVER = (() => {
     storyMission = (opts && opts.storyMission) || null;
     onFinishCb = (opts && opts.onFinish) || null;
     bossNameOverride = (opts && opts.bossNameOverride) || null;
+    bossKind = (opts && opts.bossKind) || null; radarIntel = !!(opts && opts.radarIntel); bossFx = []; stickAim = null;
     biome = BIOMES[galaxyId] || BIOMES.acid;
 
     const d = STORE.get();
@@ -234,10 +238,10 @@ window.NV_ROVER = (() => {
     rov.jumpsLeft = rov.maxJumps;
     rov.maxHp = roverDef.hp + (bonuses.rovHp || 0) + (bonuses.maxHp || 0);
     rov.hp = rov.maxHp;
-    rov.shields = (bonuses.rovShield || 0) + (bonuses.addShield || 0);
+    rov.shields = (bonuses.rovShield || 0) + (bonuses.addShield || 0) + ((opts && opts.bonusShield) || 0);
     rov.invuln = 1.4;
     rov.wep = (opts && opts.startWepOverride) || (bonuses.rovStartSpread ? 'S' : (roverDef.startWep || 'M'));
-    rov.wepLv = bonuses.rovStartSpread ? 3 : 1;
+    rov.wepLv = Math.max(bonuses.rovStartSpread ? 3 : 1, (opts && opts.startWepLv) || 1);
     rov.fireCd = 0; rov.dashCd = 0; rov.dashTimer = 0; rov.artilleryCd = 0;
     rov.bombs = 2 + (bonuses.rovBombs || 0) + (bonuses.addNova || 0);
     rov.aaCd = 0; rov.healKillCnt = 0; rov.shdRegenT = 0; rov.lootBuffT = 0;
@@ -283,7 +287,87 @@ window.NV_ROVER = (() => {
     const dmg = 15 * (1 + (bonuses.rovDmg || 0));
     for (let i = foes.length - 1; i >= 0; i--) if (Math.hypot(foes[i].x - rov.x, foes[i].y - rov.y) < 420) { foes[i].hp -= dmg; spawnPt(foes[i].x, foes[i].y, ['#ff3355', '#ffe44d'], 12); }
     for (let i = secretWalls.length - 1; i >= 0; i--) if (Math.hypot(secretWalls[i].x - rov.x, secretWalls[i].y - rov.y) < 260) secretWalls[i].hp = 0;
-    if (bossTriggered && surfaceBoss && !surfaceBoss.dead) { surfaceBoss.hp -= dmg * 1.4; surfaceBoss.flash = 0.15; }
+    if (bossTriggered && surfaceBoss && !surfaceBoss.dead) { if (!surfaceBoss.buried) { surfaceBoss.hp -= dmg * 1.4; surfaceBoss.flash = 0.15; } }
+  }
+
+  // =========================================================
+  // 6 BESPOKE SURFACE BOSSES (Echoes of the Past, Soldier beats)
+  // =========================================================
+  const fxAdd = (x, y, w, h, warn, t, o) => bossFx.push(Object.assign({ x, y, w, h, warn, t, vx: 0, col: '#ff7a1a' }, o));
+  const aimAt = (sb, oy = 40) => Math.atan2((rov.y + 14) - (sb.y + oy), (rov.x + 22) - (sb.x + 20));
+  function volley(sb, n, spread, sp, oy = 40, r = 6.5) { const a = aimAt(sb, oy); for (let k = 0; k < n; k++) { const q = a + (n > 1 ? (k / (n - 1) - 0.5) * spread : 0); spawnEB(sb.x + 14, sb.y + oy, Math.cos(q) * sp, Math.sin(q) * sp, r); } }
+
+  function bespokeBoss(sb, dt) {
+    const rage = sb.phase >= 2 ? 1.35 : 1, homeX = WORLD_W - 140, S = SURFACE_Y;
+    const ground = () => { sb.vy += 950 * dt; sb.y += sb.vy * dt; if (sb.y + sb.h >= S) { const land = sb.vy > 260; sb.y = S - sb.h; sb.vy = 0; return land; } return false; };
+    sb.cd -= dt; sb.tm -= dt;
+
+    if (bossKind === 'ignis') {            // flame sweeps & lava eruptions
+      ground(); sb.x = homeX + Math.sin(tGlobal * 0.9) * 40;
+      if (sb.cd <= 0) {
+        sb.seq++; sb.cd = 2.5 / rage;
+        if (sb.seq % 2) { fxAdd(bossGateX, S - 34, sb.x - bossGateX + 10, 34, 0.9, 0.7, { label: 'JUMP!' }); AUDIO.playSfx('meteor', 0.5); }
+        else for (let k = 0; k < 2 + sb.phase; k++) fxAdd(k === 0 ? rov.x : bossGateX + 30 + Math.random() * 380, S - 300, 44, 300, 0.95 + k * 0.18, 0.5, {});
+      }
+      if (sb.tm <= 0) { sb.tm = 1.6 / rage; volley(sb, 2 + sb.phase, 0.6, 235); }
+    } else if (bossKind === 'hivemind') {  // ground dive, acid pods, brood
+      if (sb.st === 'idle') {
+        ground(); sb.x += (homeX - 40 + Math.sin(tGlobal) * 60 - sb.x) * Math.min(1, dt * 2);
+        if (sb.cd <= 0) { sb.cd = 1.5 / rage; for (let k = 0; k < 2 + sb.phase; k++) spawnEB(sb.x + 30, sb.y + 12, -120 - k * 95, -380 + k * 30, 7.5); AUDIO.playSfx('acid', 0.6); }
+        if (sb.tm <= 0) { sb.st = 'dive'; sb.tm = 0.6; AUDIO.playSfx('drill_rumble', 0.8); }
+      } else if (sb.st === 'dive') { sb.y += 320 * dt; if (sb.tm <= 0) { sb.st = 'under'; sb.buried = true; sb.tm = 1.5 / rage; } }
+      else if (sb.st === 'under') {
+        const tx = Math.max(bossGateX + 20, Math.min(WORLD_W - 130, rov.x - 30)); sb.x += Math.max(-300 * dt, Math.min(300 * dt, tx - sb.x)); sb.y = S + 40;
+        if (Math.random() < dt * 30) spawnPt(sb.x + 55, S, ['#7dff2b', '#2c7a18'], 2, 90);
+        if (sb.tm <= 0) { sb.st = 'rise'; sb.tm = 0.55; fxAdd(sb.x - 6, S - 60, 122, 60, 0.55, 0.15, { col: '#7dff2b' }); }
+      } else if (sb.st === 'rise') {
+        if (sb.tm <= 0) { sb.buried = false; sb.st = 'idle'; sb.y = S - sb.h; sb.vy = -330; sb.tm = 4.6 / rage; shakeT = 0.3; AUDIO.playSfx('bunker_break', 0.9); for (let k = 0; k < 8; k++) spawnEB(sb.x + 55, sb.y + 50, Math.cos(Math.PI + k / 7 * Math.PI) * 230, Math.sin(Math.PI + k / 7 * Math.PI) * 230, 6);
+          if (foes.length < 40 && sb.phase === 2) foes.push({ kind: 'drone', sprite: 'enemies/swarm_unit', x: sb.x, y: S - 230, w: 28, h: 24, vx: -90, vy: 0, hp: 3, maxHp: 3, fireCd: 1.6, pts: 150, star: 5, ph: tGlobal }); }
+      }
+    } else if (bossKind === 'bastion') {   // riot shield + turret barrage
+      ground(); sb.x = homeX + Math.sin(tGlobal * 0.7) * 34;
+      if (sb.st === 'idle') { sb.guard = true; if (sb.cd <= 0) { sb.cd = 1.7 / rage; volley(sb, 1, 0, 300); } if (sb.tm <= 0) { sb.st = 'barrage'; sb.guard = false; sb.tm = 3.0; sb.cd = 0.5; addPop(sb.x, sb.y - 20, 'SHIELD DOWN!', '#44ff66'); AUDIO.playSfx('boss_crack', 0.6); } }
+      else { if (sb.cd <= 0) { sb.cd = 0.24 / rage; sb.seq++; const a = Math.PI + 0.15 + Math.sin(sb.seq * 0.42) * 0.55; spawnEB(sb.x + 10, sb.y + 44, Math.cos(a) * 270, Math.sin(a) * 270 - 30, 6); AUDIO.playSfx('shoot', 0.35); } if (sb.tm <= 0) { sb.st = 'idle'; sb.tm = 3.6 / rage; sb.cd = 0.8; } }
+    } else if (bossKind === 'aegis') {     // moving laser walls with a gap + missile pods
+      ground(); sb.x = homeX + Math.sin(tGlobal * 0.8) * 26;
+      if (sb.tm <= 0) {
+        sb.tm = 3.4 / rage; const gapTop = S - (Math.random() < 0.5 ? 118 : 250), g = 112;
+        fxAdd(sb.x - 20, S - 520, 14, gapTop - (S - 520), 0.5, 4.2, { vx: -165 * (sb.phase === 2 ? 1.2 : 1), col: '#00ffdd', wall: 1 });
+        if (gapTop + g < S - 4) fxAdd(sb.x - 20, gapTop + g, 14, S - gapTop - g, 0.5, 4.2, { vx: -165 * (sb.phase === 2 ? 1.2 : 1), col: '#00ffdd', wall: 1 });
+        AUDIO.playSfx('laser', 0.6);
+      }
+      if (sb.cd <= 0) { sb.cd = 2.2 / rage; for (let k = 0; k < 2 + sb.phase; k++) spawnEB(sb.x + 40, sb.y + 6, -90 - k * 90, -430, 7.2); AUDIO.playSfx('missile', 0.6); }
+    } else if (bossKind === 'artillery') { // long-range bombardment telegraphs
+      ground(); sb.x = homeX + 12;
+      if (sb.cd <= 0) {
+        sb.seq++; sb.cd = 3.0 / rage; const n = 4 + sb.phase, w = 46;
+        if (sb.seq % 2) for (let k = 0; k < n; k++) fxAdd(bossGateX + 16 + k * 74, S - 480, w, 480, 0.9 + k * 0.16, 0.32, { col: '#ffd447' });
+        else for (let k = 0; k < 3; k++) fxAdd(rov.x - 10 + (k - 1) * 104, S - 480, w, 480, 1.05, 0.32, { col: '#ffd447' });
+        AUDIO.playSfx('rover_ping', 0.7);
+      }
+      if (sb.tm <= 0) { sb.tm = 1.9 / rage; volley(sb, sb.phase === 2 ? 3 : 2, 0.35, 215, 34); }
+    } else if (bossKind === 'warmaster') { // 3-phase finale: remixes the whole war
+      const land = ground(); sb.x = homeX - 10 + Math.sin(tGlobal * (0.8 + sb.phase * 0.25)) * 50;
+      if (land) { shakeT = 0.4; AUDIO.playSfx('rock_fall', 0.8); fxAdd(bossGateX, S - 28, sb.x - bossGateX, 28, 0.12, 0.35, { col: '#ff2a4a' }); }
+      if (sb.tm <= 0) { sb.vy = -520; sb.tm = (sb.phase === 3 ? 3.0 : 4.4); addPop(sb.x, sb.y - 16, 'SHOCKWAVE!', '#ff3355'); }
+      if (sb.cd <= 0) {
+        sb.seq++; sb.cd = 1.9 / rage;
+        if (sb.phase === 1 || sb.seq % 3 === 0) volley(sb, 5, 0.9, 250);
+        else if (sb.seq % 3 === 1) for (let k = 0; k < 3; k++) fxAdd(rov.x + (k - 1) * 112, S - 480, 42, 480, 1.0, 0.32, { col: '#ffd447' });
+        else if (sb.phase === 3) { fxAdd(sb.x - 20, S - 520, 14, 520 - 128, 0.5, 4, { vx: -190, col: '#00ffdd', wall: 1 }); }
+        else for (let k = 0; k < 4; k++) spawnEB(sb.x + 40, sb.y + 8, -110 - k * 85, -400, 7.2);
+        AUDIO.playSfx('boss_hit', 0.4);
+      }
+    }
+    // Hazards
+    for (let i = bossFx.length - 1; i >= 0; i--) {
+      const h = bossFx[i];
+      if (h.warn > 0) { h.warn -= dt; if (h.warn <= 0 && !h.wall) AUDIO.playSfx('meteor', 0.45); continue; }
+      h.t -= dt; h.x += h.vx * dt;
+      if (rov.x + rov.w - 5 > h.x && rov.x + 5 < h.x + h.w && rov.y + rov.h - 3 > h.y && rov.y + 3 < h.y + h.h) { damageRover(1); if (!active) return; }
+      if (h.t <= 0 || h.x + h.w < bossGateX - 20) bossFx.splice(i, 1);
+    }
+    if (!sb.buried && rov.x + rov.w > sb.x + 14 && rov.x < sb.x + sb.w - 14 && rov.y + rov.h > sb.y + 14 && rov.y < sb.y + sb.h) damageRover(1);
   }
 
   function finishExpedition(victory) {
@@ -339,17 +423,18 @@ window.NV_ROVER = (() => {
     const left = keys['a'] || keys['arrowleft'], right = keys['d'] || keys['arrowright'];
     const upAim = keys['w'] || keys['arrowup'], downAim = keys['s'] || keys['arrowdown'];
 
+    const split = STORE.get().settings.roverSplitJump; // W/Up only aims; K jumps
     if (rov.dashTimer > 0) { rov.vx = rov.facing * moveSpd * 2.45; rov.vy = 0; }
     else {
       rov.vx = 0;
       if (left)  { rov.vx = -moveSpd; rov.facing = -1; }
       if (right) { rov.vx =  moveSpd; rov.facing =  1; }
-      const grav = (bonuses.rovGlide && rov.vy > 0 && (keys['w'] || keys['arrowup'] || keys['k'])) ? 380 : 1220;
+      const grav = (bonuses.rovGlide && rov.vy > 0 && ((!split && (keys['w'] || keys['arrowup'])) || keys['k'])) ? 380 : 1220;
       rov.vy += grav * dt;
     }
 
     // Jump / Double / Triple Jump!
-    if (wasJustPressed('w') || wasJustPressed('arrowup') || wasJustPressed('k')) {
+    if ((!split && (wasJustPressed('w') || wasJustPressed('arrowup'))) || wasJustPressed('k')) {
       if (rov.jumpsLeft > 0) {
         rov.vy = -roverDef.jump * (1 + (bonuses.rovJump || 0));
         rov.jumpsLeft--; rov.onGround = false;
@@ -367,12 +452,13 @@ window.NV_ROVER = (() => {
     if (wasJustPressed('b')) triggerMegaMortar();
 
     if (left || right || upAim || downAim) useMouseAim = false;
-    if (useMouseAim && mouseDown) {
+    if (stickAim !== null) { rov.aimAng = stickAim; rov.facing = Math.cos(stickAim) >= 0 ? 1 : -1; }
+    else if (useMouseAim && mouseDown) {
       rov.aimAng = Math.atan2((mouseScreenY + camY) - (rov.y + 10), (mouseScreenX + camX) - (rov.x + rov.w / 2));
       rov.facing = Math.cos(rov.aimAng) >= 0 ? 1 : -1;
     } else {
       let ax = (right ? 1 : (left ? -1 : 0));
-      let ay = (upAim && !rov.onGround ? -1 : (keys['i'] ? -1 : (downAim && !rov.onGround ? 1 : 0)));
+      let ay = (upAim && (split || !rov.onGround) ? -1 : (keys['i'] ? -1 : (downAim && !rov.onGround ? 1 : 0)));
       if (upAim && (left || right)) ay = -0.85;
       else if (upAim && !left && !right) { ax = 0; ay = -1; }
       if (ax === 0 && ay === 0) ax = rov.facing;
@@ -447,7 +533,7 @@ window.NV_ROVER = (() => {
       addPop(bossGateX + W / 2, SURFACE_Y - 260, `⚠ ${bossNameOverride || 'SURFACE WARDEN'} DEPLOYED! ⚠`, '#ff3355');
     }
 
-    if ((keys[' '] || keys['j'] || keys['z'] || mouseDown) && rov.fireCd <= 0) fireRover();
+    if ((keys[' '] || keys['j'] || keys['z'] || mouseDown || stickAim !== null) && rov.fireCd <= 0) fireRover();
 
     if ((bonuses.rovAutoAA || roverDef.id === 'crawler') && (rov.aaCd -= dt) <= 0) {
       const air = foes.find(f => f.kind === 'drone' && Math.hypot(f.x - rov.x, f.y - rov.y) < 340);
@@ -515,7 +601,9 @@ window.NV_ROVER = (() => {
 
       if (bossTriggered && surfaceBoss && !surfaceBoss.dead) {
         const sb = surfaceBoss;
-        if (b.x > sb.x && b.x < sb.x + sb.w && b.y > sb.y && b.y < sb.y + sb.h) {
+        if (!sb.buried && b.x > sb.x && b.x < sb.x + sb.w && b.y > sb.y && b.y < sb.y + sb.h) {
+          // Bastion's riot shield blocks frontal fire: jump and shoot down over it, or wait for the barrage
+          if (sb.guard && b.y > sb.y + 30 && b.vx > 0) { b.active = false; AUDIO.playSfx('shield', 0.35); spawnPt(b.x, b.y, ['#c8e6ff'], 3); continue; }
           sb.hp -= b.dmg * (1 + (bonuses.bossDmg || 0)); sb.flash = 0.08;
           AUDIO.playSfx('boss_hit', 0.5);
           if (b.splash > 0) spawnPt(b.x, b.y, ['#ff7700', '#ffe44d'], 8);
@@ -590,15 +678,17 @@ window.NV_ROVER = (() => {
     // Surface Boss
     if (bossTriggered && surfaceBoss && !surfaceBoss.dead) {
       const sb = surfaceBoss; if (sb.flash > 0) sb.flash -= dt;
-      sb.phase = sb.hp <= sb.maxHp * 0.45 ? 2 : 1;
+      sb.phase = bossKind === 'warmaster' ? (sb.hp <= sb.maxHp * 0.33 ? 3 : (sb.hp <= sb.maxHp * 0.67 ? 2 : 1)) : (sb.hp <= sb.maxHp * 0.45 ? 2 : 1);
+      if (bossKind) { bespokeBoss(sb, dt); if (!active) return; } else {
       sb.vy += 950 * dt; sb.y += sb.vy * dt;
       if (sb.y + sb.h >= SURFACE_Y) { sb.y = SURFACE_Y - sb.h; sb.vy = 0; }
       if ((sb.jumpCd -= dt) <= 0) { sb.vy = -480; sb.jumpCd = sb.phase === 2 ? 2.8 : 4.2; }
       sb.x = WORLD_W - 135 + Math.sin(tGlobal * (sb.phase === 2 ? 1.8 : 1.1)) * 55;
       if ((sb.fireCd -= dt) <= 0) { sb.fireCd = sb.phase === 2 ? 0.95 : 1.35; const baseA = Math.atan2((rov.y + 12) - (sb.y + 40), (rov.x + 20) - sb.x); for (let k = -1; k <= 1; k++) spawnEB(sb.x + 12, sb.y + 42, Math.cos(baseA + k * 0.22) * 265, Math.sin(baseA + k * 0.22) * 265, 6.5); }
       if ((sb.mortarCd -= dt) <= 0) { sb.mortarCd = sb.phase === 2 ? 2.1 : 3.0; for (let k = 0; k < 3; k++) spawnEB(sb.x + 40, sb.y + 12, -160 - k * 85, -360 - k * 45, 7); }
+      }
       if (sb.hp <= 0) {
-        sb.dead = true; bossDefeated = true; shakeT = 0.7; AUDIO.playSfx('boss_boom', 1.0);
+        sb.dead = true; bossDefeated = true; bossFx = []; shakeT = 0.7; AUDIO.playSfx('boss_boom', 1.0);
         spawnPt(sb.x + sb.w / 2, sb.y + sb.h / 2, ['#ff1a3c', '#ffd447', '#00ffdd', '#fff'], 45, 280);
         runScore += 10000; earnStar(260 + zoneNum * 60);
         addPop(sb.x, sb.y, `${bossNameOverride || 'SURFACE WARDEN'} DESTROYED! ENTER EXTRACTION POD →`, '#44ff66');
@@ -734,7 +824,7 @@ window.NV_ROVER = (() => {
     for (const sw of secretWalls) {
       const sx0 = (sw.x - cx) | 0, sy0 = (sw.y - cy) | 0; if (sx0 < -40 || sx0 > W + 40) continue;
       ctx.fillStyle = '#3b2e4a'; ctx.fillRect(sx0, sy0, sw.w, sw.h);
-      ctx.strokeStyle = bonuses.rovRadar ? '#ffd447' : '#7c6596'; ctx.lineWidth = 2; ctx.strokeRect(sx0, sy0, sw.w, sw.h);
+      ctx.strokeStyle = (bonuses.rovRadar || radarIntel) ? '#ffd447' : '#7c6596'; ctx.lineWidth = 2; ctx.strokeRect(sx0, sy0, sw.w, sw.h);
       ctx.beginPath(); ctx.moveTo(sx0 + 6, sy0 + 18); ctx.lineTo(sx0 + 20, sy0 + 48); ctx.lineTo(sx0 + 8, sy0 + 78); ctx.stroke();
     }
 
@@ -768,12 +858,21 @@ window.NV_ROVER = (() => {
     if (surfaceBoss && !surfaceBoss.dead) {
       const sb = surfaceBoss, bx = (sb.x - cx) | 0, by = (sb.y - cy) | 0;
       if (bx < W + 40) {
-        ctx.drawImage(sb.flash > 0 ? SPR.getFlashSprite('rovers/surface_boss') : SPR.getSprite('rovers/surface_boss'), bx, by, sb.w, sb.h);
+        for (const h of bossFx) {
+          const hx = (h.x - cx) | 0, hy = (h.y - cy) | 0, hot = h.warn <= 0;
+          ctx.fillStyle = h.col; ctx.globalAlpha = hot ? 0.8 : (Math.floor(tGlobal * 12) % 2 ? 0.34 : 0.16); ctx.fillRect(hx, hy, h.w, h.h);
+          if (hot) { ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.65; if (h.h > h.w) ctx.fillRect(hx + h.w * 0.35, hy, h.w * 0.3, h.h); else ctx.fillRect(hx, hy + h.h * 0.4, h.w, h.h * 0.25); }
+          ctx.globalAlpha = 1;
+          if (!hot && h.label) { ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(h.label, hx + h.w / 2, hy - 8); }
+        }
+        const bKey = bossKind ? 'rovers/boss_' + bossKind : 'rovers/surface_boss';
+        if (!sb.buried) ctx.drawImage(sb.flash > 0 ? SPR.getFlashSprite(bKey) : SPR.getSprite(bKey), bx, by, sb.w, sb.h);
+        if (sb.guard) { ctx.fillStyle = 'rgba(200,230,255,0.5)'; ctx.fillRect(bx - 8, by + 30, 9, sb.h - 30); }
         if (bossTriggered) {
           ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(90, 56, 360, 12);
           ctx.fillStyle = sb.phase === 2 ? '#ff1a3c' : '#ff7700'; ctx.fillRect(92, 58, (356 * Math.max(0, sb.hp / sb.maxHp)) | 0, 8);
           ctx.fillStyle = '#ffd447'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(`${bossNameOverride || 'SURFACE WARDEN SIEGE-WALKER'} [PHASE ${sb.phase}/2]`, W / 2, 52);
+          ctx.fillText(`${bossNameOverride || 'SURFACE WARDEN SIEGE-WALKER'} [PHASE ${sb.phase}/${bossKind === 'warmaster' ? 3 : 2}]`, W / 2, 52);
         }
       }
     }
@@ -827,6 +926,7 @@ window.NV_ROVER = (() => {
     const surfLineY = rmy + (SURFACE_Y / WORLD_H) * rh;
     ctx.strokeStyle = biome.top; ctx.beginPath(); ctx.moveTo(rmx, surfLineY); ctx.lineTo(rmx + rw, surfLineY); ctx.stroke();
     for (const tr of treasures) if (!tr.collected) { ctx.fillStyle = tr.kind === 'artifact' ? '#00ffdd' : '#ffd447'; ctx.fillRect(rmx + (tr.x / WORLD_W) * rw - 1, rmy + (tr.y / WORLD_H) * rh - 1, 3, 3); }
+    if (bonuses.rovRadar || radarIntel) for (const sw of secretWalls) { ctx.fillStyle = '#ff44ee'; ctx.fillRect(rmx + (sw.x / WORLD_W) * rw - 1, rmy + (sw.y / WORLD_H) * rh - 1, 3, 4); }
     if (surfaceBoss && !surfaceBoss.dead) { ctx.fillStyle = '#ff1a3c'; ctx.fillRect(rmx + (surfaceBoss.x / WORLD_W) * rw - 2, rmy + (surfaceBoss.y / WORLD_H) * rh - 2, 4, 4); }
     ctx.fillStyle = '#ffffff'; ctx.fillRect(rmx + (rov.x / WORLD_W) * rw - 2, rmy + (rov.y / WORLD_H) * rh - 2, 4, 4);
 
@@ -875,6 +975,9 @@ window.NV_ROVER = (() => {
     isActive: () => active,
     setPaused: (p) => { paused = p; },
     isPaused: () => paused,
+    setStickAim: (a) => { stickAim = a; },
+    jumpToBoss: () => { if (active && !bossTriggered) { rov.x = bossGateX + 45; rov.y = SURFACE_Y - 60; } },
+    inspect: () => ({ rov, boss: surfaceBoss, bossFx, bossDefeated, bossGateX, WORLD_W, SURFACE_Y }),
     setGodMode: (g) => { godMode = !!g; },
     killAll: () => { for (const f of foes) f.hp = 0; if (bossTriggered && surfaceBoss && !surfaceBoss.dead) surfaceBoss.hp = 0; },
     getHudContext: () => ({ mode: 'ROVER', stage: zoneNum })

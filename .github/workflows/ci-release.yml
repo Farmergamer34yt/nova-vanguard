@@ -12,6 +12,19 @@ permissions:
   contents: read
 
 jobs:
+  smoke-test:
+    name: Headless smoke test (plays the campaign)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/smoke-test.mjs
+
   build-macos:
     name: Build macOS (.dmg Installer + .zip)
     runs-on: macos-latest

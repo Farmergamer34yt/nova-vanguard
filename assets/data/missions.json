@@ -166,5 +166,37 @@
     "goal": 3,
     "stat": "labBossesSlain",
     "reward": 900
+  },
+  {
+    "id": "dig_1",
+    "title": "Breaking Ground",
+    "desc": "Clear your first Subterra dig site.",
+    "goal": 1,
+    "stat": "subterraClears",
+    "reward": 300
+  },
+  {
+    "id": "gems_100",
+    "title": "Motherlode",
+    "desc": "Unearth 100 gems in Project Subterra.",
+    "goal": 100,
+    "stat": "gemsDug",
+    "reward": 600
+  },
+  {
+    "id": "drift_1",
+    "title": "Eyes Forward",
+    "desc": "Finish your first Arcade Drift highway.",
+    "goal": 1,
+    "stat": "driftClears",
+    "reward": 300
+  },
+  {
+    "id": "wreck_75",
+    "title": "Road Warlord",
+    "desc": "Wreck 75 vehicles in Arcade Drift.",
+    "goal": 75,
+    "stat": "carsWrecked",
+    "reward": 600
   }
 ]

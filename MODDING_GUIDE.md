@@ -149,3 +149,14 @@ Drop any file with the same filename to replace a default asset instantly:
 * **Whole Data Tables (`.json`):** Copy any file from `assets/data/` into `custom/data/` to rebalance everything.
 
 Check **Settings (`⚙`)** to see all currently active Mod Packs, then press **`Cmd+R` / `Ctrl+R`** to hot-reload your changes live!
+
+## Subterra and Drift content (v9.5+)
+
+Mod packs can add or override entries in the two newest modes. Entries use the same shape as
+`assets/data/subterra.json` and `assets/data/drift.json`, and match on `id`:
+
+```json
+{ "add": { "subterra": { "rigs": [], "powerups": [], "bosses": [] }, "drift": { "cars": [], "powerups": [], "bosses": [] } } }
+```
+
+Players can switch packs off in **Settings → Mod Manager** without editing `mod.json`.

@@ -53,6 +53,8 @@ window.NV_CONFIG = (() => {
     POWERUPS:       cloneArr(D.powerups),
     RELICS:         cloneArr(D.relics),
     SYNERGIES:      cloneArr(D.synergies),
+    SUBTERRA:       D.subterra || { rigs: [], powerups: [], bosses: [] },
+    DRIFT:          D.drift || { cars: [], powerups: [], bosses: [] },
     LABYRINTH:      D.labyrinth || { powerups: [], bosses: [] },
     SKILL_TREE:     D.skilltree || { orbital: { nodes: [], edges: [], branches: [] }, rover: { nodes: [], edges: [], branches: [] }, labyrinth: { nodes: [], edges: [], branches: [] } },
     COSMETICS:      D.cosmetics ? JSON.parse(JSON.stringify(D.cosmetics)) : { skins: [], lasers: [], trails: [], explosions: [] },
@@ -78,6 +80,16 @@ window.NV_CONFIG = (() => {
     }
   }
 
+  // Packs switched off in the in-game Mod Manager. Config loads before storage, so peek at the raw save.
+  const disabledMods = (() => {
+    try {
+      let raw = null;
+      if (window.__NATIVE_SAVE_B64__) raw = new TextDecoder().decode(Uint8Array.from(atob(window.__NATIVE_SAVE_B64__), c => c.charCodeAt(0)));
+      else raw = localStorage.getItem('nova_vanguard_v9_save');
+      const l = raw && JSON.parse(raw).settings.disabledMods; return Array.isArray(l) ? l : [];
+    } catch (_) { return []; }
+  })();
+
   // Apply all enabled additive Mod Packs from assets/custom/mods/*/mod.json!
   const rawMods = Array.isArray(window.__CUSTOM_MODS__) ? window.__CUSTOM_MODS__ : [];
   const tableMap = {
@@ -90,8 +102,8 @@ window.NV_CONFIG = (() => {
 
   for (const mod of rawMods) {
     if (!mod) continue;
-    const isEnabled = mod.enabled !== false;
-    cfg.LOADED_MODS.push({ id: mod.id || 'mod', name: mod.name || mod.id || 'Custom Mod', version: mod.version || '1.0', author: mod.author || 'Community', enabled: isEnabled, desc: mod.description || '' });
+    const isEnabled = mod.enabled !== false && !disabledMods.includes(mod.id);
+    cfg.LOADED_MODS.push({ id: mod.id || 'mod', name: mod.name || mod.id || 'Custom Mod', version: mod.version || '1.0', author: mod.author || 'Community', enabled: isEnabled, lockedOff: mod.enabled === false, desc: mod.description || '' });
     if (!isEnabled) continue;
 
     const add = mod.add || {};
@@ -105,6 +117,10 @@ window.NV_CONFIG = (() => {
     }
     if (add.labyrinth_powerups && cfg.LABYRINTH && Array.isArray(cfg.LABYRINTH.powerups)) {
       mergeArray(cfg.LABYRINTH.powerups, add.labyrinth_powerups);
+    }
+    for (const [key, node] of [['subterra', cfg.SUBTERRA], ['drift', cfg.DRIFT]]) {
+      const extra = add[key]; if (!extra) continue;
+      for (const list of Object.keys(extra)) if (Array.isArray(node[list])) mergeArray(node[list], extra[list]);
     }
     if (mod._pluginJs && typeof mod._pluginJs === 'string') {
       setTimeout(() => {

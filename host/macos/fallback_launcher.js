@@ -34,7 +34,7 @@ function run(argv) {
       });
     });
     ['sprites', 'custom/sprites'].forEach(function(sr) {
-      ['ships', 'enemies', 'bosses', 'rovers', 'items'].forEach(function(sc) {
+      ['ships', 'enemies', 'bosses', 'rovers', 'items', 'labyrinth', 'portraits', 'subterra', 'drift'].forEach(function(sc) {
         var sd = rt + '/' + sr + '/' + sc;
         listFiles(sd).forEach(function(fn) {
           var dot = fn.lastIndexOf('.');
@@ -60,7 +60,13 @@ function run(argv) {
   var mainMenu = $.NSMenu.alloc.init, appItem = $.NSMenuItem.alloc.init; mainMenu.addItem(appItem);
   var appMenu = $.NSMenu.alloc.init;
   appMenu.addItem($.NSMenuItem.alloc.initWithTitleActionKeyEquivalent($('Quit Nova Vanguard'), 'terminate:', $('q')));
-  appItem.submenu = appMenu; app.mainMenu = mainMenu;
+  appItem.submenu = appMenu;
+  var editItem = $.NSMenuItem.alloc.init; mainMenu.addItem(editItem);
+  var editMenu = $.NSMenu.alloc.initWithTitle($('Edit'));
+  [['Cut', 'cut:', 'x'], ['Copy', 'copy:', 'c'], ['Paste', 'paste:', 'v'], ['Select All', 'selectAll:', 'a']].forEach(function(m) {
+    editMenu.addItem($.NSMenuItem.alloc.initWithTitleActionKeyEquivalent($(m[0]), m[1], $(m[2])));
+  });
+  editItem.submenu = editMenu; app.mainMenu = mainMenu;
 
   var activeSfx = [], bgmSound = null, currentBgm = '';
   var masterVol = 1.0, sfxVol = 0.85, bgmVol = 0.45, sfxMuted = false, bgmMuted = false;

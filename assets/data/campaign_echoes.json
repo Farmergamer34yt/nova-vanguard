@@ -2,7 +2,7 @@
   "id": "echoes_of_the_past",
   "title": "NOVA VANGUARD: ECHOES OF THE PAST",
   "branch": "main",
-  "buildTag": "v9.2.0 (MAIN RELEASE)",
+  "buildTag": "v9.5",
   "theme": "The alien invasion is a manifestation of destructive nostalgia \u2014 an irresistible static freeze-frame of 'the good old days' threatening to trap humanity forever while the real world crumbles.",
   "acts": [
     {
@@ -62,8 +62,8 @@
       "id": "miner",
       "name": "THE MINER",
       "role": "Subterra Digging Mode",
-      "engine": "PLACEHOLDER_MINER",
-      "status": "PLACEHOLDER",
+      "engine": "SUBTERRA",
+      "status": "PLAYABLE",
       "color": "#ff9922",
       "icon": "\u26cf",
       "bio": "Stoic philosopher. Unearths relics of buried eras, constantly digging up old memories instead of facing current threats."
@@ -72,8 +72,8 @@
       "id": "driver",
       "name": "THE DRIVER",
       "role": "Arcade Drift Highway",
-      "engine": "PLACEHOLDER_DRIVER",
-      "status": "PLACEHOLDER",
+      "engine": "DRIFT",
+      "status": "PLAYABLE",
       "color": "#a855ff",
       "icon": "\ud83c\udfce",
       "bio": "Adrenaline addict with quiet regrets. Always looking in the rearview mirror, trying to outrun modern responsibilities."
@@ -302,7 +302,9 @@
       ],
       "bossTitleOverride": "IGNIS COLOSSUS // SURFACE VANGUARD",
       "roverWepStart": "M",
-      "backdrop": "metro_burning"
+      "backdrop": "metro_burning",
+      "roverBoss": "ignis",
+      "bossSprite": "rovers/boss_ignis"
     },
     {
       "id": "e04",
@@ -352,19 +354,19 @@
       "beat": 3,
       "beatTitle": "Beat 3: Deep-Core Excavation",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L05 \u2022 Nostalgic Strata [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L05 \u2022 Nostalgic Strata",
       "bossNum": 5,
       "bossName": "Cryo Sentinel",
       "galaxy": "cryo",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Tunnel through frozen ruins carrying the Memory Core MacGuffin & defeat Cryo Sentinel.",
+      "objective": "Tunnel through frozen ruins carrying the Memory Core MacGuffin & defeat Cryo Sentinel.",
       "summary": "Deep underground, the Miner realizes the Memory Core MacGuffin feeds directly on human sentimentality.",
       "reward": 380,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Digging Gem-Hunter Engine): Carve custom tunnels through frozen geological strata, use Seismic Sonar to track crystal veins while dodging Cryo Sentinel frost waves and collapsing tunnel traps!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "THE MINER",
@@ -390,7 +392,12 @@
         }
       ],
       "bossTitleOverride": "CRYO SENTINEL",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "cryo",
+      "subterraBiome": "cryo",
+      "gemQuota": 11,
+      "startDraft": false,
+      "bossSprite": "subterra/boss_cryo"
     },
     {
       "id": "e06",
@@ -398,19 +405,19 @@
       "beat": 3,
       "beatTitle": "Beat 3: Deep-Core Excavation",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L06 \u2022 Trench Duel [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L06 \u2022 Trench Duel",
       "bossNum": 6,
       "bossName": "Subterranean Excavator",
       "galaxy": "cryo",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Out-dig and destroy the rival Subterranean Excavator.",
+      "objective": "Out-dig and destroy the rival Subterranean Excavator.",
       "summary": "An alien mega-borer tries to bury the Miner and reclaim the Memory Core MacGuffin.",
       "reward": 410,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Boss Tunnel Fight): Lure the Subterranean Excavator into unstable rock pockets and trigger Pressure-Wave collapses while harvesting energy gems to supercharge your drill!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "SUBTERRANEAN EXCAVATOR",
@@ -431,7 +438,12 @@
         }
       ],
       "bossTitleOverride": "SUBTERRANEAN EXCAVATOR",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "excavator",
+      "subterraBiome": "cryo",
+      "gemQuota": 12,
+      "startDraft": false,
+      "bossSprite": "subterra/boss_excavator"
     },
     {
       "id": "e07",
@@ -439,19 +451,19 @@
       "beat": 4,
       "beatTitle": "Beat 4: Arcade Drift Evacuation",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L07 \u2022 Rearview Illusions [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L07 \u2022 Rearview Illusions",
       "bossNum": 7,
       "bossName": "Neon Warden",
       "galaxy": "cyber",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drift through neon city highways & defeat Neon Warden.",
+      "objective": "Drift through neon city highways & defeat Neon Warden.",
       "summary": "The Driver threads through sensory illusion projections on high-speed synthwave expressways.",
       "reward": 400,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT ENGINE (OutRun / Burnout Roguelike): High-speed 3-lane/curved neon expressway! Chain drifts to build Nitro Boost, dodge static mirage barriers, and slam/ram Neon Warden's pursuit rig!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "NEON WARDEN",
@@ -472,7 +484,13 @@
         }
       ],
       "bossTitleOverride": "NEON WARDEN",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "warden",
+      "driftTheme": "cyber",
+      "driftDistance": 1.0,
+      "driftEvent": null,
+      "startDraft": false,
+      "bossSprite": "drift/boss_warden"
     },
     {
       "id": "e08",
@@ -480,19 +498,19 @@
       "beat": 4,
       "beatTitle": "Beat 4: Arcade Drift Evacuation",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L08 \u2022 Highway Blitz [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L08 \u2022 Highway Blitz",
       "bossNum": 8,
       "bossName": "Street Overlord Blitz",
       "galaxy": "cyber",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Out-drift & wreck Street Overlord Blitz to clear the civilian evacuation route.",
+      "objective": "Out-drift & wreck Street Overlord Blitz to clear the civilian evacuation route.",
       "summary": "A monstrous armored highway truck attempts to seal the metro escape tunnel.",
       "reward": 430,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT BOSS STAGE: Weave through falling neon billboards, draft behind Street Overlord Blitz to charge EMP Nitro, and ram its glowing exhaust manifolds!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "STREET OVERLORD BLITZ",
@@ -513,7 +531,13 @@
         }
       ],
       "bossTitleOverride": "STREET OVERLORD BLITZ",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "blitz",
+      "driftTheme": "cyber",
+      "driftDistance": 1.0,
+      "driftEvent": null,
+      "startDraft": false,
+      "bossSprite": "drift/boss_blitz"
     },
     {
       "id": "e09",
@@ -575,19 +599,19 @@
       "beat": 6,
       "beatTitle": "Beat 6: Rescue Run",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L10 \u2022 Wake Up, Flyboy! [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L10 \u2022 Wake Up, Flyboy!",
       "bossNum": 10,
       "bossName": "Phantom Hydra",
       "galaxy": "void",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Extract the downed Pilot & defeat Phantom Hydra to reach the X2 Fighter hangar.",
+      "objective": "Extract the downed Pilot & defeat Phantom Hydra to reach the X2 Fighter hangar.",
       "summary": "The Driver races through illusion-warped ruins to snap the Pilot out of his daydream.",
       "reward": 500,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT RESCUE STAGE: Timed extraction sprint! Smash through Phantom Hydra's mirage clones while escorting the Pilot safely into the X2 Fighter prototype hangar!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "PHANTOM HYDRA",
@@ -613,7 +637,13 @@
         }
       ],
       "bossTitleOverride": "PHANTOM HYDRA",
-      "backdrop": "hangar_bay"
+      "backdrop": "hangar_bay",
+      "driftBoss": "hydra",
+      "driftTheme": "void",
+      "driftDistance": 1.0,
+      "driftEvent": "rescue",
+      "startDraft": false,
+      "bossSprite": "drift/boss_hydra"
     },
     {
       "id": "e11",
@@ -655,7 +685,9 @@
       ],
       "bossTitleOverride": "HIVEMIND QUEEN // SWARM-WALKER",
       "roverWepStart": "S",
-      "backdrop": "hangar_bay"
+      "backdrop": "hangar_bay",
+      "roverBoss": "hivemind",
+      "bossSprite": "rovers/boss_hivemind"
     },
     {
       "id": "e12",
@@ -697,7 +729,9 @@
       ],
       "bossTitleOverride": "BASTION VANGUARD WALKER",
       "roverWepStart": "L",
-      "backdrop": "hangar_bay"
+      "backdrop": "hangar_bay",
+      "roverBoss": "bastion",
+      "bossSprite": "rovers/boss_bastion"
     },
     {
       "id": "e13",
@@ -873,19 +907,19 @@
       "beat": 9,
       "beatTitle": "Beat 9: Deep Core Retreat",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L17 \u2022 Molten Memory [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L17 \u2022 Molten Memory",
       "bossNum": 17,
       "bossName": "Magma Core Titan",
       "galaxy": "forge",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Escape unstable magma pockets & defeat Magma Core Titan.",
+      "objective": "Escape unstable magma pockets & defeat Magma Core Titan.",
       "summary": "Subterranean alien anchors try to fossilize the Miner inside literal pockets of past time.",
       "reward": 620,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Magma Escape): Drill upward/laterally away from rising lava fissures, collect Coolant Gems, and shatter Magma Core Titan's volcanic armor!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "MAGMA CORE TITAN",
@@ -906,7 +940,12 @@
         }
       ],
       "bossTitleOverride": "MAGMA CORE TITAN",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "magma",
+      "subterraBiome": "forge",
+      "gemQuota": 13,
+      "startDraft": true,
+      "bossSprite": "subterra/boss_magma"
     },
     {
       "id": "e18",
@@ -914,19 +953,19 @@
       "beat": 9,
       "beatTitle": "Beat 9: Deep Core Retreat",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L18 \u2022 Shadow Tunnels [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L18 \u2022 Shadow Tunnels",
       "bossNum": 18,
       "bossName": "Gloom Burrower",
       "galaxy": "void",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Track the Gloom Burrower with Seismic Sonar & shatter it.",
+      "objective": "Track the Gloom Burrower with Seismic Sonar & shatter it.",
       "summary": "A blind subterranean hunter stalks the Miner through pitch-black caverns.",
       "reward": 650,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Stealth Sonar Boss): Use Seismic Sonar pings to reveal the invisible Gloom Burrower's tunnels and drop stalactite traps on its path!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "GLOOM BURROWER",
@@ -947,7 +986,12 @@
         }
       ],
       "bossTitleOverride": "GLOOM BURROWER",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "gloom",
+      "subterraBiome": "void",
+      "gemQuota": 13,
+      "startDraft": true,
+      "bossSprite": "subterra/boss_gloom"
     },
     {
       "id": "e19",
@@ -1181,19 +1225,19 @@
       "beat": 12,
       "beatTitle": "Beat 12: Core Shaft Descent",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L24 \u2022 Mantle Breach [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L24 \u2022 Mantle Breach",
       "bossNum": 24,
       "bossName": "Tectonic Crusher",
       "galaxy": "forge",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Drill through planetary mantle strata & defeat Tectonic Crusher.",
+      "objective": "Drill through planetary mantle strata & defeat Tectonic Crusher.",
       "summary": "The Miner descends to planetary depth toward the Memory Core chamber.",
       "reward": 760,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Deep Descent): Vertical digging shaft! Dodge falling tectonic plates and shatter Tectonic Crusher's piston legs with Charged Drill Bursts!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "TECTONIC CRUSHER",
@@ -1214,7 +1258,12 @@
         }
       ],
       "bossTitleOverride": "TECTONIC CRUSHER",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "crusher",
+      "subterraBiome": "forge",
+      "gemQuota": 14,
+      "startDraft": true,
+      "bossSprite": "subterra/boss_crusher"
     },
     {
       "id": "e25",
@@ -1222,19 +1271,19 @@
       "beat": 12,
       "beatTitle": "Beat 12: Core Shaft Descent",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L25 \u2022 Bedrock Gate [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L25 \u2022 Bedrock Gate",
       "bossNum": 25,
       "bossName": "Bedrock Leviathan",
       "galaxy": "void",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Slay the Bedrock Leviathan & enter the Core Chamber.",
+      "objective": "Slay the Bedrock Leviathan & enter the Core Chamber.",
       "summary": "The ancient subterranean guardian tries to block the Miner's final descent.",
       "reward": 820,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Titan Worm Boss): Dodge a multi-segmented burrowing Bedrock Leviathan across a destructible gem cavern and blast its glowing crystal segments!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "BEDROCK LEVIATHAN",
@@ -1255,7 +1304,12 @@
         }
       ],
       "bossTitleOverride": "BEDROCK LEVIATHAN",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "leviathan",
+      "subterraBiome": "acid",
+      "gemQuota": 14,
+      "startDraft": true,
+      "bossSprite": "subterra/boss_leviathan"
     },
     {
       "id": "e26",
@@ -1263,19 +1317,19 @@
       "beat": 13,
       "beatTitle": "Beat 13: Surface Convoy Lead",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L26 \u2022 Temporal Driftway [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L26 \u2022 Temporal Driftway",
       "bossNum": 26,
       "bossName": "Velocity Spectre",
       "galaxy": "cyber",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Lead the ground convoy & out-race Velocity Spectre.",
+      "objective": "Lead the ground convoy & out-race Velocity Spectre.",
       "summary": "The Driver leads an audacious convoy assault through alien temporal anomalies.",
       "reward": 780,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT CONVOY: Protect the squad APC behind you while drifting through time-warped highway loops and sideswiping Velocity Spectre's phantom racers!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "VELOCITY SPECTRE",
@@ -1296,7 +1350,13 @@
         }
       ],
       "bossTitleOverride": "VELOCITY SPECTRE",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "spectre",
+      "driftTheme": "cyber",
+      "driftDistance": 1.1,
+      "driftEvent": "convoy",
+      "startDraft": true,
+      "bossSprite": "drift/boss_spectre"
     },
     {
       "id": "e27",
@@ -1304,19 +1364,19 @@
       "beat": 13,
       "beatTitle": "Beat 13: Surface Convoy Lead",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L27 \u2022 Apex Extraction [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L27 \u2022 Apex Extraction",
       "bossNum": 27,
       "bossName": "Turbo Juggernaut",
       "galaxy": "forge",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drift past Turbo Juggernaut's temporal barrier & pick up the Soldier!",
+      "objective": "Drift past Turbo Juggernaut's temporal barrier & pick up the Soldier!",
       "summary": "The Driver keeps his eyes firmly on the road ahead to extract the Soldier under fire.",
       "reward": 840,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT BOSS: Chain 3 perfect neon drifts to shatter Turbo Juggernaut's temporal shock-ram and scoop up the Soldier at 200 MPH!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "TURBO JUGGERNAUT",
@@ -1337,7 +1397,13 @@
         }
       ],
       "bossTitleOverride": "TURBO JUGGERNAUT",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "juggernaut",
+      "driftTheme": "forge",
+      "driftDistance": 1.1,
+      "driftEvent": null,
+      "startDraft": true,
+      "bossSprite": "drift/boss_juggernaut"
     },
     {
       "id": "e28",
@@ -1345,19 +1411,19 @@
       "beat": 13,
       "beatTitle": "Beat 13: Surface Convoy Lead",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L28 \u2022 Base Approach [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L28 \u2022 Base Approach",
       "bossNum": 28,
       "bossName": "Highway Ravager",
       "galaxy": "void",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Smash through Highway Ravager to reach the Core Excavation Base.",
+      "objective": "Smash through Highway Ravager to reach the Core Excavation Base.",
       "summary": "Final high-speed breach straight to the base gates.",
       "reward": 880,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT SIEGE: Dodge orbital strafing runs on a collapsing bridge while blasting Highway Ravager's wheels with roof-mounted rockets!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "HIGHWAY RAVAGER",
@@ -1378,7 +1444,13 @@
         }
       ],
       "bossTitleOverride": "HIGHWAY RAVAGER",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "ravager",
+      "driftTheme": "void",
+      "driftDistance": 1.2,
+      "driftEvent": "bridge",
+      "startDraft": true,
+      "bossSprite": "drift/boss_ravager"
     },
     {
       "id": "e29",
@@ -1420,7 +1492,9 @@
       ],
       "bossTitleOverride": "AEGIS FORTRESS MECH",
       "roverWepStart": "L",
-      "backdrop": "metro_burning"
+      "backdrop": "metro_burning",
+      "roverBoss": "aegis",
+      "bossSprite": "rovers/boss_aegis"
     },
     {
       "id": "e30",
@@ -1462,7 +1536,9 @@
       ],
       "bossTitleOverride": "DREAD ARTILLERY SIEGE-WALKER",
       "roverWepStart": "F",
-      "backdrop": "metro_burning"
+      "backdrop": "metro_burning",
+      "roverBoss": "artillery",
+      "bossSprite": "rovers/boss_artillery"
     },
     {
       "id": "e31",
@@ -1548,7 +1624,9 @@
       "startingDrafts": 4,
       "x2Fighter": true,
       "bossTitleOverride": "SOLAR CHERUB FLEET CORE",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "bossSprite": "bosses/solar_cherub_core",
+      "bossSignature": "cherub"
     },
     {
       "id": "e33",
@@ -1592,7 +1670,9 @@
       "startingDrafts": 4,
       "x2Fighter": true,
       "bossTitleOverride": "ECLIPSE CARRIER TITAN",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "bossSprite": "bosses/eclipse_carrier",
+      "bossSignature": "carrier"
     },
     {
       "id": "e34",
@@ -1634,7 +1714,9 @@
       ],
       "bossTitleOverride": "COLOSSUS WARMASTER SIEGE-WALKER",
       "roverWepStart": "T",
-      "backdrop": "metro_burning"
+      "backdrop": "metro_burning",
+      "roverBoss": "warmaster",
+      "bossSprite": "rovers/boss_warmaster"
     },
     {
       "id": "e35",
@@ -1642,19 +1724,19 @@
       "beat": 18,
       "beatTitle": "Beat 18: MacGuffin Neutralization",
       "role": "miner",
-      "mode": "PLACEHOLDER_MINER",
-      "isPlaceholder": true,
-      "title": "L35 \u2022 Break the Box [PLACEHOLDER]",
+      "mode": "SUBTERRA",
+      "isPlaceholder": false,
+      "title": "L35 \u2022 Break the Box",
       "bossNum": 35,
       "bossName": "Memory Core Sentinel",
       "galaxy": "void",
-      "objective": "[PLACEHOLDER \u2014 DIG MODE] Accept the past & dismantle the Memory Core MacGuffin by defeating Memory Core Sentinel!",
+      "objective": "Accept the past & dismantle the Memory Core MacGuffin by defeating Memory Core Sentinel!",
       "summary": "The Miner lets go of stored relics, choosing his living squad over memories in a box.",
       "reward": 1350,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "PROJECT SUBTERRA (Climax Core Chamber): Dig through shifting memory-crystal walls surrounding the Memory Core MacGuffin, sever 4 nostalgia tethers, and shatter the Memory Core Sentinel!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "MEMORY CORE SENTINEL",
@@ -1675,7 +1757,12 @@
         }
       ],
       "bossTitleOverride": "MEMORY CORE SENTINEL",
-      "backdrop": "campfire_core"
+      "backdrop": "campfire_core",
+      "subterraBoss": "memory",
+      "subterraBiome": "citadel",
+      "gemQuota": 15,
+      "startDraft": true,
+      "bossSprite": "subterra/boss_memory"
     },
     {
       "id": "e36",
@@ -1683,19 +1770,19 @@
       "beat": 19,
       "beatTitle": "Beat 19: Extraction Evacuation",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L36 \u2022 Collapsing Complex [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L36 \u2022 Collapsing Complex",
       "bossNum": 36,
       "bossName": "Collapse Escape Hazard",
       "galaxy": "forge",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Drive the whole squad out of the collapsing underground complex!",
+      "objective": "Drive the whole squad out of the collapsing underground complex!",
       "summary": "The illusionary underground world crumbles as the Driver hits full nitro.",
       "reward": 1100,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT ESCAPE RUN: High-speed subterranean tunnel collapse! Dodge falling crystal pillars and static shockwaves with all 4 squad members aboard!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "THE DRIVER",
@@ -1716,7 +1803,13 @@
         }
       ],
       "bossTitleOverride": "COLLAPSING COMPLEX ESCAPE",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": null,
+      "driftTheme": "forge",
+      "driftDistance": 1.9,
+      "driftEvent": "collapse",
+      "startDraft": true,
+      "bossSprite": "drift/phantom_racer"
     },
     {
       "id": "e37",
@@ -1724,19 +1817,19 @@
       "beat": 19,
       "beatTitle": "Beat 19: Extraction Evacuation",
       "role": "driver",
-      "mode": "PLACEHOLDER_DRIVER",
-      "isPlaceholder": true,
-      "title": "L37 \u2022 Surface Breakout [PLACEHOLDER]",
+      "mode": "DRIFT",
+      "isPlaceholder": false,
+      "title": "L37 \u2022 Surface Breakout",
       "bossNum": 36,
       "bossName": "Infernal Drift Warden",
       "galaxy": "forge",
-      "objective": "[PLACEHOLDER \u2014 DRIFT MODE] Smash past Infernal Drift Warden to burst onto the surface!",
+      "objective": "Smash past Infernal Drift Warden to burst onto the surface!",
       "summary": "One last flaming highway guardian stands between the squad and freedom.",
       "reward": 1350,
       "orbitalBossIdx": null,
       "roverZone": 1,
       "labFloor": 1,
-      "placeholderPlan": "ARCADE DRIFT FINALE: Thread between twin fire-wall barriers and trigger a full-squad Mega-Nitro ram to blast Infernal Drift Warden off the ramp!",
+      "placeholderPlan": null,
       "intro": [
         {
           "speaker": "INFERNAL DRIFT WARDEN",
@@ -1757,7 +1850,13 @@
         }
       ],
       "bossTitleOverride": "INFERNAL DRIFT WARDEN",
-      "backdrop": "neon_highway"
+      "backdrop": "neon_highway",
+      "driftBoss": "infernal",
+      "driftTheme": "forge",
+      "driftDistance": 1.2,
+      "driftEvent": null,
+      "startDraft": true,
+      "bossSprite": "drift/boss_infernal"
     },
     {
       "id": "e38",
@@ -2092,6 +2191,57 @@
           "text": "TO TOMORROW! \u2605"
         }
       ]
+    }
+  ],
+  "warEffort": [
+    {
+      "id": "telemetry",
+      "after": "e02",
+      "icon": "\ud83d\udef0",
+      "name": "PILOT'S TELEMETRY",
+      "desc": "Rover missions start with +1 shield and cracked secret walls show on radar."
+    },
+    {
+      "id": "barricade",
+      "after": "e04",
+      "icon": "\ud83d\udee1",
+      "name": "SOLDIER'S BARRICADES",
+      "desc": "Miner and Driver missions start with +1 shield."
+    },
+    {
+      "id": "route",
+      "after": "e08",
+      "icon": "\ud83c\udfce",
+      "name": "DRIVER'S EVAC ROUTE",
+      "desc": "All campaign missions pay +10% Starlight on first clear."
+    },
+    {
+      "id": "regret_code",
+      "after": "e23",
+      "icon": "\ud83d\udd11",
+      "name": "HACKER'S REGRET-CODE BREAK",
+      "desc": "Orbital campaign bosses have 12% less HP."
+    },
+    {
+      "id": "bedrock",
+      "after": "e25",
+      "icon": "\u26cf",
+      "name": "MINER'S BEDROCK CHARTS",
+      "desc": "Drift missions start with +35 nitro."
+    },
+    {
+      "id": "shield_drop",
+      "after": "e31",
+      "icon": "\ud83d\udca5",
+      "name": "REGRET SHIELD SHATTERED",
+      "desc": "Astral Eclipse's shield conduits begin the final battle at half strength."
+    },
+    {
+      "id": "clear_static",
+      "after": "e35",
+      "icon": "\u2600",
+      "name": "THE STATIC LIFTS",
+      "desc": "Nostalgic static no longer distorts campaign missions."
     }
   ]
 }

@@ -35,12 +35,15 @@ window.NV_STORAGE = (() => {
       equippedVehicle: 'interceptor',
       ownedRovers: ['pathfinder'],
       equippedRover: 'pathfinder',
+      ownedRigs: ['mole'], equippedRig: 'mole',
+      ownedCars: ['comet'], equippedCar: 'comet',
+      gemVault: {},
       ownedTreasures: [],
       completedStory: [],
       campaignEchoesDone: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
-      skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1 },
+      skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1, core_sub: 1, core_dri: 1 },
       unlockedBossRelics: [],
       seenCutscenes: [],
       discovered: { powerups: [], relics: [], synergies: [], bosses: [] },
@@ -49,6 +52,7 @@ window.NV_STORAGE = (() => {
         maxStageCleared: 0, stagesClearedTotal: 0, totalKills: 0, elitesKilled: 0,
         bestCombo: 0, totalBossKills: 0, finalBossKills: 0, bossRelicsUnlocked: 0,
         roverClears: 0, treasuresCollected: 0, storyChaptersDone: 0, labyrinthClears: 0, ghostsEaten: 0, labBossesSlain: 0,
+        subterraClears: 0, gemsDug: 0, driftClears: 0, carsWrecked: 0,
         aceBossClears: 0, lifetimeCredits: 250, ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
       },
       claimedMissions: [],
@@ -56,7 +60,7 @@ window.NV_STORAGE = (() => {
         masterVol: 1.0, bgmVol: 0.45, sfxVol: 0.85,
         sfxMuted: false, bgmMuted: false,
         gfxMode: 0, shakeMult: 1.0, crtOn: true, showFps: false, showPopups: true,
-        skipSeenCutscenes: false
+        skipSeenCutscenes: false, keyBinds: {}, roverSplitJump: false, gamepadOn: true, disabledMods: []
       }
     };
   }
@@ -69,6 +73,9 @@ window.NV_STORAGE = (() => {
       else if (base[k] && typeof base[k] === 'object') base[k] = mergeDeep(base[k], incoming[k]);
       else base[k] = incoming[k];
     }
+    // Keep keys the defaults don't list. skillNodes, classMastery, gemVault and keyBinds are open maps:
+    // before v9.5 every purchased skill node and all class mastery was dropped here on each launch.
+    for (const k of Object.keys(incoming)) if (!(k in base) && k !== '__proto__' && k !== 'constructor' && k !== 'prototype') base[k] = incoming[k];
     return base;
   }
 
@@ -102,7 +109,7 @@ window.NV_STORAGE = (() => {
     if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('nova_vanguard_v8_save') || localStorage.getItem('starforge_eclipse_v7_save') || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
     if (raw) { try { data = mergeDeep(defaultSave(), JSON.parse(raw)); } catch (_) {} }
     if (!data.owned.skins.includes('default')) data.owned.skins.unshift('default');
-    data.skillNodes.core_orb = 1; data.skillNodes.core_rov = 1; data.skillNodes.core_lab = 1;
+    data.skillNodes.core_orb = 1; data.skillNodes.core_rov = 1; data.skillNodes.core_lab = 1; data.skillNodes.core_sub = 1; data.skillNodes.core_dri = 1;
     ensureBounties();
     recomputeDerived();
     return data;
@@ -139,12 +146,36 @@ window.NV_STORAGE = (() => {
     save();
   }
 
+  // Portable save codes: move progress between macOS, Windows and Linux with copy & paste.
+  function exportCode() {
+    const bytes = new TextEncoder().encode(JSON.stringify(data)); let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return 'NV1:' + btoa(bin);
+  }
+  function parseCode(text) {
+    const s = String(text || '').trim(); let obj;
+    try {
+      obj = JSON.parse(s.startsWith('NV1:') ? new TextDecoder().decode(Uint8Array.from(atob(s.slice(4).replace(/\s+/g, '')), c => c.charCodeAt(0))) : s);
+    } catch (_) { return null; }
+    if (!obj || typeof obj !== 'object' || !Number.isFinite(obj.credits) || !Number.isFinite(obj.xp) || typeof obj.stats !== 'object') return null;
+    return obj;
+  }
+  function importCode(text) {
+    const obj = parseCode(text); if (!obj) return false;
+    try { localStorage.setItem('nova_vanguard_save_before_import', JSON.stringify(data)); } catch (_) {}
+    const mods = data.settings.disabledMods;
+    data = mergeDeep(defaultSave(), obj); data.settings.disabledMods = mods; // mod choices belong to this machine
+    ensureBounties(); save(); return true;
+  }
+
   function unlockEverythingDebug() {
     const C = window.NV_CONFIG;
     data.credits += 35000; data.lifetimeCredits += 35000; data.maxAscension = 10;
     data.ownedClasses = C.CLASSES.map(c => c.id);
     data.ownedVehicles = C.VEHICLES.map(v => v.id);
     data.ownedRovers = C.ROVERS.map(r => r.id);
+    data.ownedRigs = C.SUBTERRA.rigs.map(r => r.id);
+    data.ownedCars = C.DRIFT.cars.map(c => c.id);
     data.unlockedBossRelics = C.BOSS_RELICS.map(b => b.id);
     data.ownedTreasures = C.TREASURES.map(t => t.id);
     for (const cat of ['skins', 'lasers', 'trails', 'explosions']) data.owned[cat] = C.COSMETICS[cat].map(i => i.id);
@@ -206,7 +237,7 @@ window.NV_STORAGE = (() => {
     return { count, reward };
   }
 
-  // Aggregates bonuses from the selected mode's dedicated Skill Web ('orbital' | 'rover' | 'labyrinth') + cross-mode Treasures!
+  // Aggregates bonuses from the selected mode's dedicated Skill Web ('orbital' | 'rover' | 'labyrinth' | 'subterra' | 'drift') + cross-mode Treasures!
   function getSkillTreeBonuses(treeKey = 'orbital') {
     const out = {};
     if (data.pureMode) return out;
@@ -219,7 +250,7 @@ window.NV_STORAGE = (() => {
       for (const [k, v] of Object.entries(nd.fx)) out[k] = (out[k] || 0) + v * rk;
     }
     // Cross-mode Fortune/Cartography global Starlight bonus from other trees!
-    for (const otherKey of ['orbital', 'rover', 'labyrinth']) {
+    for (const otherKey of Object.keys(stObj)) {
       if (otherKey === treeKey || !stObj[otherKey]) continue;
       for (const nd of (stObj[otherKey].nodes || [])) {
         const rk = data.skillNodes[nd.id] || 0;
@@ -228,7 +259,7 @@ window.NV_STORAGE = (() => {
         }
       }
     }
-    // Permanent Ancient Treasures Museum Buffs apply across ALL 3 modes!
+    // Permanent Ancient Treasures Museum Buffs apply across ALL 5 modes!
     for (const trId of (data.ownedTreasures || [])) {
       const tr = (window.NV_CONFIG.TREASURES || []).find(x => x.id === trId);
       if (tr && tr.fx) for (const [k, v] of Object.entries(tr.fx)) out[k] = (out[k] || 0) + v;
@@ -238,7 +269,7 @@ window.NV_STORAGE = (() => {
 
   load();
   return {
-    get: () => data, save, resetAll, unlockEverythingDebug, getRankInfo, getClassMastery, addClassXp,
+    get: () => data, save, resetAll, exportCode, parseCode, importCode, unlockEverythingDebug, getRankInfo, getClassMastery, addClassXp,
     addCredits, addXp, unlockBossRelic, completeStoryMission, discover, claimBounty, claimAllReady,
     getClaimableInfo, getClaimableCount: () => getClaimableInfo().count, getSkillTreeBonuses
   };
