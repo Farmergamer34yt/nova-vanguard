@@ -950,6 +950,7 @@ window.NV_LABYRINTH = (() => {
     setPaused: (p) => { paused = p; },
     isPaused: () => paused,
     setGodMode: (g) => { godMode = !!g; },
+    endRun: () => finishRun(false),
     killAll: () => { for (const g of ghosts) if (g.state !== 'DEAD') eatGhost(g); if (boss && !bossDefeated) { boss.hp = 1; boss.vulnerableTimer = 10; } },
     jumpToBossFloor: (fl) => {
       if (!active) return;

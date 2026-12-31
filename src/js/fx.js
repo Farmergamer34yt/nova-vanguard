@@ -56,13 +56,14 @@ window.NV_FX = (() => {
     if (reduced()) n = (n / 4) | 0;
     for (let i = 0; i < n; i++) { if (bits.length > 160) bits.shift(); const a = Math.random() * TAU, s = 80 + Math.random() * 360; bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, col: [col, '#ffffff', '#00ffdd', '#ffd447', '#ff44ee'][i % 5], r: Math.random() * TAU, vr: (Math.random() - 0.5) * 16, sz: 3 + Math.random() * 5, life: 0.9 + Math.random() * 0.9 }); }
   }
+  const menu = () => window.NV_UI && window.NV_UI.isMenuOpen(); // announcements wait until a draft or menu closes
   function reset() { stop = 0; slow = 0; hurtT = 0; low = 0; card = null; cut = null; banner = null; q.length = 0; shocks.length = 0; bits.length = 0; }
 
   // ---------------- UPDATE: returns the time scale the game world should use ----------------
   function update(dt) {
     t += dt;
     for (const [o, end] of [[card, () => { card = null; }], [cut, () => { cut = null; }], [wipe, () => { wipe = null; }]]) if (o && (o.a += dt) >= o.dur) end();
-    if (banner && (banner.a += dt) >= banner.dur) banner = q.shift() || null;
+    if (banner && !menu() && (banner.a += dt) >= banner.dur) banner = q.shift() || null;
     if (chapter && (chapter.a += dt) >= chapter.dur) { const d = chapter.done; chapter = null; if (d) d(); }
     if (hurtT > 0) hurtT -= dt;
     for (let i = shocks.length - 1; i >= 0; i--) if ((shocks[i].a += dt) >= shocks[i].dur) shocks.splice(i, 1);
@@ -93,7 +94,7 @@ window.NV_FX = (() => {
     for (const s of shocks) { const k = s.a / s.dur; g.globalAlpha = 1 - k; g.strokeStyle = s.col; g.lineWidth = 10 * (1 - k) + 1; g.beginPath(); g.arc(s.x, s.y, s.r * out3(k), 0, TAU); g.stroke(); g.globalAlpha = 1; }
     for (const b of bits) { g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.globalAlpha = clamp(b.life * 2); g.fillStyle = b.col; g.fillRect(-b.sz / 2, -b.sz / 4, b.sz, b.sz / 2); g.restore(); }
 
-    if (banner) {
+    if (banner && !menu()) {
       const k = env(banner.a, banner.dur, 0.22, 0.28), y = 214;
       g.globalAlpha = k; const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(4,6,18,0)'); gr.addColorStop(0.5, 'rgba(4,6,18,0.86)'); gr.addColorStop(1, 'rgba(4,6,18,0)');
       g.fillStyle = gr; g.fillRect(0, y - 36, W, 66); g.fillStyle = banner.col; g.fillRect(W / 2 - 170 * k, y - 37, 340 * k, 2); g.fillRect(W / 2 - 170 * k, y + 29, 340 * k, 2);

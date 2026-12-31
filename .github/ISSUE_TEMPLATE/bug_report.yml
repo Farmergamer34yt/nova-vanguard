@@ -38,7 +38,7 @@ body:
     attributes:
       label: Version
       description: Shown in the bottom right corner of the home screen.
-      placeholder: v9.6.0
+      placeholder: v9.7.0
     validations:
       required: true
   - type: textarea

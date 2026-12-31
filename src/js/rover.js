@@ -1020,6 +1020,7 @@ window.NV_ROVER = (() => {
     jumpToBoss: () => { if (active && !bossTriggered) { rov.x = bossGateX + 45; rov.y = SURFACE_Y - 60; } },
     inspect: () => ({ rov, boss: surfaceBoss, bossFx, bossDefeated, bossGateX, WORLD_W, SURFACE_Y }),
     setGodMode: (g) => { godMode = !!g; },
+    endRun: () => finishExpedition(false),
     killAll: () => { for (const f of foes) f.hp = 0; if (bossTriggered && surfaceBoss && !surfaceBoss.dead) surfaceBoss.hp = 0; },
     getHudContext: () => ({ mode: 'ROVER', stage: zoneNum })
   };

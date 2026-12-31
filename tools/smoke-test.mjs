@@ -111,14 +111,35 @@ for (const [M, m] of Object.entries(MODES)) await test(`${m}: all 5 conditions a
     NV_STORAGE.get().campaignEchoesDone = []; NV_STORAGE.get().squadLink = 'soldier'; return out;`); assert(!r.length, r.join(', '));
 });
 await test('chapter card, war map, difficulty and grades', async () => {
-  const r = await run(`const L = NV_CONFIG.CAMPAIGN_ECHOES.levels, d = NV_STORAGE.get(); NV_UI.showScreen('campaign'); step(3); document.querySelector('[data-diff=hardcore]').click(); NV_CAMPAIGN.startCampaignLevel(L[0]); step(30); const busy = NV_FX.isBusy(); step(240); const cs = NV_CUTSCENES.isActive(); NV_CUTSCENES.finish(); step(3); quit();
-    NV_CAMPAIGN.handleCampaignVictory(L[0], { time: 71, hits: 2, rank: 'A', rankI: 3, color: '#ffd447' }); NV_CUTSCENES.finish(); step(60); const g = d.campGrades.e01, stars = NV_CAMPAIGN.totalStars(), on = document.querySelectorAll('#cv-grade .on').length; return [busy, cs, d.campDiff, g.hard, g.tough, g.style, stars, on];`);
-  assert(JSON.stringify(r) === '[true,true,"hardcore",true,true,true,3,3]', JSON.stringify(r)); await shot('victory'); await run(`const d = NV_STORAGE.get(); d.campDiff = 'standard'; d.campaignEchoesDone = []; d.campGrades = {}; quit()`);
+  const r = await run(`const L = NV_CONFIG.CAMPAIGN_ECHOES.levels, d = NV_STORAGE.get(); NV_UI.showScreen('campaign'); step(3); document.querySelector('[data-diff=hardcore]').click(); NV_CAMPAIGN.startCampaignLevel(L[0]); step(5); const pro = NV_CUTSCENES.isActive() && !NV_FX.isBusy(); NV_CUTSCENES.finish(); step(30); const busy = NV_FX.isBusy(); step(240); const cs = NV_CUTSCENES.isActive(); NV_CUTSCENES.finish(); step(3); quit();
+    NV_CAMPAIGN.handleCampaignVictory(L[0], { time: 71, hits: 2, rank: 'A', rankI: 3, color: '#ffd447' }); NV_CUTSCENES.finish(); step(60); const g = d.campGrades.e01, stars = NV_CAMPAIGN.totalStars(), on = document.querySelectorAll('#cv-grade .on').length; return [pro, busy, cs, d.campDiff, g.hard, g.tough, g.style, stars, on];`);
+  assert(JSON.stringify(r) === '[true,true,true,"hardcore",true,true,true,3,3]', JSON.stringify(r)); await shot('victory'); await run(`const d = NV_STORAGE.get(); d.campDiff = 'standard'; d.campaignEchoesDone = []; d.campGrades = {}; quit()`);
 });
-await test('daily gauntlet applies its condition and pays once', async () => {
-  const r = await run(`const D = NV_DIRECTOR, d = NV_STORAGE.get(), dy = D.daily(); for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(false); d.dailyDone = 0; const out = [];
-    for (let k = 0; k < 2; k++) { document.getElementById('btn-daily').click(); step(5); pickDraft(); out.push(D.has(dy.cond.id)); for (let i = 0; i < 40 && !document.getElementById('screen-gameover').classList.contains('active'); i++) { if (k === 0 && D.isRunning()) D.style(700); mash(10); } out.push(document.getElementById('go-grade').textContent.includes('DAILY')); quit(); }
-    for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(true); return out;`); assert(JSON.stringify(r) === '[true,true,true,false]', JSON.stringify(r));
+await test('the whole story plays from prologue to after the credits', async () => {
+  const r = await run(`const C = NV_CONFIG.CAMPAIGN_ECHOES, u = __ASSET_URLS__, bad = []; const ch = NV_STAGE.chapters(C);
+    for (const id of NV_SCENES.list()) if (!ch.some(c => c.lines.some(l => l.backdrop === id))) bad.push('unused scene ' + id);
+    for (const h of ['pilot', 'soldier', 'hacker', 'miner', 'driver', 'rook']) for (const e of ['', '_talk', '_blink', '_happy', '_angry', '_shock', '_sad']) for (const d of ['busts', 'portraits']) if (!u[d + '/' + h + e]) bad.push(d + '/' + h + e);
+    for (const c of ch) for (const l of c.lines) { if (!l.backdrop || !NV_SCENES.has(l.backdrop)) bad.push(c.id + ' backdrop ' + l.backdrop); if (l.text.length > 185) bad.push(c.id + ' line too long'); }
+    const d = NV_STORAGE.get(); d.campaignEchoesDone = C.levels.map(l => l.id); NV_UI.showScreen('campaign'); step(2); document.querySelector('[data-ctab=story]').click(); step(2); const rows = document.querySelectorAll('.story-row').length; document.querySelector('.story-watch').click();
+    let n = 0, titles = new Set(); while (NV_CUTSCENES.isActive() && n < 900) { titles.add(document.getElementById('cs-title').textContent); step(2); NV_CUTSCENES.advance(); step(2); NV_CUTSCENES.advance(); n++; }
+    const back = document.getElementById('screen-campaign').classList.contains('active'); d.settings.csAuto = true; NV_CAMPAIGN.playInterlude(C.interludes.find(x => x.id === 'signal')); step(60 * 60); const auto = !NV_CUTSCENES.isActive(); d.settings.csAuto = false;
+    NV_CAMPAIGN.playCredits(); let sig = 0; for (let i = 0; i < 90 && !sig; i++) { step(60); sig = NV_CUTSCENES.isActive() ? 1 : 0; } NV_CUTSCENES.finish(); d.campaignEchoesDone = []; quit(); return [bad.join(', '), rows === ch.length, titles.size === ch.length, n === ch.reduce((a, c) => a + c.lines.length, 0), back, auto, sig];`);
+  assert(JSON.stringify(r) === '["",true,true,true,true,true,1]', JSON.stringify(r));
+});
+await test('every power-up has a live demo that runs', async () => {
+  const r = await run(`const C = NV_CONFIG, all = [...C.POWERUPS, ...C.LABYRINTH.powerups.map(p => ({ ...p, category: 'LABYRINTH' })), ...C.SUBTERRA.powerups.map(p => ({ ...p, category: 'SUBTERRA' })), ...C.DRIFT.powerups.map(p => ({ ...p, category: 'DRIFT' }))], bad = [];
+    for (const p of all) { for (const k in p.fx) if (!NV_POWERLAB.KNOWN.has(k)) bad.push(p.id + ' has no demo for ' + k); const cv = document.createElement('canvas'); cv.width = 120; cv.height = 75; try { const d = NV_POWERLAB.create(cv, p); for (let i = 0; i < 240; i++) d.step(1 / 30); d.setOn(false); for (let i = 0; i < 60; i++) d.step(1 / 30); } catch (e) { bad.push(p.id + ': ' + e.message); } } return bad;`);
+  assert(!r.length, r.join('; '));
+});
+await test('daily gauntlet: every mode applies its condition and pays once', async () => {
+  const modes = await run(`return Object.keys(NV_CONFIG.CONDITIONS)`);
+  for (let day = 0; day < modes.length; day++) { // pretend it is the next few days, so the result never depends on today's date
+    const r = await run(`const D = NV_DIRECTOR, d = NV_STORAGE.get(), real = Date.now; Date.now = () => real.call(Date) + ${day} * 864e5; for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(true); d.dailyDone = 0; const dy = D.daily(), out = [];
+      for (let k = 0; k < 2; k++) { document.getElementById('btn-daily').click(); step(5); pickDraft(); mash(3); out.push(D.has(dy.cond.id)); D.style(700); const A = { ROVER: NV_ROVER, LABYRINTH: NV_LABYRINTH, SUBTERRA: NV_SUBTERRA, DRIFT: NV_DRIFT }[dy.mode]; if (!A) { quit(); break; } A.endRun(); step(30); out.push(document.getElementById('go-grade').textContent.includes('DAILY')); quit(); }
+      Date.now = real; return [dy.mode, ...out];`);
+    assert(JSON.stringify(r.slice(1)) === (r[0] === 'ORBITAL' ? '[true]' : '[true,true,true,false]'), JSON.stringify(r)); modes.seen = (modes.seen || new Set()).add(r[0]);
+  }
+  assert(modes.seen.size === modes.length, 'not every mode was tested');
 });
 
 // ---------- Bots that win with real controls (god mode only stops deaths, so hits still show difficulty) ----------

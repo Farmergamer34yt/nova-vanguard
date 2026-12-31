@@ -608,6 +608,7 @@ window.NV_DRIFT = (() => {
     start, stop, update, draw, assist, isLow: () => p.hp <= 1 && p.maxHp > 1,
     isActive: () => active, isPaused: () => paused, setPaused: (v) => { paused = v; },
     setGodMode: (g) => { godMode = !!g; },
+    endRun: () => finish(false),
     killAll: () => { objs = objs.filter(o => o.kind !== 'traffic' && o.kind !== 'solid'); if (boss && !boss.dead) { boss.intro = 0; boss.hp = 0; bossDown(); } },
     jumpToBoss: () => { if (active && phase === 'race') p.pos = raceLen; },
     // Read-only view for the automated smoke test

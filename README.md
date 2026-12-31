@@ -5,7 +5,7 @@
   <a href="https://github.com/Farmergamer34yt/nova-vanguard/releases"><b>Download</b></a> ·
   <a href="docs/GAMEPLAY.md"><b>How to play</b></a> ·
   <a href="docs/MODDING.md"><b>Mods</b></a> ·
-  <a href="CHANGELOG.md"><b>What's new in v9.6</b></a>
+  <a href="CHANGELOG.md"><b>What's new in v9.7</b></a>
 </p>
 
 [![Build & Release](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml/badge.svg)](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml)
@@ -17,16 +17,25 @@
 
 <table><tr>
 <td width="50%"><img src="docs/assets/shots/map.png" alt="The War Map campaign screen"></td>
-<td width="50%"><img src="docs/assets/shots/cutscene.png" alt="A campfire cutscene with all five heroes"></td>
+<td width="50%"><img src="docs/assets/shots/cutscene.png" alt="The Pilot and his wingman Rook at the Academy, nine years ago"></td>
 </tr></table>
 
-An alien armada is freezing humanity inside its own memories of the good old days. Five heroes, each stuck in the past in their own way, have to let go of it to win.
+Nine years ago the Pilot lost his wingman. All he has left is eleven seconds of radio, and he plays it every night. Then one night the recording runs for twelve seconds, and by morning the sky is full of ships.
+
+The armada freezes people inside the best day of their lives. It isn't here to conquer. Somebody called it.
 
 - **38 missions in three acts** on an animated War Map, switching between all five games.
 - **Up to three stars per mission**, for clearing it, taking four hits or fewer, and reaching style rank A.
 - **Three difficulties:** Story, Standard and Hardcore. Change it whenever you like.
 - **Victories carry over.** The Hacker's win in Beat 15 halves the final boss's shield conduits, for example.
-- **Acted cutscenes and six squad interludes**, with portraits that blink, talk and react.
+- **One story from the first scene to after the credits**, acted out by the squad across 46 animated backdrops.
+- **A Story tab** that plays every scene you have reached back to back, like a film. You can also [watch it on the website](https://farmergamer34yt.github.io/nova-vanguard/#watch).
+
+<table><tr>
+<td width="33%"><img src="docs/assets/shots/story_clock.png" alt="Founders' Plaza, stopped at 8:42"></td>
+<td width="33%"><img src="docs/assets/shots/story_tear.png" alt="The night the sky answered"></td>
+<td width="33%"><img src="docs/assets/shots/story_world.png" alt="The first world that could not let go"></td>
+</tr></table>
 
 ## Five games
 
@@ -44,7 +53,7 @@ An alien armada is freezing humanity inside its own memories of the good old day
 - **Squad Link:** press `R` to call another hero into your game. Each has a different assist, and your bond with them grows.
 - **Style ranks** from D to SS, with a graded results screen.
 - **Daily Gauntlet:** the same challenge for everyone each day, worth 400 Starlight at rank B.
-- **188 power-ups, 66 relics, 28 synergies** and five skill webs with 173 nodes.
+- **188 power-ups, 66 relics, 28 synergies** and five skill webs with 173 nodes. Every power-up has a [live demo](https://farmergamer34yt.github.io/nova-vanguard/#lab).
 - **31 music tracks** and full gamepad support with rebindable keys.
 
 ## Play

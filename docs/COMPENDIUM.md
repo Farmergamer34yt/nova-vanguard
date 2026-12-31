@@ -1,4 +1,4 @@
-# Nova Vanguard — Complete Compendium (v9.6.0)
+# Nova Vanguard — Complete Compendium (v9.7.0)
 
 Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 
@@ -9,7 +9,7 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **L02 • Foundry Relay** | 1 | ORBITAL | Iron Dreadnought | Destroy Iron Dreadnought & relay tactical surface data to ground command. |
 | **L03 • Metro Perimeter** | 2 | ROVER | Ignis Colossus (Surface Vanguard) | Deploy Rover into the burning metro perimeter & crush the Ignis surface garrison. |
 | **L04 • Evacuation Lockdown** | 2 | ROVER | Surface Warden Siege-Walker | Breach the Surface Warden's lockdown & secure the evacuation zone. |
-| **L05 • Nostalgic Strata** | 3 | SUBTERRA | Cryo Sentinel | Tunnel through frozen ruins carrying the Memory Core MacGuffin & defeat Cryo Sentinel. |
+| **L05 • Nostalgic Strata** | 3 | SUBTERRA | Cryo Sentinel | Tunnel through frozen ruins carrying the Memory Core & defeat Cryo Sentinel. |
 | **L06 • Trench Duel** | 3 | SUBTERRA | Subterranean Excavator | Out-dig and destroy the rival Subterranean Excavator. |
 | **L07 • Rearview Illusions** | 4 | DRIFT | Neon Warden | Drift through neon city highways & defeat Neon Warden. |
 | **L08 • Highway Blitz** | 4 | DRIFT | Street Overlord Blitz | Out-drift & wreck Street Overlord Blitz to clear the civilian evacuation route. |
@@ -27,7 +27,7 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **L20 • Golden Mirage** | 10 | ORBITAL | Seraph Archon | Shatter the Seraph Archon guarding the Celestial Citadel. |
 | **L21 • Event Horizon** | 10 | ORBITAL | Omega Singularity | Destroy Omega Singularity's 4 shield pylons & collapse its core. |
 | **L22 • Temporal Cache** | 11 | LABYRINTH | Chrono Phantom | Track the teleporting Chrono Phantom & trip all 5 Temporal Switches. |
-| **L23 • Regret Code Truth** | 11 | LABYRINTH | Logic Gate Keeper | Defeat the Logic Gate Keeper & broadcast the BBEG's shield weakness to the squad. |
+| **L23 • Regret Code Truth** | 11 | LABYRINTH | Logic Gate Keeper | Defeat the Logic Gate Keeper & broadcast Astral Eclipse's shield weakness to the squad. |
 | **L24 • Mantle Breach** | 12 | SUBTERRA | Tectonic Crusher | Drill through planetary mantle strata & defeat Tectonic Crusher. |
 | **L25 • Bedrock Gate** | 12 | SUBTERRA | Bedrock Leviathan | Slay the Bedrock Leviathan & enter the Core Chamber. |
 | **L26 • Temporal Driftway** | 13 | DRIFT | Velocity Spectre | Lead the ground convoy & out-race Velocity Spectre. |
@@ -39,10 +39,10 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **L32 • Outer Reinforcements** | 16 | ORBITAL | Solar Cherub Fleet Core | Intercept outer fleet reinforcements & shatter Solar Cherub Fleet Core. |
 | **L33 • Carrier Takedown** | 16 | ORBITAL | Eclipse Carrier Titan | Destroy Eclipse Carrier Titan to isolate Astral Eclipse in orbit. |
 | **L34 • Final Ground Stand** | 17 | ROVER | Colossus Warmaster Siege-Walker | Clear the final surface wave & destroy Colossus Warmaster Siege-Walker! |
-| **L35 • Break the Box** | 18 | SUBTERRA | Memory Core Sentinel | Accept the past & dismantle the Memory Core MacGuffin by defeating Memory Core Sentinel! |
+| **L35 • Break the Box** | 18 | SUBTERRA | Memory Core Sentinel | Accept the past & dismantle the Memory Core by defeating Memory Core Sentinel! |
 | **L36 • Collapsing Complex** | 19 | DRIFT | Collapse Escape Hazard | Drive the whole squad out of the collapsing underground complex! |
 | **L37 • Surface Breakout** | 19 | DRIFT | Infernal Drift Warden | Smash past Infernal Drift Warden to burst onto the surface! |
-| **L38 • ECHOES SHATTERED (BBEG)** | 20 | ORBITAL | Astral Eclipse // World-Eater | FINAL SHOWDOWN: Destroy the supreme flagship mastermind ASTRAL ECLIPSE // WORLD-EATER! |
+| **L38 • ECHOES SHATTERED** | 20 | ORBITAL | Astral Eclipse // World-Eater | FINAL SHOWDOWN: Destroy the supreme flagship mastermind ASTRAL ECLIPSE // WORLD-EATER! |
 
 ## 25 Battlefield Conditions
 | Condition | Mode | Effect |
@@ -314,7 +314,7 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | ✦ **Twin-Front Fury** | HYBRID | RARE | +22% Damage in BOTH Space & Rover modes! |
 | ✦ **Crimson Siphon** | MUTATION | EPIC | Every 20 kills restores +1 Shield & boosts Crit by 10%! |
 | ✦ **Superconductor** | MUTATION | RARE | +3 Chain Lightning Jumps & +20% Chain Tether chance! |
-| ✦ **Minefield Trail** | MUTATION | RARE | Moving rapidly drops explosive Quantum Mines behind you! |
+| ✦ **Minefield Trail** | MUTATION | RARE | Moving drops explosive Quantum Mines that drift into the swarm! |
 | ✦ **Hyper-Penetrator** | MUTATION | EPIC | +2 Pierce & +25% Projectile Velocity on all shots! |
 | ✦ **Chain Supernova** | MUTATION | EPIC | Crits erupt in fiery shockwaves & +15% Crit Chance! |
 | ✦ **Fleet Reinforcer** | MUTATION | RARE | +2 Permanent Drones & +35% Swarm/Ghost/Drone damage! |

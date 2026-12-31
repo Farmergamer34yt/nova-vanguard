@@ -7,7 +7,7 @@ Press the large campaign panel on the home screen. It always takes you to your n
 - **War Map:** pick any unlocked mission to see its boss, objective, condition and stars.
 - **Stars:** one for clearing the mission, one for taking four hits or fewer, one for style rank A or better.
 - **Difficulty:** *Story* gives bosses 25% less health and you 2 extra shields. *Hardcore* gives bosses 35% more health, pays 50% more Starlight and turns your stars crimson.
-- **Bonds tab:** replay the six squad interludes.
+- **Story tab:** watch every scene you have reached, in order. *Watch the story so far* plays them back to back. Turn on *Auto* to sit back.
 - **Effort tab:** shows which victories weaken enemies in other modes.
 
 ## Battlefield conditions

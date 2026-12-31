@@ -121,19 +121,59 @@ details ul { margin:12px 0 4px 46px; color:#cdd7f5; font-size:15px; display:grid
 #log { margin-top:24px; }
 footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px; color:var(--muted); font-size:14px; }
 
+.sub { font-size:28px; margin-top:64px; }
+.theater { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; margin-top:22px; align-items:stretch; }
+.screen { position:relative; border:2px solid var(--c); border-radius:12px; overflow:hidden; background:#040510; }
+.screen canvas { display:block; width:100%; height:auto; cursor:pointer; image-rendering:pixelated; }
+.talk { padding:16px 20px 6px; min-height:122px; }
+.talk b { font:900 14px var(--mono); }
+.talk p { font-size:18px; line-height:1.5; max-width:62ch; text-wrap:pretty; }
+.talk.narr p { font-style:italic; text-align:center; margin:12px auto 0; }
+.talk.echo p { color:#9fe0ff; }
+.ctl { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:10px 20px 18px; }
+.btn.sm { padding:9px 14px; font-size:14px; }
+.btn[aria-pressed=true] { background:var(--gold); color:#14100a; }
+.btn:disabled { opacity:.4; pointer-events:none; }
+#s-pos { margin-left:auto; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.reel { position:relative; overflow-y:auto; max-height:0; min-height:100%; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.reel h4 { position:sticky; top:0; font:900 13px var(--mono); background:#111732; padding:10px 14px; border-bottom:1px solid var(--line); color:var(--c); }
+.reel button { display:block; width:100%; text-align:left; padding:9px 14px; border-left:4px solid transparent; font-size:14px; line-height:1.35; color:#cdd7f5; }
+.reel button small { display:block; color:var(--muted); font-size:12px; }
+.reel button:hover { background:#141b3a; }
+.reel button[aria-current=true] { border-left-color:var(--c); background:#141b3a; color:#fff; font-weight:700; }
+.gate { position:absolute; inset:0; display:grid; place-items:center; background:rgba(4,5,16,.9); padding:24px; text-align:center; z-index:2; }
+.gate[hidden] { display:none; }
+.gate h3 { font-size:26px; } .gate p { color:#cdd7f5; max-width:46ch; margin:10px auto 0; } .gate .cta { justify-content:center; }
+.bench { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; }
+.bench figure { border:2px solid var(--line); border-radius:10px; overflow:hidden; background:#040510; }
+.bench .with { border-color:var(--c); }
+.bench canvas { display:block; width:100%; height:auto; }
+.bench figcaption { font:900 13px var(--mono); padding:9px 13px; color:var(--muted); }
+.bench .with figcaption { color:var(--c); }
+.spec { display:flex; flex-wrap:wrap; gap:10px 30px; justify-content:space-between; align-items:center; margin-top:16px; min-height:88px; }
+.spec > div:first-child { flex:1 1 320px; }
+.spec h3 { font-size:24px; } .spec small { color:var(--muted); } .spec p { font-size:17px; margin-top:4px; } .spec .cta { margin-top:0; }
+.chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(186px,1fr)); gap:7px; margin-top:16px; max-height:392px; overflow-y:auto; padding:3px; }
+.chips button { display:flex; gap:9px; align-items:center; text-align:left; font-size:14px; line-height:1.25; padding:9px 11px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:#dbe4ff; }
+.chips i { font-style:normal; color:var(--c); font-size:17px; width:20px; text-align:center; flex:none; }
+.chips button:hover { border-color:var(--c); }
+.chips button[aria-pressed=true] { border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); color:#fff; font-weight:700; }
+
 @media (max-width:900px) {
+  .theater { grid-template-columns:minmax(0,1fr); }
+  .reel { max-height:280px; min-height:0; }
   .squad { grid-template-columns:repeat(2,1fr); }
   .duo, .mode, .links, .os { grid-template-columns:minmax(0,1fr); gap:26px; }
   .mode .shot, .duo .shot { max-width:420px; }
   .strips span { display:none; }
   section { padding-top:62px; }
 }
-@media (max-width:560px) { .hero-card img { width:64px; height:64px; } .strips a:nth-child(n+4) { display:none; } .top b { display:none; } .top nav { margin-left:0; } }
+@media (max-width:560px) { .bench { grid-template-columns:minmax(0,1fr); } .talk { min-height:170px; } .talk p { font-size:16px; } .hero-card img { width:64px; height:64px; } .strips a:nth-child(n+4) { display:none; } .top b { display:none; } .top nav { margin-left:0; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>NOVA VANGUARD</b><nav aria-label="Main"><a href="#campaign">Campaign</a><a href="#modes">Modes</a><a href="#codex">Codex</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#updates">Updates</a><a href="https://github.com/Farmergamer34yt/nova-vanguard">GitHub</a></nav></div></header>
+<header class="top"><div class="wrap"><b>NOVA VANGUARD</b><nav aria-label="Main"><a href="#campaign">Story</a><a href="#modes">Modes</a><a href="#lab">Power-ups</a><a href="#codex">Codex</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#updates">Updates</a><a href="https://github.com/Farmergamer34yt/nova-vanguard">GitHub</a></nav></div></header>
 
 <div class="hero">
   <div class="strips" id="strips"></div>
@@ -149,15 +189,22 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
 <main>
 <section id="campaign"><div class="wrap">
   <h2>Echoes of the Past</h2>
-  <p class="lead">An alien armada is freezing humanity inside its own memories of the good old days. Five specialists, each stuck in the past in their own way, have to let go of it to win.</p>
+  <p class="lead">Nine years ago the Pilot lost his wingman. All he has left is eleven seconds of radio, and he plays it every night. Then one night the recording runs for twelve, and by morning the sky is full of ships.</p>
   <div class="squad" id="squad"></div>
   <div class="duo">
     <img class="shot" src="assets/shots/map.png" width="720" height="947" loading="lazy" alt="The War Map: campaign missions joined by a glowing path, with stars earned under each one">
     <div><h3 style="font-size:24px">Fight across one War Map</h3><p class="lead" style="font-size:16px">Every mission is a node on the map, and each one drops you into a different hero's game. Earn up to three stars per mission, choose Story, Standard or Hardcore, and carry your victories forward: winning in one mode weakens the enemy in another.</p><ul class="acts" id="acts"></ul></div>
   </div>
-  <div class="duo">
-    <div><h3 style="font-size:24px">A squad that talks back</h3><p class="lead" style="font-size:16px">Cutscenes are acted out by pixel portraits that blink, laugh, argue and panic. Between missions, six quieter scenes follow the friendships in the squad. Everything can be skipped.</p></div>
-    <img class="shot" style="--c:var(--subterra)" src="assets/shots/cutscene.png" width="720" height="947" loading="lazy" alt="A cutscene: the five heroes around a campfire while the Miner speaks">
+  <h3 class="sub" id="watch">Watch the story</h3>
+  <p class="lead">These are the game's own cutscenes, running live on this page. Act I is safe to watch. After that you'll find out who called the armada, so play first if you want to be surprised.</p>
+  <div class="theater">
+    <div class="screen" id="screen">
+      <canvas id="stage" width="960" height="680" role="img" aria-label="Story scene"></canvas>
+      <div class="talk" id="talk"><b id="who"></b><p id="line" aria-live="polite"></p></div>
+      <div class="gate" id="gate" hidden><div><h3 id="gate-t"></h3><p id="gate-p"></p><div class="cta"><button class="btn go" id="gate-go">Keep watching</button><a class="btn" href="play/" data-play>Play it instead</a></div></div></div>
+      <div class="ctl"><button class="btn sm" id="s-back" aria-label="Previous line">Back</button><button class="btn sm go" id="s-next">Next</button><button class="btn sm" id="s-auto" aria-pressed="false">Auto-play</button><span id="s-pos"></span></div>
+    </div>
+    <div class="reel" id="reel" aria-label="Chapters"></div>
   </div>
 </div></section>
 
@@ -175,6 +222,19 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
     <div><h3>Squad Link</h3><p>Fill the gauge, press <kbd>R</kbd> and another hero jumps into your game: a strafing run, covering fire, extra plating, a burst of speed or slowed time. Use them often and the bond grows stronger.</p></div>
     <div><h3>Daily Gauntlet</h3><p>One mode and one condition, chosen by the date and the same for everyone. Reach rank B to collect 400 Starlight, which you spend on ships, rovers, rigs, cars and skills.</p></div>
   </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2>Power-up lab</h2>
+  <p class="lead">Pick any of the <span id="lab-n"></span> power-ups and see it fight. Both screens run the same fight: the left one goes without it, the right one has it. Slow effects, like “every 30 kills”, are sped up.</p>
+  <div class="bench" id="bench">
+    <figure><canvas id="lab-off" width="720" height="450" role="img" aria-label="The battle without the power-up"></canvas><figcaption>Without</figcaption></figure>
+    <figure class="with"><canvas id="lab-on" width="720" height="450" role="img" aria-label="The battle with the power-up"></canvas><figcaption>With <span id="lab-with"></span></figcaption></figure>
+  </div>
+  <div class="spec"><div><h3 id="lab-name"></h3><small id="lab-kind"></small><p id="lab-desc"></p></div><div class="cta"><button class="btn sm" id="lab-prev">Previous</button><button class="btn sm" id="lab-next">Next</button><button class="btn sm go" id="lab-rand">Surprise me</button></div></div>
+  <div class="tabs" id="lab-tabs" role="tablist" aria-label="Power-up types"></div>
+  <div class="tools"><input id="lab-q" type="search" placeholder="Search power-ups by name or effect" aria-label="Search power-ups"><span id="lab-count" aria-live="polite"></span></div>
+  <div class="chips" id="chips"></div>
 </div></section>
 
 <section id="codex"><div class="wrap">
@@ -206,11 +266,14 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
 <footer><div class="wrap">Nova Vanguard <span id="ver"></span>. MIT licensed. <a href="https://github.com/Farmergamer34yt/nova-vanguard/issues">Report a bug or suggest something</a>.</div></footer>
 
 <script src="data.js"></script>
+<script src="scenes.js"></script>
+<script src="stage.js"></script>
+<script src="powerlab.js"></script>
 <script>
 const D = window.NOVA, $ = (id) => document.getElementById(id), S = 'assets/sprites/';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const title = (s) => s.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Os|Oses|2d|Ci\/Cd|Fps|Hp|Emp|Bbeg|Macos|Github)\b/g, (w) => ({ Oses: 'OSes', Macos: 'macOS', Github: 'GitHub' }[w] || w.toUpperCase()));
+const title = (s) => s.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bI{2,3}\b|\bI?i{1,2}\b(?=:)|\bIv\b/gi, (w) => w.toUpperCase()).replace(/\b(Os|Oses|2d|Ci\/Cd|Fps|Hp|Emp|Bbeg|Macos|Github)\b/g, (w) => ({ Oses: 'OSes', Macos: 'macOS', Github: 'GitHub' }[w] || w.toUpperCase()));
 
 const MODES = [
   { id: 'ORBITAL', key: 'orbital', name: 'Orbital Assault', tag: 'Shoot', x: '50%', y: '12%', foes: D.bosses, text: 'A swarm shooter with roguelike drafts. Stack weapons until they fuse into synergies, then take on eleven bosses that end with one as wide as the screen.', keys: [['A D', 'move'], ['Space', 'fire'], ['E', 'class skill'], ['B', 'nova bomb']] },
@@ -256,7 +319,6 @@ $('ranks').innerHTML = [['D', '#7c8fb8'], ['C', '#38a8ff'], ['B', '#44ff66'], ['
 
 const free = (c) => (c ? c + ' Starlight' : 'Unlocked from the start');
 const CODEX = [
-  { id: 'p', name: 'Power-ups', rows: D.powerups.map((p) => ({ n: `${p.icon} ${p.name}`, s: title(`${p.rarity} ${p.category}`), d: p.desc, c: p.color })) },
   { id: 'b', name: 'Bosses', rows: MODES.flatMap((m) => m.foes.map((b) => ({ n: title(b.name), s: m.name, d: b.challenge || b.subtitle, c: b.color || `var(--${m.key})`, i: b.sprite }))) },
   { id: 'm', name: 'Missions', rows: D.levels.map((l) => ({ n: l.title, s: `Act ${l.act}, against ${l.bossName}`, d: l.objective, c: `var(--${l.mode.toLowerCase()})` })) },
   { id: 'v', name: 'Vehicles', rows: D.vehicles.map((v) => ({ n: v.name, s: `${v.kind}, ${free(v.cost)}`, d: v.trait, c: v.color, i: v.sprite })) },
@@ -265,7 +327,7 @@ const CODEX = [
   { id: 's', name: 'Synergies', rows: D.synergies.map((s) => ({ n: title(s.name), s: 'Needs ' + s.req.join(' + ').replace(/_/g, ' '), d: s.desc, c: s.color })) },
   { id: 't', name: 'Treasures', rows: D.treasures.map((t) => ({ n: t.name, s: title(t.galaxy) + ' worlds', d: t.bonus, c: t.color })) }
 ];
-let cat = 'p', all = false;
+let cat = 'b', all = false;
 function draw() {
   const q = $('q').value.trim().toLowerCase(), rows = CODEX.find((c) => c.id === cat).rows.filter((r) => !q || `${r.n} ${r.s} ${r.d}`.toLowerCase().includes(q)), cap = all || q ? rows.length : 24;
   $('codex-count').textContent = rows.length === 1 ? '1 entry' : rows.length + ' entries';
@@ -278,8 +340,50 @@ $('q').addEventListener('input', draw); $('more').addEventListener('click', () =
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
 $('log').innerHTML = D.releases.map((r, i) => `<details${i ? '' : ' open'}><summary>v${esc(r.ver.replace(/^v/, ''))} <span>${esc(r.date)}</span> ${esc(title(r.title))}</summary><ul>${r.changes.map((c) => `<li>${md(c)}</li>`).join('')}</ul></details>`).join('');
 
+// Sprites for the story and the lab, loaded when first needed
+const pics = {}, sprite = (k) => { if (!pics[k]) { pics[k] = new Image(); pics[k].src = `${S}${k}.png`; } return pics[k].naturalWidth ? pics[k] : null; };
+NV_SCENES.setSprites(sprite); NV_STAGE.setSprites(sprite); NV_POWERLAB.setSprites(sprite);
+const seen = {}, watch = new IntersectionObserver((es) => es.forEach((e) => { seen[e.target.id] = e.isIntersecting; }), { rootMargin: '80px' }); watch.observe($('screen')); watch.observe($('bench'));
+
+// ---------- Story player: the same scenes, stage and script as the game ----------
+const CH = NV_STAGE.chapters(D.story), bossOf = Object.fromEntries(D.story.levels.map((l) => [l.id, l.sprite])), SG = $('stage').getContext('2d'); SG.scale(2, 2);
+let ch = 0, li = 0, shown = 0, lt = 0, at = 0, auto = false, okAct = 1, hold = null;
+function reel() {
+  let act = 0; $('reel').innerHTML = CH.map((c, i) => { const A = D.acts[c.act - 1], h = c.act !== act ? `<h4 style="--c:${A.color}">${esc(title(A.name).replace(/^Act (i+)/i, (m, n) => 'Act ' + n.toUpperCase()))}</h4>` : ''; act = c.act; const hide = c.act > okAct && c.kind === 'scene'; return `${h}<button data-i="${i}" style="--c:${c.color}">${esc(hide ? 'Hidden scene' : c.kind === 'scene' ? title(c.title) : c.title)}<small>${esc(hide ? 'Contains spoilers' : c.kind === 'scene' ? c.sub : title(c.sub).replace(' Vs ', ' vs '))}</small></button>`; }).join(''); mark();
+}
+function mark() { for (const b of $('reel').querySelectorAll('button')) { const on = +b.dataset.i === ch; b.setAttribute('aria-current', on); if (on) { const r = $('reel'); if (b.offsetTop < r.scrollTop + 40 || b.offsetTop + b.offsetHeight > r.scrollTop + r.clientHeight) r.scrollTop = b.offsetTop - 60; } } }
+function say() {
+  const c = CH[ch], l = c.lines[li], narr = l.speaker === 'NARRATOR'; shown = still ? l.text.length : 0; lt = 0; $('talk').className = 'talk' + (narr ? ' narr' : '') + (l.echo ? ' echo' : ''); $('who').textContent = narr ? '' : title(l.speaker) + (l.echo ? ', on the recording' : ''); $('who').style.color = l.color; $('line').textContent = l.text.slice(0, shown);
+  $('screen').style.setProperty('--c', c.color); $('s-pos').textContent = `${li + 1} of ${c.lines.length}`; $('s-back').disabled = !ch && !li; $('stage').setAttribute('aria-label', NV_SCENES.name(l.backdrop || c.backdrop));
+}
+function open(i, line = 0) {
+  const a = CH[i].act; if (a > okAct) { hold = [i, line]; $('gate-t').textContent = a === 2 ? 'Spoilers from here' : 'Bigger spoilers from here'; $('gate-p').textContent = a === 2 ? 'Act II follows the voice on the recording, and the Hacker finds out who called the armada.' : 'Act III is the ending: the offer, the Memory Core and the last flight.'; $('gate').hidden = false; $('gate-go').focus({ preventScroll: true }); return; }
+  ch = i; li = line; at = 0; mark(); say();
+}
+function next() { const l = CH[ch].lines[li]; if (shown < l.text.length) { shown = l.text.length; $('line').textContent = l.text; return; } if (li + 1 < CH[ch].lines.length) { li++; say(); } else if (ch + 1 < CH.length) open(ch + 1); else { auto = false; $('s-auto').setAttribute('aria-pressed', false); } }
+$('s-next').onclick = next; $('stage').onclick = next; $('s-back').onclick = () => { if (li) { li--; say(); } else if (ch) { ch--; li = CH[ch].lines.length - 1; mark(); say(); } };
+$('s-auto').onclick = () => { auto = !auto; $('s-auto').setAttribute('aria-pressed', auto); }; $('reel').onclick = (e) => { const b = e.target.closest('button'); if (b) open(+b.dataset.i); };
+$('gate-go').onclick = () => { okAct = CH[hold[0]].act; $('gate').hidden = true; reel(); open(...hold); }; reel(); open(0);
+function tickStory(dt) {
+  if (!$('gate').hidden) return; const c = CH[ch], l = c.lines[li]; lt += dt; at += dt; if (shown < l.text.length) { shown = Math.min(l.text.length, shown + dt * 48); $('line').textContent = l.text.slice(0, Math.floor(shown)); } else if (auto && lt > (l.clash ? 2.2 : 1.5 + l.text.length * .055)) next();
+  const q = CH[ch]; NV_STAGE.frame(SG, 480, 340, { lines: q.lines, idx: li, lineT: lt, animT: at, talking: shown < q.lines[li].text.length, cast: q.cast, backdrop: q.backdrop, sprite: bossOf[q.id] });
+}
+
+// ---------- Power-up lab ----------
+const KINDS = [['', 'All'], ['WEAPON', 'Weapons'], ['MUTATION', 'Mutations'], ['CURSED', 'Cursed'], ['AURA', 'Auras'], ['PERK', 'Perks'], ['STAT', 'Stats'], ['ROVER', 'Rover'], ['LABYRINTH', 'Labyrinth'], ['SUBTERRA', 'Subterra'], ['DRIFT', 'Drift']].map(([id, name]) => ({ id, name }));
+let pw = D.powerups[0], demoA = null, demoB = null, kind = '';
+const pool = () => { const q = $('lab-q').value.trim().toLowerCase(); return D.powerups.filter((p) => (!kind || p.category === kind || (kind === 'ROVER' && p.category === 'HYBRID')) && (!q || `${p.name} ${p.desc} ${p.category} ${p.rarity}`.toLowerCase().includes(q))); };
+function test(p) { pw = p; demoA = NV_POWERLAB.create($('lab-off'), p); demoA.setOn(false); demoB = NV_POWERLAB.create($('lab-on'), p); $('lab').style.setProperty('--c', p.color); $('lab-name').textContent = `${p.icon} ${p.name}`; $('lab-name').style.color = p.color; $('lab-kind').textContent = title(`${p.rarity} ${p.category}`); $('lab-desc').textContent = p.desc; $('lab-with').textContent = p.name; for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.id === p.id); }
+function chips() { const l = pool(); $('lab-count').textContent = l.length === 1 ? '1 power-up' : `${l.length} power-ups`; $('chips').innerHTML = l.map((p) => `<button data-id="${p.id}" aria-pressed="${p.id === pw.id}" style="--c:${p.color}"><i>${p.icon}</i>${esc(p.name)}</button>`).join('') || '<p class="lead">Nothing matches. Try a shorter word, or another type.</p>'; }
+const move = (d) => { const l = pool(); if (!l.length) return; const i = l.indexOf(pw); test(l[i < 0 ? 0 : (i + d + l.length) % l.length]); const b = $('chips').querySelector('[aria-pressed=true]'); if (b) $('chips').scrollTop = b.offsetTop - $('chips').offsetTop - 60; };
+$('lab-n').textContent = D.powerups.length; tabs($('lab-tabs'), KINDS, (id) => { kind = id; chips(); const l = pool(); if (l.length && !l.includes(pw)) test(l[0]); });
+$('lab-q').addEventListener('input', () => { chips(); const l = pool(); if (l.length && !l.includes(pw)) test(l[0]); }); $('chips').onclick = (e) => { const b = e.target.closest('button'); if (b) test(D.powerups.find((p) => p.id === b.dataset.id)); };
+$('lab-prev').onclick = () => move(-1); $('lab-next').onclick = () => move(1); $('lab-rand').onclick = () => { const l = pool(); if (l.length) { test(l[(Math.random() * l.length) | 0]); move(0); } }; test(pw);
+
+let last = performance.now(); (function loop(now) { const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; if (seen.screen) tickStory(dt); if (seen.bench) for (let k = dt; k > .001; k -= .05) { demoA.step(Math.min(k, .05)); demoB.step(Math.min(k, .05)); } requestAnimationFrame(loop); })(last);
+
 // Opened straight from the docs folder there is no browser build next to this page
-if (location.protocol === 'file:') { $('play').href = 'https://github.com/Farmergamer34yt/nova-vanguard#play'; $('play').textContent = 'How to play'; }
+if (location.protocol === 'file:') { $('play').href = 'https://github.com/Farmergamer34yt/nova-vanguard#play'; $('play').textContent = 'How to play'; document.querySelectorAll('[data-play]').forEach((a) => { a.href = $('play').href; a.textContent = 'How to play'; }); }
 </script>
 </body>
 </html>

@@ -93,7 +93,7 @@ window.NV_UI = (() => {
       [25, 'Warming Orbital, Rover, Labyrinth, Subterra & Drift engines...'],
       [55, 'Mapping 5 Skill Webs & 188 Power-Ups...'],
       [82, 'Linking the squad across 38 missions...'],
-      [100, 'NOVA VANGUARD v9.6 ONLINE!']
+      [100, 'NOVA VANGUARD v9.7 ONLINE!']
     ];
     let idx = 0;
     function step() {
@@ -767,8 +767,7 @@ window.NV_UI = (() => {
     choices.forEach((c, idx) => {
       const btn = document.createElement('button'); btn.className = `draft-card rarity-${c.rarity}`;
       const dw = document.createElement('div'); dw.className = 'draft-demo-wrap';
-      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 52; cv.height = 52; cv.style.borderColor = c.color;
-      PREV.register(cv, c.kind, c.id, c.color, c.icon);
+      const cv = document.createElement('canvas'); cv.style.borderColor = c.color; PREV.card(cv, c);
       const kp = document.createElement('div'); kp.className = 'draft-key-pill'; kp.style.color = c.color; kp.style.borderColor = c.color; kp.textContent = String(idx + 1);
       dw.appendChild(cv); dw.appendChild(kp);
       const bd = document.createElement('div'); bd.className = 'draft-card-body';
@@ -806,8 +805,7 @@ window.NV_UI = (() => {
     draftChoices.forEach((c, idx) => {
       const btn = document.createElement('button'); btn.className = `draft-card rarity-${c.rarity}`;
       const dw = document.createElement('div'); dw.className = 'draft-demo-wrap';
-      const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 52; cv.height = 52; cv.style.borderColor = c.color;
-      PREV.register(cv, 'perk', c.id, c.color, c.icon);
+      const cv = document.createElement('canvas'); cv.style.borderColor = c.color; PREV.card(cv, c);
       const kp = document.createElement('div'); kp.className = 'draft-key-pill'; kp.style.color = c.color; kp.style.borderColor = c.color; kp.textContent = String(idx + 1);
       dw.appendChild(cv); dw.appendChild(kp);
       const bd = document.createElement('div'); bd.className = 'draft-card-body';

@@ -18,7 +18,7 @@ install: build
 
 publish:
 	@chmod +x scripts/publish-github.sh
-	@./scripts/publish-github.sh v9.6.0
+	@./scripts/publish-github.sh v9.7.0
 
 dev:
 	@node tools/dev-server.mjs

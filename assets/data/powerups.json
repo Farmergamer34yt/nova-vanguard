@@ -1478,9 +1478,9 @@
     "rarity": "RARE",
     "icon": "\u2726",
     "color": "#a855ff",
-    "desc": "Moving rapidly drops explosive Quantum Mines behind you!",
+    "desc": "Moving drops explosive Quantum Mines that drift into the swarm!",
     "fx": {
-      "tailgun": 1,
+      "mineTrail": 1,
       "area": 0.2
     }
   },

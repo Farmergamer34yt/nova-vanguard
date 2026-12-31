@@ -38,10 +38,13 @@ Nova Vanguard uses a **hybrid native-shell + zero-allocation HTML5 Canvas2D core
 | `rover.js`, `labyrinth.js`, `subterra.js`, `drift.js` | One arcade mode each |
 | `director.js` | What every mode shares: conditions, style ranks, Squad Link, difficulty, stars, the Daily Gauntlet and the shared HUD |
 | `fx.js` | The double-resolution canvas and screen effects: boss cards, cut-ins, wipes, banners, hit-stop, slow motion |
-| `campaign.js`, `cutscenes.js` | War Map, mission flow, acted cutscenes |
+| `campaign.js`, `cutscenes.js` | War Map, mission flow, Story tab, dialogue box |
+| `scenes.js` | The 46 painted backdrops. Pure drawing code, no other dependencies |
+| `stage.js` | Acts out one line of story: backdrop, characters, effects. Also puts all chapters in order |
+| `powerlab.js` | Live demo battles for every power-up, driven by the same `fx` keys the game uses |
 | `storage.js` | Save data and migration |
 
 Each arcade mode exposes the same functions: `start`, `stop`, `update`, `draw`, `isActive`, `setPaused`, `isPaused`, `getHudContext`, `assist` and `isLow`. The engine and director only use those, so a new mode plugs in without touching the others.
 
 ## Website
-`docs/` is the website source. `tools/build-docs.mjs` generates `docs/data.js` and `docs/COMPENDIUM.md` from `assets/data` and `CHANGELOG.md`, and CI fails if they are out of date. `tools/build-web.mjs` combines `docs/` with a browser copy of the game under `play/`, and the Pages workflow publishes the result from `main`.
+`docs/` is the website source. `tools/build-docs.mjs` generates `docs/data.js` and `docs/COMPENDIUM.md` from `assets/data` and `CHANGELOG.md`, and copies `scenes.js`, `stage.js` and `powerlab.js` so the site shows the game's own story and demos, and CI fails if they are out of date. `tools/build-web.mjs` combines `docs/` with a browser copy of the game under `play/`, and the Pages workflow publishes the result from `main`.

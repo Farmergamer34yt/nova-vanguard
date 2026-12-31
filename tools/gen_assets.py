@@ -95,14 +95,16 @@ HEROES = {
              {'b':'#ffe038','c':'#6a34b0','d':'#1a1230','e':'#f4c2a2','h':'#2b3b6e'}, '#ffe038', (10,12,18,12), 18, '#ffffff'),
  'miner':   (['................','.....cccccc.....','...ccccddcccc...','..cccceeeecccc..','..ffffffffffff..','...fggggggggf...','...fggggggggf...','...fggggggggf...','...fiiiiiiiif...','...iiiiiiiiii...','..ffiiiiiiiiff..','.fffkkkkkkkkfff.','.fffkkkcckkkfff.','.kkkkkkkkkkkkkk.','.kkkkkkkkkkkkkk.','................'],
              {'c':'#ffd447','d':'#00ffdd','e':'#fff7d8','f':'#e06a18','g':'#dba07a','i':'#5e3b24','k':'#3a3346'}, '#ff9922', (10,12,18,12), 18, '#ffffff'),
+ 'rook':    (['................','....cccccccc....','...cccccccccc...','..ccddddddddcc..','..cddvvvvvvddc..','..cdvvvvvvvvdc..','..cddvvvvvvddc..','...cffffffffc...','...cffffffffc...','....ffffffff....','...hhiiiiiihh...','..hhcccccccchh..','.hhhcccddccchhh.','.hhhcccccccchhh.','.hhhhhhhhhhhhhh.','................'],
+             {'c':'#2f86d8','d':'#e6f4ff','v':'#d8842a','f':'#c98d68','h':'#1c2b4a','i':'#9fe8ff'}, '#58c8ff', (10,9,18,9), 17, '#fff0c0'),
  'driver':  (['................','....cccccccc....','...cccccccccc...','..cccddddddccc..','..cceeeeeeeecc..','..cffffffffffc..','..cffffffffffc..','..cffffffffffc..','...eeeeeeeeee...','....eeeeeeee....','..cchhhhhhhhcc..','.ccccddddddcccc.','.cccdffffffdccc.','.dddddddddddddd.','.dddddddddddddd.','................'],
              {'c':'#9a4dff','d':'#1c1230','e':'#e8b08e','f':'#ff2a85','h':'#f4f0ff'}, '#a855ff', (10,12,18,12), 18, '#00ffdd'),
 }
 def mul(c, k): return tuple(max(0, min(255, int(v*k))) for v in c[:3]) + (255,)
-def portrait(name, expr):
+def portrait(name, expr, bust=False):
     rows, pal, accent, (lx, ly, rx, ry), my, eye = HEROES[name]
     im = Image.new('RGBA', (32, 32)); a = rgba(accent)
-    for y in range(32):
+    for y in range(0 if bust else 32):
         for x in range(32):
             d = ((x-16)**2 + (y-13)**2) ** .5 / 20; im.putpixel((x, y), mul(a, max(.07, .42 - d*.36)))
     ch = lambda x, y: rows[y//2][x//2] if 0 <= x < 32 and 0 <= y < 32 else '.'
@@ -144,14 +146,16 @@ def portrait(name, expr):
         for x in (14, 15, 16, 17): px(x, my, '#ffffff')
     if expr == 'angry':
         for x in (14, 15, 16, 17): px(x, my, '#f0e8e8')
-    for i in range(32):
+    for i in range(0 if bust else 32):
         for q in ((i, 0), (i, 31), (0, i), (31, i)): im.putpixel(q, a)
     return im.resize((96, 96), Image.NEAREST)
 def make_portraits():
     for n in HEROES:
         for e in ('neutral', 'talk', 'blink', 'happy', 'angry', 'shock', 'sad'):
             for base in ('assets/sprites', 'docs/assets/sprites'):
-                portrait(n, e).save(os.path.join(ROOT, base, 'portraits', n + ('' if e == 'neutral' else '_' + e) + '.png'))
+                tail = n + ('' if e == 'neutral' else '_' + e) + '.png'
+                portrait(n, e).save(os.path.join(ROOT, base, 'portraits', tail))
+                os.makedirs(os.path.join(ROOT, base, 'busts'), exist_ok=True); portrait(n, e, True).save(os.path.join(ROOT, base, 'busts', tail))
 
 SR = 16000
 def note(n): return 440.0 * 2 ** ((n - 69) / 12)

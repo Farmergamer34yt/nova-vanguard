@@ -271,7 +271,7 @@
     if (FX.isBusy()) { if (raw === ' ' || raw === 'enter' || raw === 'escape') FX.skipChapter(); return; }
     if (CS.isActive()) {
       if (raw === ' ' || raw === 'enter') CS.advance();
-      else if (raw === 'escape') CS.finish();
+      else if (raw === 'escape') CS.exit();
       return;
     }
     if (UI.isDraftOpen()) { if (raw >= '1' && raw <= '4') UI.pickDraftIndex(Number(raw) - 1); return; }
@@ -872,7 +872,7 @@
         title: `BOSS #${spec.index} ENCOUNTER // ${spec.name}`,
         accent: spec.isSuperFinal ? '#ffd700' : '#ff3355',
         sprite: spec.sprite,
-        bg: curGalaxy.bg,
+        backdrop: { acid: 'orbit_static', forge: 'foundry_orbit', cryo: 'crystal_field', cyber: 'fleet_battle', void: 'event_horizon', citadel: 'golden_citadel' }[curGalaxy.id],
         bgm: 'bgm_cutscene',
         sfx: 'boss_warn',
         lines: spec.intro
@@ -1023,7 +1023,7 @@
         title: `VICTORY // ${defeatedSpec.name} DESTROYED`,
         accent: '#44ff66',
         sprite: defeatedSpec.sprite,
-        bg: curGalaxy.bg,
+        backdrop: { acid: 'orbit_static', forge: 'foundry_orbit', cryo: 'crystal_field', cyber: 'fleet_battle', void: 'event_horizon', citadel: 'golden_citadel' }[curGalaxy.id],
         bgm: 'bgm_cutscene',
         sfx: 'victory',
         lootRelic: brDef,
@@ -1290,6 +1290,8 @@
       if (keys['arrowleft'] || keys['a']) player.x -= spd * dt;
       if (keys['arrowright'] || keys['d']) player.x += spd * dt;
       player.x = Math.max(margin, Math.min(W - margin, player.x));
+      if (st.fx.mineTrail && (mineTravel += Math.abs(player.x - (mineX ?? player.x))) > 120) { mineTravel = 0; spawnBullet(player.x, player.y - 24, 0, -135, 2, 'cluster', { clusterN: 6, life: 3.4, pierce: 0 }); }
+      mineX = player.x;
       updateSwarmFleet(dt);
 
       const canFire = (state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY');
@@ -2127,6 +2129,7 @@
   }
 
   // Watches real frame rate in every mode and steps quality (and render scale) down before play suffers
+  let mineTravel = 0, mineX = null;
   function governor(dt) {
     fpsFrames++; fpsAccum += dt;
     if (fpsAccum >= 0.5) {

@@ -8,8 +8,9 @@ window.NV_CAMPAIGN = (() => {
   const SPR   = window.NV_SPRITES;
   const FX    = window.NV_FX;
   const DIR   = window.NV_DIRECTOR;
+  const STAGE = window.NV_STAGE, SCENES = window.NV_SCENES;
 
-  let curTab = 'map'; // 'map' | 'missions' | 'bonds' | 'effort' | 'squad' | 'villains'
+  let curTab = 'map'; // 'map' | 'story' | 'missions' | 'effort' | 'squad' | 'villains'
   let selId = null, mapNodes = [], mapT = 0, mapH = 0, lastGrade = null;
   let unlockAllBeta = false;
   let activeCampaignLevel = null;
@@ -85,14 +86,34 @@ window.NV_CAMPAIGN = (() => {
     if (launchHooks.hideOverlay) launchHooks.hideOverlay();
     AUDIO.playSfx('nexus_chime', 0.75);
     CS.play({
-      title: `💬 ${inter.title} // ${inter.subtitle}`,
+      title: inter.title,
       accent: inter.color || '#ffd447',
       backdrop: inter.backdrop || 'citadel_lounge',
-      cast: inter.cast || ['pilot', 'soldier'],
+      cast: inter.cast || [],
       bgm: 'bgm_interlude',
       force: true,
       lines: inter.lines || []
     }, () => { if (onDone) onDone(); });
+  }
+
+  // ---------------- STORY: every scene and mission as one continuous film ----------------
+  const chapterOpen = (c) => { if (unlockAllBeta) return true; const i = getCampaign().levels.findIndex(l => l.id === c.level); return c.before ? isUnlocked(i) : isCleared(c.level); };
+  function playChapters(list, i) {
+    const c = list[i], stop = () => { AUDIO.playBgm('bgm_menu', 0.8); if (launchHooks.showScreen) launchHooks.showScreen('campaign'); }; if (!c) { stop(); return; }
+    if (launchHooks.hideOverlay) launchHooks.hideOverlay(); const lv = c.kind === 'mission' ? getCampaign().levels.find(l => l.id === c.id) : null;
+    CS.play({ title: c.title, accent: c.color, backdrop: c.backdrop, cast: c.cast, sprite: lv ? levelSprite(lv) : null, bgm: lv ? 'bgm_cutscene' : 'bgm_interlude', force: true, lines: c.lines, onExit: stop }, () => playChapters(list, i + 1));
+  }
+  function buildStory(list) {
+    const camp = getCampaign(), all = (list.scrollTop = 0, STAGE.chapters(camp)), open = all.filter(chapterOpen); let act = 0; const thumbs = [];
+    const w = document.createElement('button'); w.className = 'item-btn btn-claim story-watch'; w.textContent = open.length >= all.length ? '▶ WATCH THE WHOLE STORY' : `▶ WATCH THE STORY SO FAR (${open.length} OF ${all.length} CHAPTERS)`; w.onclick = () => playChapters(open, 0); list.appendChild(w);
+    for (const c of all) {
+      if (c.act !== act) { act = c.act; const A = camp.acts.find(a => a.id === act), h = document.createElement('div'); h.className = 'story-banner'; h.style.borderColor = A.color; h.innerHTML = `<b style="color:${A.color}">${A.name}</b><br>${A.summary}`; list.appendChild(h); }
+      const ok = chapterOpen(c), row = document.createElement('div'); row.className = 'story-row' + (ok ? '' : ' locked'); row.style.setProperty('--c', c.color);
+      const cv = document.createElement('canvas'); cv.width = 208; cv.height = 148; row.appendChild(cv); if (ok) thumbs.push([cv, c.backdrop]);
+      const body = document.createElement('div'); body.innerHTML = ok ? `<b>${c.title}</b><span>${c.sub}</span>` : `<b>${c.kind === 'mission' ? c.title : '???'}</b><span>${c.kind === 'mission' ? 'Clear this mission to add it to the story.' : 'A scene you have not reached yet.'}</span>`; row.appendChild(body);
+      const b = document.createElement('button'); b.className = ok ? 'item-btn btn-claim' : 'item-btn btn-locked'; b.disabled = !ok; b.textContent = ok ? '▶ WATCH' : '🔒'; b.onclick = () => playChapters(open, open.indexOf(c)); row.appendChild(b); list.appendChild(row);
+    }
+    const next = () => { const x = thumbs.shift(); if (!x || !x[0].isConnected) return; SCENES.draw(x[0].getContext('2d'), 208, 148, x[1], 2.2); setTimeout(next, 0); }; next(); // paint one thumbnail at a time so the list opens instantly
   }
 
   function renderHub() {
@@ -131,29 +152,7 @@ window.NV_CAMPAIGN = (() => {
 
     if (curTab === 'map') { buildMap(list); return; }
 
-    if (curTab === 'bonds') {
-      const hdr = document.createElement('div'); hdr.className = 'story-banner'; hdr.style.borderColor = '#ff44ee';
-      hdr.innerHTML = '<b style="color:#ffd447">💬 SQUAD PERSONAL MOMENTS &amp; INTERLUDES</b><br>Quiet character scenes between battles — watch the squad confront their memories and bond!';
-      list.appendChild(hdr);
-      for (const inter of (camp.interludes || [])) {
-        const unlocked = unlockAllBeta || isCleared(inter.afterLevel);
-        const row = document.createElement('div');
-        row.className = 'loadout-row' + (unlocked ? ' equipped' : '');
-        if (!unlocked) row.style.opacity = '0.55';
-        row.appendChild(makePortraitSwatch('portraits/' + (inter.cast[0] || 'squad'), inter.color));
-        const body = document.createElement('div'); body.className = 'loadout-body';
-        body.innerHTML = `<div class="loadout-title" style="color:${inter.color}">${inter.title} <span class="loadout-tag">ACT ${inter.act}</span></div><div class="loadout-meta">${inter.subtitle}</div>`;
-        const act = document.createElement('div'); act.className = 'loadout-act';
-        const btn = document.createElement('button');
-        if (!unlocked) { btn.className = 'item-btn btn-locked'; btn.textContent = '🔒 LOCKED'; btn.disabled = true; }
-        else {
-          btn.className = 'item-btn btn-claim'; btn.textContent = '▶ WATCH';
-          btn.onclick = () => playInterlude(inter, () => { if (launchHooks.showScreen) launchHooks.showScreen('campaign'); });
-        }
-        act.appendChild(btn); row.appendChild(body); row.appendChild(act); list.appendChild(row);
-      }
-      return;
-    }
+    if (curTab === 'story') { buildStory(list); return; }
 
     if (curTab === 'squad') {
       const box = document.createElement('div'); box.className = 'story-banner'; box.textContent = camp.theme || ''; list.appendChild(box);
@@ -270,6 +269,10 @@ window.NV_CAMPAIGN = (() => {
   function tickMap(dt) { const scr = document.getElementById('screen-campaign'); if (curTab !== 'map' || !scr.classList.contains('active')) return; mapT += dt; if ((mapT * 30 | 0) !== ((mapT - dt) * 30 | 0)) drawMap(); }
 
   function startCampaignLevel(lv, skipIntro = false) {
+    const opener = !skipIntro && !isCleared(lv.id) && (getCampaign().interludes || []).find(x => x.beforeLevel === lv.id);
+    if (opener) { selId = lv.id; playInterlude(opener, () => openLevel(lv, skipIntro)); } else openLevel(lv, skipIntro);
+  }
+  function openLevel(lv, skipIntro) {
     selId = lv.id; const first = getCampaign().levels.find(l => l.act === lv.act).id === lv.id, A = getCampaign().acts.find(a => a.id === lv.act);
     if (first && !skipIntro && A) { const [tag, title] = A.name.split(': '); if (launchHooks.hideOverlay) launchHooks.hideOverlay(); AUDIO.playBgm('bgm_cutscene', 0.8); FX.chapterCard({ tag, title: title || A.name, sub: A.beats.toUpperCase(), color: A.color }, () => beginLevel(lv, skipIntro)); return; }
     beginLevel(lv, skipIntro);
@@ -288,7 +291,7 @@ window.NV_CAMPAIGN = (() => {
       if (launchHooks.hideOverlay) launchHooks.hideOverlay();
       const rm = getRoleMeta(lv.role);
       CS.play({
-        title: `ECHOES OF THE PAST // ${lv.beatTitle.toUpperCase()}`,
+        title: lv.title,
         accent: rm.color,
         backdrop: lv.backdrop || 'orbit_static',
         sprite: levelSprite(lv),
@@ -308,7 +311,7 @@ window.NV_CAMPAIGN = (() => {
   }
 
   const QUIPS = {
-    pilot: ['That one’s for tomorrow’s scoreboard.', 'Didn’t look back once.', 'Wingman, you’d have loved that.'], soldier: ['Perimeter holds. Because we hold it together.', 'Not in the old manual. Works better.', 'Good shooting, squad.'],
+    pilot: ['That one’s for tomorrow’s scoreboard.', 'Didn’t look back once.', 'You’d have loved that one, Rook.'], soldier: ['Perimeter holds. Because we hold it together.', 'Not in the old manual. Works better.', 'Good shooting, squad.'],
     hacker: ['Loop broken. Feels weird. Good weird.', 'They patched yesterday. I shipped today.', 'Okay, having backup is kind of nice.'], miner: ['The deeper I dig, the lighter I feel.', 'Some things should stay buried.', 'Rock doesn’t hold grudges. Neither do I.'],
     driver: ['Eyes forward. Always.', 'Who needs a mirror?', 'Buckle up, there’s more road.']
   };
@@ -338,7 +341,7 @@ window.NV_CAMPAIGN = (() => {
       nextBtn.textContent = `▶ LAUNCH NEXT: ${nextLv.title}`;
       nextBtn.onclick = () => startCampaignLevel(nextLv, false);
     } else {
-      nextBox.innerHTML = `<div style="color:#ffd447;font-weight:900;font-size:13px;">🌌 ALL 20 BEATS / 38 MISSIONS COMPLETED!</div><div style="color:#cfe0ff;font-size:11px;margin-top:4px;">The static nostalgia has shattered and Earth sees tomorrow's sunrise. Replay any Beat or Personal Moment Interlude anytime!</div>`;
+      nextBox.innerHTML = `<div style="color:#ffd447;font-weight:900;font-size:13px;">🌌 ALL 20 BEATS / 38 MISSIONS COMPLETED!</div><div style="color:#cfe0ff;font-size:11px;margin-top:4px;">The static is gone, and it is finally tomorrow. Watch the credits to the end, or replay the whole film from the Story tab.</div>`;
       nextBtn.style.display = 'block'; nextBtn.textContent = '🎬 ROLL CREDITS';
       nextBtn.onclick = () => playCredits();
     }
@@ -376,7 +379,7 @@ window.NV_CAMPAIGN = (() => {
       g.font = k === 'h' ? 'bold 30px monospace' : (k === 's' ? 'bold 19px monospace' : (k === 'c' ? 'bold 15px monospace' : '13px monospace')); g.fillStyle = col || (k === 's' ? '#ffd447' : '#fff');
       if (y > -20 && y < h - 66) g.fillText(txt, w / 2, y); y += k === 'h' ? 34 : (k === 'c' ? 20 : 27);
     }
-    g.shadowBlur = 0; if (y < 60) creditY = h;
+    g.shadowBlur = 0; if (y < 60) { creditLines = null; playInterlude((getCampaign().interludes || []).find(x => x.id === 'signal'), () => { AUDIO.playBgm('bgm_menu', 0.8); launchHooks.showScreen('campaign'); }); }
   }
 
   function handleCampaignVictory(lv, grade) {
@@ -385,7 +388,7 @@ window.NV_CAMPAIGN = (() => {
     activeCampaignLevel = null;
 
     // Check if a Personal Moment Interlude triggers right after this Beat!
-    const inter = (getCampaign().interludes || []).find(x => x.afterLevel === lv.id) || null;
+    const inter = (getCampaign().interludes || []).find(x => x.afterLevel === lv.id && x.id !== 'signal') || null;
     const afterOutro = () => {
       if (inter) playInterlude(inter, () => showVictoryHandoff(lv, reward));
       else showVictoryHandoff(lv, reward);
@@ -396,7 +399,7 @@ window.NV_CAMPAIGN = (() => {
       CS.play({
         title: `MISSION COMPLETE // ${lv.title}${reward ? ` (+${reward} ✦)` : ''}`,
         accent: '#44ff66',
-        backdrop: lv.outroBackdrop || lv.backdrop || 'orbit_static',
+        backdrop: lv.backdrop || 'orbit_static',
         sprite: lv.id === 'e38' ? null : levelSprite(lv),
         kind: 'defeat',
         bgm: 'bgm_cutscene',

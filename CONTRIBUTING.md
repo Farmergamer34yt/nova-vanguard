@@ -25,6 +25,8 @@ make run
 ## Pull Request Checklist
 - Run `make test`. It boots the game headlessly and plays the campaign.
 - Run `make docs` after changing `assets/data`, `assets/sprites` or `CHANGELOG.md`, and commit the result.
+- The script lives in `assets/data/campaign_echoes.json`. Each line has a `speaker`, `text` and `backdrop`, and can have a `mood` and an `fx` (`flash` or `shake`). Backdrops are defined in `src/js/scenes.js`.
+- A new power-up effect key also needs a demo in `src/js/powerlab.js`. The tests check this.
 - New battlefield conditions go in `assets/data/conditions.json`, with their behaviour in the mode's own file (`DIR.has('id')`).
 - Keep hot-loop rendering zero-allocation (`bPool`, `ebPool`, `particles`, `rings`).
 - Never introduce `backdrop-filter`, `ctx.filter`, or `ctx.save()`/`ctx.restore()` inside the per-frame draw loop.

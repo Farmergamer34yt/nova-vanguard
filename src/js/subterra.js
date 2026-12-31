@@ -868,6 +868,7 @@ window.NV_SUBTERRA = (() => {
     start, stop, update, draw, GEMS, assist, isLow: () => p.hp <= 1 && p.maxHp > 1,
     isActive: () => active, isPaused: () => paused, setPaused: (v) => { paused = v; },
     setGodMode: (g) => { godMode = !!g; },
+    endRun: () => finish(false),
     killAll: () => { for (const m of mobs) killMob(m, 'wave'); mobs = []; if (boss && !boss.dead) { boss.hp = 0; bossDown(); } },
     jumpToBoss: () => { if (!active || arena) return; gateOpen = true; p.c = 15; p.r = A_R0 + 1; enterArena(); },
     // Read-only view for the automated smoke test

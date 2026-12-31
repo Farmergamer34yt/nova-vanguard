@@ -1,5 +1,19 @@
 # Changelog
 
+## [9.7.0] - 2026-12-31 — ELEVEN SECONDS: ONE STORY, 46 SCENES & THE POWER-UP LAB
+- **The campaign is now one continuous story.** All 38 missions, the interludes and the ending were rewritten around a single mystery: a lost wingman, eleven seconds of radio, and whoever called the armada to Earth.
+- **46 new animated backdrops,** painted in layers that drift for depth. They replace the old 10, and most missions now have a place of their own.
+- **A cold open, two act openers, a new epilogue and a scene after the credits.**
+- **New character: Rook,** the Pilot's wingman, who appears in person and as a flickering recording.
+- **Full-size acting:** heroes now stand in the scene, face each other, react and step forward to speak. Scenes dissolve, flash and shake with the story.
+- **Story tab:** watch every scene you have reached back to back, with the battles between them, like a film. It replaces the Bonds tab.
+- **Auto-play** for cutscenes, plus progress dots and a skip-to-next-chapter button.
+- **Live power-up demos:** draft cards now show a small real battle for all 188 power-ups. Before, only about 20 weapons had one.
+- **Fixed Minefield Trail,** which promised mines but only fired side lasers. It now drops real mines as you move.
+- Announcements such as battlefield conditions no longer cover the draft cards. They wait until the draft closes.
+- **The website plays the story,** using the game's own scenes and script, with spoilers hidden until you ask for them.
+- **The website's power-up lab is back,** with every power-up shown side by side, with and without it.
+
 ## [9.6.0] - 2026-12-30 — ONE WAR: WAR MAP, SQUAD LINK & BATTLEFIELD CONDITIONS
 - **War Map campaign screen:** all 38 missions on one animated map, with chapter cards, mission details, three difficulties (Story, Standard, Hardcore) and up to 3 stars per mission.
 - **25 battlefield conditions**, five for every mode. Meteor showers, low gravity, blackouts, tremors, highway patrols and more change how a run plays.

@@ -1,5 +1,5 @@
 window.NV_UPDATER = (() => {
-  const CURRENT_VERSION = '9.6.0';
+  const CURRENT_VERSION = '9.7.0';
   const REPO = 'Farmergamer34yt/nova-vanguard';
   const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
   const ISSUES_URL = `https://github.com/${REPO}/issues/new`;

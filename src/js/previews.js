@@ -1,5 +1,9 @@
 window.NV_PREVIEWS = (() => {
-  const active = [];
+  const active = [], LAB = window.NV_POWERLAB, CFG = window.NV_CONFIG; LAB.setSprites((k) => window.NV_SPRITES.getSprite(k));
+  let defs = null;
+  const defOf = (id) => { if (!defs) { defs = new Map(); for (const [list, category] of [[CFG.POWERUPS], [CFG.LABYRINTH.powerups, 'LABYRINTH'], [CFG.SUBTERRA.powerups, 'SUBTERRA'], [CFG.DRIFT.powerups, 'DRIFT']]) for (const p of list) defs.set(p.id, category ? { ...p, category } : p); } return defs.get(id); };
+  // A draft card shows a live battle when the pick is a power-up, and an emblem for relics and synergies
+  function card(canvas, c) { const P = c.kind !== 'relic' && c.kind !== 'synergy' && defOf(c.id); canvas.width = P ? 208 : 52; canvas.height = P ? 130 : 52; canvas.className = 'mini-demo' + (P ? ' live' : ''); if (P) active.push({ canvas, demo: LAB.create(canvas, P) }); else register(canvas, c.kind, c.id, c.color, c.icon); }
   let t = 0, accum = 0;
 
   function clearAll() {
@@ -130,10 +134,10 @@ window.NV_PREVIEWS = (() => {
   function tick(dt, menuVisible) {
     if (!menuVisible || active.length === 0) return;
     t += dt; accum += dt;
-    if (accum < 0.04) return;
-    accum = 0;
-    for (let i = 0; i < active.length; i++) drawOne(active[i], t);
+    if (accum < 0.033) return;
+    const d = accum; accum = 0;
+    for (const e of active) { if (e.demo) e.demo.step(d); else drawOne(e, t); }
   }
 
-  return { clearAll, register, tick };
+  return { clearAll, register, card, tick };
 })();
