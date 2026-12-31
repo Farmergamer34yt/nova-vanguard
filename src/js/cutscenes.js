@@ -30,6 +30,22 @@ window.NV_CUTSCENES = (() => {
     return 'portraits/squad';
   }
 
+  // Reads the mood of a line so portraits act instead of just bobbing. A line can force one with "mood".
+  function moodOf(ln) {
+    if (ln.mood) return ln.mood; const s = ln.text.toLowerCase();
+    if (/\b(sorry|lost|regret|miss(ed)?|blame|couldn't|alone|never even|gone|used to|haunt|afraid|scared)\b/.test(s)) return 'sad';
+    if (/\b(haha|heh|pizza|toast|proud|thanks|thank you|together|tomorrow|home|friends|team|squad|laugh)\b/.test(s)) return 'happy';
+    if (/(\?!|!\?|what the|no way|impossible|wait|look out|incoming|warning)/.test(s)) return 'shock';
+    return /!\s*$/.test(s) ? 'angry' : 'neutral';
+  }
+  function faceKey(key, ln, talking) {
+    const m = /^portraits\/(pilot|soldier|hacker|miner|driver)$/.exec(key); if (!m) return key;
+    const mood = moodOf(ln); if (talking && Math.floor(animT * 9) % 2 === 0) return key + '_talk';
+    if (mood === 'neutral' && (animT % 3.1) > 2.96) return key + '_blink';
+    return mood === 'neutral' ? key : key + '_' + mood;
+  }
+  let lineT = 0;
+
   function play(opts, onDone) {
     const d = STORE.get();
     if (opts.cutsceneId && d.settings.skipSeenCutscenes && d.seenCutscenes.includes(opts.cutsceneId) && !opts.force) {
@@ -66,7 +82,7 @@ window.NV_CUTSCENES = (() => {
   }
 
   function showLine(i) {
-    idx = i;
+    idx = i; lineT = 0;
     const ln = lines[idx];
     if (!ln) { finish(); return; }
     speakerEl.textContent = ln.speaker;
@@ -241,7 +257,7 @@ window.NV_CUTSCENES = (() => {
 
   function tick(dt) {
     if (!active) return;
-    animT += dt;
+    animT += dt; lineT += dt;
     const ln = lines[idx];
     if (ln && charIdx < ln.text.length) {
       typeTimer += dt;
@@ -257,19 +273,20 @@ window.NV_CUTSCENES = (() => {
     if (portCv && ln) {
       const pg = portCv.getContext('2d');
       pg.clearRect(0, 0, portCv.width, portCv.height);
-      const pKey = ln.portrait || detectSpeakerPortrait(ln.speaker);
-      const pImg = SPR.getSprite(pKey);
       const talking = charIdx < ln.text.length;
-      const bob = talking ? Math.sin(animT * 24) * 2.2 : 0;
+      const pImg = SPR.getSprite(faceKey(ln.portrait || detectSpeakerPortrait(ln.speaker), ln, talking));
+      const bob = talking ? Math.sin(animT * 14) * 2 : 0;
       pg.imageSmoothingEnabled = false;
       const nw = pImg.naturalWidth || pImg.width || 64, nh = pImg.naturalHeight || pImg.height || 64;
-      const sc = Math.min(58 / nw, 58 / nh);
+      const sc = Math.min(116 / nw, 116 / nh);
       pg.drawImage(pImg, (portCv.width - nw * sc) / 2, (portCv.height - nh * sc) / 2 + bob, nw * sc, nh * sc);
       portCv.style.borderColor = ln.color || '#38e8ff';
     }
 
     // 2. Render Main Cinema Stage Canvas!
-    const g = stageCv.getContext('2d'), w = stageCv.width, h = stageCv.height;
+    const g = stageCv.getContext('2d'), w = 480, h = 340;
+    if (stageCv.width !== 960) { stageCv.width = 960; stageCv.height = 680; portCv.width = 128; portCv.height = 128; }
+    g.setTransform(2, 0, 0, 2, 0, 0); g.globalAlpha = 1;
     const bd = (ln && ln.backdrop) || meta.backdrop || 'orbit_static';
 
     if (meta.mode === 'convergence_teaser') {
@@ -310,23 +327,28 @@ window.NV_CUTSCENES = (() => {
     }
 
     // Draw the rich illustrated story backdrop!
-    drawBackdrop(g, w, h, bd, animT);
+    g.save(); const zoom = 1.035 + 0.03 * Math.sin(animT * 0.16); // slow camera drift
+    g.translate(w / 2 + Math.sin(animT * 0.22) * 5, h / 2); g.scale(zoom, zoom); g.translate(-w / 2, -h / 2);
+    drawBackdrop(g, w, h, bd, animT); g.restore();
+    const vg = g.createRadialGradient(w / 2, h / 2, 90, w / 2, h / 2, 330); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,8,0.62)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
 
     // If this is a Squad Personal Moment / Interlude, render the participating Squad Portraits on stage!
     if (meta.cast && meta.cast.length > 0) {
-      const n = meta.cast.length, spacing = Math.min(92, (w - 40) / n);
+      const n = meta.cast.length, spacing = Math.min(96, (w - 40) / n);
       const startX = w / 2 - ((n - 1) * spacing) / 2;
       const activeKey = ln ? (ln.portrait || detectSpeakerPortrait(ln.speaker)) : '';
       meta.cast.forEach((cid, ci) => {
         const key = 'portraits/' + cid;
         const isSpk = key === activeKey || (activeKey === 'portraits/squad');
         const px = startX + ci * spacing;
-        const py = h - 72 + (isSpk ? -8 + Math.sin(animT * 10) * 2.5 : 0);
+        const py = h - 92 + (isSpk ? -8 + Math.sin(animT * 10) * 2.5 : 0);
         g.save();
         g.globalAlpha = isSpk ? 1.0 : 0.52;
         g.imageSmoothingEnabled = false;
-        const sz = isSpk ? 66 : 54;
-        g.drawImage(SPR.getSprite(key), px - sz / 2, py - sz / 2, sz, sz);
+        const sz = isSpk ? 92 : 68;
+        const enter = 1 - Math.pow(1 - Math.min(1, Math.max(0, (animT - ci * 0.12) / 0.45)), 3);
+        g.translate(0, (1 - enter) * 110); if (isSpk) { g.shadowColor = (ln && ln.color) || '#fff'; g.shadowBlur = 22; }
+        g.drawImage(SPR.getSprite(isSpk && ln ? faceKey(key, ln, charIdx < ln.text.length) : key + ((animT + ci * 0.7) % 3.4 > 3.26 ? '_blink' : '')), px - sz / 2, py - sz / 2, sz, sz);
         g.restore();
       });
     } else if (meta.sprite) {
@@ -335,15 +357,18 @@ window.NV_CUTSCENES = (() => {
       const isDefeat = meta.kind === 'defeat';
       const shakeX = isDefeat ? (Math.random() - 0.5) * 9 : 0;
       const shakeY = isDefeat ? (Math.random() - 0.5) * 9 : Math.sin(animT * 3) * 5;
-      const drawW = isWall ? w - 16 : 150, drawH = isWall ? 102 : 95;
+      const drawW = isWall ? w - 16 : 200, drawH = isWall ? 102 : 150, hero = ln ? detectSpeakerPortrait(ln.speaker) : '', heroOn = hero.startsWith('portraits/') && !isWall;
+      // Two-shot: the hero steps in on the left when speaking, the boss looms on the right
+      if (heroOn) { const e = 1 - Math.pow(1 - Math.min(1, lineT / 0.35), 3); g.save(); g.shadowColor = ln.color || '#fff'; g.shadowBlur = 24; g.imageSmoothingEnabled = false; g.drawImage(SPR.getSprite(faceKey(hero, ln, charIdx < ln.text.length)), 30 - (1 - e) * 170, h / 2 - 66 + Math.sin(animT * 2) * 2, 140, 140); g.restore(); }
+      const nwS = img.naturalWidth || img.width || 1, nhS = img.naturalHeight || img.height || 1, fitS = Math.min(drawW / nwS, drawH / nhS), dW = isWall ? drawW : nwS * fitS, dH = isWall ? drawH : nhS * fitS, bx = isWall ? (w - dW) / 2 : w * 0.7 - dW / 2;
       g.save();
-      g.globalAlpha = isDefeat ? Math.max(0.25, 1 - animT * 0.14) : 1;
+      g.globalAlpha = isDefeat ? Math.max(0.25, 1 - animT * 0.14) : (heroOn ? 0.72 : 1); g.shadowColor = '#000'; g.shadowBlur = 18;
       g.imageSmoothingEnabled = false;
-      g.drawImage(img, (w - drawW) / 2 + shakeX, (h - drawH) / 2 + shakeY, drawW, drawH);
+      g.drawImage(img, bx + shakeX, (h - dH) / 2 + shakeY, dW, dH);
       g.restore();
       if (isDefeat) {
         for (let k = 0; k < 5; k++) {
-          const ex = w * 0.25 + ((k * 97 + animT * 110) % (w * 0.5));
+          const ex = w * 0.45 + ((k * 97 + animT * 110) % (w * 0.5));
           const ey = h * 0.25 + ((k * 53 + animT * 70) % (h * 0.5));
           const er = ((animT * 60 + k * 14) % 28);
           g.strokeStyle = k % 2 === 0 ? '#ffe44d' : '#ff1a3c'; g.lineWidth = 2.5;
@@ -351,6 +376,7 @@ window.NV_CUTSCENES = (() => {
         }
       }
     }
+    if (animT < 0.5) { g.globalAlpha = 1 - animT / 0.5; g.fillStyle = '#03030b'; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }
   }
 
   // Click anywhere on dialogue box or stage to advance smoothly!

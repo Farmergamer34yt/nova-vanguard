@@ -1,63 +1,93 @@
-# ✦ NOVA VANGUARD v9.5 — Echoes of the Past (Retro Roguelike Multiverse)
+<p align="center"><img src="docs/assets/hero_banner.png" alt="Nova Vanguard: five arcade games, one war for tomorrow" width="100%"></p>
 
-[![Build & Release](https://img.shields.io/badge/Releases-macOS%20.dmg%20%7C%20Windows%20Setup.exe%20%7C%20Linux%20.deb-00ffdd?style=flat-square&logo=githubactions)](https://github.com/Farmergamer34yt/nova-vanguard/releases)
-[![Docs & Codex](https://img.shields.io/badge/Live%20Docs-GitHub%20Pages-ffd447?style=flat-square)](https://farmergamer34yt.github.io/nova-vanguard/)
+<p align="center">
+  <a href="https://farmergamer34yt.github.io/nova-vanguard/"><b>Website</b></a> ·
+  <a href="https://github.com/Farmergamer34yt/nova-vanguard/releases"><b>Download</b></a> ·
+  <a href="docs/GAMEPLAY.md"><b>How to play</b></a> ·
+  <a href="docs/MODDING.md"><b>Mods</b></a> ·
+  <a href="CHANGELOG.md"><b>What's new in v9.6</b></a>
+</p>
+
+[![Build & Release](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml/badge.svg)](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38e8ff?style=flat-square)](LICENSE)
 
-**Nova Vanguard** is a crash-proof, hyper-optimized, cross-platform **Retro Roguelike Arcade Multiverse** built natively for **macOS**, **Windows**, and **Linux** — combining **5 complete playable arcade genres** into one unified story campaign and progression Citadel!
+**Nova Vanguard** is a free retro arcade roguelike for macOS, Windows, Linux and the browser. Five complete games share one story, one squad and one set of upgrades.
 
----
+## The campaign: Echoes of the Past
 
-## 🌌 Flagship Campaign: `ECHOES OF THE PAST`
-An alien force projecting neon static illusions of "the good old days" threatens to freeze humanity in yesterday forever. Lead **5 distinct heroes** across **3 Acts, 20 Beats, 38 Missions**, and **6 Personal Moment Squad Interludes** featuring custom **Character Portraits** and **10 Animated Illustrated Cutscene Backdrops**:
-* **🚀 The Pilot** *(Orbital Galaga Assault — 9 Playable Missions, culminating in the X2 Fighter Prototype & Astral Eclipse BBEG)*
-* **🛞 The Soldier** *(Contra Rover Worlds — 7 Playable Missions across vertical + horizontal alien biomes)*
-* **🟡 The Hacker** *(Project Labyrinth — 7 Playable Maze Missions culminating in The Maze Architect)*
-* **⛏ The Miner** *(Project Subterra — strata digging, sonar, rock collapses & 7 bosses)*
-* **🏎 The Driver** *(Arcade Drift — chain-drift nitro, EMP, rockets & 7 pursuit bosses)*
+<table><tr>
+<td width="50%"><img src="docs/assets/shots/map.png" alt="The War Map campaign screen"></td>
+<td width="50%"><img src="docs/assets/shots/cutscene.png" alt="A campfire cutscene with all five heroes"></td>
+</tr></table>
 
----
+An alien armada is freezing humanity inside its own memories of the good old days. Five heroes, each stuck in the past in their own way, have to let go of it to win.
 
-## Five Full-Fledged Playable Game Modes
+- **38 missions in three acts** on an animated War Map, switching between all five games.
+- **Up to three stars per mission**, for clearing it, taking four hits or fewer, and reaching style rank A.
+- **Three difficulties:** Story, Standard and Hardcore. Change it whenever you like.
+- **Victories carry over.** The Hacker's win in Beat 15 halves the final boss's shield conduits, for example.
+- **Acted cutscenes and six squad interludes**, with portraits that blink, talk and react.
 
-| Mode | Genre | Highlights |
-| :--- | :--- | :--- |
-| **🚀 Orbital Assault** | Galaga Roguelike | **6 Unique Galaxies**, **11 Multi-Phase Bosses** (incl. full-width **`ASTRAL ECLIPSE`**), **17 Classes** (incl. *Swarm Armada*), **18 Vehicles**, **24 Weapons**, **140 Power-Ups**, **66 Relics**, **28 Synergies**, live **Engine Trail Cosmetics**, Warp Streaks, Ascension `0→10`, & Adaptive Boss HP |
-| **🛞 Planetary Descent** | Contra 2D Rover Worlds | **3-Layer Vertical + Horizontal Alien Worlds** (*Sky Islands*, *Surface Landmarks*, & *Underground Caverns*), **Volumetric Rover Headlights**, Tire Dust, Floating Biome Ambience, Jump Pads, Lift Beams, Cracked Secret Walls, **6 Rovers**, Flying Weapon Pods (`[S/M/L/F/H/T]`), **12 Ancient Treasures**, & 2D World Radar |
-| **🟡 Project Labyrinth** | Pac-Man Roguelike | **Huge Scrollable `37×29` Mega-Maze** with Synthwave Circuit Floor Grid, Double-Bevel Neon Walls, Fog-of-War Minimap, **16 Maze Power-Ups**, Phase Dash (`Shift`), Plasma Chomp (`E`), Neon Speed-Trails, and **7 Unique Multi-Mechanic Boss Chambers** (*Neon Warden, Phantom Hydra, Cryo Sentinel, Cyber Spider, Void Devourer, Chrono Phantom & Maze Architect*) |
-| **⛏ Project Subterra** | Digging Roguelike | Free-form strata digging, **Drill Heat & Coolant**, **Seismic Sonar**, boulder collapses, Pressure Waves, 5 rigs, 16 power-ups & **7 Core Bosses** |
-| **🏎 Arcade Drift** | OutRun Pursuit | Pseudo-3D highways, **chain-drift nitro**, slipstreaming, EMP, roof rockets, mirage barriers, convoy & escape runs, 5 cars, 16 mods & **7 pursuit bosses** |
+## Five games
 
-* **✦ 5 Separate Interactive 2D Constellation Skill Webs (173 Total Nodes!):** Dedicated pannable, zoomable skill webs for **Orbital (41)**, **Rover**, **Labyrinth**, **Subterra** and **Drift** (33 each) with 21 Capstones.
-* **🎵 31 Full Multi-Movement Musical Scores (26s–45s each)** with smooth dual-deck crossfading + **61 Synthesized SFX**.
-* **🛠 Add Anything You Want Modding Engine:** Drop additive mod packs into `custom/mods/<pack>/mod.json` (plus optional `sprites/`, `audio/`, and `plugin.js`) to add new Classes, Vehicles, Rovers, Weapons, Power-Ups, Relics, Synergies, or Cosmetics. See **[docs/MODDING.md](docs/MODDING.md)**.
+| | Mode | How it plays | Bosses |
+| :---: | :--- | :--- | :---: |
+| <img src="docs/assets/shots/orbital.png" width="150" alt="Orbital Assault"> | **Orbital Assault** | Swarm shooter. Draft weapons until they fuse into synergies. 17 classes, 18 ships. | 11 |
+| <img src="docs/assets/shots/rover.png" width="150" alt="Planetary Descent"> | **Planetary Descent** | Run and gun across worlds with sky islands, surface and caverns. 6 rovers, 12 treasures. | 7 |
+| <img src="docs/assets/shots/labyrinth.png" width="150" alt="Project Labyrinth"> | **Project Labyrinth** | A huge maze in the dark. Eat pellets, open the boss chamber, trip the switches. | 7 |
+| <img src="docs/assets/shots/subterra.png" width="150" alt="Project Subterra"> | **Project Subterra** | Dig your own tunnels, manage drill heat and drop boulders on what is chasing you. 5 rigs. | 7 |
+| <img src="docs/assets/shots/drift.png" width="150" alt="Arcade Drift"> | **Arcade Drift** | Highway pursuit. Chain drifts for nitro, hit ramps and ram the boss. 5 cars. | 7 |
 
----
+**Shared by every mode**
 
-## Native Installers (macOS, Windows & Linux)
+- **Battlefield conditions:** 25 of them, five per mode, from meteor showers to highway patrols. They change how a run plays.
+- **Squad Link:** press `R` to call another hero into your game. Each has a different assist, and your bond with them grows.
+- **Style ranks** from D to SS, with a graded results screen.
+- **Daily Gauntlet:** the same challenge for everyone each day, worth 400 Starlight at rank B.
+- **188 power-ups, 66 relics, 28 synergies** and five skill webs with 173 nodes.
+- **31 music tracks** and full gamepad support with rebindable keys.
 
-Download ready-to-run installers from **[GitHub Releases](https://github.com/Farmergamer34yt/nova-vanguard/releases)**, or build locally:
+## Play
 
-* **macOS (`.dmg` + `.app`):**
-  ```bash
-  ./scripts/build-macos-dmg.sh
-  open "dist/Nova Vanguard.app"
-  ```
-* **Windows x64 (`Setup.exe` + Portable `.zip`):** *(Requires .NET 8 SDK & Inno Setup 6)*
-  ```powershell
-  .\scripts\build-windows-installer.ps1
-  ```
-* **Linux x64 (`.deb` + Universal `.tar.gz`):**
-  ```bash
-  sudo apt-get update && sudo apt-get install -y g++ pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
-  ./scripts/build-linux-deb.sh
-  sudo apt install ./dist/nova-vanguard_*_amd64.deb
-  ```
+**Download:** get an installer from [Releases](https://github.com/Farmergamer34yt/nova-vanguard/releases): `.dmg` for macOS, `Setup.exe` for Windows, `.deb` or `.tar.gz` for Linux.
 
----
+**In a browser:** open the [website](https://farmergamer34yt.github.io/nova-vanguard/) and choose *Play in your browser*. From a copy of this repository, run `make dev` (needs Node 22 or newer).
 
-## Controls & Shortcuts
-* **Orbital:** `←/→` or `A/D` Move • `Space` Fire • `E` Class Skill • `B` Nova Bomb • `P` Pause
-* **Rover:** `A/D` Drive • `W/↑` Jump (Double/Triple) • `Space/Click` 8-Way Fire • `Shift` Turbo Dash • `E` Orbital Strike • `B` Mega Mortar
-* **Labyrinth:** `WASD / Arrows` Maze Move • `Shift / Space` Phase Dash • `E` Plasma Chomp • `P` Pause
-* **Cutscenes & Tools:** `Space` / Click Anywhere Advance • `F8` In-App Bug Reporter • `F9` Developer Debug Sandbox • `Cmd+R / Ctrl+R` Hot-Reload Mods
+**Build it yourself:**
+
+| Platform | Command |
+| :--- | :--- |
+| macOS | `./scripts/build-macos-dmg.sh` then `open "dist/Nova Vanguard.app"` |
+| Windows (.NET 8 SDK and Inno Setup 6) | `.\scripts\build-windows-installer.ps1` |
+| Linux | `./scripts/build-linux-deb.sh` then `sudo apt install ./dist/nova-vanguard_*_amd64.deb` |
+
+Linux packages and other details are in [docs/BUILDING.md](docs/BUILDING.md).
+
+## Controls
+
+| Mode | Move | Main | Shift | E | B |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Orbital | `A` `D` | `Space` fire | | Class skill | Nova bomb |
+| Rover | `A` `D`, `W` jump | `Space` or click to fire | Turbo dash | Orbital strike | Mega mortar |
+| Labyrinth | `W` `A` `S` `D` | | Phase dash | Plasma chomp | |
+| Subterra | `W` `A` `S` `D` | `Space` pressure wave | Overclock | Sonar | |
+| Drift | `A` `D` | Hold `Space` to drift | Nitro | EMP | Rocket |
+
+In every mode: `R` Squad Link, `P` or `Esc` pause, `F8` report a bug. Arrow keys also work. Keys can be changed in Settings.
+
+## Make it yours
+
+Drop a folder into `custom/mods/` to add classes, vehicles, power-ups, sprites and music, then switch it on in the in-game Mod Manager. The [modding guide](docs/MODDING.md) has templates to copy.
+
+## For developers
+
+The game is plain JavaScript on a 2D canvas with no build step, wrapped in a small native app for each platform.
+
+```bash
+make dev     # play in a browser
+make test    # headless test that boots the game and plays the campaign (needs Chrome)
+make docs    # regenerate the website codex and docs/COMPENDIUM.md from the game's data
+make web     # build the website plus the playable browser version into site/
+```
+
+[Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Compendium](docs/COMPENDIUM.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

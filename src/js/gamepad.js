@@ -8,9 +8,9 @@ window.NV_GAMEPAD = (() => {
   let hooks = null, held = new Set(), prev = [], focusEl = null, repeatT = 0, lastDir = '', prevCtx = '';
 
   // Button index -> canonical key, per game mode. 0=A 1=B 2=X 3=Y 4=LB 5=RB 6=LT 7=RT
-  const BASE = { 0: ' ', 1: 'shift', 2: ' ', 3: 'e', 4: 'shift', 5: 'b', 6: 'shift', 7: ' ' };
+  const BASE = { 0: ' ', 1: 'shift', 2: ' ', 3: 'e', 4: 'shift', 5: 'b', 6: 'r', 7: ' ' };
   const MAPS = {
-    ORBITAL:   { ...BASE, 1: 'b', 4: 'b', 6: 'b' },
+    ORBITAL:   { ...BASE, 1: 'b', 4: 'b' },
     ROVER:     { ...BASE, 0: 'k' },
     LABYRINTH: { ...BASE, 0: 'shift', 2: 'e', 7: 'e' },
     SUBTERRA:  BASE,

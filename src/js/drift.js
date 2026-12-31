@@ -10,6 +10,8 @@ window.NV_DRIFT = (() => {
   const STORE = window.NV_STORAGE;
   const AUDIO = window.NV_AUDIO;
   const SPR   = window.NV_SPRITES;
+  const DIR   = window.NV_DIRECTOR;
+  const FX    = window.NV_FX;
 
   const W = 540, H = 720, TAU = Math.PI * 2;
   const SEG = 200, ROAD = 1250, CAM_H = 1000, HORIZON = 0.46, DRAW = 110;
@@ -31,10 +33,11 @@ window.NV_DRIFT = (() => {
   let opts = {}, theme = THEMES.cyber, spec = null, base = {}, run = {}, car = null;
   let segs = [], trackLen = 0, t = 0, shake = 0, glitch = 0, sector = 1, phase = 'race', phaseT = 0;
   let score = 0, credits = 0, wrecks = 0, bossesSlain = 0, regenCnt = 0, bestChain = 0;
+  let slowT = 0, rushT = 0;
   let objs = [], shots = [], zones = [], parts = [], pops = [], boss = null;
   let raceLen = 1, spawnT = 0, event = null, timer = 0, convoy = 0, collapse = 0, cacheGiven = false, countdown = 0;
 
-  const p = { pos: 0, x: 0, vx: 0, spd: 0, hp: 5, maxHp: 5, shields: 0, inv: 0, nitro: 30, boosting: false, drift: 0, driftDir: 0, tilt: 0, chain: 0, chainT: 0, perfect: 0, emp: 0, rockets: 3, maxR: 3, rT: 0, steerT: 0 };
+  const p = { pos: 0, x: 0, vx: 0, spd: 0, hp: 5, maxHp: 5, shields: 0, inv: 0, nitro: 30, boosting: false, drift: 0, driftDir: 0, tilt: 0, chain: 0, chainT: 0, perfect: 0, emp: 0, rockets: 3, maxR: 3, rT: 0, steerT: 0, air: 0, airMax: 1 };
 
   const fx = (k) => (base[k] || 0) + (run[k] || 0) + ((car && car.fx && car.fx[k]) || 0);
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -46,7 +49,7 @@ window.NV_DRIFT = (() => {
     for (let i = 0; i < n; i++) { if (parts.length > 170) parts.shift(); const a = Math.random() * TAU, s = sp * (0.3 + Math.random() * 0.7); parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, col: pick(cols), life: rnd(0.2, 0.55), sz: rnd(2, 6) }); }
   }
   function earn(v) {
-    const amt = Math.max(1, Math.round(v * (1 + fx('drLoot') + (base.credit || 0))));
+    const amt = Math.max(1, Math.round(v * (1 + fx('drLoot') + (base.credit || 0) + (DIR.has('night') ? 1 : 0))));
     credits += amt; STORE.addCredits(amt);
     const el = document.getElementById('cs-val'); if (el) el.textContent = STORE.get().credits.toLocaleString();
     return amt;
@@ -102,7 +105,7 @@ window.NV_DRIFT = (() => {
     objs = []; shots = []; zones = []; parts = []; pops = []; boss = null; phase = 'race'; phaseT = 0; countdown = 1.4;
     raceLen = 300000 * (opts.distance || (0.8 + Math.min(0.5, sector * 0.06)));
     spawnT = 1; timer = event === 'rescue' ? 52 : 0; convoy = event === 'convoy' ? 6 : 0; collapse = 100; cacheGiven = false;
-    Object.assign(p, { pos: 0, x: 0, vx: 0, spd: MAX * 0.45, inv: 1.5, drift: 0, driftDir: 0, tilt: 0, chain: 0, chainT: 0, perfect: 0, emp: 0, rT: 0, boosting: false });
+    Object.assign(p, { pos: 0, x: 0, vx: 0, spd: MAX * 0.45, inv: 1.5, drift: 0, driftDir: 0, tilt: 0, chain: 0, chainT: 0, perfect: 0, emp: 0, rT: 0, boosting: false, air: 0 }); slowT = 0; rushT = 0;
     AUDIO.playBgm('bgm_drift_highway', 1.1);
   }
   function stop() { active = false; }
@@ -135,13 +138,13 @@ window.NV_DRIFT = (() => {
     p.spd *= Math.min(0.92, 0.5 + fx('drTough')); p.drift = 0; p.chain = 0; p.perfect = 0;
     if (event === 'collapse') collapse -= 7;
     if (p.shields > 0) { p.shields--; p.inv = 1.2; AUDIO.playSfx('shield', 0.9); pop('SHIELD!', '#38e8ff', 540); return; }
-    p.hp -= n; p.inv = 1.6; shake = 0.45; AUDIO.playSfx('car_crash', 0.9); burst(sx(), CAR_Y, ['#ff3355', '#ffd447', '#fff'], 24, 320);
+    DIR.hit(); p.hp -= n; p.inv = 1.6; shake = 0.45; AUDIO.playSfx('car_crash', 0.9); burst(sx(), CAR_Y, ['#ff3355', '#ffd447', '#fff'], 24, 320);
     if (why) pop(why, '#ff3355', 540);
     if (p.hp <= 0) finish(false);
   }
   const sx = () => W / 2 + p.x * 225;
   function wreck(o, how) {
-    o.dead = true; wrecks++; regenCnt++; const d = STORE.get(); d.stats.carsWrecked = (d.stats.carsWrecked || 0) + 1;
+    o.dead = true; DIR.style(34); FX.hitStop(0.035); wrecks++; if (o.patrol) gainNitro(22); if (DIR.has('rushhour')) earn(9); regenCnt++; const d = STORE.get(); d.stats.carsWrecked = (d.stats.carsWrecked || 0) + 1;
     score += 500 * Math.max(1, p.chain); earn(9); AUDIO.playSfx('car_crash', 0.7); shake = Math.max(shake, 0.18);
     const q = project(o.z, o.x); burst(q ? q.x : sx(), q ? q.y - 20 : CAR_Y - 40, ['#ffd447', '#ff7a1a', '#fff'], 18, 300);
     pop(how || 'WRECKED! +500', '#ffd447', 470);
@@ -156,12 +159,12 @@ window.NV_DRIFT = (() => {
       if (src === 'rocket') { b.wheels--; pop(b.wheels > 0 ? `WHEEL DESTROYED! ${b.wheels} LEFT` : 'CHASSIS EXPOSED — RAM IT!', '#44ff66', 330); AUDIO.playSfx('boss_crack', 0.8); }
       else { m *= 0.35; pop('ARMORED — ROCKET THE WHEELS [B]', '#8fa4ce', 330); }
     }
-    b.hp -= dmg * m; b.flash = 0.12; AUDIO.playSfx('boss_hit', 0.7);
+    DIR.style(Math.min(38, dmg * m * 2.6)); b.hp -= dmg * m; b.flash = 0.12; AUDIO.playSfx('boss_hit', 0.7);
     if (b.hp <= 0) bossDown();
     return true;
   }
   function bossDown() {
-    const b = boss; if (b.dead) return; b.dead = true; bossesSlain++; phase = 'win'; phaseT = 2.4; shots = []; zones = []; objs = objs.filter(o => o.kind !== 'solid' && o.kind !== 'gap');
+    const b = boss; if (b.dead) return; b.dead = true; DIR.style(160); { const q = project(p.pos + PZ + b.dz, b.x); FX.bossDown(q ? q.x : W / 2, q ? q.y - 30 : 360, spec.color); } bossesSlain++; phase = 'win'; phaseT = 2.4; shots = []; zones = []; objs = objs.filter(o => o.kind !== 'solid' && o.kind !== 'gap');
     score += 9000 + sector * 2500; earn(spec.bounty); shake = 0.9;
     const d = STORE.get(); d.stats.totalBossKills = (d.stats.totalBossKills || 0) + 1; if (!opts.single) d.stats.driftClears = (d.stats.driftClears || 0) + 1; STORE.save();
     AUDIO.playSfx('boss_boom', 1); const q = project(p.pos + PZ + b.dz, b.x); burst(q ? q.x : W / 2, q ? q.y - 40 : 380, [spec.color, '#ffd447', '#fff'], 60, 420);
@@ -182,6 +185,8 @@ window.NV_DRIFT = (() => {
       else if (r < 0.8) add('nitro', z, pick(LANES), { w: 0.16 }); else add('star', z, pick(LANES), { w: 0.16 });
       return;
     }
+    if (Math.random() < (DIR.has('skyway') ? 0.24 : 0.05)) { add('ramp', z, pick(LANES), { w: 0.27 }); return; }
+    if (DIR.has('patrol') && Math.random() < 0.2) { add('traffic', z, pick(LANES), { w: 0.18, spd: MAX * 0.58, spr: 'drift/patrol', patrol: 1 }); return; }
     if (r < 0.50) add('traffic', z, pick(LANES) + rnd(-0.08, 0.08), { w: 0.18, spd: MAX * rnd(0.34, 0.5), spr: Math.random() < 0.7 ? 'drift/traffic_a' : 'drift/traffic_b' });
     else if (r < 0.66) barrierRow(z);
     else if (r < 0.74 && event === 'bridge') gapRow(z);
@@ -193,9 +198,10 @@ window.NV_DRIFT = (() => {
 
   function startBoss() {
     phase = 'boss'; objs = objs.filter(o => o.z < p.pos + 9000);
-    const hp = Math.round(spec.hp * (1 + (sector - 1) * 0.12) * (1 + (STORE.get().ascension || 0) * 0.12));
-    boss = { id: spec.id, dz: 9000, home: 3300, x: 0, tx: 0, hp, maxHp: hp, intro: 1.6, cd: 2.2, mv: 1.4, stun: 0, flash: 0, open: 0, wheels: spec.id === 'ravager' ? 4 : 0, ph: 1, bump: 0, slots: [0, 1, 2], sh: 5, t: 0, dead: false };
+    const hp = Math.round(spec.hp * (1 + (sector - 1) * 0.12) * (opts.hpMult || 1) * (1 + (STORE.get().ascension || 0) * 0.12));
+    boss = { id: spec.id, dz: 9000, home: 3300, x: 0, tx: 0, hp, maxHp: hp, intro: 2.1, cd: 2.4, mv: 1.4, stun: 0, flash: 0, open: 0, wheels: spec.id === 'ravager' ? 4 : 0, ph: 1, bump: 0, slots: [0, 1, 2], sh: 5, t: 0, dead: false };
     if (event === 'rescue') { event = null; pop('PILOT EXTRACTED — SHAKE THE HYDRA!', '#44ff66', 300); }
+    FX.bossCard({ name: spec.name, sub: spec.challenge, color: spec.color, sprite: spec.sprite }); p.inv = Math.max(p.inv, 2);
     AUDIO.playSfx('boss_warn', 1.0); AUDIO.playBgm('bgm_drift_boss', 1.0);
   }
 
@@ -216,6 +222,7 @@ window.NV_DRIFT = (() => {
   function endDrift() {
     const c = p.drift; p.drift = 0; p.driftDir = 0; if (c < 0.6) return;
     const tier = c >= 1.9 ? 3 : (c >= 1.2 ? 2 : 1);
+    DIR.style([0, 14, 30, 62][tier]); if (tier === 3) FX.shock(sx(), CAR_Y, '#ff44ee', 150, 0.4);
     p.chain++; p.chainT = 4; bestChain = Math.max(bestChain, p.chain);
     gainNitro([0, 12, 24, 40][tier]); score += [0, 200, 500, 1200][tier] * p.chain;
     AUDIO.playSfx(tier === 3 ? 'synergy' : 'coin', 0.7);
@@ -252,11 +259,13 @@ window.NV_DRIFT = (() => {
     p.pos += p.spd * dt; score += Math.round(p.spd * dt / 90);
 
     // Steering + drift
-    const sr = p.spd / MAX, seg = segAt(p.pos + PZ), grip = car.grip * (1 + fx('drGrip'));
+    const sr = p.spd / MAX, seg = segAt(p.pos + PZ), grip = car.grip * (1 + fx('drGrip')) * (DIR.has('rain') ? 0.86 : 1);
+    if (slowT > 0) slowT -= dt; if (rushT > 0) { rushT -= dt; p.inv = Math.max(p.inv, 0.1); p.nitro = Math.max(p.nitro, 40); }
+    if (p.air > 0) { p.air -= dt; if (p.air <= 0) { shake = Math.max(shake, 0.2); AUDIO.playSfx('bunker_break', 0.5); burst(sx(), CAR_Y + 20, ['#ffd447', '#fff', '#9deaff'], 16, 240); FX.shock(sx(), CAR_Y + 14, '#9deaff', 110, 0.35); } }
     if (steer) p.steerT = 0.28; else p.steerT -= dt;
-    if (hold && p.steerT > 0 && sr > 0.45 && !off) {
+    if (hold && p.steerT > 0 && sr > 0.45 && !off && p.air <= 0) {
       if (p.drift <= 0) { AUDIO.playSfx('tire_screech', 0.5); p.driftDir = steer || 1; }
-      const before = p.drift; p.drift += dt * (1 + fx('drDrift'));
+      const before = p.drift; p.drift += dt * (1 + fx('drDrift') + (DIR.has('rain') ? 0.4 : 0));
       if (before < 1.9 && p.drift >= 1.9) { AUDIO.playSfx('powerup', 0.6); pop('RELEASE!', '#ff44ee', 540); }
       if (steer) p.driftDir = steer;
       if (Math.random() < dt * 34) burst(sx() - p.driftDir * 28, CAR_Y + 18, p.drift >= 1.9 ? ['#ff44ee', '#fff'] : (p.drift >= 1.2 ? ['#ffd447'] : ['#9deaff', '#8896b8']), 2, 110);
@@ -272,20 +281,20 @@ window.NV_DRIFT = (() => {
 
     if (phase === 'race') {
       const pr = p.pos / raceLen;
-      if (countdown <= 0 && (spawnT -= dt) <= 0) { spawnT = Math.max(0.34, (event === 'collapse' ? 0.84 : 0.72) - sector * 0.03) * rnd(0.8, 1.25); spawnRace(); }
+      if (countdown <= 0 && (spawnT -= dt) <= 0) { spawnT = Math.max(0.34, (event === 'collapse' ? 0.84 : 0.72) - sector * 0.03) * (DIR.has('rushhour') ? 0.56 : 1) * rnd(0.8, 1.25); spawnRace(); }
       if (event === 'rescue' && (timer -= dt) <= 0) { pop('OUT OF TIME!', '#ff3355', 300); finish(false); return; }
       if (event === 'collapse') { collapse = clamp(collapse + (p.spd / MAX - 0.88) * 11 * dt, -1, 100); if (collapse <= 0) { if (godMode) collapse = 30; else { p.hp = 0; AUDIO.playSfx('rock_fall', 1); finish(false); return; } } if (Math.random() < dt * 1.2) shake = Math.max(shake, 0.15); }
       if (!cacheGiven && pr > 0.5 && event !== 'collapse') { cacheGiven = true; add('cache', p.pos + DRAW * SEG * 0.9, pick(LANES), { w: 0.18 }); }
       if (pr >= 1) { if (spec) startBoss(); else { phase = 'win'; phaseT = 2; objs = []; pop('★ DAYLIGHT! YOU MADE IT OUT! ★', '#44ff66', 300); AUDIO.playSfx('victory', 1); score += 9000; earn(420); } }
-    } else if (phase === 'boss') updateBoss(dt);
+    } else if (phase === 'boss') updateBoss(dt * (slowT > 0 ? 0.35 : 1));
     else if ((phaseT -= dt) <= 0) {
       if (opts.single) { AUDIO.playSfx('extract', 1); finish(true); return; }
-      sector++; p.hp = Math.min(p.maxHp, p.hp + 1); setupSector(); draft(`SECTOR ${sector} // CHOOSE A DRIFT POWER`); return;
+      sector++; p.hp = Math.min(p.maxHp, p.hp + 1); DIR.nextFloor(); FX.wipe('#ff44ee', true); setupSector(); draft(`SECTOR ${sector} // CHOOSE A DRIFT POWER`); return;
     }
     if (!active) return;
     updateObjs(dt); if (!active || paused) return;
-    updateShots(dt); if (!active) return;
-    updateZones(dt); if (!active) return;
+    updateShots(dt, slowT > 0 ? 0.3 : 1); if (!active) return;
+    updateZones(dt * (slowT > 0 ? 0.35 : 1)); if (!active) return;
     for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 520 * dt; if ((q.life -= dt) <= 0) parts.splice(i, 1); }
     for (let i = pops.length - 1; i >= 0; i--) { pops[i].y -= 24 * dt; if ((pops[i].life -= dt) <= 0) pops.splice(i, 1); }
   }
@@ -298,15 +307,18 @@ window.NV_DRIFT = (() => {
       const before = o.pz === undefined ? o.z - zNow + p.spd * dt : o.pz;
       if (o.spd) { o.z += o.spd * dt; if (o.kind === 'phantom') o.x += clamp((o.tx || 0) - o.x, -0.5 * dt, 0.5 * dt); }
       const d = o.z - zNow; o.pz = d;
+      if (o.patrol && d > 200 && d < 5200) o.x += clamp(p.x - o.x, -0.34 * dt, 0.34 * dt);
       if (o.kind === 'traffic' && d > 300 && d < 3300 && Math.abs(o.x - p.x) < 0.24) slip = true;
       const crossed = d < 170 && before > -170 && d > -900;
       const mag = (o.kind === 'star' || o.kind === 'nitro' || o.kind === 'repair' || o.kind === 'ammo' || o.kind === 'cache') ? 0.1 + fx('drMagnet') : 0;
       if (crossed && !o.done && Math.abs(o.x - p.x) < o.w + reach + mag - (o.kind === 'solid' || o.kind === 'gap' ? 0.05 : 0)) {
-        if (o.kind === 'traffic') { if (p.boosting) wreck(o, 'NITRO RAM! +500'); else if (p.inv <= 0) { o.done = true; crash(1, 'CRASH!'); o.spd = MAX * 0.8; } }
+        if (p.air > 0 && (o.kind === 'traffic' || o.kind === 'solid' || o.kind === 'gap' || o.kind === 'mirage' || o.kind === 'ramp')) { if (!o.hop) { o.hop = 1; if (o.kind !== 'ramp') { score += 300; DIR.style(16); pop('CLEARED IT! +300', '#00ffdd', 500); } } continue; }
+        if (o.kind === 'ramp') { o.done = true; p.air = p.airMax = p.boosting ? 1.25 : 0.95; p.drift = 0; score += 500; DIR.style(26); gainNitro(8); AUDIO.playSfx('rover_jump', 0.9); pop(p.boosting ? 'NITRO JUMP! +500' : 'BIG AIR! +500', '#00ffdd', 470); }
+        else if (o.kind === 'traffic') { if (p.boosting) wreck(o, 'NITRO RAM! +500'); else if (p.inv <= 0) { o.done = true; crash(1, 'CRASH!'); o.spd = MAX * 0.8; } }
         else if (o.kind === 'phantom') { o.done = true; wreck(o, 'INTERCEPTED! +500'); gainNitro(14); shake = 0.2; }
         else if (o.kind === 'solid') { o.done = true; if (p.boosting && o.spr === 'barrier' && fx('drRam') >= 0.7) { o.dead = true; score += 200; shake = 0.15; } else crash(1, o.spr === 'pillar' ? 'COLLAPSE HIT!' : 'BARRIER!'); }
         else if (o.kind === 'gap') { if (d < 170 && d > -(o.len || 0) - 170) { o.done = true; crash(1, 'BRIDGE GAP!'); } }
-        else if (o.kind === 'mirage') { o.done = true; glitch = 0.35; score += 400; gainNitro(fx('drMirageNitro')); AUDIO.playSfx('lab_warp', 0.5); pop('SAW THROUGH IT! +400', '#9deaff', 520); }
+        else if (o.kind === 'mirage') { o.done = true; glitch = 0.35; score += 400; DIR.style(24); gainNitro(fx('drMirageNitro')); AUDIO.playSfx('lab_warp', 0.5); pop('SAW THROUGH IT! +400', '#9deaff', 520); }
         else if (o.kind === 'star') { o.dead = true; earn(6); score += 60; AUDIO.playSfx('coin', 0.5); }
         else if (o.kind === 'nitro') { o.dead = true; gainNitro(28); AUDIO.playSfx('powerup', 0.8); pop('+NITRO', '#ff7a1a', 520); }
         else if (o.kind === 'repair') { o.dead = true; p.hp = Math.min(p.maxHp, p.hp + 1); AUDIO.playSfx('powerup', 0.8); pop('+1 HP', '#44ff66', 520); }
@@ -371,7 +383,7 @@ window.NV_DRIFT = (() => {
     else if (b.id === 'ravager') { b.cd = 2.2 / fast; for (let k = 0; k < 1 + b.ph; k++) zones.push({ kind: 'strafe', x: k === 0 ? clamp(p.x, -0.85, 0.85) : rnd(-0.85, 0.85), w: 0.26, warn: 1.0 + k * 0.28, t: 0.35 }); AUDIO.playSfx('meteor', 0.5); }
     else if (b.id === 'infernal') { b.cd = 4.2 / fast; const g = rnd(-0.55, 0.55); zones.push({ kind: 'fire', gap: g, half: b.ph === 2 ? 0.32 : 0.40, warn: 1.35, t: 1.7, drift: (Math.random() < 0.5 ? -1 : 1) * (b.ph === 2 ? 0.2 : 0.1) }); add('solid', bz + 5200, pick(LANES), { w: 0.24, spr: 'mine' }); AUDIO.playSfx('meteor', 0.6); }
   }
-  function updateShots(dt) {
+  function updateShots(dt, wk) {
     for (let i = shots.length - 1; i >= 0; i--) {
       const s = shots[i]; s.life -= dt; let dead = s.life <= 0;
       if (s.kind === 'rocket') {
@@ -381,7 +393,7 @@ window.NV_DRIFT = (() => {
         if (o) { dead = true; if (o.kind === 'solid') { o.dead = true; score += 150; AUDIO.playSfx('bunker_break', 0.6); } else wreck(o, 'ROCKETED! +500'); }
         else if (boss && !boss.dead && s.dz >= boss.dz && boss.intro <= 0) { dead = true; hurtBoss(6.5 * (1 + fx('drRocketDmg')), 'rocket'); const q = project(p.pos + PZ + boss.dz, s.x); if (q) burst(q.x, q.y - 26, ['#ff9922', '#fff'], 14, 260); if (boss.dead) return; } // bossDown() cleared the list
       } else {
-        s.dz -= 1700 * dt; s.x += s.vx * dt;
+        s.dz -= 1700 * dt * wk; s.x += s.vx * dt * wk;
         if (s.dz < 160 && s.dz > -200 && Math.abs(s.x - p.x) < 0.27) { dead = true; crash(1, 'HIT!'); if (!active) return; } else if (s.dz < -200) dead = true;
       }
       if (dead) shots.splice(i, 1);
@@ -393,7 +405,7 @@ window.NV_DRIFT = (() => {
       if (z.kind === 'empfx') { if ((z.t -= dt) <= 0) zones.splice(i, 1); continue; }
       if (z.warn > 0) { z.warn -= dt; if (z.warn <= 0) AUDIO.playSfx(z.kind === 'lane' ? 'laser' : 'boss_crack', 0.6); continue; }
       z.t -= dt; if (z.kind === 'fire') z.gap = clamp(z.gap + z.drift * dt, -0.6, 0.6);
-      const hit = z.kind === 'fire' ? Math.abs(p.x - z.gap) > z.half : Math.abs(p.x - z.x) < z.w;
+      const hit = p.air > 0 && z.kind !== 'fire' ? false : z.kind === 'fire' ? Math.abs(p.x - z.gap) > z.half : Math.abs(p.x - z.x) < z.w;
       if (hit) { crash(1, z.kind === 'fire' ? 'BURNED!' : 'HIT!'); if (!active) return; }
       if (z.t <= 0) zones.splice(i, 1);
     }
@@ -421,7 +433,7 @@ window.NV_DRIFT = (() => {
   }
 
   // ---------------- RENDER ----------------
-  let skyCv = null, skyKey = '';
+  let skyCv = null, skyKey = '', nightCv = null;
   function sky(ctx) {
     if (skyKey !== theme.name) {
       skyKey = theme.name; skyCv = document.createElement('canvas'); skyCv.width = 1080; skyCv.height = 420; const g = skyCv.getContext('2d');
@@ -472,13 +484,19 @@ window.NV_DRIFT = (() => {
     }
     // Far-to-near objects, props, boss
     const list = [];
-    for (const o of objs) list.push([o.z, o]); if (boss && !boss.dead) list.push([p.pos + PZ + boss.dz, 'boss']); for (const s of shots) list.push([p.pos + PZ + s.dz, s]);
+    for (const o of objs) list.push([o.kind === 'ramp' ? o.z + 1400 : o.z, o]); if (boss && !boss.dead) list.push([p.pos + PZ + boss.dz, 'boss']); for (const s of shots) list.push([p.pos + PZ + s.dz, s]);
     const i0 = Math.floor(p.pos / SEG); for (let n = DRAW - 1; n > 1; n--) { const i = i0 + n; if (i % 9 === 0) list.push([i * SEG, i]); }
     list.sort((a, b) => b[0] - a[0]);
     let carDrawn = false;
     for (const [z, o] of list) { if (!carDrawn && z < p.pos + PZ) { carDrawn = true; drawCar(ctx); } if (typeof o === 'number') drawProp(ctx, z, o); else if (o === 'boss') drawBoss(ctx); else drawObj(ctx, z, o); }
     if (!carDrawn) drawCar(ctx);
 
+    if (DIR.has('night') && event !== 'collapse') { // headlight cone cut out of the dark
+      if (!nightCv) { nightCv = document.createElement('canvas'); nightCv.width = W / 2; nightCv.height = H / 2; } const n = nightCv.getContext('2d'); n.globalCompositeOperation = 'source-over'; n.clearRect(0, 0, W / 2, H / 2); n.fillStyle = 'rgba(1,1,8,0.86)'; n.fillRect(0, 0, W / 2, H / 2); n.globalCompositeOperation = 'destination-out';
+      const cx0 = sx() / 2, cy0 = CAR_Y / 2, far = project(p.pos + PZ + 7000, p.x * 0.6), fx0 = (far ? far.x : W / 2) / 2; const gr = n.createLinearGradient(0, cy0 + 20, 0, hz / 2); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.7, 'rgba(0,0,0,0.8)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); n.fillStyle = gr; n.beginPath(); n.moveTo(cx0 - 26, cy0 + 22); n.lineTo(fx0 - 62, hz / 2); n.lineTo(fx0 + 62, hz / 2); n.lineTo(cx0 + 26, cy0 + 22); n.fill(); const r2 = n.createRadialGradient(cx0, cy0, 8, cx0, cy0, 58); r2.addColorStop(0, 'rgba(0,0,0,1)'); r2.addColorStop(1, 'rgba(0,0,0,0)'); n.fillStyle = r2; n.fillRect(0, 0, W / 2, H / 2);
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(nightCv, 0, 0, W, H); ctx.imageSmoothingEnabled = false;
+    }
+    if (DIR.has('rain')) { ctx.strokeStyle = 'rgba(140,200,255,0.42)'; ctx.lineWidth = 1.4; ctx.beginPath(); for (let i = 0; i < 70; i++) { const a = (i * 2.399) % TAU, k = ((t * (1.5 + i % 4 * 0.3) + i * 0.137) % 1), r0 = 40 + k * k * 470; const x0 = W / 2 + Math.cos(a) * r0, y0 = hz + 30 + Math.sin(a) * r0; ctx.moveTo(x0, y0); ctx.lineTo(x0 + Math.cos(a) * (8 + k * 26), y0 + Math.sin(a) * (8 + k * 26) + 6); } ctx.stroke(); }
     for (const z of zones) if (z.kind === 'empfx') { const k = 1 - z.t / 0.5; ctx.strokeStyle = `rgba(0,255,221,${1 - k})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(sx(), CAR_Y, 460 * k, 190 * k, 0, 0, TAU); ctx.stroke(); }
     if (p.boosting) { ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); for (let k = 0; k < 14; k++) { const a = k / 14 * TAU + t * 0.6, r0 = 210 + (k * 53 + t * 900) % 170; ctx.moveTo(W / 2 + Math.cos(a) * r0, hz + 60 + Math.sin(a) * r0); ctx.lineTo(W / 2 + Math.cos(a) * (r0 + 46), hz + 60 + Math.sin(a) * (r0 + 46)); } ctx.stroke(); }
     for (const q of parts) { ctx.fillStyle = q.col; ctx.fillRect(q.x | 0, q.y | 0, q.sz, q.sz); }
@@ -510,6 +528,7 @@ window.NV_DRIFT = (() => {
     return { w, h };
   }
   function drawObj(ctx, z, o) {
+    if (o.kind === 'ramp') { z = o.z; if (o.done && z < p.pos + PZ - 260) return; }
     const q = project(z, o.x); if (!q || q.s < 3) return; const u = q.s;
     if (o.spr && o.spr.startsWith('drift/')) { spriteAt(ctx, o.spr, q, 0.19, { alpha: o.kind === 'phantom' ? 0.85 : 1 }); if (o.kind === 'phantom') { ctx.strokeStyle = '#ff44ee'; ctx.lineWidth = 2; ctx.strokeRect(q.x - u * 0.22, q.y - u * 0.3, u * 0.44, u * 0.32); } return; }
     if (o.kind === 'rocket') { const y = q.y - u * 0.18; ctx.fillStyle = '#ff9922'; ctx.fillRect(q.x - u * 0.03, y, u * 0.06, u * 0.14); ctx.fillStyle = '#fff'; ctx.fillRect(q.x - u * 0.03, y, u * 0.06, u * 0.05); return; }
@@ -525,6 +544,7 @@ window.NV_DRIFT = (() => {
         if (fx('drMirage')) { ctx.strokeStyle = '#00ffdd'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.strokeRect(q.x - w / 2, q.y - hh - u * 0.03, w, hh); ctx.setLineDash([]); }
       } else if (o.kind === 'solid' && o.spr === 'pillar') { const drop = Math.max(0, (o.z - p.pos - PZ - 5200) / 5200); const y = q.y - drop * u * 3; ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(q.x - w / 2, q.y - 2, w, Math.max(2, u * 0.06)); ctx.fillStyle = '#6e4a40'; ctx.fillRect(q.x - w / 2, y - u * 0.62, w, u * 0.62); ctx.fillStyle = '#ff7a1a'; ctx.fillRect(q.x - w / 2, y - u * 0.62, w, u * 0.07); ctx.fillStyle = '#3f2620'; ctx.fillRect(q.x + w * 0.12, y - u * 0.5, w * 0.2, u * 0.46); }
       else if (o.kind === 'solid') { const y = q.y - u * 0.28; ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(q.x - w * 0.5, q.y - 2, w, Math.max(2, u * 0.05)); if (o.spr === 'crate') { ctx.fillStyle = '#a33c08'; ctx.fillRect(q.x - w * 0.42, y, w * 0.84, u * 0.28); ctx.strokeStyle = '#ffd447'; ctx.lineWidth = Math.max(1, u * 0.02); ctx.strokeRect(q.x - w * 0.42, y, w * 0.84, u * 0.28); } else { const r = u * 0.15; ctx.fillStyle = '#1c1026'; ctx.beginPath(); ctx.arc(q.x, q.y - r, r, 0, TAU); ctx.fill(); ctx.strokeStyle = Math.floor(t * 8) % 2 ? '#ff1a3c' : '#ffd447'; ctx.lineWidth = Math.max(1.5, u * 0.03); ctx.stroke(); } }
+      else if (o.kind === 'ramp') { const e = project(z + 620, o.x); if (e) { const h = u * 0.2; quad(ctx, '#0a6f78', q.x, q.y, u * 0.28, e.x, e.y - h, e.s * 0.28); ctx.strokeStyle = '#00ffdd'; ctx.lineWidth = Math.max(1.5, u * 0.025); ctx.beginPath(); ctx.moveTo(q.x - u * 0.28, q.y); ctx.lineTo(e.x - e.s * 0.28, e.y - h); ctx.lineTo(e.x + e.s * 0.28, e.y - h); ctx.lineTo(q.x + u * 0.28, q.y); ctx.stroke(); ctx.fillStyle = Math.floor(t * 8) % 2 ? '#ffd447' : '#fff'; for (let i = 0; i < 2; i++) { const yy = q.y - (q.y - e.y + h) * (0.3 + i * 0.32); ctx.beginPath(); ctx.moveTo(q.x - u * 0.12, yy); ctx.lineTo(q.x, yy - u * 0.06); ctx.lineTo(q.x + u * 0.12, yy); ctx.lineTo(q.x + u * 0.12, yy + u * 0.03); ctx.lineTo(q.x, yy - u * 0.03); ctx.lineTo(q.x - u * 0.12, yy + u * 0.03); ctx.fill(); } } }
       else if (o.kind === 'gap') { const e = project(z + (o.len || 700), o.x); if (e) { quad(ctx, '#020108', q.x, q.y, u * 0.31, e.x, e.y, e.s * 0.31); ctx.strokeStyle = '#ff1a3c'; ctx.lineWidth = Math.max(1, u * 0.02); ctx.beginPath(); ctx.moveTo(q.x - u * 0.31, q.y); ctx.lineTo(q.x + u * 0.31, q.y); ctx.stroke(); } }
       else {
         const col = { star: '#ffe44d', nitro: '#ff7a1a', repair: '#44ff66', ammo: '#ff9922', cache: '#00ffdd' }[o.kind], ch = { star: '✦', nitro: 'N', repair: '+', ammo: '➹', cache: '⚡' }[o.kind], r = u * (o.kind === 'star' ? 0.09 : 0.14), y = q.y - u * 0.2 + Math.sin(t * 6 + z) * u * 0.02;
@@ -542,9 +562,11 @@ window.NV_DRIFT = (() => {
   }
   function drawCar(ctx) {
     const x = sx(), blink = p.inv > 0 && Math.floor(t * 16) % 2 === 0;
-    ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.ellipse(x, CAR_Y + 24, 50, 8, 0, 0, TAU); ctx.fill();
-    if (blink) return;
-    ctx.save(); ctx.translate(x, CAR_Y + Math.sin(t * 40) * (p.spd / MAX)); ctx.transform(1, 0, -p.tilt * 0.45, 1, 0, 0); ctx.rotate(p.tilt * 0.35);
+    const lift = p.air > 0 ? Math.sin((1 - p.air / p.airMax) * Math.PI) * 120 : 0;
+    ctx.fillStyle = `rgba(0,0,0,${0.5 - lift / 400})`; ctx.beginPath(); ctx.ellipse(x, CAR_Y + 24, 50 - lift * 0.15, 8, 0, 0, TAU); ctx.fill();
+    if (blink && rushT <= 0) return;
+    if (rushT > 0) for (let i = 1; i <= 3; i++) { ctx.globalAlpha = 0.24 - i * 0.05; ctx.drawImage(SPR.getSprite(car.sprite), x - 46 - p.vx * i * 9, CAR_Y - 30 - lift + i * 7, 92, 54); } ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(x, CAR_Y - lift + Math.sin(t * 40) * (p.spd / MAX)); ctx.transform(1, 0, -p.tilt * 0.45, 1, 0, 0); ctx.rotate(p.tilt * 0.35);
     if (p.boosting) { for (const s of [-22, 22]) { ctx.fillStyle = '#ff7a1a'; ctx.fillRect(s - 6, 16, 12, 18 + Math.random() * 20); ctx.fillStyle = '#fff'; ctx.fillRect(s - 3, 16, 6, 10 + Math.random() * 8); } }
     ctx.drawImage(SPR.getSprite(car.sprite), -46, -30, 92, 54); ctx.restore();
     if (p.shields > 0 || godMode) { ctx.strokeStyle = godMode ? '#44ff66' : '#38e8ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, CAR_Y - 2, 60, 40, 0, 0, TAU); ctx.stroke(); }
@@ -578,8 +600,12 @@ window.NV_DRIFT = (() => {
     }
   }
 
+  const assist = {
+    strike: (k) => { for (const o of objs) if (!o.dead && (o.kind === 'traffic' || o.kind === 'phantom')) wreck(o, 'STRAFED! +500'); if (boss && !boss.dead && boss.intro <= 0) { if (boss.wheels > 0) boss.wheels--; if (shielded(boss)) boss.open = 5; hurtBoss(boss.maxHp * 0.1 * k, 'assist'); } shake = 0.5; },
+    clear: () => { shots = shots.filter(s => s.kind === 'rocket'); zones = []; for (const o of objs) if (o.kind === 'solid') o.dead = true; }, guard: (n) => { p.shields = Math.min(8, p.shields + n); p.hp = Math.min(p.maxHp, p.hp + 1); }, rush: (s) => { rushT = s; p.nitro = 100; }, slow: (s) => { slowT = s; }
+  };
   return {
-    start, stop, update, draw,
+    start, stop, update, draw, assist, isLow: () => p.hp <= 1 && p.maxHp > 1,
     isActive: () => active, isPaused: () => paused, setPaused: (v) => { paused = v; },
     setGodMode: (g) => { godMode = !!g; },
     killAll: () => { objs = objs.filter(o => o.kind !== 'traffic' && o.kind !== 'solid'); if (boss && !boss.dead) { boss.intro = 0; boss.hp = 0; bossDown(); } },

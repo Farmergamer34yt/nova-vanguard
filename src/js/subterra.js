@@ -10,6 +10,8 @@ window.NV_SUBTERRA = (() => {
   const STORE = window.NV_STORAGE;
   const AUDIO = window.NV_AUDIO;
   const SPR   = window.NV_SPRITES;
+  const DIR   = window.NV_DIRECTOR;
+  const FX    = window.NV_FX;
 
   const W = 540, H = 720, T = 36;
   const COLS = 31, ROWS = 46;
@@ -57,7 +59,7 @@ window.NV_SUBTERRA = (() => {
   let score = 0, credits = 0, gems = 0, quota = 0, gemsRun = 0, kills = 0, bossesSlain = 0, regenCnt = 0;
   let gateOpen = false, arena = false, bossDead = false, lift = null, bfsT = 0, boulderT = 0;
   let mobs = [], boulders = [], waves = [], shots = [], parts = [], pops = [], rings = [], drops = [];
-  let boss = null, trail = [], trailT = 0;
+  let boss = null, trail = [], trailT = 0, slowT = 0, rushT = 0, condT = 0, vents = [];
 
   const p = {
     x: 0, y: 0, c: 15, r: 1, fx: 0, fy: 0, tx: 0, ty: 0, moving: 0, moveDur: 0.13, digging: 0, digDur: 0, digC: 0, digR: 0,
@@ -83,7 +85,7 @@ window.NV_SUBTERRA = (() => {
     }
   }
   function earn(v) {
-    const amt = Math.max(1, Math.round(v * (1 + fx('subLoot') + (base.credit || 0))));
+    const amt = Math.max(1, Math.round(v * (1 + fx('subLoot') + (base.credit || 0) + (DIR.has('goldvein') ? 1 : 0))));
     credits += amt; STORE.addCredits(amt);
     const el = document.getElementById('cs-val'); if (el) el.textContent = STORE.get().credits.toLocaleString();
     return amt;
@@ -102,6 +104,7 @@ window.NV_SUBTERRA = (() => {
   }
 
   function generate() {
+    vents = []; condT = 7; slowT = 0; rushT = 0;
     mobs = []; boulders = []; waves = []; shots = []; parts = []; pops = []; rings = []; drops = []; trail = [];
     gateOpen = false; arena = false; bossDead = false; lift = null; boss = null; gems = 0; bfsT = 0; boulderT = 5;
     seen.fill(0); gemKind.fill(0);
@@ -140,13 +143,14 @@ window.NV_SUBTERRA = (() => {
     for (const [c, r] of [[5, 9], [25, 15], [8, 24]]) grid[idx(c, r)] = CACHE;
 
     // Monster pockets
-    const n = Math.min(13, 5 + depth);
+    const n = Math.min(16, 5 + depth + (DIR.has('goldvein') || DIR.has('infested') ? 3 : 0));
     for (let i = 0; i < n; i++) {
       const r = 6 + Math.floor((i / n) * (GATE_R - 10)) + (Math.random() * 2 | 0);
       const c = 3 + (Math.random() * (COLS - 8) | 0);
       for (let k = 0; k < 4; k++) if (c + k < COLS - 1 && grid[idx(c + k, r)] !== CACHE) grid[idx(c + k, r)] = EMPTY;
       const kind = i % 3 === 2 ? 'wraith' : (i % 3 === 1 && depth + r / 10 > 2 ? 'spitter' : 'burrower');
-      spawnMob(kind, c + 1, r);
+      spawnMob((DIR.has('infested') ? i % 3 !== 0 : depth >= 2 && i % 5 === 4) ? 'bomber' : kind, c + 1, r);
+      if (DIR.has('gas') || (depth >= 3 && i % 5 === 0)) vents.push({ x: cx(c + 2), y: cx(r) });
     }
     // Boulders need solid ground beneath them
     for (let i = 0; i < 60 && boulders.length < 13; i++) {
@@ -162,7 +166,7 @@ window.NV_SUBTERRA = (() => {
 
   function spawnMob(kind, c, r) {
     const hp = (kind === 'burrower' ? 2 : 3) + Math.floor(depth / 3);
-    mobs.push({ kind, c, r, x: cx(c), y: cx(r), fx: cx(c), fy: cx(r), nc: c, nr: r, k: 1, dir: 1, hp, maxHp: hp, stun: 0, reveal: 0, cd: rnd(1.5, 3), aim: 0, step: (kind === 'burrower' ? 0.30 : kind === 'spitter' ? 0.42 : 0.62) * Math.max(0.68, 1 - depth * 0.025) });
+    mobs.push({ kind, c, r, x: cx(c), y: cx(r), fx: cx(c), fy: cx(r), nc: c, nr: r, k: 1, dir: 1, hp, maxHp: hp, stun: 0, reveal: 0, cd: rnd(1.5, 3), aim: 0, step: (kind === 'burrower' ? 0.30 : kind === 'bomber' ? 0.36 : kind === 'spitter' ? 0.42 : 0.62) * Math.max(0.68, 1 - depth * 0.025) });
   }
 
   // ---------------- START / FINISH ----------------
@@ -221,14 +225,14 @@ window.NV_SUBTERRA = (() => {
   function hurt(n = 1) {
     if (godMode || p.inv > 0 || p.dashLeft > 0 || bossDead) return;
     if (p.shields > 0) { p.shields--; p.inv = 1.2; AUDIO.playSfx('shield', 0.9); pop(p.x, p.y - 20, 'SHIELD!', '#38e8ff'); burst(p.x, p.y, ['#38e8ff', '#fff'], 12); return; }
-    p.hp -= n; p.inv = arena ? 2.2 : 1.6; shake = 0.35;
+    DIR.hit(); p.hp -= n; p.inv = arena ? 2.2 : 1.6; shake = 0.35;
     AUDIO.playSfx('player_die', 0.8); burst(p.x, p.y, ['#ff3355', '#ffd447', '#fff'], 18, 200);
     if (p.hp <= 0) finish(false);
   }
 
   function killMob(m, how) {
     if (m.dead) return;
-    m.dead = true; kills++; regenCnt++;
+    m.dead = true; kills++; regenCnt++; DIR.style(how === 'crush' ? 62 : (how === 'boom' ? 40 : 26));
     const pts = how === 'crush' ? 1200 : 350;
     score += pts; earn(how === 'crush' ? 14 : 6);
     AUDIO.playSfx('kill', 0.7); burst(m.x, m.y, ['#ff3355', '#a855ff', '#ffd447'], 14);
@@ -296,7 +300,7 @@ window.NV_SUBTERRA = (() => {
     else if (!open) m *= b.id === 'memory' ? 0 : 0.45;
     else if (b.id === 'memory') m *= 1.6; // short windows between tether hunts should feel decisive
     if (m === 0) { if (b.tinkT <= 0) { b.tinkT = 0.5; pop(b.x, b.y - 44, 'SEVER THE TETHERS!', '#ff44ee'); AUDIO.playSfx('shield', 0.4); } return; }
-    b.hp -= dmg * m; b.flash = 0.09; AUDIO.playSfx(open ? 'boss_hit' : 'hit', 0.5);
+    DIR.style(open ? Math.min(9, dmg * m * 3) : 0.5); b.hp -= dmg * m; b.flash = 0.09; AUDIO.playSfx(open ? 'boss_hit' : 'hit', 0.5);
     if (!open && src === 'wave' && b.tinkT <= 0) { b.tinkT = 0.7; pop(b.x, b.y - 44, 'ARMORED', '#8fa4ce'); }
     if (b.hp <= 0) bossDown();
   }
@@ -309,7 +313,7 @@ window.NV_SUBTERRA = (() => {
 
   function bossDown() {
     if (boss.dead) return;
-    boss.dead = true; bossDead = true; bossesSlain++; shots = []; drops = []; mobs = [];
+    DIR.style(160); FX.bossDown(boss.x - camX, boss.y - camY, bossSpec.color); boss.dead = true; bossDead = true; bossesSlain++; shots = []; drops = []; mobs = [];
     for (let r = A_R1 - 4; r <= A_R1; r++) for (let c = A_C0; c <= A_C1; c++) if (tile(c, r) === LAVA) grid[idx(c, r)] = EMPTY;
     score += 9000 + depth * 2500; earn(bossSpec.bounty); shake = 0.9;
     const d = STORE.get(); d.stats.totalBossKills = (d.stats.totalBossKills || 0) + 1;
@@ -333,7 +337,7 @@ window.NV_SUBTERRA = (() => {
     arena = true; grid[idx(GATE_C, GATE_R)] = BED; mobs = []; boulders = boulders.filter(b => b.r < GATE_R);
     p.r = Math.max(p.r, A_R0 + 1); p.c = clamp(p.c, A_C0, A_C1); p.x = cx(p.c); p.y = cx(p.r); p.moving = 0; p.digging = 0; p.inv = 1.8; p.dashLeft = 0; p.heat = 0; p.hp = Math.min(p.maxHp, p.hp + 2);
     grid[idx(p.c, p.r)] = EMPTY; seen.fill(1);
-    const hp = Math.round(bossSpec.hp * (1 + (depth - 1) * 0.07) * (1 + (STORE.get().ascension || 0) * 0.12));
+    const hp = Math.round(bossSpec.hp * (1 + (depth - 1) * 0.07) * (opts.hpMult || 1) * (1 + (STORE.get().ascension || 0) * 0.12));
     boss = { id: bossSpec.id, x: cx(15), y: cx(40), hp, maxHp: hp, intro: 1.5, st: 'idle', tm: 1.2, cd: 2, exposed: 0, reveal: 0, flash: 0, tinkT: 0, ang: 0, vx: 0, vy: 0, dir: 1, line: null, ring: null, dead: false, R: 34, phase: 1, segs: [], hist: [], nodes: [], cy: 0, coldT: 3 };
     if (boss.id === 'crusher') { boss.y = AY0 + 60; boss.st = 'track'; boss.tm = 2; }
     if (boss.id === 'leviathan') { boss.R = 26; for (let i = 0; i < 9; i++) boss.segs.push({ x: boss.x, y: boss.y + i * 4 }); }
@@ -341,6 +345,7 @@ window.NV_SUBTERRA = (() => {
       boss.R = 32; boss.y = cx(37); boss.x = cx(15);
       for (const [c, r] of [[9, 33], [21, 33], [9, 42], [21, 42]]) { grid[idx(c, r)] = EMPTY; boss.nodes.push({ x: cx(c), y: cx(r), hp: 3, max: 3 }); }
     }
+    boss.intro = 2.1; p.inv = 2.6; vents = []; FX.bossCard({ name: bossSpec.name, sub: bossSpec.challenge, color: bossSpec.color, sprite: bossSpec.sprite });
     AUDIO.playSfx('boss_warn', 1.0); AUDIO.playBgm('bgm_subterra_boss', 1.1);
     ceilingRocks();
   }
@@ -355,7 +360,7 @@ window.NV_SUBTERRA = (() => {
     const x = cx(c), y = cx(r);
     if (v === GEM) {
       const g = GEMS[gemKind[idx(c, r)]] || GEMS[0];
-      gems++; gemsRun++; score += g.val * 12; const got = earn(g.val);
+      DIR.style(17); FX.shock(x - camX, y - camY, g.col, 46, 0.3); gems++; gemsRun++; score += g.val * 12; const got = earn(g.val);
       const d = STORE.get(); d.stats.gemsDug = (d.stats.gemsDug || 0) + 1;
       if (!d.gemVault) d.gemVault = {}; d.gemVault[g.id] = (d.gemVault[g.id] || 0) + 1;
       AUDIO.playSfx('gem', 0.8); burst(x, y, [g.col, '#fff'], 12); pop(x, y - 14, `${g.name} +${got}✦`, g.col);
@@ -406,13 +411,13 @@ window.NV_SUBTERRA = (() => {
     const c = p.c + DX[want], r = p.r + DY[want], v = tile(c, r);
     const slow = p.chill > 0 ? 1.9 : 1;
     if (v === BED || v === GATE || boulderAt(c, r)) { p.digging = 0; return; }
-    if (v === EMPTY || v === LAVA) { beginStep(c, r, 0.14 * slow / (rig.speed * (1 + fx('subSpd') + (base.speed || 0)))); return; }
+    if (v === EMPTY || v === LAVA) { beginStep(c, r, 0.14 * slow / (rig.speed * (rushT > 0 ? 1.6 : 1) * (1 + fx('subSpd') + (base.speed || 0)))); return; }
     if (p.overheat) { p.digging = 0; return; }
-    if (p.digging <= 0 || p.digC !== c || p.digR !== r) { p.digC = c; p.digR = r; p.digDur = DIG_TIME[v] * slow / (rig.drill * (1 + fx('subDrill'))); p.digging = p.digDur; }
+    if (p.digging <= 0 || p.digC !== c || p.digR !== r) { p.digC = c; p.digR = r; p.digDur = DIG_TIME[v] * (DIR.has('permafrost') ? 1.25 : 1) * slow / (rig.drill * (1 + fx('subDrill'))); p.digging = p.digDur; }
     p.digging -= dt;
     if (Math.random() < dt * 30) burst(p.x + DX[want] * 18, p.y + DY[want] * 18, [theme.rock, '#ffd447'], 1, 80);
     if (p.digging <= 0) {
-      p.heat += DIG_HEAT[v] * (1 - Math.min(0.75, fx('subHeat')));
+      p.heat += DIG_HEAT[v] * (DIR.has('permafrost') ? 0.5 : 1) * (1 - Math.min(0.75, fx('subHeat')));
       AUDIO.playSfx('dig', 0.5); carve(c, r);
       if (p.heat >= 100) { p.heat = 100; p.overheat = true; AUDIO.playSfx('overheat', 0.7); pop(p.x, p.y - 22, 'DRILL OVERHEATED!', '#ff5522'); }
       beginStep(c, r, 0.07 * slow);
@@ -448,7 +453,11 @@ window.NV_SUBTERRA = (() => {
   function updateMobs(dt) {
     for (const m of mobs) {
       if (m.reveal > 0) m.reveal -= dt;
-      if (m.stun > 0) { m.stun -= dt; continue; }
+      if (m.stun > 0 && !(m.fuse > 0)) { m.stun -= dt; continue; }
+      if (m.kind === 'bomber') { // lights its fuse near you, then opens a crater
+        if (m.fuse > 0) { m.fuse -= dt; m.reveal = 1; if (m.fuse <= 0) { m.dead = true; explode(m.x, m.y, 2.3); if (!active) return; } continue; }
+        if (Math.hypot(m.x - p.x, m.y - p.y) < 78) { m.fuse = 0.95; AUDIO.playSfx('overheat', 0.4); continue; }
+      }
       if (Math.abs(m.r - p.r) > 16) continue;
       const slow = m.kind === 'wraith' && tile(m.c, m.r) === EMPTY ? 0.7 : 1;
       m.k += dt / (m.step * slow);
@@ -462,6 +471,28 @@ window.NV_SUBTERRA = (() => {
     }
     for (let i = mobs.length - 1; i >= 0; i--) if (mobs[i].dead) mobs.splice(i, 1);
   }
+
+  function explode(x, y, R) {
+    AUDIO.playSfx('cluster', 0.9); AUDIO.playSfx('rock_fall', 0.6); shake = Math.max(shake, 0.4); burst(x, y, ['#ff7a1a', '#ffd447', '#fff', '#7dff2b'], 34, 320); FX.shock(x - camX, y - camY, '#ff9a3a', R * T * 1.2, 0.4);
+    const c0 = Math.floor(x / T), r0 = Math.floor(y / T), n = Math.ceil(R);
+    for (let r = r0 - n; r <= r0 + n; r++) for (let c = c0 - n; c <= c0 + n; c++) if ((c - c0) ** 2 + (r - r0) ** 2 <= R * R && (tile(c, r) === SOIL || tile(c, r) === ROCK || tile(c, r) === HARD)) { grid[idx(c, r)] = EMPTY; seen[idx(c, r)] = 1; }
+    for (const m of mobs) if (!m.dead && Math.hypot(m.x - x, m.y - y) < R * T) killMob(m, 'boom');
+    for (let i = vents.length - 1; i >= 0; i--) if (Math.hypot(vents[i].x - x, vents[i].y - y) < R * T) { const v = vents.splice(i, 1)[0]; if (v.x !== x || v.y !== y) v.t = 0.12, vents.push(v); }
+    if (boss && !boss.dead && Math.hypot(boss.x - x, boss.y - y) < R * T + boss.R) hurtBoss(5, 'boulder');
+    if (Math.hypot(p.x - x, p.y - y) < R * T * 0.72) hurt(1);
+  }
+  function updateCondition(dt) {
+    if (slowT > 0) slowT -= dt; if (rushT > 0) { rushT -= dt; p.inv = Math.max(p.inv, 0.1); }
+    for (const v of vents) if (v.t > 0 && (v.t -= dt) <= 0) { vents.splice(vents.indexOf(v), 1); explode(v.x, v.y, 2.6); break; }
+    if (!active || !DIR.has('quake') || bossDead || (condT -= dt) > 0) return;
+    condT = arena ? 8 : 9; shake = 0.7; AUDIO.playSfx('drill_rumble', 0.8); pop(p.x, p.y - 34, '≈ TREMOR! ≈', '#ff9a3a'); let n = 0;
+    for (let i = 0; i < 90 && n < 4; i++) { const c = p.c + ((Math.random() * 15) | 0) - 7, r = p.r + ((Math.random() * 9) | 0) - 6; if (tile(c, r) === SOIL && tile(c, r + 1) === EMPTY && r > 2 && !(c === p.c && r === p.r - 1)) { grid[idx(c, r)] = EMPTY; seen[idx(c, r)] = 1; boulders.push({ c, r, x: cx(c), y: cx(r), st: 'wob', tm: 0.7 + Math.random() * 0.4, vy: 0, crush: 0 }); n++; } }
+    if (arena) for (const b of boulders) if (b.st === 'hang' && Math.random() < 0.5) { b.st = 'wob'; b.tm = 0.8; }
+  }
+  const assist = {
+    strike: (k) => { for (const m of mobs) if (Math.hypot(m.x - p.x, m.y - p.y) < 460) killMob(m, 'wave'); if (boss && !boss.dead && boss.intro <= 0) { for (const n of boss.nodes) if (n.hp > 0) { n.hp = 0; severed(n); break; } boss.exposed = Math.max(boss.exposed, boss.id === 'memory' ? boss.exposed : 1.5); boss.reveal = Math.max(boss.reveal, 2); hurtBoss(boss.maxHp * 0.1 * k, 'boulder'); } shake = 0.5; },
+    clear: () => { shots = []; }, guard: (n) => { p.shields = Math.min(8, p.shields + n); p.hp = Math.min(p.maxHp, p.hp + 1); }, rush: (s) => { rushT = s; p.heat = 0; p.overheat = false; }, slow: (s) => { slowT = s; }
+  };
 
   // ---------------- BOULDERS ----------------
   function updateBoulders(dt) {
@@ -491,6 +522,7 @@ window.NV_SUBTERRA = (() => {
       let dead = w.left <= 0; const c = Math.floor(w.x / T), r = Math.floor(w.y / T);
       const bl = boulders.find(b => b.st !== 'fall' && Math.abs(b.x - w.x) < 20 && Math.abs(b.y - w.y) < 20);
       if (bl) { if (bl.st !== 'wob') { bl.st = 'wob'; bl.tm = 0.25; } dead = true; }
+      const gv = vents.find(q => Math.abs(q.x - w.x) < 20 && Math.abs(q.y - w.y) < 20); if (gv && !dead) { dead = true; if (!gv.t) gv.t = 0.01; }
       const v = tile(c, r); if (!dead && v !== EMPTY && v !== LAVA) { dead = true; burst(w.x, w.y, [theme.rock], 4, 80); }
       if (!dead) for (const m of mobs) if (!m.dead && Math.abs(m.x - w.x) < 22 && Math.abs(m.y - w.y) < 22) { hitMob(m, w.dmg, 0.55); dead = true; break; }
       if (!dead && boss && !boss.dead) {
@@ -647,11 +679,13 @@ window.NV_SUBTERRA = (() => {
 
     if (!arena && (bfsT -= dt) <= 0) { bfsT = 0.22; flood(); }
     if ((trailT -= dt) <= 0) { trailT = 0.05; trail.push({ x: p.x, y: p.y }); if (trail.length > 100) trail.shift(); }
-    updateMobs(dt); if (!active) return;
+    updateCondition(dt); if (!active) return;
+    const wdt = dt * (slowT > 0 ? 0.28 : 1);
+    updateMobs(wdt); if (!active) return;
     updateBoulders(dt); if (!active) return;
     updateWaves(dt);
-    updateBoss(dt); if (!active) return;
-    updateShots(dt); if (!active) return;
+    updateBoss(wdt); if (!active) return;
+    updateShots(wdt); if (!active) return;
 
     for (let i = drops.length - 1; i >= 0; i--) {
       const d = drops[i]; d.life -= dt;
@@ -661,7 +695,7 @@ window.NV_SUBTERRA = (() => {
     if (lift && Math.hypot(lift.x - p.x, lift.y - p.y) < 26) {
       AUDIO.playSfx('extract', 1.0);
       if (opts.single) { finish(true); return; }
-      depth++; p.hp = Math.min(p.maxHp, p.hp + 1); setupFloor(); draft(`DEPTH ${depth} REACHED // CHOOSE A SUBTERRA POWER`); return;
+      depth++; p.hp = Math.min(p.maxHp, p.hp + 1); DIR.nextFloor(); FX.wipe('#ff7a1a', true); setupFloor(); draft(`DEPTH ${depth} REACHED // CHOOSE A SUBTERRA POWER`); return;
     }
 
     for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 260 * dt; if ((q.life -= dt) <= 0) parts.splice(i, 1); }
@@ -726,6 +760,7 @@ window.NV_SUBTERRA = (() => {
     for (const b of boulders) { if (!seen[idx(b.c, b.r)] && b.st === 'rest') continue; const j = b.st === 'wob' ? Math.sin(t * 50) * 2.5 : 0; ctx.drawImage(bImg, (b.x - ox - 17 + j) | 0, (b.y - oy - 16) | 0, 34, 32); }
     for (const d of drops) { const y = d.y - oy + Math.sin(t * 5) * 3; ctx.strokeStyle = d.fix ? '#44ff66' : '#66f0ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(d.x - ox, y, 16, 0, TAU); ctx.stroke(); if (d.fix) { ctx.fillStyle = '#44ff66'; ctx.fillRect(d.x - ox - 8, y - 3, 16, 6); ctx.fillRect(d.x - ox - 3, y - 8, 6, 16); } else gemShape(ctx, d.x - ox, y, 11, '#66f0ff'); }
 
+    for (const v of vents) { const x = v.x - ox, y = v.y - oy; if (!seen[idx(Math.floor(v.x / T), Math.floor(v.y / T))]) continue; ctx.fillStyle = '#26351c'; ctx.fillRect(x - 11, y + 9, 22, 8); ctx.fillStyle = '#7dff2b'; ctx.fillRect(x - 7, y + 9, 14, 3); for (let i = 0; i < 4; i++) { const k = (t * 0.7 + i / 4) % 1; ctx.globalAlpha = 0.4 * (1 - k); ctx.beginPath(); ctx.arc(x + Math.sin(i * 9 + t * 2) * 7, y + 8 - k * 28, 4 + k * 8, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }
     const lr = (4 + fx('subLight')) * T;
     for (const m of mobs) {
       const near = Math.hypot(m.x - p.x, m.y - p.y) < lr + 20; if (!near && m.reveal <= 0) continue;
@@ -733,6 +768,7 @@ window.NV_SUBTERRA = (() => {
       ctx.globalAlpha = m.kind === 'wraith' && tile(m.c, m.r) !== EMPTY ? 0.6 : 1;
       ctx.drawImage(SPR.getSprite('subterra/' + m.kind), x - 15, y - 14 + Math.sin(t * 8 + m.c) * 1.5, 30, 28); ctx.globalAlpha = 1;
       if (m.stun > 0) { ctx.fillStyle = '#ffd447'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('✶', x, y - 18); }
+      if (m.fuse > 0) { ctx.strokeStyle = Math.floor(t * 14) % 2 ? '#ff1a3c' : '#ffd447'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 14 + (0.95 - m.fuse) * 70, 0, TAU); ctx.stroke(); }
       if (m.aim > 0) { ctx.strokeStyle = '#7dff2b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 20, 0, TAU); ctx.stroke(); }
     }
     if (boss && !boss.dead) drawBoss(ctx, ox, oy);
@@ -751,6 +787,9 @@ window.NV_SUBTERRA = (() => {
       const shk = p.digging > 0 ? Math.sin(t * 70) * 1.4 : 0;
       ctx.save(); ctx.translate(px + shk, py); if (p.dir === 2) ctx.scale(-1, 1); else if (p.dir === 3) ctx.rotate(-Math.PI / 2); else if (p.dir === 4) ctx.rotate(Math.PI / 2);
       if (p.dashLeft > 0) { ctx.fillStyle = 'rgba(255,122,26,0.5)'; ctx.fillRect(-46, -10, 34, 20); }
+      if (p.moving > 0 && p.digging <= 0) ctx.translate(0, Math.sin(t * 34) * 0.9);
+      if (p.waveCd > 0.24) ctx.translate(-3, 0);
+      if (p.digging > 0) { ctx.save(); ctx.translate(21, 0); ctx.rotate(t * 26); ctx.fillStyle = 'rgba(255,240,190,0.85)'; for (let i = 0; i < 4; i++) { ctx.rotate(TAU / 4); ctx.fillRect(3, -1, 7, 2); } ctx.restore(); }
       ctx.drawImage(SPR.getSprite(rig.sprite), -20, -13, 40, 27); ctx.restore();
       if (p.shields > 0 || godMode) { ctx.strokeStyle = godMode ? '#44ff66' : '#38e8ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, 23, 0, TAU); ctx.stroke(); }
       if (p.chill > 0) { ctx.strokeStyle = 'rgba(200,246,255,0.8)'; ctx.lineWidth = 3; ctx.strokeRect(px - 18, py - 18, 36, 36); }
@@ -826,7 +865,7 @@ window.NV_SUBTERRA = (() => {
   }
 
   return {
-    start, stop, update, draw, GEMS,
+    start, stop, update, draw, GEMS, assist, isLow: () => p.hp <= 1 && p.maxHp > 1,
     isActive: () => active, isPaused: () => paused, setPaused: (v) => { paused = v; },
     setGodMode: (g) => { godMode = !!g; },
     killAll: () => { for (const m of mobs) killMob(m, 'wave'); mobs = []; if (boss && !boss.dead) { boss.hp = 0; bossDown(); } },

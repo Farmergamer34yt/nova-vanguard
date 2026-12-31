@@ -55,6 +55,7 @@ window.NV_CONFIG = (() => {
     SYNERGIES:      cloneArr(D.synergies),
     SUBTERRA:       D.subterra || { rigs: [], powerups: [], bosses: [] },
     DRIFT:          D.drift || { cars: [], powerups: [], bosses: [] },
+    CONDITIONS:     D.conditions || {},
     LABYRINTH:      D.labyrinth || { powerups: [], bosses: [] },
     SKILL_TREE:     D.skilltree || { orbital: { nodes: [], edges: [], branches: [] }, rover: { nodes: [], edges: [], branches: [] }, labyrinth: { nodes: [], edges: [], branches: [] } },
     COSMETICS:      D.cosmetics ? JSON.parse(JSON.stringify(D.cosmetics)) : { skins: [], lasers: [], trails: [], explosions: [] },

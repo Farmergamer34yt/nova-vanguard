@@ -40,7 +40,7 @@ window.NV_STORAGE = (() => {
       gemVault: {},
       ownedTreasures: [],
       completedStory: [],
-      campaignEchoesDone: [],
+      campaignEchoesDone: [], campGrades: {}, campDiff: 'standard', squadLink: 'soldier', bonds: {}, dailyDone: 0, seenActs: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
       skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1, core_sub: 1, core_dri: 1 },

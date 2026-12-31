@@ -6,8 +6,11 @@ window.NV_CAMPAIGN = (() => {
   const AUDIO = window.NV_AUDIO;
   const CS    = window.NV_CUTSCENES;
   const SPR   = window.NV_SPRITES;
+  const FX    = window.NV_FX;
+  const DIR   = window.NV_DIRECTOR;
 
-  let curTab = 'act1'; // 'act1' | 'act2' | 'act3' | 'bonds' | 'squad' | 'villains'
+  let curTab = 'map'; // 'map' | 'missions' | 'bonds' | 'effort' | 'squad' | 'villains'
+  let selId = null, mapNodes = [], mapT = 0, mapH = 0, lastGrade = null;
   let unlockAllBeta = false;
   let activeCampaignLevel = null;
 
@@ -22,19 +25,27 @@ window.NV_CAMPAIGN = (() => {
     return Array.isArray(d.campaignEchoesDone) && d.campaignEchoesDone.includes(lvId);
   }
 
-  function markCleared(lv) {
+  function markCleared(lv, grade) {
     const d = STORE.get();
+    if (!d.campGrades) d.campGrades = {};
+    if (grade) { // keep the best of every star, rank and time across replays
+      const s = DIR.starsFor(grade), o = d.campGrades[lv.id] || {};
+      d.campGrades[lv.id] = { tough: !!(o.tough || s.tough), style: !!(o.style || s.style), rankI: Math.max(o.rankI || 0, grade.rankI), time: o.time ? Math.min(o.time, grade.time) : grade.time, hard: !!(o.hard || d.campDiff === 'hardcore') };
+    }
     if (!Array.isArray(d.campaignEchoesDone)) d.campaignEchoesDone = [];
     const first = !d.campaignEchoesDone.includes(lv.id);
     if (first) {
       d.campaignEchoesDone.push(lv.id);
-      const pay = Math.round((lv.reward || 300) * (hasEffort('route') ? 1.1 : 1));
+      const pay = Math.round((lv.reward || 300) * (hasEffort('route') ? 1.1 : 1) * DIR.diff().pay);
       STORE.addCredits(pay);
       STORE.save();
       return pay;
     }
-    return 0;
+    STORE.save(); return 0;
   }
+  const RANK = ['D', 'C', 'B', 'A', 'S', 'SS'], RANK_COL = ['#7c8fb8', '#38a8ff', '#44ff66', '#ffd447', '#ff7a1a', '#ff44ee'];
+  function starCount(id) { const q = (STORE.get().campGrades || {})[id]; return isCleared(id) ? 1 + (q && q.tough ? 1 : 0) + (q && q.style ? 1 : 0) : 0; }
+  const totalStars = () => (getCampaign().levels || []).reduce((n, l) => n + starCount(l.id), 0);
 
   // WAR EFFORT: clearing key beats permanently changes later missions in other modes.
   function hasEffort(id) {
@@ -91,7 +102,7 @@ window.NV_CAMPAIGN = (() => {
     if (launchHooks.syncCredits) launchHooks.syncCredits();
 
     const progEl = document.getElementById('camp-progress-txt');
-    if (progEl) progEl.textContent = `ECHOES OF THE PAST • ${doneCnt}/${lvs.length} MISSIONS • 6 SQUAD INTERLUDES`;
+    if (progEl) progEl.textContent = `${doneCnt}/${lvs.length} MISSIONS  •  ★ ${totalStars()}/${lvs.length * 3}`;
 
     const chk = document.getElementById('chk-camp-unlock-all');
     if (chk) {
@@ -111,10 +122,14 @@ window.NV_CAMPAIGN = (() => {
       }
     }
 
+    document.querySelectorAll('#camp-diff button').forEach(b => { const D = DIR.DIFF[b.dataset.diff], on = STORE.get().campDiff === b.dataset.diff; b.classList.toggle('on', on); b.style.setProperty('--c', D.color); b.title = D.desc; b.onclick = () => { STORE.get().campDiff = b.dataset.diff; STORE.save(); AUDIO.playSfx('coin', 0.6); FX.banner(D.name, D.desc, D.color, 2); renderHub(); }; });
+    document.getElementById('camp-detail').style.display = curTab === 'map' ? '' : 'none';
     document.querySelectorAll('#camp-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.ctab === curTab));
     const list = document.getElementById('camp-list');
     if (!list) return;
     list.innerHTML = '';
+
+    if (curTab === 'map') { buildMap(list); return; }
 
     if (curTab === 'bonds') {
       const hdr = document.createElement('div'); hdr.className = 'story-banner'; hdr.style.borderColor = '#ff44ee';
@@ -176,16 +191,12 @@ window.NV_CAMPAIGN = (() => {
       return;
     }
 
-    const actNum = curTab === 'act1' ? 1 : (curTab === 'act2' ? 2 : 3);
-    const actMeta = (camp.acts || []).find(a => a.id === actNum);
-    if (actMeta) {
-      const hdr = document.createElement('div'); hdr.className = 'story-banner'; hdr.style.borderColor = actMeta.color;
-      hdr.innerHTML = `<b style="color:${actMeta.color}">${actMeta.name} (${actMeta.beats})</b><br>${actMeta.summary}`;
-      list.appendChild(hdr);
-    }
-
+    let headAct = 0;
     lvs.forEach((lv, globalIdx) => {
-      if (lv.act !== actNum) return;
+      if (lv.act !== headAct) {
+        headAct = lv.act; const am = (camp.acts || []).find(a => a.id === headAct);
+        if (am) { const hdr = document.createElement('div'); hdr.className = 'story-banner'; hdr.style.borderColor = am.color; hdr.innerHTML = `<b style="color:${am.color}">${am.name} (${am.beats})</b><br>${am.summary}`; list.appendChild(hdr); }
+      }
       const done = isCleared(lv.id), unlk = isUnlocked(globalIdx), rm = getRoleMeta(lv.role);
       const row = document.createElement('div');
       row.className = 'loadout-row' + (done ? ' equipped' : (unlk ? ' ready' : ''));
@@ -196,7 +207,7 @@ window.NV_CAMPAIGN = (() => {
 
       row.appendChild(makePortraitSwatch('portraits/' + lv.role, rm.color));
       const body = document.createElement('div'); body.className = 'loadout-body';
-      body.innerHTML = `<div class="loadout-title" style="color:${rm.color}">${lv.title} <span class="loadout-tag">${modeBadge}</span></div><div class="loadout-meta"><b>${lv.beatTitle} • Boss #${lv.bossNum}: ${lv.bossName}</b><br>${lv.objective}</div>`;
+      body.innerHTML = `<div class="loadout-title" style="color:${rm.color}">${lv.title} ${starHtml(lv.id)} <span class="loadout-tag">${modeBadge}</span></div><div class="loadout-meta"><b>${lv.beatTitle} • Boss #${lv.bossNum}: ${lv.bossName}</b><br>${lv.objective}</div>`;
       const act = document.createElement('div'); act.className = 'loadout-act';
       const btn = document.createElement('button');
       if (!unlk) { btn.className = 'item-btn btn-locked'; btn.textContent = '🔒 LOCKED'; btn.disabled = true; }
@@ -209,7 +220,61 @@ window.NV_CAMPAIGN = (() => {
     });
   }
 
+  function starHtml(id) { const n = starCount(id), q = (STORE.get().campGrades || {})[id] || {}; return n ? `<span style="color:${q.hard ? '#ff4466' : '#ffd447'};letter-spacing:1px;">${'★'.repeat(n)}<span style="opacity:.28">${'★'.repeat(3 - n)}</span></span>` : ''; }
+
+  // ---------------- THE WAR MAP ----------------
+  function buildMap(list) {
+    const lvs = getCampaign().levels, next = getNextUnclearedLevel(); if (!selId || !lvs.find(l => l.id === selId)) selId = next && next.id;
+    mapNodes = []; let y = 6, act = 0, row = 0, col = 0;
+    lvs.forEach((lv, i) => {
+      if (lv.act !== act) { if (act) y += 88; act = lv.act; mapNodes.push({ act, y }); y += 92; row = 0; col = 0; } else if (++col === 4) { col = 0; row++; y += 88; }
+      mapNodes.push({ lv, i, x: 74 + (row % 2 ? 3 - col : col) * 118, y });
+    });
+    mapH = y + 62;
+    const cv = document.createElement('canvas'); cv.id = 'camp-map'; cv.width = 1000; cv.height = mapH * 2; cv.style.cssText = 'display:block;width:100%;border-radius:9px;cursor:pointer;'; list.appendChild(cv);
+    const at = (e) => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * 500 / r.width, yy = (e.clientY - r.top) * mapH / r.height; return mapNodes.find(n => n.lv && Math.hypot(n.x - x, n.y - yy) < 34); };
+    cv.onclick = (e) => { const n = at(e); if (!n) return; if (selId === n.lv.id && isUnlocked(n.i)) startCampaignLevel(n.lv, false); else { selId = n.lv.id; AUDIO.playSfx('coin', 0.5); renderDetail(); } };
+    renderDetail(); drawMap();
+    const cur = mapNodes.find(n => n.lv && n.lv.id === selId); if (cur) list.scrollTop = Math.max(0, (cur.y / mapH) * cv.getBoundingClientRect().height - list.clientHeight / 2);
+  }
+  function renderDetail() {
+    const box = document.getElementById('camp-detail'), lvs = getCampaign().levels, i = lvs.findIndex(l => l.id === selId), lv = lvs[i]; if (!lv) { box.innerHTML = ''; return; }
+    const rm = getRoleMeta(lv.role), open = isUnlocked(i), q = (STORE.get().campGrades || {})[lv.id], cn = Object.values(CFG.CONDITIONS).flat().find(c => c.id === lv.condition); box.innerHTML = ''; box.style.setProperty('--c', rm.color);
+    box.appendChild(makePortraitSwatch(open ? levelSprite(lv) : 'portraits/' + lv.role, rm.color));
+    const body = document.createElement('div'); body.className = 'loadout-body';
+    body.innerHTML = `<div class="loadout-title" style="color:${rm.color}">${lv.title} ${starHtml(lv.id)}</div><div class="loadout-meta"><b>${rm.name}</b> vs <b>${open ? lv.bossName : '???'}</b>${q ? ` • Best <b style="color:${RANK_COL[q.rankI]}">${RANK[q.rankI]}</b> ${fmt(q.time)}` : ''}<br>${lv.objective}</div>${cn ? `<span class="cond-chip" style="--c:${cn.color}">${cn.icon} ${cn.name}</span>` : ''}`;
+    const act = document.createElement('div'); act.className = 'loadout-act'; const b = document.createElement('button'); b.className = open ? 'item-btn btn-claim' : 'item-btn btn-locked'; b.textContent = open ? (isCleared(lv.id) ? '↻ REPLAY' : '▶ PLAY') : '🔒 LOCKED'; b.disabled = !open; b.onclick = () => startCampaignLevel(lv, false);
+    act.appendChild(b); box.appendChild(body); box.appendChild(act);
+  }
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function drawMap() {
+    const cv = document.getElementById('camp-map'); if (!cv) return; const g = cv.getContext('2d'), acts = getCampaign().acts, next = getNextUnclearedLevel(); g.setTransform(2, 0, 0, 2, 0, 0);
+    const heads = mapNodes.filter(n => n.act);
+    heads.forEach((h, i) => {
+      const y1 = i + 1 < heads.length ? heads[i + 1].y : mapH, A = acts[i]; const gr = g.createLinearGradient(0, h.y, 0, y1); const tint = [['#07152e', '#0b2a44'], ['#1a0730', '#35104c'], ['#2c1408', '#5a2c1c']][i]; gr.addColorStop(0, tint[0]); gr.addColorStop(1, tint[1]); g.fillStyle = gr; g.fillRect(0, h.y - 6, 500, y1 - h.y + 6);
+      g.fillStyle = 'rgba(255,255,255,0.32)'; for (let k = 0; k < 34; k++) { const a = 0.25 + 0.3 * Math.sin(mapT * 2 + k); g.globalAlpha = Math.max(0.05, a); g.fillRect((k * 97 + i * 31) % 500, h.y + (k * 61) % (y1 - h.y), 2, 2); } g.globalAlpha = 1;
+    });
+    const N = mapNodes.filter(n => n.lv);
+    for (let i = 0; i + 1 < N.length; i++) { const a = N[i], b = N[i + 1], done = isCleared(a.lv.id); g.strokeStyle = done ? getRoleMeta(b.lv.role).color : 'rgba(140,160,210,0.28)'; g.lineWidth = done ? 4 : 2.5; g.setLineDash(done ? [] : [5, 7]); g.beginPath(); g.moveTo(a.x, a.y); const my = (a.y + b.y) / 2; g.bezierCurveTo(a.x, a.y === b.y ? a.y : my, b.x, a.y === b.y ? b.y : my, b.x, b.y); g.stroke(); g.setLineDash([]); if (done && a.y === b.y) { const k = (mapT * 0.55 + i * 0.13) % 1; g.fillStyle = '#fff'; g.beginPath(); g.arc(a.x + (b.x - a.x) * k, a.y, 2.6, 0, 6.283); g.fill(); } }
+    heads.forEach((h, i) => { g.fillStyle = 'rgba(3,5,16,0.88)'; g.fillRect(0, h.y + 6, 500, 34); g.fillStyle = acts[i].color; g.fillRect(0, h.y + 6, 5, 34); g.textAlign = 'left'; g.font = '900 13px Menlo, monospace'; g.fillText(acts[i].name, 16, h.y + 28); });
+    for (const n of N) {
+      const rm = getRoleMeta(n.lv.role), done = isCleared(n.lv.id), open = isUnlocked(n.i), cur = next && next.id === n.lv.id && !done, sel = n.lv.id === selId, fin = n.i === N.length - 1, R = fin ? 31 : 25;
+      if (cur) { const k = (mapT * 0.8) % 1; g.strokeStyle = rm.color; g.globalAlpha = 1 - k; g.lineWidth = 3; g.beginPath(); g.arc(n.x, n.y, R + k * 20, 0, 6.283); g.stroke(); g.globalAlpha = 1; }
+      g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(n.x, n.y + 4, R, 0, 6.283); g.fill(); g.fillStyle = open ? '#0c1430' : '#0a0d1c'; g.beginPath(); g.arc(n.x, n.y, R, 0, 6.283); g.fill(); g.strokeStyle = sel ? '#ffffff' : (open ? rm.color : '#2c3658'); g.lineWidth = sel ? 4 : (done ? 3.5 : 2); g.stroke();
+      const im = SPR.getSprite(open ? levelSprite(n.lv) : 'portraits/' + n.lv.role), w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, s = Math.min(R * 1.45 / w, R * 1.3 / h); g.imageSmoothingEnabled = false; g.globalAlpha = open ? 1 : 0.22; g.drawImage(im, n.x - w * s / 2, n.y - h * s / 2, w * s, h * s); g.globalAlpha = 1;
+      g.textAlign = 'center'; g.font = '900 9px Menlo, monospace'; g.fillStyle = open ? '#dfe8ff' : '#56638c'; g.fillText(n.lv.id.slice(1), n.x - R - 7, n.y - R + 11);
+      if (done) { const st = starCount(n.lv.id), hard = ((STORE.get().campGrades || {})[n.lv.id] || {}).hard; g.font = '900 12px Menlo, monospace'; for (let k = 0; k < 3; k++) { g.fillStyle = k < st ? (hard ? '#ff4466' : '#ffd447') : 'rgba(255,255,255,0.2)'; g.fillText('★', n.x - 12 + k * 12, n.y + R + 14); } }
+      if (cur) { const y = n.y - R - 27 + Math.abs(Math.sin(mapT * 3.2)) * -7; g.drawImage(SPR.getSprite('portraits/' + n.lv.role + '_happy'), n.x - 17, y - 17, 34, 34); }
+    }
+  }
+  function tickMap(dt) { const scr = document.getElementById('screen-campaign'); if (curTab !== 'map' || !scr.classList.contains('active')) return; mapT += dt; if ((mapT * 30 | 0) !== ((mapT - dt) * 30 | 0)) drawMap(); }
+
   function startCampaignLevel(lv, skipIntro = false) {
+    selId = lv.id; const first = getCampaign().levels.find(l => l.act === lv.act).id === lv.id, A = getCampaign().acts.find(a => a.id === lv.act);
+    if (first && !skipIntro && A) { const [tag, title] = A.name.split(': '); if (launchHooks.hideOverlay) launchHooks.hideOverlay(); AUDIO.playBgm('bgm_cutscene', 0.8); FX.chapterCard({ tag, title: title || A.name, sub: A.beats.toUpperCase(), color: A.color }, () => beginLevel(lv, skipIntro)); return; }
+    beginLevel(lv, skipIntro);
+  }
+  function beginLevel(lv, skipIntro) {
     activeCampaignLevel = lv;
     AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.85);
 
@@ -242,11 +307,23 @@ window.NV_CAMPAIGN = (() => {
     return (labs[((lv.labFloor || 1) - 1) % Math.max(1, labs.length)] || {}).sprite || 'labyrinth/boss_warden';
   }
 
+  const QUIPS = {
+    pilot: ['That one’s for tomorrow’s scoreboard.', 'Didn’t look back once.', 'Wingman, you’d have loved that.'], soldier: ['Perimeter holds. Because we hold it together.', 'Not in the old manual. Works better.', 'Good shooting, squad.'],
+    hacker: ['Loop broken. Feels weird. Good weird.', 'They patched yesterday. I shipped today.', 'Okay, having backup is kind of nice.'], miner: ['The deeper I dig, the lighter I feel.', 'Some things should stay buried.', 'Rock doesn’t hold grudges. Neither do I.'],
+    driver: ['Eyes forward. Always.', 'Who needs a mirror?', 'Buckle up, there’s more road.']
+  };
+  function renderGrade(lv, grade) {
+    const box = document.getElementById('cv-grade'); if (!grade) { box.innerHTML = ''; return; }
+    const s = DIR.starsFor(grade), hard = STORE.get().campDiff === 'hardcore', q = QUIPS[lv.role] || QUIPS.pilot;
+    box.innerHTML = `<div class="grade-row"><canvas id="cv-hero" width="96" height="96"></canvas><div class="grade-mid"><div class="grade-stars${hard ? ' hard' : ''}">${[true, s.tough, s.style].map((on, i) => `<span class="${on ? 'on' : ''}" style="animation-delay:${0.25 + i * 0.28}s">★</span>`).join('')}</div><div class="grade-quip">“${q[lv.bossNum % q.length]}”</div></div><div class="grade-rank" style="color:${grade.color}">${grade.rank}</div></div><div class="grade-goals"><span class="ok">Mission cleared</span><span class="${s.tough ? 'ok' : ''}">4 hits or fewer (${grade.hits})</span><span class="${s.style ? 'ok' : ''}">Style rank A or higher</span><span class="ok">Time ${fmt(grade.time)}</span></div>`;
+    const g = document.getElementById('cv-hero').getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(SPR.getSprite(`portraits/${lv.role}_happy`), 0, 0, 96, 96);
+    [true, s.tough, s.style].forEach((on, i) => { if (on) setTimeout(() => AUDIO.playSfx('star_get', 0.4 + i * 0.15), 250 + i * 280); }); FX.confetti(270, 170, grade.color, 40);
+  }
   function showVictoryHandoff(lv, reward) {
     const lvs = getCampaign().levels || [];
     const idx = lvs.findIndex(x => x.id === lv.id);
     const nextLv = (idx >= 0 && idx + 1 < lvs.length) ? lvs[idx + 1] : null;
-    if (nextLv) curTab = 'act' + nextLv.act;
+    curTab = 'map'; if (nextLv) selId = nextLv.id;
 
     const isFinale = !nextLv;
     document.getElementById('cv-title').textContent = isFinale ? '★ ECHOES SHATTERED — TO TOMORROW! ★' : '★ CAMPAIGN BEAT CLEARED! ★';
@@ -269,6 +346,7 @@ window.NV_CAMPAIGN = (() => {
     if (eff) nextBox.insertAdjacentHTML('afterbegin', `<div style="border:1px solid #00ffdd;border-radius:6px;padding:6px 8px;margin-bottom:8px;"><div style="color:#00ffdd;font-weight:900;font-size:11.5px;">${eff.icon} WAR EFFORT UNLOCKED: ${eff.name}</div><div style="color:#cfe0ff;font-size:10.5px;margin-top:2px;">${eff.desc}</div></div>`);
     document.getElementById('btn-cv-hub').onclick = () => { AUDIO.playSfx('coin', 0.55); if (launchHooks.showScreen) launchHooks.showScreen('campaign'); };
     if (launchHooks.showScreen) launchHooks.showScreen('campvictory');
+    renderGrade(lv, lastGrade);
   }
 
   // Scrolling end credits with this save's campaign stats
@@ -301,9 +379,9 @@ window.NV_CAMPAIGN = (() => {
     g.shadowBlur = 0; if (y < 60) creditY = h;
   }
 
-  function handleCampaignVictory(lv) {
+  function handleCampaignVictory(lv, grade) {
     if (!lv) return;
-    const reward = markCleared(lv);
+    lastGrade = grade || null; const reward = markCleared(lv, grade);
     activeCampaignLevel = null;
 
     // Check if a Personal Moment Interlude triggers right after this Beat!
@@ -337,7 +415,7 @@ window.NV_CAMPAIGN = (() => {
   }
 
   return {
-    init, renderHub, startCampaignLevel, handleCampaignVictory, playInterlude, playCredits, tickCredits, hasEffort,
+    init, renderHub, startCampaignLevel, handleCampaignVictory, playInterlude, playCredits, tickCredits, tickMap, hasEffort, totalStars, getNext: getNextUnclearedLevel, getRoleMeta, setTab: (x) => { curTab = x; },
     getActiveLevel: () => activeCampaignLevel,
     clearActiveLevel: () => { activeCampaignLevel = null; }
   };

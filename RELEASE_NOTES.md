@@ -1,23 +1,19 @@
-# ✦ Nova Vanguard v9.5.0 — Subterra, Arcade Drift & the Complete Campaign
+# ✦ Nova Vanguard v9.6.0 — One War: War Map, Squad Link & Battlefield Conditions
 
 ## What is new
-- **Project Subterra is playable (Arcade 04):** free-form strata digging, drill heat and coolant, Seismic Sonar, falling boulders, Pressure Waves, Overclock, 5 rigs, 16 power-ups, a gem vault and 7 bosses.
-- **Arcade Drift is playable (Arcade 05):** pseudo-3D highways, drift-charged nitro, slipstreaming, EMP, rockets, mirage barriers, convoy defence, a timed rescue, a tunnel-collapse escape, 5 cars, 16 mods and 7 bosses.
-- **All 38 Echoes of the Past missions are real gameplay.** The 15 Miner and Driver placeholders are gone.
-- **6 bespoke Rover bosses** with their own sprites and attacks, plus new sprites and signature attacks for Solar Cherub Fleet Core and Eclipse Carrier Titan.
-- **War Effort:** 7 cross-mode effects. Example: the Hacker's Beat 15 win halves Astral Eclipse's shield conduits in the finale.
-- **X2 Fighter Prototype** has its own ship sprite and the HYPER-BEAM MAX POWER skill.
-- **Two new 33-node Skill Webs** (5 webs, 173 nodes), 6 new scores, 11 new SFX and scrolling end credits with your stats.
-- **Gamepad support** with twin-stick Rover aim, **key rebinding**, **save transfer codes** and an in-game **Mod Manager**.
-
-## Fixes
-- **Fixed purchased skill nodes and class mastery being erased on every launch.**
-- Fixed the bug reporter ignoring the space bar, and Cmd+C / Cmd+V not working in text fields on macOS.
-- Fixed a full freeze in Orbital that could happen when you lost a life with bullets on screen. One bad frame can no longer stop the game loop. Esc now pauses a run.
-- The macOS fallback launcher now loads Labyrinth and portrait sprites from custom folders.
-- Added `make test`, a headless test that boots the game and plays the campaign, and `make dev` to play in a browser.
+- **War Map campaign screen:** all 38 missions on one animated map, with chapter cards, mission details, three difficulties (Story, Standard, Hardcore) and up to 3 stars per mission.
+- **25 battlefield conditions**, five for every mode. Meteor showers, low gravity, blackouts, tremors, highway patrols and more change how a run plays.
+- **Squad Link:** call another hero into any mode with `R` (or the left trigger). Each of the five has a different assist, and using it raises your bond with them.
+- **Style ranks from D to SS** in every mode, with a graded results screen after each run.
+- **Daily Gauntlet:** one fixed mode and condition per day. Reach rank B for 400 Starlight.
+- **Acting cutscenes:** redrawn squad portraits with 7 expressions each. Heroes blink, talk, laugh and react, and the camera moves with them.
+- **New animations everywhere:** boss introduction cards, hero cut-ins, screen wipes, hit-stop, slow motion on boss kills, shockwaves, afterimages and squash-and-stretch.
+- **New enemies and hazards:** the Ghost King, bomber beetles, gas vents, patrol cars, ramps and airtime. Eaten ghosts now run home as a pair of eyes.
+- **Redesigned home screen** with the campaign up front and a live animated tile for each mode.
+- **Smoother play:** the canvas draws at double resolution, and the automatic quality setting now watches frame rate in all five modes instead of only Orbital.
+- **New website** with a playable browser build, and a codex generated from the game's own data files.
 
 ## Downloads
-- **macOS:** `NovaVanguard-9.5.0-macOS-Installer.dmg` & `NovaVanguard-macOS.zip`
-- **Windows x64:** `NovaVanguard-9.5.0-Windows-x64-Setup.exe` & `NovaVanguard-Windows-x64.zip`
-- **Linux x64:** `nova-vanguard_9.5.0_amd64.deb` & `NovaVanguard-Linux-x64.tar.gz`
+- **macOS:** `NovaVanguard-9.6.0-macOS-Installer.dmg` & `NovaVanguard-macOS.zip`
+- **Windows x64:** `NovaVanguard-9.6.0-Windows-x64-Setup.exe` & `NovaVanguard-Windows-x64.zip`
+- **Linux x64:** `nova-vanguard_9.6.0_amd64.deb` & `NovaVanguard-Linux-x64.tar.gz`

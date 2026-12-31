@@ -14,17 +14,19 @@
   const SUB    = window.NV_SUBTERRA;
   const DRI    = window.NV_DRIFT;
   const PAD    = window.NV_GAMEPAD;
+  const FX     = window.NV_FX;
+  const DIR    = window.NV_DIRECTOR;
   const CAMP   = window.NV_CAMPAIGN;
   const TEX    = SPR.TEX;
 
   const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d', { alpha: false });
+  const screen2x = FX.crisp(canvas), ctx = screen2x.ctx;
   const crtEl = document.getElementById('crt-overlay');
   const csWrap = document.getElementById('corner-starlight');
   const csValEl = document.getElementById('cs-val');
   const csDeltaEl = document.getElementById('cs-delta');
 
-  const W = canvas.width, H = canvas.height;
+  const W = screen2x.w, H = screen2x.h;
   const LUT_N = 256, SIN_LUT = new Float32Array(LUT_N), COS_LUT = new Float32Array(LUT_N);
   for (let i = 0; i < LUT_N; i++) { const a = (i / LUT_N) * 6.2831853; SIN_LUT[i] = Math.sin(a); COS_LUT[i] = Math.cos(a); }
 
@@ -41,6 +43,7 @@
     const gm = s.gfxMode || 0;
     activeTier = gm === 0 ? 3 : Math.max(0, 4 - gm);
     shakeMult = s.shakeMult ?? 1.0;
+    screen2x.setScale(activeTier >= 2 ? 2 : 1);
     showFps = !!s.showFps;
     showPopups = s.showPopups !== false;
     crtEl.classList.toggle('off', s.crtOn === false || activeTier === 0);
@@ -106,6 +109,7 @@
   let ebCount = 0;
   function spawnEBullet(x, y, vx, vy, r, spr, bounce, homing, curve, hp, life) {
     if (ebCount >= MAX_EBULLETS) return;
+    if (DIR.has('nebula')) { vx *= 0.74; vy *= 0.74; }
     const b = ebPool[ebCount++];
     b.x = x; b.y = y; b.vx = vx; b.vy = vy; b.r = r; b.spr = spr;
     b.bounce = bounce; b.homing = homing; b.curve = curve; b.hp = hp; b.life = life; b.grazed = false;
@@ -239,12 +243,12 @@
   const stopArcades = () => { for (const m of ARCADES) m.stop(); };
   const inOrbit = () => state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY';
   function abortToHome() {
-    stopArcades(); paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home');
+    stopArcades(); DIR.end(); FX.reset(); FX.wipe('#38e8ff'); paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home');
   }
 
   // Key rebinding: a player's key is translated to the canonical key the engines read.
   // Arrow keys always work, and a canonical key that was rebound away is ignored.
-  const BINDABLE = ['a', 'd', 'w', 's', ' ', 'k', 'e', 'shift', 'b', 'p'];
+  const BINDABLE = ['a', 'd', 'w', 's', ' ', 'k', 'e', 'shift', 'b', 'r', 'p'];
   function translateKey(k) {
     const binds = STORE.get().settings.keyBinds || {};
     for (const canon of BINDABLE) if (binds[canon] === k) return canon;
@@ -264,6 +268,7 @@
       if (arc) arc.setPaused(true); else if (inRun) paused = true;
       UI.openBugReport(inRun); return;
     }
+    if (FX.isBusy()) { if (raw === ' ' || raw === 'enter' || raw === 'escape') FX.skipChapter(); return; }
     if (CS.isActive()) {
       if (raw === ' ' || raw === 'enter') CS.advance();
       else if (raw === 'escape') CS.finish();
@@ -271,6 +276,7 @@
     }
     if (UI.isDraftOpen()) { if (raw >= '1' && raw <= '4') UI.pickDraftIndex(Number(raw) - 1); return; }
     const arc = activeArcade();
+    if (k === 'r' && ((arc && !arc.isPaused()) || (inOrbit() && !paused))) { DIR.assist(); return; }
     if (arc) {
       if (k === 'p') arc.setPaused(!arc.isPaused());
       else if (raw === 'escape') { if (arc.isPaused()) abortToHome(); else arc.setPaused(true); }
@@ -317,6 +323,7 @@
   }
 
   function earnStarlight(baseAmount) {
+    if (DIR.has('goldrush')) baseAmount *= 2;
     const st = cachedStats || { creditMult: 1 };
     const ascBonus = 1 + (curAscObj ? curAscObj.starBonus : 0);
     const mutMult = dailyMut === 'hyper_swarm' ? 2.0 : (dailyMut ? 1.5 : 1.0);
@@ -630,6 +637,23 @@
   function selectGalaxyByIdx(idx) { curGalaxyIdx = idx % CFG.GALAXIES.length; curGalaxy = CFG.GALAXIES[curGalaxyIdx]; }
 
   let x2Active = false;
+  // Every run, in every mode, opens and closes through these two calls
+  let pendingCond = null, dailyRun = false;
+  function openRun(modeId, campaign, api, hud = true) {
+    dailyRun = !!pendingCond; FX.wipe({ ORBITAL: '#ff3355', ROVER: '#00ffdd', LABYRINTH: '#ffe038', SUBTERRA: '#ff7a1a', DRIFT: '#ff44ee' }[modeId], true);
+    DIR.begin({ mode: modeId, campaign, api, condition: campaign ? (campaign.condition || 'none') : (pendingCond || undefined) }); pendingCond = null;
+  }
+  function closeRun() {
+    const grade = DIR.result(); DIR.end();
+    if (dailyRun && grade.rankI >= 2) { const d = STORE.get(), dy = DIR.daily(); if (d.dailyDone !== dy.day) { d.dailyDone = dy.day; STORE.addCredits(dy.reward); STORE.save(); grade.daily = dy.reward; } }
+    dailyRun = false; return grade;
+  }
+  const orbitalAssist = {
+    strike: (p) => { for (const e of enemies) if (!e.dead && e.t >= 0) applyEnemyDamage(e, 9 * p * cachedStats.dmgMult, true); if (boss && !boss.dying) { for (const pt of boss.parts) if (pt.hp > 0) pt.hp -= pt.maxHp * 0.25 * p; if (!BOSSES.hasShieldedPylons(boss)) damageBossCore(boss.maxHp * 0.05 * p); } for (let i = 0; i < 7; i++) spawnRing(60 + i * 70, 130 + (i % 3) * 70, 90, 'ringRed', 0.4); addShake(12, 0.5); },
+    clear: () => { ebCount = 0; }, slow: (s) => { player.timeTimer = Math.max(player.timeTimer, s); },
+    guard: (n) => { player.shieldHp = Math.min(6, player.shieldHp + n); player.shieldTimer = 30; player.lives = Math.min(player.maxLives, player.lives + 1); },
+    rush: (s) => { player.rapidTimer = Math.max(player.rapidTimer, s); player.overdriveTimer = Math.max(player.overdriveTimer, s); player.invuln = Math.max(player.invuln, s); }
+  };
   function startNewRun(campaignMode = false) {
     x2Active = false; player.beamT = 0;
     const d = STORE.get();
@@ -673,7 +697,8 @@
     csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = '';
     csWrap.classList.remove('hidden');
 
-    if (campaignMode) return;
+    openRun('ORBITAL', campaignMode ? CAMP.getActiveLevel() : null, orbitalAssist); resetCondition();
+    if (campaignMode) { player.shieldHp = Math.min(6, player.shieldHp + DIR.level().shield); return; }
     if (skillB.startDraft > 0) openDraftModal('APEX ARSENAL // BONUS STARTING DRAFT', false, () => beginCurrentModeStage());
     else beginCurrentModeStage();
   }
@@ -794,7 +819,7 @@
     diveTimer = Math.max(0.35, 1.10 / diffCfg.diveRate);
     formFireTimer = Math.max(0.48, 1.30 / diffCfg.fireRate);
     reinforceTimer = mode === 'ENDLESS' ? 3.6 : 5.8;
-    AUDIO.playSfx('stage_start', 0.80); AUDIO.playBgm(curGalaxy.bgm, 1.2);
+    AUDIO.playSfx('stage_start', 0.80); AUDIO.playBgm(curGalaxy.bgm, 1.2); if (stage > 1) nextCondition(); FX.wipe(curGalaxy.accent); entryT = 0;
 
     const baseCount = Math.min(58, 30 + stage * 4 + (eliteFlag ? 12 : 0));
     const eliteChance = (dailyMut === 'elite_crisis' ? 0.45 : (eliteFlag ? 0.36 : Math.min(0.32, 0.08 + stage * 0.03)));
@@ -834,6 +859,8 @@
       if (dailyMut === 'synergy_chaos') { boss.hp = Math.round(boss.hp * 1.5); boss.maxHp = boss.hp; }
       AUDIO.playSfx('boss_warn', 1.0);
       AUDIO.playBgm(boss.spec.bgm, 1.3);
+      const hpM = campLv ? DIR.level().hp : 1; if (hpM !== 1) { boss.hp = Math.round(boss.hp * hpM); boss.maxHp = boss.hp; }
+      FX.bossCard({ name: boss.spec.name, sub: boss.spec.subtitle, color: curGalaxy.accent, sprite: boss.spec.sprite });
     };
 
     // Never double-play original boss intro cutscenes when Echoes Campaign cutscenes are active!
@@ -855,6 +882,35 @@
     }
   }
 
+  // ---------------- ORBITAL BATTLEFIELD CONDITIONS ----------------
+  let rocks = [], condT = 0, windDir = 1, escorts = [], entryT = 1;
+  function resetCondition() { rocks = []; condT = 2.5; escorts = [{ ox: -84, cd: 0.3 }, { ox: 84, cd: 0.55 }]; }
+  function nextCondition() { if (CAMP.getActiveLevel() || dailyRun) return; DIR.setCondition(undefined); resetCondition(); }
+  function updateCondition(dt) {
+    if (DIR.has('meteors')) {
+      if ((condT -= dt) <= 0) { condT = 1.1 + Math.random() * 1.1; if (rocks.length < 7) { const r = 13 + Math.random() * 15; rocks.push({ x: 30 + Math.random() * (W - 60), y: -30, vx: (Math.random() - 0.5) * 90, vy: 120 + Math.random() * 110, r, a: 0, va: (Math.random() - 0.5) * 5, hp: r * 0.3 }); } }
+      for (let i = rocks.length - 1; i >= 0; i--) {
+        const k = rocks[i]; k.x += k.vx * dt; k.y += k.vy * dt; k.a += k.va * dt;
+        for (let j = bCount - 1; j >= 0; j--) if ((bPool[j].x - k.x) ** 2 + (bPool[j].y - k.y) ** 2 < k.r * k.r) { k.hp -= bPool[j].dmg || 1; if (!(bPool[j].pierce > 0)) killBullet(j); if (k.hp <= 0) break; }
+        for (const e of enemies) if (!e.dead && e.t >= 0 && (e.x - k.x) ** 2 + (e.y - k.y) ** 2 < (k.r + 12) ** 2) { applyEnemyDamage(e, 5 * cachedStats.dmgMult, true); k.hp -= 1.2; }
+        if ((player.x - k.x) ** 2 + (player.y - k.y) ** 2 < (k.r + 9) ** 2) { k.hp = 0; hitPlayer(null); }
+        if (k.hp <= 0) { spawnParticles(k.x, k.y, ['#ff9a3a', '#8a7060', '#ffe44d'], 14, 200, 4); AUDIO.playSfx('bunker_break', 0.4); addScore(60, k.x, k.y); DIR.style(4); rocks.splice(i, 1); } else if (k.y > H + 40) rocks.splice(i, 1);
+      }
+    } else if (DIR.has('solarwind')) {
+      condT -= dt; if (condT <= -3.2) { condT = 7 + Math.random() * 4; windDir *= -1; player.shieldHp = Math.min(6, player.shieldHp + 1); player.shieldTimer = 20; spawnPopup(player.x, player.y - 30, '+1 SOLAR SHIELD', '#ffe89a', 12, 1, true); AUDIO.playSfx('shield', 0.5); }
+      if (condT < 0) player.x = Math.max(24, Math.min(W - 24, player.x + windDir * 105 * dt));
+    } else if (DIR.has('wingmen')) for (const w of escorts) {
+      w.x = (w.x === undefined ? player.x : w.x) + (Math.max(20, Math.min(W - 20, player.x + w.ox)) - (w.x === undefined ? player.x : w.x)) * Math.min(1, dt * 4.5);
+      if ((w.cd -= dt) <= 0) { w.cd = 0.42; spawnBullet(w.x, player.y + 4, 0, -760, 1.1 * cachedStats.dmgMult, 'pulse', { life: 1.2 }); }
+    }
+  }
+  function drawCondition() {
+    if (DIR.has('nebula')) for (let i = 0; i < 7; i++) { const x = ((i * 137 + globalTime * (9 + i * 3)) % (W + 320)) - 160, y = (i * 151) % H, r = 120 + (i % 3) * 40; const v = ctx.createRadialGradient(x, y, 10, x, y, r); v.addColorStop(0, i % 2 ? 'rgba(168,85,255,0.17)' : 'rgba(255,68,238,0.13)'); v.addColorStop(1, 'rgba(120,40,200,0)'); ctx.fillStyle = v; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+    for (const k of rocks) { ctx.save(); ctx.translate(k.x, k.y); ctx.fillStyle = 'rgba(255,122,26,0.3)'; ctx.beginPath(); ctx.moveTo(-k.r * 0.8, 0); ctx.lineTo(-k.vx * 0.16, -k.vy * 0.3); ctx.lineTo(k.r * 0.8, 0); ctx.fill(); ctx.rotate(k.a); ctx.fillStyle = '#6e5648'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, q = k.r * (i % 2 ? 0.82 : 1.05); ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.fill(); ctx.fillStyle = '#a58570'; ctx.beginPath(); ctx.arc(-k.r * 0.25, -k.r * 0.3, k.r * 0.45, 0, 6.283); ctx.fill(); ctx.fillStyle = '#3f3028'; ctx.beginPath(); ctx.arc(k.r * 0.3, k.r * 0.2, k.r * 0.22, 0, 6.283); ctx.fill(); ctx.restore(); }
+    if (DIR.has('solarwind') && condT < 0.9) { ctx.strokeStyle = `rgba(255,232,154,${condT > 0 ? 0.25 : 0.5})`; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 22; i++) { const y = (i * 97) % H, x = (((i * 71 + globalTime * 620) % (W + 120)) - 60); const X = windDir > 0 ? x : W - x; ctx.moveTo(X, y); ctx.lineTo(X + windDir * 46, y); } ctx.stroke(); }
+    if (DIR.has('wingmen') && escorts[0].x !== undefined && inOrbit()) for (const w of escorts) { queueGlow(TEX.glowCyan, w.x, player.y + 18, 14, 0.5); drawSpriteFitted(SPR.getSprite('ships/veh_interceptor'), w.x, player.y + 8 + Math.sin(globalTime * 3 + w.ox) * 3, 27, 27, 0); }
+  }
+
   // Extra attack layers so the two late campaign bosses don't fight like their base patterns
   function updateSignature(b, dt) {
     b.sigCd = (b.sigCd === undefined ? 4 : b.sigCd) - dt;
@@ -874,6 +930,7 @@
     if (!boss || boss.dying) return;
     const m = (boss.acidTimer > 0 ? 1.4 : 1.0) * (boss.markedTimer > 0 ? 2.5 : 1.0) * (cachedStats ? cachedStats.bossDmgMult : 1.0);
     BOSSES.applyBossDamage(boss, dmg * m, build && build.synergies.has('eclipse_breaker'));
+    DIR.style(Math.min(2.2, dmg * 0.16));
     if (boss.hp <= 0) handleBossDefeated();
   }
 
@@ -887,6 +944,7 @@
     else if (killSec < 32) { bossAdaptMult *= 1.30; spawnPopup(W / 2, H / 2, `QUICK KILL (${killSec.toFixed(1)}s)! ADAPTIVE HP x${bossAdaptMult.toFixed(2)}`, '#ffe44d', 12, 1.8, true); }
     else if (killSec < 52) { bossAdaptMult *= 1.14; }
 
+    FX.bossDown(boss.x, boss.y, curGalaxy.accent); DIR.style(160);
     AUDIO.playSfx('boss_boom', 1.0); addShake(15, 1.4); screenFlash('#ffffff', 0.60);
     spawnRing(boss.x, boss.y, 280, 'ringRed', 0.6);
     addScore(boss.spec.scoreBonus + stage * 400, boss.x, boss.y - 16, '#38e8ff', 19);
@@ -919,7 +977,7 @@
       // Skip original bosses.json defeat cutscene — Echoes of the Past plays its own story outro!
       csWrap.classList.add('hidden');
       state = 'MENU';
-      CAMP.handleCampaignVictory(campLv);
+      CAMP.handleCampaignVictory(campLv, closeRun());
       return;
     }
 
@@ -1027,6 +1085,7 @@
     for (let i = enemies.length - 1; i >= 0; i--) {
       const e = enemies[i]; if (!e.dead) continue;
       const ex = e.x, ey = e.y;
+      DIR.style(e.isElite ? 20 : 6.5);
       runKills++; d.stats.totalKills = (d.stats.totalKills || 0) + 1;
       if (e.isElite) d.stats.elitesKilled = (d.stats.elitesKilled || 0) + 1;
       combo++; comboTimer = fx.comboFlow ? 5.0 : 2.5;
@@ -1119,7 +1178,7 @@
       return;
     }
 
-    combo = 0;
+    combo = 0; DIR.hit();
     if (player.dual) { player.dual = false; player.invuln = 1.6 * st.invulnMult; AUDIO.playSfx('kill', 0.85); spawnPopup(player.x, player.y - 26, 'WINGMAN LOST!', '#ff5c7c', 12, 0.9, true); return; }
 
     player.lives--; ebCount = 0;
@@ -1153,7 +1212,7 @@
     UI.showGameOver({
       victory, score, stage, kills: runKills, maxCombo, adaptMult: bossAdaptMult, bossesSlain: runBosses,
       ascension: curAscObj.lv, ascUnlocked: victory ? d.maxAscension : 0,
-      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build, storyReward, isRover: false, campaignLevel: CAMP.getActiveLevel()
+      creditsEarned: runCredits, xpEarned, newHigh: score > 0 && score >= prevHigh, rankResult: rankRes, build, storyReward, isRover: false, grade: closeRun(), campaignLevel: CAMP.getActiveLevel()
     });
   }
 
@@ -1165,15 +1224,6 @@
     UI.tickPreview(dt);
 
     if (csPulseTimer > 0) { csPulseTimer -= dt; if (csPulseTimer <= 0) { csWrap.classList.remove('pulse'); csDeltaEl.textContent = ''; csAccumDelta = 0; } }
-
-    fpsFrames++; fpsAccum += dt;
-    if (fpsAccum >= 0.5) {
-      fpsAvg = Math.round(fpsFrames / fpsAccum); fpsFrames = 0; fpsAccum = 0;
-      if ((STORE.get().settings.gfxMode || 0) === 0 && !paused && state === 'PLAYING') {
-        if (fpsAvg < 54) { if (++lowFpsStreak >= 2 && activeTier > 0) { activeTier--; lowFpsStreak = 0; crtEl.classList.toggle('off', STORE.get().settings.crtOn === false || activeTier === 0); } }
-        else lowFpsStreak = Math.max(0, lowFpsStreak - 1);
-      }
-    }
 
     const warpMult = (state === 'STAGE_INTRO' || state === 'BONUS_INTRO' || state === 'BOSS_INTRO') ? 3.5 : (player.timeTimer > 0 ? 0.35 : 1.0);
     starSlowY = (starSlowY + 34 * warpMult * dt) % H;
@@ -1530,7 +1580,7 @@
       }
     }
 
-    const dotS = st.dotMult, enemySpdM = diffCfg.enemySpeed * (curAscObj ? curAscObj.spdMult : 1.0) * (1 + (fx.enemySpd || 0) + (dailyMut === 'hyper_swarm' ? 0.3 : 0));
+    const dotS = st.dotMult, enemySpdM = diffCfg.enemySpeed * (curAscObj ? curAscObj.spdMult : 1.0) * (1 + (fx.enemySpd || 0) + (dailyMut === 'hyper_swarm' ? 0.3 : 0) + (DIR.has('goldrush') ? 0.18 : 0));
     for (let i = 0; i < enemies.length; i++) {
       const e = enemies[i]; if (e.dead) continue;
       if (e.chillTimer > 0) e.chillTimer = Math.max(0, e.chillTimer - dt);
@@ -1568,6 +1618,7 @@
       if ((state === 'PLAYING' || state === 'BOSS_PLAY') && e.t >= 0 && Math.abs(e.x - player.x) < (hitR + 14) && Math.abs(e.y - player.y) < 19) hitPlayer(e);
     }
 
+    updateCondition(dt);
     if (player.beamT > 0) {
       player.beamT -= dt; const bd = 26 * st.dmgMult * dt;
       for (let i = 0; i < enemies.length; i++) { const e = enemies[i]; if (!e.dead && e.t >= 0 && e.y < player.y && Math.abs(e.x - player.x) < 40) { e.hp -= bd * 1.6; if (e.hp <= 0) e.dead = true; } }
@@ -1715,6 +1766,7 @@
     for (let i = 0; i < allyTurrets.length; i++) drawSpriteFitted(allyImg, allyTurrets[i].x, allyTurrets[i].y, 24, 24, 0);
     for (let i = 0; i < ghostAllies.length; i++) { const g = ghostAllies[i], s = g.giant ? 28 : 19; ctx.globalAlpha = 0.85; drawSpriteFitted(ghostImg, g.x, g.y, s, s, 0); ctx.globalAlpha = 1; }
 
+    if (DIR.isRunning() && state !== 'MENU') drawCondition();
     // PLAYER SHIP OR SWARM MINI-FLEET RENDER!
     const skin = getCosmetic('skins'), playerImg = x2Active ? SPR.getSprite('ships/x2_fighter') : SPR.getActiveShipSprite(skin, build ? build.veh : null);
     const st = cachedStats;
@@ -1862,7 +1914,9 @@
 
   // DEVELOPER DEBUG API CONNECTED TO UI
   
+  const engineAssist = (m) => m.assist;
   function launchRoverExpedition(galId = null, storyM = null) {
+    openRun('ROVER', null, engineAssist(ROVER));
     state = 'ROVER'; paused = false;
     activeStoryMission = storyM || null;
     csValEl.textContent = STORE.get().credits.toLocaleString();
@@ -1880,34 +1934,35 @@
           const first = STORE.completeStoryMission(res.storyMission.id);
           if (first) { storyReward = res.storyMission.reward; STORE.addCredits(storyReward); STORE.save(); }
         }
-        UI.showGameOver({ ...res, isRover: true, storyReward });
+        UI.showGameOver({ ...res, isRover: true, storyReward, grade: closeRun() });
       }
     });
   }
 
   function launchLabyrinthRun() {
     ROVER.stop();
-    state = 'LABYRINTH'; paused = false; activeStoryMission = null;
+    openRun('LABYRINTH', null, engineAssist(LAB)); state = 'LABYRINTH'; paused = false; activeStoryMission = null;
     csValEl.textContent = STORE.get().credits.toLocaleString();
     csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
     LAB.start({
       floor: 1,
       onDraft: (title, picks, cb) => UI.showLabyrinthDraft(title, picks, cb),
-      onFinish: (res) => { csWrap.classList.add('hidden'); state = 'GAME_OVER'; UI.showGameOver(res); }
+      onFinish: (res) => { csWrap.classList.add('hidden'); state = 'GAME_OVER'; UI.showGameOver({ ...res, grade: closeRun() }); }
     });
   }
 
   // Shared launcher for the Miner and Driver engines, used by free play and the campaign
   function launchArcade(name, engine, o, campaignLevel = null) {
-    stopArcades(); state = name; paused = false; activeStoryMission = null;
+    stopArcades(); openRun(name, campaignLevel, engine.assist); state = name; paused = false; activeStoryMission = null;
     csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
     engine.start({
-      ...o,
+      ...o, hpMult: DIR.level().hp, bonusShield: (o.bonusShield || 0) + DIR.level().shield,
       onDraft: (title, picks, cb) => UI.showModeDraft(name, title, picks, cb),
       onFinish: (res) => {
         csWrap.classList.add('hidden');
-        if (campaignLevel && res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(campaignLevel); }
-        else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel }); }
+        const grade = closeRun();
+        if (campaignLevel && res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(campaignLevel, grade); }
+        else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel, grade }); }
       }
     });
   }
@@ -1991,7 +2046,7 @@
       runDraftChain(nDrafts, nDrafts);
     },
     rover: (lv) => {
-      stopArcades(); activeStoryMission = null;
+      stopArcades(); openRun('ROVER', lv, engineAssist(ROVER)); activeStoryMission = null;
       state = 'ROVER'; paused = false;
       csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
       ROVER.start({
@@ -2001,12 +2056,14 @@
         startWepOverride: lv.roverWepStart || null,
         startWepLv: Math.min(4, 1 + Math.floor((lv.roverZone || 1) / 2)),
         bossKind: lv.roverBoss || null,
-        bonusShield: CAMP.hasEffort('telemetry') ? 1 : 0,
+        hpMult: DIR.level().hp,
+        bonusShield: (CAMP.hasEffort('telemetry') ? 1 : 0) + DIR.level().shield,
         radarIntel: CAMP.hasEffort('telemetry'),
         onFinish: (res) => {
           csWrap.classList.add('hidden');
-          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
-          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, isRover: true, campaignLevel: lv }); }
+          const grade = closeRun();
+          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv, grade); }
+          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, isRover: true, campaignLevel: lv, grade }); }
         }
       });
     },
@@ -2019,19 +2076,20 @@
       startDraft: lv.startDraft, bonusShield: CAMP.hasEffort('barricade') ? 1 : 0, bonusNitro: CAMP.hasEffort('bedrock') ? 35 : 0
     }, lv),
     labyrinth: (lv) => {
-      stopArcades(); activeStoryMission = null;
+      stopArcades(); openRun('LABYRINTH', lv, engineAssist(LAB)); activeStoryMission = null;
       state = 'LABYRINTH'; paused = false;
       csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
       LAB.start({
-        floor: lv.labFloor || 1,
+        floor: lv.labFloor || 1, hpMult: DIR.level().hp, bonusShield: DIR.level().shield,
         singleFloorClear: true,
         bossNameOverride: lv.bossTitleOverride || lv.bossName,
         forceStartDraft: !!lv.labStartDraft,
         onDraft: (title, picks, cb) => UI.showLabyrinthDraft(title, picks, cb),
         onFinish: (res) => {
           csWrap.classList.add('hidden');
-          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv); }
-          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel: lv }); }
+          const grade = closeRun();
+          if (res.victory) { state = 'MENU'; CAMP.handleCampaignVictory(lv, grade); }
+          else { state = 'GAME_OVER'; UI.showGameOver({ ...res, campaignLevel: lv, grade }); }
         }
       });
     }
@@ -2044,6 +2102,7 @@
     subterra: () => { CAMP.clearActiveLevel(); launchSubterra(); },
     drift: () => { CAMP.clearActiveLevel(); launchDrift(); },
     story: (m) => { CAMP.clearActiveLevel(); stopArcades(); launchStoryChapter(m); },
+    daily: () => { const dy = DIR.daily(); CAMP.clearActiveLevel(); pendingCond = dy.cond.id; UI.launchMode(dy.mode); },
     settings: () => applySettings()
   }, debugApi);
 
@@ -2067,23 +2126,38 @@
     for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,68,238,0.045)' : 'rgba(0,255,221,0.04)'; ctx.fillRect(0, ((s * (14 + i * 5) + i * 160) % (H + 60)) - 60, W, 26 + i * 6); }
   }
 
+  // Watches real frame rate in every mode and steps quality (and render scale) down before play suffers
+  function governor(dt) {
+    fpsFrames++; fpsAccum += dt;
+    if (fpsAccum >= 0.5) {
+      fpsAvg = Math.round(fpsFrames / fpsAccum); fpsFrames = 0; fpsAccum = 0;
+      if ((STORE.get().settings.gfxMode || 0) === 0 && !paused && (activeArcade() || inOrbit())) {
+        if (fpsAvg < 54) { if (++lowFpsStreak >= 2 && activeTier > 0) { activeTier--; lowFpsStreak = 0; screen2x.setScale(activeTier >= 2 ? 2 : 1); crtEl.classList.toggle('off', STORE.get().settings.crtOn === false || activeTier === 0); } }
+        else lowFpsStreak = Math.max(0, lowFpsStreak - 1);
+      }
+    }
+  }
+
   let last = performance.now();
   function loop(now) {
     requestAnimationFrame(loop); // queued first: one bad frame must never freeze the whole game
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    PAD.poll(dt);
-    const arc = activeArcade();
+    governor(dt); PAD.poll(dt);
+    const ts = FX.update(dt), gdt = dt * ts, arc = activeArcade();
     if (arc) {
-      arc.update(dt, keys, wasJustPressed);
+      if (ts > 0) { arc.update(gdt, keys, wasJustPressed); if (!arc.isPaused() && arc.isActive()) DIR.update(gdt, arc.isLow()); }
       arc.draw(ctx);
       UI.tickPreview(dt);
     } else {
-      update(dt);
+      if (ts > 0 || !inOrbit()) update(ts > 0 ? gdt : 0);
+      if (inOrbit() && !paused) DIR.update(gdt, player.lives <= 1 && player.maxLives > 1);
       draw();
     }
+    if (DIR.isRunning() && !UI.isMenuOpen() && !CS.isActive() && (arc ? arc.isActive() && !arc.isPaused() : inOrbit() && !paused)) DIR.drawHud(ctx);
     drawNostalgicStatic();
-    justPressed.clear();
+    FX.draw();
+    if (ts > 0) justPressed.clear(); // presses made during hit-stop still count
   }
   requestAnimationFrame(loop);
 })();

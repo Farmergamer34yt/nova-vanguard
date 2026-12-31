@@ -26,7 +26,7 @@ let id = 0; const wait = new Map(), errors = [];
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { wait.get(d.id)(d); wait.delete(d.id); } else if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; errors.push(e.exception?.description || e.text); } };
 const cdp = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
 const run = async (code) => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${code}})()`, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'eval failed'); return r.result.result.value; };
-const shot = async (name) => { if (!SHOTS) return; await run('render()'); const r = await cdp('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(SHOTS, name + '.png'), Buffer.from(r.result.data, 'base64')); };
+const shot = async (name) => { if (!SHOTS) return; await run(`if (!document.getElementById('still')) { const s = document.createElement('style'); s.id = 'still'; s.textContent = '*{animation:none!important;transition:none!important}'; document.head.appendChild(s); } render()`); const r = await cdp('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(SHOTS, name + '.png'), Buffer.from(r.result.data, 'base64')); };
 
 await cdp('Runtime.enable'); await cdp('Page.enable');
 // Take over requestAnimationFrame so minutes of play simulate in moments
@@ -59,7 +59,7 @@ await test('every sprite and sound named in data exists', async () => {
   const miss = await run(`const u = __ASSET_URLS__, a = __AUDIO_URLS__, C = NV_CONFIG, m = [];
     const s = [...C.VEHICLES, ...C.ROVERS, ...C.BOSSES, ...C.LABYRINTH.bosses, ...C.SUBTERRA.rigs, ...C.SUBTERRA.bosses, ...C.DRIFT.cars, ...C.DRIFT.bosses].map(x => x.sprite).concat(C.CAMPAIGN_ECHOES.levels.map(l => l.bossSprite).filter(Boolean));
     for (const k of s) if (!u[k]) m.push(k); for (const b of C.BOSSES) if (!a[b.bgm]) m.push(b.bgm);
-    for (const src of ['subterra', 'drift', 'rover', 'labyrinth', 'engine', 'campaign']) { const t = await (await fetch('js/' + src + '.js')).text(); for (const x of t.matchAll(/(?:playSfx|playBgm)\\('([a-z_0-9]+)'/g)) if (!a[x[1]]) m.push(x[1]); }
+    for (const src of ['subterra', 'drift', 'rover', 'labyrinth', 'engine', 'campaign', 'fx', 'director', 'ui']) { const t = await (await fetch('js/' + src + '.js')).text(); for (const x of t.matchAll(/(?:playSfx|playBgm)\\('([a-z_0-9]+)'/g)) if (!a[x[1]]) m.push(x[1]); }
     return [...new Set(m)];`); assert(!miss.length, 'missing: ' + miss.join(', '));
 });
 await test('every power-up and skill effect key is read by its engine', async () => {
@@ -77,10 +77,10 @@ await test('save code round-trips and rejects junk', async () => {
   assert(await run(`const c = NV_STORAGE.exportCode(), before = NV_STORAGE.get().credits; NV_STORAGE.get().credits = 1; const ok = NV_STORAGE.importCode(c); return ok && NV_STORAGE.get().credits === before && !NV_STORAGE.importCode('NV1:zzzz') && !NV_STORAGE.importCode('{"credits":"x"}') && !NV_STORAGE.importCode('')`), 'mismatch');
 });
 await test('all menus render', async () => {
-  for (const s of ['play', 'rover', 'story', 'hangar', 'tree', 'missions', 'codex', 'settings', 'nexus', 'campaign', 'subterra', 'drift', 'controls', 'mods', 'savecode']) { await run(`NV_UI.showScreen('${s}'); step(4)`); await shot('menu-' + s); }
+  for (const s of ['play', 'rover', 'story', 'hangar', 'tree', 'missions', 'codex', 'settings', 'nexus', 'campaign', 'subterra', 'drift', 'link', 'controls', 'mods', 'savecode']) { await run(`NV_UI.showScreen('${s}'); step(4)`); await shot('menu-' + s); }
   for (const t of ['subterra', 'drift']) { await run(`NV_UI.showScreen('tree'); document.querySelector('[data-stree=${t}]').click(); step(3)`); await shot('web-' + t); }
   await run(`NV_UI.showScreen('campaign'); document.querySelector('[data-ctab=effort]').click(); step(3)`); await shot('campaign-effort');
-  await run(`document.querySelector('[data-ctab=act1]').click(); NV_CAMPAIGN.playCredits(); step(400)`); await shot('credits');
+  await run(`document.querySelector('[data-ctab=missions]').click(); step(2); document.querySelector('[data-ctab=map]').click(); step(40); NV_CAMPAIGN.playCredits(); step(400)`); await shot('credits');
   await run(`NV_UI.toggleDebug(true); step(2); NV_UI.toggleDebug(false); NV_UI.showScreen('home')`);
 });
 await test('key rebinding remaps, swaps clashes and resets', async () => {
@@ -98,6 +98,27 @@ await test('gamepad drives menus and gameplay', async () => {
     const on = NV_DRIFT.isActive(); pad.axes[0] = 1; step(30); const x = NV_DRIFT.inspect().p.x; pad.axes[0] = 0; hit(9); const paused = NV_DRIFT.isPaused(); hit(8); pad.connected = false; step(2); navigator.getGamepads = () => [];
     return [foc, on, x > 0.1, paused, NV_DRIFT.isActive()];`);
   assert(JSON.stringify(r) === '["btn-launch-drift",true,true,true,false]', JSON.stringify(r));
+});
+
+const MODES = { ORBITAL: 'orbital', ROVER: 'rover', LABYRINTH: 'labyrinth', SUBTERRA: 'subterra', DRIFT: 'drift' };
+await run(`window.quit = () => { for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.stop(); NV_DIRECTOR.end(); NV_FX.reset(); keysUp(); NV_CUTSCENES.finish(); NV_CAMPAIGN.clearActiveLevel(); NV_UI.showScreen('home'); step(2); };
+  window.mash = (sec) => { for (let f = 0; f < sec * 60; f++) { if (NV_UI.isDraftOpen()) pickDraft(); if (document.getElementById('screen-gameover').classList.contains('active')) break; hold([' ', ['a', 'd', 'w', 's'][(f / 25 | 0) % 4]]); step(1); } keysUp(); };
+  for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(true);`);
+for (const [M, m] of Object.entries(MODES)) await test(`${m}: all 5 conditions and all 5 squad links`, async () => {
+  const r = await run(`const out = []; NV_STORAGE.get().campaignEchoesDone = ['e06', 'e08', 'e16']; for (const c of NV_CONFIG.CONDITIONS['${M}']) { NV_UI.launchMode('${M}'); step(3); pickDraft(); NV_DIRECTOR.setCondition(c.id); mash(2); if (!NV_DIRECTOR.has(c.id)) out.push('lost ' + c.id); mash(9);
+      quit(); }
+    let i = 0; for (const p of Object.keys(NV_DIRECTOR.LINKS)) { NV_STORAGE.get().squadLink = p; NV_UI.launchMode('${M}'); step(3); pickDraft(); mash(3); const b = NV_STORAGE.get().bonds[p] || 0; NV_DIRECTOR.fill(); tap('r'); step(20); if ((NV_STORAGE.get().bonds[p] || 0) !== b + 1) out.push('no assist ' + p); mash(2); quit(); }
+    NV_STORAGE.get().campaignEchoesDone = []; NV_STORAGE.get().squadLink = 'soldier'; return out;`); assert(!r.length, r.join(', '));
+});
+await test('chapter card, war map, difficulty and grades', async () => {
+  const r = await run(`const L = NV_CONFIG.CAMPAIGN_ECHOES.levels, d = NV_STORAGE.get(); NV_UI.showScreen('campaign'); step(3); document.querySelector('[data-diff=hardcore]').click(); NV_CAMPAIGN.startCampaignLevel(L[0]); step(30); const busy = NV_FX.isBusy(); step(240); const cs = NV_CUTSCENES.isActive(); NV_CUTSCENES.finish(); step(3); quit();
+    NV_CAMPAIGN.handleCampaignVictory(L[0], { time: 71, hits: 2, rank: 'A', rankI: 3, color: '#ffd447' }); NV_CUTSCENES.finish(); step(60); const g = d.campGrades.e01, stars = NV_CAMPAIGN.totalStars(), on = document.querySelectorAll('#cv-grade .on').length; return [busy, cs, d.campDiff, g.hard, g.tough, g.style, stars, on];`);
+  assert(JSON.stringify(r) === '[true,true,"hardcore",true,true,true,3,3]', JSON.stringify(r)); await shot('victory'); await run(`const d = NV_STORAGE.get(); d.campDiff = 'standard'; d.campaignEchoesDone = []; d.campGrades = {}; quit()`);
+});
+await test('daily gauntlet applies its condition and pays once', async () => {
+  const r = await run(`const D = NV_DIRECTOR, d = NV_STORAGE.get(), dy = D.daily(); for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(false); d.dailyDone = 0; const out = [];
+    for (let k = 0; k < 2; k++) { document.getElementById('btn-daily').click(); step(5); pickDraft(); out.push(D.has(dy.cond.id)); for (let i = 0; i < 40 && !document.getElementById('screen-gameover').classList.contains('active'); i++) { if (k === 0 && D.isRunning()) D.style(700); mash(10); } out.push(document.getElementById('go-grade').textContent.includes('DAILY')); quit(); }
+    for (const m of [NV_SUBTERRA, NV_DRIFT, NV_ROVER, NV_LABYRINTH]) m.setGodMode(true); return out;`); assert(JSON.stringify(r) === '[true,true,true,false]', JSON.stringify(r));
 });
 
 // ---------- Bots that win with real controls (god mode only stops deaths, so hits still show difficulty) ----------

@@ -10,6 +10,9 @@ Thank you for wanting to contribute to **Nova Vanguard**!
 
 ## Local Development Workflow
 ```bash
+# Any platform, in a browser (Node 22+)
+node tools/dev-server.mjs
+
 # macOS / Linux
 ./build.sh
 make run
@@ -20,6 +23,9 @@ make run
 ```
 
 ## Pull Request Checklist
+- Run `make test`. It boots the game headlessly and plays the campaign.
+- Run `make docs` after changing `assets/data`, `assets/sprites` or `CHANGELOG.md`, and commit the result.
+- New battlefield conditions go in `assets/data/conditions.json`, with their behaviour in the mode's own file (`DIR.has('id')`).
 - Keep hot-loop rendering zero-allocation (`bPool`, `ebPool`, `particles`, `rings`).
 - Never introduce `backdrop-filter`, `ctx.filter`, or `ctx.save()`/`ctx.restore()` inside the per-frame draw loop.
 - Test on at least one native host before opening a PR.

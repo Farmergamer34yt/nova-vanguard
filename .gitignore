@@ -12,3 +12,6 @@ Thumbs.db
 # Local logs & personal saves
 *.log
 save.json
+
+# Website build
+site/

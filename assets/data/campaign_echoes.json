@@ -2,7 +2,7 @@
   "id": "echoes_of_the_past",
   "title": "NOVA VANGUARD: ECHOES OF THE PAST",
   "branch": "main",
-  "buildTag": "v9.5",
+  "buildTag": "v9.6",
   "theme": "The alien invasion is a manifestation of destructive nostalgia \u2014 an irresistible static freeze-frame of 'the good old days' threatening to trap humanity forever while the real world crumbles.",
   "acts": [
     {
@@ -211,7 +211,8 @@
       "startingDrafts": 1,
       "x2Fighter": false,
       "bossTitleOverride": "BIOMASS LEVIATHAN",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "none"
     },
     {
       "id": "e02",
@@ -255,7 +256,8 @@
       "startingDrafts": 1,
       "x2Fighter": false,
       "bossTitleOverride": "IRON DREADNOUGHT",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "meteors"
     },
     {
       "id": "e03",
@@ -304,7 +306,8 @@
       "roverWepStart": "M",
       "backdrop": "metro_burning",
       "roverBoss": "ignis",
-      "bossSprite": "rovers/boss_ignis"
+      "bossSprite": "rovers/boss_ignis",
+      "condition": "none"
     },
     {
       "id": "e04",
@@ -346,7 +349,8 @@
       ],
       "bossTitleOverride": "SURFACE WARDEN SIEGE-WALKER",
       "roverWepStart": "S",
-      "backdrop": "metro_burning"
+      "backdrop": "metro_burning",
+      "condition": "lightning"
     },
     {
       "id": "e05",
@@ -397,7 +401,8 @@
       "subterraBiome": "cryo",
       "gemQuota": 11,
       "startDraft": false,
-      "bossSprite": "subterra/boss_cryo"
+      "bossSprite": "subterra/boss_cryo",
+      "condition": "permafrost"
     },
     {
       "id": "e06",
@@ -443,7 +448,8 @@
       "subterraBiome": "cryo",
       "gemQuota": 12,
       "startDraft": false,
-      "bossSprite": "subterra/boss_excavator"
+      "bossSprite": "subterra/boss_excavator",
+      "condition": "quake"
     },
     {
       "id": "e07",
@@ -490,7 +496,8 @@
       "driftDistance": 1.0,
       "driftEvent": null,
       "startDraft": false,
-      "bossSprite": "drift/boss_warden"
+      "bossSprite": "drift/boss_warden",
+      "condition": "none"
     },
     {
       "id": "e08",
@@ -537,7 +544,8 @@
       "driftDistance": 1.0,
       "driftEvent": null,
       "startDraft": false,
-      "bossSprite": "drift/boss_blitz"
+      "bossSprite": "drift/boss_blitz",
+      "condition": "rushhour"
     },
     {
       "id": "e09",
@@ -591,7 +599,8 @@
       "startingDrafts": 2,
       "x2Fighter": false,
       "bossTitleOverride": "CRYSTAL EMPRESS",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "nebula"
     },
     {
       "id": "e10",
@@ -643,7 +652,8 @@
       "driftDistance": 1.0,
       "driftEvent": "rescue",
       "startDraft": false,
-      "bossSprite": "drift/boss_hydra"
+      "bossSprite": "drift/boss_hydra",
+      "condition": "night"
     },
     {
       "id": "e11",
@@ -687,7 +697,8 @@
       "roverWepStart": "S",
       "backdrop": "hangar_bay",
       "roverBoss": "hivemind",
-      "bossSprite": "rovers/boss_hivemind"
+      "bossSprite": "rovers/boss_hivemind",
+      "condition": "swarm"
     },
     {
       "id": "e12",
@@ -731,7 +742,8 @@
       "roverWepStart": "L",
       "backdrop": "hangar_bay",
       "roverBoss": "bastion",
-      "bossSprite": "rovers/boss_bastion"
+      "bossSprite": "rovers/boss_bastion",
+      "condition": "supply"
     },
     {
       "id": "e13",
@@ -773,7 +785,8 @@
       ],
       "bossTitleOverride": "PHANTOM CARRIER NODE",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "none"
     },
     {
       "id": "e14",
@@ -815,7 +828,8 @@
       ],
       "bossTitleOverride": "CYBER SPIDER",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "blackout"
     },
     {
       "id": "e15",
@@ -857,7 +871,8 @@
       ],
       "bossTitleOverride": "CHRONO SENTINEL NODE",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "overclock"
     },
     {
       "id": "e16",
@@ -899,7 +914,8 @@
       ],
       "bossTitleOverride": "VOID DEVOURER",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "ghostking"
     },
     {
       "id": "e17",
@@ -945,7 +961,8 @@
       "subterraBiome": "forge",
       "gemQuota": 13,
       "startDraft": true,
-      "bossSprite": "subterra/boss_magma"
+      "bossSprite": "subterra/boss_magma",
+      "condition": "quake"
     },
     {
       "id": "e18",
@@ -991,7 +1008,8 @@
       "subterraBiome": "void",
       "gemQuota": 13,
       "startDraft": true,
-      "bossSprite": "subterra/boss_gloom"
+      "bossSprite": "subterra/boss_gloom",
+      "condition": "infested"
     },
     {
       "id": "e19",
@@ -1040,7 +1058,8 @@
       "startingDrafts": 3,
       "x2Fighter": true,
       "bossTitleOverride": "VOID KRAKEN",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "solarwind"
     },
     {
       "id": "e20",
@@ -1084,7 +1103,8 @@
       "startingDrafts": 3,
       "x2Fighter": true,
       "bossTitleOverride": "SERAPH ARCHON",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "goldrush"
     },
     {
       "id": "e21",
@@ -1128,7 +1148,8 @@
       "startingDrafts": 3,
       "x2Fighter": true,
       "bossTitleOverride": "OMEGA SINGULARITY",
-      "backdrop": "orbit_static"
+      "backdrop": "orbit_static",
+      "condition": "meteors"
     },
     {
       "id": "e22",
@@ -1170,7 +1191,8 @@
       ],
       "bossTitleOverride": "CHRONO PHANTOM",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "surge"
     },
     {
       "id": "e23",
@@ -1217,7 +1239,8 @@
       ],
       "bossTitleOverride": "LOGIC GATE KEEPER",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "gilded"
     },
     {
       "id": "e24",
@@ -1263,7 +1286,8 @@
       "subterraBiome": "forge",
       "gemQuota": 14,
       "startDraft": true,
-      "bossSprite": "subterra/boss_crusher"
+      "bossSprite": "subterra/boss_crusher",
+      "condition": "gas"
     },
     {
       "id": "e25",
@@ -1309,7 +1333,8 @@
       "subterraBiome": "acid",
       "gemQuota": 14,
       "startDraft": true,
-      "bossSprite": "subterra/boss_leviathan"
+      "bossSprite": "subterra/boss_leviathan",
+      "condition": "goldvein"
     },
     {
       "id": "e26",
@@ -1356,7 +1381,8 @@
       "driftDistance": 1.1,
       "driftEvent": "convoy",
       "startDraft": true,
-      "bossSprite": "drift/boss_spectre"
+      "bossSprite": "drift/boss_spectre",
+      "condition": "rain"
     },
     {
       "id": "e27",
@@ -1403,7 +1429,8 @@
       "driftDistance": 1.1,
       "driftEvent": null,
       "startDraft": true,
-      "bossSprite": "drift/boss_juggernaut"
+      "bossSprite": "drift/boss_juggernaut",
+      "condition": "patrol"
     },
     {
       "id": "e28",
@@ -1450,7 +1477,8 @@
       "driftDistance": 1.2,
       "driftEvent": "bridge",
       "startDraft": true,
-      "bossSprite": "drift/boss_ravager"
+      "bossSprite": "drift/boss_ravager",
+      "condition": "skyway"
     },
     {
       "id": "e29",
@@ -1494,7 +1522,8 @@
       "roverWepStart": "L",
       "backdrop": "metro_burning",
       "roverBoss": "aegis",
-      "bossSprite": "rovers/boss_aegis"
+      "bossSprite": "rovers/boss_aegis",
+      "condition": "lightning"
     },
     {
       "id": "e30",
@@ -1538,7 +1567,8 @@
       "roverWepStart": "F",
       "backdrop": "metro_burning",
       "roverBoss": "artillery",
-      "bossSprite": "rovers/boss_artillery"
+      "bossSprite": "rovers/boss_artillery",
+      "condition": "blizzard"
     },
     {
       "id": "e31",
@@ -1580,7 +1610,8 @@
       ],
       "bossTitleOverride": "THE MAZE ARCHITECT",
       "labStartDraft": true,
-      "backdrop": "mainframe_grid"
+      "backdrop": "mainframe_grid",
+      "condition": "blackout"
     },
     {
       "id": "e32",
@@ -1626,7 +1657,8 @@
       "bossTitleOverride": "SOLAR CHERUB FLEET CORE",
       "backdrop": "orbit_static",
       "bossSprite": "bosses/solar_cherub_core",
-      "bossSignature": "cherub"
+      "bossSignature": "cherub",
+      "condition": "wingmen"
     },
     {
       "id": "e33",
@@ -1672,7 +1704,8 @@
       "bossTitleOverride": "ECLIPSE CARRIER TITAN",
       "backdrop": "orbit_static",
       "bossSprite": "bosses/eclipse_carrier",
-      "bossSignature": "carrier"
+      "bossSignature": "carrier",
+      "condition": "nebula"
     },
     {
       "id": "e34",
@@ -1716,7 +1749,8 @@
       "roverWepStart": "T",
       "backdrop": "metro_burning",
       "roverBoss": "warmaster",
-      "bossSprite": "rovers/boss_warmaster"
+      "bossSprite": "rovers/boss_warmaster",
+      "condition": "lowgrav"
     },
     {
       "id": "e35",
@@ -1762,7 +1796,8 @@
       "subterraBiome": "citadel",
       "gemQuota": 15,
       "startDraft": true,
-      "bossSprite": "subterra/boss_memory"
+      "bossSprite": "subterra/boss_memory",
+      "condition": "none"
     },
     {
       "id": "e36",
@@ -1809,7 +1844,8 @@
       "driftDistance": 1.9,
       "driftEvent": "collapse",
       "startDraft": true,
-      "bossSprite": "drift/phantom_racer"
+      "bossSprite": "drift/phantom_racer",
+      "condition": "none"
     },
     {
       "id": "e37",
@@ -1856,7 +1892,8 @@
       "driftDistance": 1.2,
       "driftEvent": null,
       "startDraft": true,
-      "bossSprite": "drift/boss_infernal"
+      "bossSprite": "drift/boss_infernal",
+      "condition": "patrol"
     },
     {
       "id": "e38",
@@ -1931,7 +1968,8 @@
       "x2Fighter": true,
       "bossTitleOverride": "ASTRAL ECLIPSE // WORLD-EATER",
       "backdrop": "eclipse_climax",
-      "outroBackdrop": "dawn_tomorrow"
+      "outroBackdrop": "dawn_tomorrow",
+      "condition": "wingmen"
     }
   ],
   "interludes": [

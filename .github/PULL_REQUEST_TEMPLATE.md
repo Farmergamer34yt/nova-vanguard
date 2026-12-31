@@ -1,8 +1,8 @@
-## Summary
-- Briefly explain what this PR adds or fixes.
+## What changes
+<!-- What does this add or fix, and how does it feel to play? -->
 
-## Platform Testing
-- [ ] macOS (`./scripts/build-macos.sh`)
-- [ ] Linux (`./scripts/build-linux.sh`)
-- [ ] Windows (`.\scripts\build-windows.ps1`)
-- [ ] Docs updated (if applicable)
+## Checks
+- [ ] `make test` passes
+- [ ] `make docs` was run if anything in `assets/data`, `assets/sprites` or `CHANGELOG.md` changed
+- [ ] Played on at least one of: macOS, Windows, Linux, browser (`make dev`)
+- [ ] Visible changes include a screenshot or clip

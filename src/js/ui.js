@@ -9,6 +9,8 @@ window.NV_UI = (() => {
   const ROGUE   = window.NV_ROGUELIKE;
   const CS      = window.NV_CUTSCENES;
   const CAMP    = window.NV_CAMPAIGN;
+  const FX      = window.NV_FX;
+  const DIR     = window.NV_DIRECTOR;
 
   const overlay = document.getElementById('menu-overlay');
   const dbgOverlay = document.getElementById('debug-overlay');
@@ -33,6 +35,7 @@ window.NV_UI = (() => {
     subterra: document.getElementById('screen-subterra'),
     drift:    document.getElementById('screen-drift'),
     credits:  document.getElementById('screen-credits'),
+    link:     document.getElementById('screen-link'),
     controls: document.getElementById('screen-controls'),
     mods:     document.getElementById('screen-mods'),
     savecode: document.getElementById('screen-savecode'),
@@ -48,6 +51,7 @@ window.NV_UI = (() => {
 
   function showScreen(name) {
     PREV.clearAll(); banishArmed = false; resetArmed = false;
+    if (!screens[name].classList.contains('active') || !overlay.classList.contains('visible')) FX.wipe(name === 'campaign' || name === 'campvictory' ? '#ffd447' : '#2b55c8');
     overlay.classList.add('visible');
     for (const k of Object.keys(screens)) screens[k].classList.toggle('active', k === name);
     if (name === 'home') { AUDIO.playBgm('bgm_menu', 1.2); renderHome(); }
@@ -64,6 +68,7 @@ window.NV_UI = (() => {
     else if (name === 'campaign') CAMP.renderHub();
     else if (name === 'subterra') renderGarage('subterra');
     else if (name === 'drift') renderGarage('drift');
+    else if (name === 'link') renderLink();
     else if (name === 'controls') renderControls();
     else if (name === 'mods') renderMods();
     else if (name === 'savecode') renderSaveCode();
@@ -87,8 +92,8 @@ window.NV_UI = (() => {
     const steps = [
       [25, 'Warming Orbital, Rover, Labyrinth, Subterra & Drift engines...'],
       [55, 'Mapping 5 Skill Webs & 188 Power-Ups...'],
-      [82, 'Loading 31 Scores & 38 Campaign Missions...'],
-      [100, 'NOVA VANGUARD v9.5 ONLINE!']
+      [82, 'Linking the squad across 38 missions...'],
+      [100, 'NOVA VANGUARD v9.6 ONLINE!']
     ];
     let idx = 0;
     function step() {
@@ -117,7 +122,8 @@ window.NV_UI = (() => {
     const cls = getActiveClass(), veh = getActiveVehicle(), rov = getActiveRover(), mast = STORE.getClassMastery(cls.id);
     document.getElementById('home-ship-name').textContent = `${cls.name.toUpperCase()} • ${veh.name.toUpperCase()}`;
     document.getElementById('home-loadout-sub').textContent = `Rover: ${rov ? rov.name : 'MK-I Pathfinder'} • Class Mastery Lv.${mast.lv}`;
-    document.getElementById('home-cos-sub').textContent = `5 Full Modes • 173 Skill Nodes • 38 Missions`;
+    document.getElementById('home-cos-sub').textContent = `★ ${CAMP.totalStars()}/114 campaign stars`;
+    renderHomeHero();
     document.getElementById('home-story-prog').textContent = `${d.completedStory.length}/${CFG.STORY_MISSIONS.length}`;
     const cTot = ((CFG.CAMPAIGN_ECHOES && CFG.CAMPAIGN_ECHOES.levels) || []).length;
     const cDone = (d.campaignEchoesDone || []).length;
@@ -490,6 +496,39 @@ window.NV_UI = (() => {
 
   // IN-APP BUG REPORTER
 
+  // ---------------- HOME: campaign hero panel, live mode tiles, daily gauntlet ----------------
+  const MODE_META = { ORBITAL: ['🚀 ORBITAL', '#ff3355'], ROVER: ['🛞 ROVER', '#00ffdd'], LABYRINTH: ['🟡 LABYRINTH', '#ffe038'], SUBTERRA: ['⛏ SUBTERRA', '#ff7a1a'], DRIFT: ['🏎 DRIFT', '#ff44ee'] };
+  function renderHomeHero() {
+    const lv = CAMP.getNext(), rm = lv ? CAMP.getRoleMeta(lv.role) : null, all = CFG.CAMPAIGN_ECHOES.levels.length, done = (STORE.get().campaignEchoesDone || []).length;
+    document.getElementById('hero-next').textContent = done >= all ? 'WAR WON — REPLAY FOR STARS' : (done ? 'CONTINUE' : 'BEGIN') + ': ' + (lv ? lv.title : ''); document.getElementById('hero-sub').textContent = lv ? `${rm.name} vs ${lv.bossName}` : '';
+    document.getElementById('hero-fill').style.width = `${done / Math.max(1, all) * 100}%`;
+    const dy = DIR.daily(), b = document.getElementById('btn-daily'); b.innerHTML = `<b style="color:#ffd447">◆ DAILY GAUNTLET</b> &nbsp;${MODE_META[dy.mode][0]} × <span style="color:${dy.cond.color}">${dy.cond.icon} ${dy.cond.name}</span> &nbsp;<span class="loadout-tag">${dy.done ? '✓ DONE TODAY' : 'RANK B: +' + dy.reward + '✦'}</span>`;
+    const p = DIR.partner(); document.getElementById('home-link-lbl').textContent = `SQUAD LINK: ${DIR.LINKS[p].who.replace('THE ', '')}`;
+  }
+  // Tiny live scenes so each mode sells itself
+  function drawTile(cv, m, t) {
+    const g = cv.getContext('2d'), w = 100, h = 62; g.setTransform(2, 0, 0, 2, 0, 0); g.imageSmoothingEnabled = false; const S = (k, x, y, sw, sh) => { const i = SPR.getSprite(k), iw = i.naturalWidth || i.width, ih = i.naturalHeight || i.height, s = Math.min(sw / iw, sh / ih); g.drawImage(i, x - iw * s / 2, y - ih * s / 2, iw * s, ih * s); };
+    if (m === 'ORBITAL') { g.fillStyle = '#07061a'; g.fillRect(0, 0, w, h); g.fillStyle = '#9fb4ff'; for (let i = 0; i < 18; i++) g.fillRect((i * 37) % w, (i * 23 + t * (20 + i % 3 * 18)) % h, 1.5, 1.5); for (let i = 0; i < 4; i++) S(['enemies/void_eye', 'enemies/cinder_wasp'][i % 2], 20 + i * 20 + Math.sin(t * 2) * 6, 12 + (i % 2) * 5, 14, 12); const x = 50 + Math.sin(t * 1.6) * 26; g.fillStyle = '#38e8ff'; for (let k = 0; k < 3; k++) g.fillRect(x - 1, 44 - ((t * 70 + k * 14) % 40), 2, 6); S('ships/x2_fighter', x, 50, 20, 18); }
+    else if (m === 'ROVER') { g.fillStyle = '#1a0b10'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a151a'; for (let i = 0; i < 6; i++) { const x = ((i * 26 - t * 12) % 156 + 156) % 156 - 26; g.beginPath(); g.moveTo(x, 48); g.lineTo(x + 18, 24 + i % 3 * 5); g.lineTo(x + 36, 48); g.fill(); } g.fillStyle = '#ff6622'; g.fillRect(0, 48, w, 2); g.fillStyle = '#2a1014'; g.fillRect(0, 50, w, 12); S('rovers/rov_goliath', 26, 42 - Math.abs(Math.sin(t * 2.4)) * 9, 28, 18); g.fillStyle = '#ffe44d'; for (let k = 0; k < 3; k++) g.fillRect(42 + (t * 60 + k * 14) % 38, 38, 5, 2); S('rovers/boss_ignis', 86, 38 + Math.sin(t * 5), 24, 26); }
+    else if (m === 'LABYRINTH') { g.fillStyle = '#040514'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2b78ff'; g.lineWidth = 2; g.strokeRect(5, 5, 90, 14); g.strokeRect(5, 43, 90, 14); const k = (t * 0.32) % 1, x = -10 + k * 125; g.fillStyle = '#ffe89a'; for (let i = 8; i < 98; i += 9) if (i > x + 4) g.fillRect(i, 30, 2.5, 2.5); g.fillStyle = '#ffe038'; const mo = 0.15 + Math.abs(Math.sin(t * 12)) * 0.55; g.beginPath(); g.moveTo(x, 31); g.arc(x, 31, 8, mo, 6.283 - mo); g.fill(); S('labyrinth/ghost_red', x - 24, 31, 15, 15); S('labyrinth/ghost_cyan', x - 41, 31, 15, 15); }
+    else if (m === 'SUBTERRA') { g.fillStyle = '#4a2018'; g.fillRect(0, 0, w, h); g.fillStyle = '#3b1815'; g.fillRect(0, 34, w, 28); const x = (t * 20) % 130 - 12; g.fillStyle = '#0f0506'; g.fillRect(0, 22, Math.max(0, x), 17); [['#00ffdd', 22, 10], ['#ffd447', 58, 50], ['#ff44ee', 84, 12]].forEach(([c, a, b]) => { g.fillStyle = c; g.globalAlpha = 0.65 + 0.35 * Math.sin(t * 4 + a); g.beginPath(); g.moveTo(a, b - 5); g.lineTo(a + 4, b); g.lineTo(a, b + 5); g.lineTo(a - 4, b); g.fill(); g.globalAlpha = 1; }); S('subterra/rig_mole', x, 30 + Math.sin(t * 40) * 0.5, 22, 16); S('subterra/burrower', x - 34, 31, 13, 12); }
+    else { g.fillStyle = '#3a0d5c'; g.fillRect(0, 0, w, 28); g.fillStyle = '#ffb347'; g.beginPath(); g.arc(50, 28, 13, Math.PI, 0); g.fill(); g.fillStyle = '#12082e'; g.fillRect(0, 28, w, 34); g.fillStyle = '#1a1636'; g.beginPath(); g.moveTo(46, 28); g.lineTo(54, 28); g.lineTo(92, 62); g.lineTo(8, 62); g.fill(); for (let i = 0; i < 6; i++) { const k = ((t * 1.3 + i / 6) % 1), y = 28 + k * k * 34, q = k * k; g.fillStyle = i % 2 ? '#ff2dbe' : '#00ffdd'; g.fillRect(50 - 5 - q * 38, y, 2 + q * 5, 1 + q * 4); g.fillRect(50 + 4 + q * 36, y, 2 + q * 5, 1 + q * 4); } S('drift/car_comet', 50 + Math.sin(t * 1.4) * 16, 52, 28, 17); }
+  }
+  let tileT = 0;
+  function tickTiles(dt) { tileT += dt; document.querySelectorAll('.mode-tile canvas').forEach(c => drawTile(c, c.dataset.mode, tileT)); const cv = document.getElementById('hero-canvas'), g = cv.getContext('2d'), w = 250, h = 76; g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; const lv = CAMP.getNext(); ['pilot', 'soldier', 'hacker', 'miner', 'driver'].forEach((id, i) => { const on = lv && lv.role === id, y = 40 + Math.sin(tileT * 2.2 + i * 0.8) * 2.5 - (on ? 5 : 0), z = on ? 50 : 38; g.globalAlpha = on ? 1 : 0.8; g.drawImage(SPR.getSprite(`portraits/${id}${(tileT + i * 0.9) % 3.6 > 3.45 ? '_blink' : (on ? '_happy' : '')}`), 27 + i * 49 - z / 2, y - z / 2, z, z); }); g.globalAlpha = 1; }
+
+  // SQUAD LINK picker
+  function renderLink() {
+    const box = document.getElementById('link-list'), d = STORE.get(); box.innerHTML = '';
+    for (const [id, L] of Object.entries(DIR.LINKS)) {
+      const open = DIR.unlocked(id), on = d.squadLink === id, lv = DIR.bondLv(id), src = CFG.CAMPAIGN_ECHOES.levels.find(l => l.id === L.after), row = document.createElement('div'); row.className = 'loadout-row' + (on ? ' equipped' : ''); if (!open) row.style.opacity = '0.55';
+      row.innerHTML = `<div class="item-swatch" style="border-color:${L.color}"><canvas width="84" height="84" style="width:42px;height:42px;"></canvas></div><div class="loadout-body"><div class="loadout-title" style="color:${L.color}">${L.who} <span class="loadout-tag">BOND ${lv}/5</span></div><div class="loadout-meta"><b>${L.name}:</b> ${L.desc}${open ? (lv > 1 ? ` Bond bonus +${(lv - 1) * 15}%.` : '') : `<br>Clear ${src ? src.title : ''} to unlock.`}</div></div><div class="loadout-act"></div>`;
+      const g = row.querySelector('canvas').getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(SPR.getSprite(`portraits/${id}${on ? '_happy' : ''}`), 0, 0, 84, 84);
+      const b = document.createElement('button'); b.className = 'item-btn' + (on ? ' btn-equipped' : (open ? '' : ' btn-locked')); b.textContent = on ? '✓ LINKED' : (open ? 'LINK' : '🔒'); b.disabled = on || !open; b.onclick = () => { d.squadLink = id; STORE.save(); AUDIO.playSfx('assist', 0.7); renderLink(); }; row.querySelector('.loadout-act').appendChild(b); box.appendChild(row);
+    }
+  }
+  function launchMode(modeId) { lastLaunchMode = modeId.toLowerCase(); lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); launch[lastLaunchMode](); }
+
   // LAUNCHPADS: one renderer for the Miner's rigs and the Driver's cars
   const GARAGE = {
     subterra: { list: () => CFG.SUBTERRA.rigs, owned: 'ownedRigs', eq: 'equippedRig', box: 'rig-list', tag: r => `HP:${r.hp} DRILL:${r.drill.toFixed(2)}` },
@@ -516,7 +555,7 @@ window.NV_UI = (() => {
   }
 
   // KEY REBINDING
-  const BINDS = [['a', 'Move Left'], ['d', 'Move Right'], ['w', 'Up / Aim Up / Nitro'], ['s', 'Down / Brake'], [' ', 'Fire / Pressure Wave / Drift'], ['k', 'Rover Jump'], ['shift', 'Dash / Overclock / Nitro'], ['e', 'Skill / Sonar / EMP'], ['b', 'Bomb / Mortar / Rocket'], ['p', 'Pause']];
+  const BINDS = [['a', 'Move Left'], ['d', 'Move Right'], ['w', 'Up / Aim Up / Nitro'], ['s', 'Down / Brake'], [' ', 'Fire / Pressure Wave / Drift'], ['k', 'Rover Jump'], ['shift', 'Dash / Overclock / Nitro'], ['e', 'Skill / Sonar / EMP'], ['b', 'Bomb / Mortar / Rocket'], ['r', 'Squad Link Assist'], ['p', 'Pause']];
   const RESERVED = ['escape', 'enter', 'tab', 'f8', 'f9', 'meta', 'control', 'alt', '1', '2', '3', '4', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'q', 'j', 'i', 'l', 'z'];
   const keyName = (k) => k === ' ' ? 'SPACE' : k.toUpperCase();
   function renderControls() {
@@ -845,22 +884,26 @@ window.NV_UI = (() => {
     else if (summary.ascUnlocked) { ru.textContent = `🏆 ASCENSION ${summary.ascUnlocked} UNLOCKED!`; ru.classList.add('show'); }
     else if (summary.rankResult && summary.rankResult.leveledUp) { ru.textContent = `★ RANK UP! ${summary.rankResult.newRank.name} (+${summary.rankResult.bonusCredits}✦)`; ru.classList.add('show'); }
     else ru.classList.remove('show');
-    showScreen('gameover');
+    const gr = summary.grade, gb = document.getElementById('go-grade');
+    gb.innerHTML = gr ? `<div class="grade-rank" style="color:${gr.color}">${gr.rank}</div><div><b>STYLE RANK</b><br>${gr.hits} hit${gr.hits === 1 ? '' : 's'} taken${gr.condition ? ' • ' + gr.condition : ''}${gr.daily ? `<br><b style="color:#ffd447">◆ DAILY GAUNTLET CLEARED +${gr.daily}✦</b>` : ''}</div>` : '';
+    showScreen('gameover'); countUp(document.getElementById('go-credits'), summary.creditsEarned, '+', ' ✦'); countUp(document.getElementById('go-xp'), summary.xpEarned, '+', ' XP');
+    if (summary.victory) FX.confetti(270, 200, '#ffd447', 60);
   }
+  function countUp(el, n, a, b) { const t0 = performance.now(); (function f() { const k = Math.min(1, (performance.now() - t0) / 900); el.textContent = `${a}${Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString()}${b}`; if (k < 1) setTimeout(f, 30); })(); }
 
   function tickPreview(dt) {
     CS.tick(dt);
     if (!overlay.classList.contains('visible')) return;
     PREV.tick(dt, true);
     WEB.render(dt);
-    CAMP.tickCredits(dt);
+    CAMP.tickCredits(dt); CAMP.tickMap(dt);
     previewPhase += dt;
     if (screens.nexus.classList.contains('active')) {
       drawSubterraPreview(document.getElementById('nexus-maze-canvas'), previewPhase, true);
       return;
     }
     if (!screens.home.classList.contains('active')) return;
-    drawSubterraPreview(document.getElementById('nexus-mini-canvas'), previewPhase, false);
+    tickTiles(dt);
 
     const pc = document.getElementById('preview-canvas'), g = pc.getContext('2d');
     g.clearRect(0, 0, pc.width, pc.height);
@@ -889,6 +932,7 @@ window.NV_UI = (() => {
     document.getElementById('btn-open-play').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('play'); };
     document.getElementById('btn-open-nexus').onclick = () => { AUDIO.playSfx('nexus_chime', 0.7); showScreen('nexus'); };
     const go = (id, screen) => { document.getElementById(id).onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen(screen); }; };
+    document.getElementById('btn-open-labyrinth').onclick = () => { AUDIO.playSfx('wakka', 0.85); launchMode('LABYRINTH'); }; document.getElementById('btn-daily').onclick = () => launch.daily(); go('btn-open-link', 'link'); go('btn-link-back', 'home');
     go('btn-open-subterra', 'subterra'); go('btn-open-drift', 'drift'); go('btn-nex-subterra', 'subterra'); go('btn-nex-drift', 'drift'); go('btn-nexus-play-cs', 'subterra');
     go('btn-nex-conv', 'campaign'); go('btn-story-convergence', 'campaign'); go('btn-set-controls', 'controls'); go('btn-set-savecode', 'savecode'); go('btn-set-modmgr', 'mods');
     for (const id of ['btn-controls-back', 'btn-mods-back', 'btn-savecode-back']) go(id, 'settings'); go('btn-credits-back', 'campaign');
@@ -897,10 +941,9 @@ window.NV_UI = (() => {
     document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
     document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
-    document.getElementById('btn-open-labyrinth').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
     document.getElementById('btn-nex-lab').onclick = () => { AUDIO.ensureWebAudio(); AUDIO.playSfx('wakka', 0.85); lastLaunchMode = 'labyrinth'; hideOverlay(); if (onLaunchLabCb) onLaunchLabCb(); };
     document.getElementById('btn-open-story').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('story'); };
-    document.getElementById('btn-open-campaign').onclick = () => { AUDIO.playSfx('nexus_chime', 0.75); showScreen('campaign'); };
+    document.getElementById('btn-open-campaign').onclick = () => { CAMP.setTab('map'); AUDIO.playSfx('nexus_chime', 0.75); showScreen('campaign'); };
     document.getElementById('btn-open-hangar').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('hangar'); };
     document.getElementById('btn-open-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
     document.getElementById('btn-go-tree').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('tree'); };
@@ -940,7 +983,7 @@ window.NV_UI = (() => {
   }
 
   return {
-    init, showScreen, hideOverlay, syncCredits, showDraft, showLabyrinthDraft, showModeDraft, captureKey, isCapturingKey: () => capturing !== null, isMenuOpen: () => overlay.classList.contains('visible'), pickDraftIndex, showEventScreen, showGameOver,
+    init, launchMode, showScreen, hideOverlay, syncCredits, showDraft, showLabyrinthDraft, showModeDraft, captureKey, isCapturingKey: () => capturing !== null, isMenuOpen: () => overlay.classList.contains('visible'), pickDraftIndex, showEventScreen, showGameOver,
     tickPreview, toggleDebug, openBugReport, getActiveClass, getActiveVehicle, getActiveRover,
     isDraftOpen: () => overlay.classList.contains('visible') && screens.draft.classList.contains('active'),
     isDebugOpen: () => dbgOverlay.classList.contains('visible')

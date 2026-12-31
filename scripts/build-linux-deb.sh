@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="9.5.0"
+VERSION="9.6.0"
 ARCH="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
 SRC_DIST="$ROOT/dist/NovaVanguard-Linux-x64"
 DEB_STAGE="$ROOT/dist/_deb_stage"

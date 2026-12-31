@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the website data matches the game
+        run: node tools/build-docs.mjs --check
       - run: node tools/smoke-test.mjs
 
   build-macos:

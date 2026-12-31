@@ -172,7 +172,7 @@ window.NV_AUDIO = (() => {
     else location.reload();
   }
 
-  if (isHttpBridge()) setTimeout(preloadAllSfx, 150);
+  if (isHttpBridge() || window.__NATIVE_HOST__ === 'web') setTimeout(preloadAllSfx, 150);
 
   return { syncSettings, ensureWebAudio, playSfx, playBgm, stopBgm, testAudio, openCustom, reloadAssets };
 })();

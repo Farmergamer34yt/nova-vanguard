@@ -5,6 +5,8 @@ window.NV_LABYRINTH = (() => {
   const STORE = window.NV_STORAGE;
   const AUDIO = window.NV_AUDIO;
   const SPR   = window.NV_SPRITES;
+  const DIR   = window.NV_DIRECTOR;
+  const FX    = window.NV_FX;
 
   const W = 540, H = 720;
   const TILE = 32;
@@ -48,7 +50,7 @@ window.NV_LABYRINTH = (() => {
   let decoys = [];      // { x, y, life }
   let particles = [];
   let pacTrail = [];
-  let startGrace = 0;
+  let startGrace = 0, rushT = 0, hpMult = 1;
   let popups = [];
   let boss = null;      // { spec, x, y, hp, maxHp, switches:[{x,y,on}], vulnerableTimer, laserAng, laserCd, flash }
   let portal = null;    // { x, y }
@@ -79,7 +81,7 @@ window.NV_LABYRINTH = (() => {
     }
   }
   function earnStar(base) {
-    const mult = 1 + effStat('labLoot') + (baseBonuses.credit || 0);
+    const mult = 1 + effStat('labLoot') + (baseBonuses.credit || 0) + (DIR.has('gilded') ? 1 : 0);
     const amt = Math.max(1, Math.round(base * mult));
     runCredits += amt; STORE.addCredits(amt);
     const csEl = document.getElementById('cs-val');
@@ -192,7 +194,7 @@ window.NV_LABYRINTH = (() => {
     // 8. Spawn Hunter Ghosts patrolling the mega-maze!
     const gSprites = ['labyrinth/ghost_red', 'labyrinth/ghost_pink', 'labyrinth/ghost_cyan', 'labyrinth/ghost_amber'];
     const gCols = ['#ff2a55', '#ff66dd', '#00ffdd', '#ffaa22'];
-    const gCount = Math.min(12, 5 + fl * 2);
+    const gCount = Math.min(12, 5 + fl * 2 + (DIR.has('gilded') ? 2 : 0));
     const spawnPts = [[3,3],[COLS-4,3],[3,ROWS-4],[COLS-4,ROWS-4],[10,5],[COLS-11,5],[6,22],[COLS-7,22],[18,5],[8,14],[COLS-9,14],[18,22]];
     for (let k = 0; k < gCount; k++) {
       const [gc, gr] = spawnPts[k % spawnPts.length];
@@ -204,6 +206,8 @@ window.NV_LABYRINTH = (() => {
         state: 'CHASE', speed: 108 + fl * 11 + (k % 3) * 8, respawnCd: 0, isBossMinion: false
       });
     }
+
+    if (DIR.has('ghostking')) ghosts.push({ x: 18.5 * TILE, y: 5.5 * TILE, homeX: 18.5 * TILE, homeY: 5.5 * TILE, dir: 1, sprite: 'labyrinth/ghost_king', color: '#ff44ee', state: 'CHASE', speed: 142 + fl * 6, respawnCd: 0, isBossMinion: false, king: true });
 
     // 9. Setup Boss Chamber Challenge!
     const bList = (CFG.LABYRINTH && CFG.LABYRINTH.bosses) || [{ id:'neon_warden', name:'THE NEON WARDEN', color:'#ff2a55', challenge:'ACTIVATE 4 CIRCUIT SWITCHES!', switches:4, coreHp:3, bounty:320 }];
@@ -221,15 +225,15 @@ window.NV_LABYRINTH = (() => {
     const effSpec = bossNameOverride ? { ...bSpec, name: bossNameOverride } : bSpec;
     boss = {
       spec: effSpec, x: bx0, y: by0, originX: bx0, originY: by0,
-      hp: bSpec.coreHp + Math.floor((fl - 1) / 7),
-      maxHp: bSpec.coreHp + Math.floor((fl - 1) / 7),
+      hp: Math.max(1, Math.round((bSpec.coreHp + Math.floor((fl - 1) / 7)) * hpMult)),
+      maxHp: Math.max(1, Math.round((bSpec.coreHp + Math.floor((fl - 1) / 7)) * hpMult)),
       switches, vulnerableTimer: 0, laserAng: 0, laserHot: 0,
       pulseR: 0, pulseCd: 2.4, teleCd: 3.6, flash: 0, chillHit: 0
     };
   }
 
   function start(opts) {
-    active = true; paused = false; tGlobal = 0; shakeT = 0;
+    active = true; paused = false; tGlobal = 0; shakeT = 0; rushT = 0; hpMult = (opts && opts.hpMult) || 1;
     floorNum = (opts && opts.floor) || 1;
     onFinishCb = (opts && opts.onFinish) || null;
     onDraftCb = (opts && opts.onDraft) || null;
@@ -240,7 +244,7 @@ window.NV_LABYRINTH = (() => {
     runBonuses = {};
     pac.maxLives = 3 + effStat('labLives');
     pac.lives = pac.maxLives;
-    pac.shields = effStat('labShield');
+    pac.shields = effStat('labShield') + ((opts && opts.bonusShield) || 0);
     pac.dashCd = 0; pac.dashTimer = 0; pac.blastCd = 0; pac.freezeTimer = 0; pac.speedBuff = 0;
     runScore = 0; runCredits = 0; ghostsEatenRun = 0; bossesDefeatedRun = 0; combo = 0; comboTimer = 0;
 
@@ -289,7 +293,7 @@ window.NV_LABYRINTH = (() => {
       if (effStat('labHitFreeze') > 0) pac.freezeTimer = Math.max(pac.freezeTimer, effStat('labHitFreeze'));
       return;
     }
-    pac.lives--; pac.invuln = 2.0; shakeT = 0.35; combo = 0;
+    DIR.hit(); pac.lives--; pac.invuln = 2.0; shakeT = 0.35; combo = 0;
     AUDIO.playSfx('player_die', 0.95);
     spawnPt(pac.x, pac.y, ['#ffe038', '#ff3355', '#fff'], 22);
     if (pac.lives <= 0) {
@@ -343,7 +347,8 @@ window.NV_LABYRINTH = (() => {
   }
 
   function eatGhost(g) {
-    g.state = 'DEAD'; g.respawnCd = 5.5;
+    g.state = 'DEAD'; g.respawnCd = g.king ? 14 : 5.5; g.respawnMax = g.respawnCd; DIR.style(g.king ? 150 : 32); FX.shock(g.x - camX, g.y - camY, g.color, g.king ? 190 : 80, 0.35);
+    if (g.king) { runScore += 4000; const b = earnStar(140); addPop(g.x, g.y - 30, `♛ KING'S RANSOM +${b}✦`, '#ffd447'); FX.confetti(g.x - camX, g.y - camY, '#ffd447', 26); }
     ghostsEatenRun++; combo++; comboTimer = 4.0;
     const d = STORE.get(); d.stats.ghostsEaten = (d.stats.ghostsEaten || 0) + 1;
     const pts = 400 * Math.min(8, combo);
@@ -373,9 +378,11 @@ window.NV_LABYRINTH = (() => {
     }
     if (pac.freezeTimer > 0) pac.freezeTimer = Math.max(0, pac.freezeTimer - dt);
     if (pac.speedBuff > 0) pac.speedBuff = Math.max(0, pac.speedBuff - dt);
-    if (pac.dashCd > 0) pac.dashCd = Math.max(0, pac.dashCd - dt);
+    if (rushT > 0) { rushT -= dt; pac.invuln = Math.max(pac.invuln, 0.1); }
+    const cdt = dt * (DIR.has('surge') ? 2 : 1), haste = DIR.has('overclock') ? 1.2 : 1;
+    if (pac.dashCd > 0) pac.dashCd = Math.max(0, pac.dashCd - cdt);
     if (pac.dashTimer > 0) pac.dashTimer = Math.max(0, pac.dashTimer - dt);
-    if (pac.blastCd > 0) pac.blastCd = Math.max(0, pac.blastCd - dt);
+    if (pac.blastCd > 0) pac.blastCd = Math.max(0, pac.blastCd - cdt);
     if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
 
     // Input Direction Buffering (ultra-smooth Pac-Man cornering!)
@@ -390,7 +397,7 @@ window.NV_LABYRINTH = (() => {
 
     // Move Player along grid with smooth corner assist!
     const chillSlow = (boss && boss.chillHit > 0) ? 0.58 : 1.0;
-    const baseSpd = 152 * chillSlow * (1 + effStat('labSpd')) * (pac.dashTimer > 0 ? 2.25 : 1) * (pac.speedBuff > 0 ? 1.35 : 1) * (pac.frenzy > 0 ? 1.12 : 1);
+    const baseSpd = 152 * haste * (rushT > 0 ? 1.45 : 1) * chillSlow * (1 + effStat('labSpd')) * (pac.dashTimer > 0 ? 2.25 : 1) * (pac.speedBuff > 0 ? 1.35 : 1) * (pac.frenzy > 0 ? 1.12 : 1);
     const curC = Math.floor(pac.x / TILE), curR = Math.floor(pac.y / TILE);
     const centerX = (curC + 0.5) * TILE, centerY = (curR + 0.5) * TILE;
 
@@ -427,7 +434,7 @@ window.NV_LABYRINTH = (() => {
     }
 
     // Fog-of-War Exploration Reveal around Player!
-    const visR = 5;
+    const visR = DIR.has('blackout') ? 3 : 5;
     for (let rr = Math.max(0, pR - visR); rr <= Math.min(ROWS - 1, pR + visR); rr++) {
       for (let cc = Math.max(0, pC - visR); cc <= Math.min(COLS - 1, pC + visR); cc++) explored[idx(cc, rr)] = 1;
     }
@@ -441,7 +448,7 @@ window.NV_LABYRINTH = (() => {
         if (tv === 2 || tv === 3) {
           grid[idx(cc, rr)] = 0;
           pelletsEaten++;
-          runScore += tv === 3 ? 150 : 20;
+          runScore += (tv === 3 ? 150 : 20) * (DIR.has('blackout') ? 2 : 1); DIR.style(tv === 3 ? 18 : 1.5);
           earnStar(tv === 3 ? 8 : 1);
           if (effStat('labPelletShd') > 0 && ++pac.pelletSiphonCnt >= effStat('labPelletShd')) {
             pac.pelletSiphonCnt = 0; pac.shields = Math.min(6, pac.shields + 1);
@@ -472,7 +479,7 @@ window.NV_LABYRINTH = (() => {
       inBossRoom = true;
       AUDIO.playSfx('boss_warn', 1.0);
       AUDIO.playBgm('bgm_labyrinth_boss', 1.15);
-      addPop(boss.x, boss.y - 36, `⚠ ${boss.spec.name}! ⚠`, boss.spec.color);
+      FX.bossCard({ name: boss.spec.name, sub: boss.spec.challenge, color: boss.spec.color, sprite: boss.spec.sprite }); pac.invuln = Math.max(pac.invuln, 2);
       // Spawn 2 Arena Guardian Ghosts inside the Boss Chamber!
       for (const ox of [-96, 96]) {
         ghosts.push({
@@ -525,7 +532,7 @@ window.NV_LABYRINTH = (() => {
         continue;
       }
       if (pac.freezeTimer > 0) continue;
-      const gSpd = g.speed * slowMult * (g.state === 'SCARED' ? 0.62 : 1.0);
+      const gSpd = g.speed * haste * slowMult * (g.state === 'SCARED' ? 0.62 : 1.0);
       const gc = Math.floor(g.x / TILE), gr = Math.floor(g.y / TILE);
       const gcx = (gc + 0.5) * TILE, gcy = (gr + 0.5) * TILE;
 
@@ -630,7 +637,7 @@ window.NV_LABYRINTH = (() => {
       let allOn = true;
       for (const sw of boss.switches) {
         if (!sw.on && Math.hypot(pac.x - sw.x, pac.y - sw.y) < 24) {
-          sw.on = true; AUDIO.playSfx('lab_switch', 0.95);
+          sw.on = true; DIR.style(22); FX.shock(sw.x - camX, sw.y - camY, '#00ffdd', 90, 0.4); AUDIO.playSfx('lab_switch', 0.95);
           spawnPt(sw.x, sw.y, ['#00ffdd', '#ffe038'], 14);
           addPop(sw.x, sw.y - 16, 'SWITCH ONLINE!', '#00ffdd');
         }
@@ -667,7 +674,7 @@ window.NV_LABYRINTH = (() => {
           pac.y = boss.y + 72; pac.invuln = 1.2;
 
           if (boss.hp <= 0) {
-            bossDefeated = true; bossesDefeatedRun++;
+            bossDefeated = true; bossesDefeatedRun++; DIR.style(160); FX.bossDown(boss.x - camX, boss.y - camY, boss.spec.color);
             const d = STORE.get();
             d.stats.labBossesSlain = (d.stats.labBossesSlain || 0) + 1;
             d.stats.labyrinthClears = (d.stats.labyrinthClears || 0) + 1;
@@ -691,8 +698,8 @@ window.NV_LABYRINTH = (() => {
       if (singleFloorClear) { AUDIO.playSfx('extract', 1.0); finishRun(true); return; }
       floorNum++;
       AUDIO.playSfx('extract', 1.0);
-      startGrace = 0.25; pacTrail = [];
-    generateFloor(floorNum);
+      startGrace = 0.25; pacTrail = []; DIR.nextFloor(); FX.wipe('#ffe038', true);
+      generateFloor(floorNum);
       AUDIO.playBgm('bgm_labyrinth', 1.1);
       openMazeDraft(`FLOOR ${floorNum} REACHED // LABYRINTH DRAFT`);
       return;
@@ -837,11 +844,16 @@ window.NV_LABYRINTH = (() => {
 
     const scaredImg = SPR.getSprite('labyrinth/ghost_scared');
     for (const g of ghosts) {
-      if (g.state === 'DEAD') continue;
+      if (g.state === 'DEAD') { // eyes glide home, just like the classics
+        const k = 1 - g.respawnCd / (g.respawnMax || 5.5), e = k * k * (3 - 2 * k), ex = (g.x + (g.homeX - g.x) * e - cx) | 0, ey = (g.y + (g.homeY - g.y) * e - cy + Math.sin(tGlobal * 7) * 2) | 0;
+        ctx.globalAlpha = 0.75; for (const s of [-5, 5]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + s, ey, 4, 0, 6.283); ctx.fill(); ctx.fillStyle = '#2b55ff'; ctx.fillRect(ex + s - 1 + Math.sign(g.homeX - g.x) * 1.5, ey - 1, 3, 3); } ctx.globalAlpha = 1; continue;
+      }
       const gx = (g.x - cx) | 0, gy = (g.y - cy) | 0;
       if (gx < -30 || gx > W + 30 || gy < -30 || gy > H + 30) continue;
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(g.state === 'SCARED' ? scaredImg : SPR.getSprite(g.sprite), gx - 14, gy - 14, 28, 26);
+      const bobY = Math.sin(tGlobal * 6 + g.homeX) * 1.8, gs = g.king ? 19 : 14;
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(gx, gy + 13, gs * 0.75, 3, 0, 0, 6.283); ctx.fill();
+      ctx.drawImage(g.state === 'SCARED' ? scaredImg : SPR.getSprite(g.sprite), gx - gs, gy - gs + bobY, gs * 2, gs * 1.86);
     }
 
     // 5. Cyber-Chomper Neon Afterimage Trail + Player!
@@ -864,6 +876,7 @@ window.NV_LABYRINTH = (() => {
       }
     }
 
+    if (DIR.has('blackout')) FX.darkness(ctx, px, py, 175, 0.93);
     for (const p of particles) { ctx.fillStyle = p.col; ctx.fillRect((p.x - cx) | 0, (p.y - cy) | 0, p.sz, p.sz); }
     ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
     for (const p of popups) { ctx.fillStyle = p.col; ctx.fillText(p.text, (p.x - cx) | 0, (p.y - cy) | 0); }
@@ -926,8 +939,13 @@ window.NV_LABYRINTH = (() => {
     }
   }
 
+  const assist = {
+    strike: (p) => { for (const g of ghosts) if (g.state !== 'DEAD' && Math.hypot(g.x - pac.x, g.y - pac.y) < 420 * p) eatGhost(g); if (inBossRoom && boss && !bossDefeated) for (const s of boss.switches) if (!s.on) { s.on = true; break; } shakeT = 0.4; },
+    clear: () => { blasts = []; }, guard: (n) => { pac.shields = Math.min(6, pac.shields + n); pac.lives = Math.min(pac.maxLives, pac.lives + 1); }, rush: (s) => { rushT = s; }, slow: (s) => { pac.freezeTimer = Math.max(pac.freezeTimer, s * 0.75); }
+  };
+
   return {
-    start, stop, update, draw,
+    start, stop, update, draw, assist, isLow: () => pac.lives <= 1 && pac.maxLives > 1,
     isActive: () => active,
     setPaused: (p) => { paused = p; },
     isPaused: () => paused,

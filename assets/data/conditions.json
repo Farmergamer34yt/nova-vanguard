@@ -1,0 +1,37 @@
+{
+  "ORBITAL": [
+    { "id": "meteors", "name": "METEOR SHOWER", "icon": "☄", "color": "#ff9a3a", "desc": "Rocks hit everyone. Lure enemies under them!" },
+    { "id": "goldrush", "name": "GOLD RUSH", "icon": "✦", "color": "#ffd447", "desc": "Double Starlight, but the swarm dives faster." },
+    { "id": "nebula", "name": "NEBULA DRIFT", "icon": "☁", "color": "#c070ff", "desc": "Thick clouds slow every enemy shot." },
+    { "id": "wingmen", "name": "ALLIED ESCORT", "icon": "⋀", "color": "#38e8ff", "desc": "Two Vanguard wingmen fight at your side." },
+    { "id": "solarwind", "name": "SOLAR WIND", "icon": "≋", "color": "#ffe89a", "desc": "Gusts push your ship. Each gust charges +1 shield." }
+  ],
+  "ROVER": [
+    { "id": "lightning", "name": "LIGHTNING STORM", "icon": "ϟ", "color": "#9fd8ff", "desc": "Bolts strike where the ground glows. They hurt enemies too." },
+    { "id": "lowgrav", "name": "LOW GRAVITY", "icon": "↟", "color": "#c070ff", "desc": "Everyone floats. Jump higher, fall slower." },
+    { "id": "blizzard", "name": "HEADWIND", "icon": "≋", "color": "#c8f6ff", "desc": "Wind slows driving but blows enemy shots off course." },
+    { "id": "supply", "name": "SUPPLY LINE", "icon": "▣", "color": "#44ff66", "desc": "Command keeps dropping weapon pods." },
+    { "id": "swarm", "name": "DRONE SWARM", "icon": "⁂", "color": "#ff5577", "desc": "Endless drones, each worth triple Starlight." }
+  ],
+  "LABYRINTH": [
+    { "id": "blackout", "name": "BLACKOUT", "icon": "●", "color": "#8fa4ff", "desc": "Your light is all you have. Double score." },
+    { "id": "overclock", "name": "OVERCLOCKED", "icon": "»", "color": "#ff44ee", "desc": "Everything in the maze runs 20% faster." },
+    { "id": "gilded", "name": "GILDED MAZE", "icon": "✦", "color": "#ffd447", "desc": "Double Starlight, and two more ghosts guard it." },
+    { "id": "ghostking", "name": "GHOST KING", "icon": "♛", "color": "#ff44ee", "desc": "A royal ghost hunts you. Eat it for a huge bounty." },
+    { "id": "surge", "name": "PLASMA SURGE", "icon": "⚡", "color": "#00ffdd", "desc": "Plasma Chomp and Phase Dash recharge twice as fast." }
+  ],
+  "SUBTERRA": [
+    { "id": "quake", "name": "TREMORS", "icon": "≈", "color": "#ff9a3a", "desc": "Quakes shake boulders loose. Watch your head!" },
+    { "id": "goldvein", "name": "MOTHERLODE", "icon": "♦", "color": "#ffd447", "desc": "Gems pay double, and more monsters want them." },
+    { "id": "gas", "name": "GAS POCKETS", "icon": "☁", "color": "#7dff2b", "desc": "Green vents explode when hit by a Pressure Wave." },
+    { "id": "permafrost", "name": "PERMAFROST", "icon": "❄", "color": "#c8f6ff", "desc": "Drill heat builds half as fast, but the rock is harder." },
+    { "id": "infested", "name": "INFESTATION", "icon": "⁂", "color": "#ff5577", "desc": "Bomber beetles everywhere. Let them blow up the rock." }
+  ],
+  "DRIFT": [
+    { "id": "rain", "name": "NEON RAIN", "icon": "☂", "color": "#38a8ff", "desc": "Slick roads: less grip, but drifts charge 40% faster." },
+    { "id": "night", "name": "LIGHTS OUT", "icon": "☾", "color": "#c8a0ff", "desc": "Headlights only. Pickups pay double." },
+    { "id": "rushhour", "name": "RUSH HOUR", "icon": "▤", "color": "#ffd447", "desc": "Twice the traffic, twice the wreck bounty." },
+    { "id": "patrol", "name": "HIGHWAY PATROL", "icon": "★", "color": "#ff3355", "desc": "Patrol cars weave to block you. Ram them for nitro." },
+    { "id": "skyway", "name": "SKYWAY", "icon": "↟", "color": "#00ffdd", "desc": "Ramps everywhere. Big air pays big." }
+  ]
+}

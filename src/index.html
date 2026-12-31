@@ -13,6 +13,8 @@
       <canvas id="game" width="540" height="720"></canvas>
       <div id="crt-overlay"></div>
 
+      <canvas id="fx-canvas" width="540" height="720"></canvas>
+
       <!-- SILENT CORNER STARLIGHT COUNTER PULSE -->
       <div id="corner-starlight" class="corner-starlight hidden">
         <span class="cs-star">✦</span><span id="cs-val">0</span>
@@ -28,7 +30,7 @@
             <div class="boot-crest">❖ ✦ ❖</div>
             <div class="logo-main">NOVA VANGUARD</div>
             <div class="logo-eclipse">ARCADE MULTIVERSE</div>
-            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.5</div>
+            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.6</div>
             <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
             <div class="boot-status" id="boot-status">Initializing Orbital &amp; Surface Engines...</div>
           </div>
@@ -52,48 +54,45 @@
             </div>
           </div>
 
-          <div class="dungeon-title-frame">
-            <div class="rune-corners">◆ ══════ NOVA CITADEL ══════ ◆</div>
+          <div class="home-logo">
             <div class="logo-main">NOVA VANGUARD</div>
             <div class="logo-eclipse">ARCADE MULTIVERSE</div>
-            <div class="logo-sub">ORBITAL &nbsp;•&nbsp; ROVER &nbsp;•&nbsp; LABYRINTH &nbsp;•&nbsp; SUBTERRA &nbsp;•&nbsp; DRIFT</div>
           </div>
 
-          <div class="pedestal-showcase">
-            <canvas id="preview-canvas" width="124" height="82"></canvas>
-            <div class="showcase-meta">
-              <div class="showcase-name" id="home-ship-name">VANGUARD • MK-I INTERCEPTOR</div>
-              <div class="showcase-sub" id="home-loadout-sub">Rover: MK-I Pathfinder • Mastery Lv.1</div>
-              <div class="showcase-cos" id="home-cos-sub">5 Full Modes • 173 Skill Nodes • 38 Missions</div>
-            </div>
-          </div>
-
-          <!-- ARCADE NEXUS NEXT-UPDATE TEASER (ROVER DEEP CORE + PAC-MAN ROGUELIKE!) -->
-          <button class="nexus-teaser-bar" id="btn-open-nexus" title="Inspect Next Updates &amp; Retro Multiverse Roadmap">
-            <canvas id="nexus-mini-canvas" width="90" height="40"></canvas>
-            <div class="nexus-meta">
-              <div class="nexus-tag">🕹 THE ARCADE NEXUS // 5 GAMES LIVE</div>
-              <div class="nexus-desc">NEW: dig deep in <b>Project Subterra</b> &amp; burn rubber in <b>Arcade Drift</b> →</div>
-            </div>
+          <button class="hero-panel" id="btn-open-campaign">
+            <canvas id="hero-canvas" width="500" height="152"></canvas>
+            <span class="hero-tag">ECHOES OF THE PAST</span>
+            <span class="hero-next" id="hero-next">BEGIN</span>
+            <span class="hero-sub" id="hero-sub"></span>
+            <span class="hero-bar"><i id="hero-fill"></i></span>
+            <span class="hero-count" id="home-camp-prog">0/38</span>
           </button>
 
-          <!-- PRIMARY DUAL-GAMEPLAY + STORY LAUNCH BUTTONS -->
           <div class="home-actions">
-            <div class="tri-launch-row">
-              <button class="btn-launch" id="btn-open-play">🚀 ORBITAL</button>
-              <button class="btn-launch btn-rover-launch" id="btn-open-rover">🛞 ROVER</button>
-              <button class="btn-launch btn-lab-launch" id="btn-open-labyrinth">🟡 LABYRINTH</button>
+            <div class="mode-tiles">
+              <button class="mode-tile" id="btn-open-play" style="--c:#ff3355"><canvas data-mode="ORBITAL" width="200" height="124"></canvas><span>ORBITAL</span></button>
+              <button class="mode-tile" id="btn-open-rover" style="--c:#00ffdd"><canvas data-mode="ROVER" width="200" height="124"></canvas><span>ROVER</span></button>
+              <button class="mode-tile" id="btn-open-labyrinth" style="--c:#ffe038"><canvas data-mode="LABYRINTH" width="200" height="124"></canvas><span>LABYRINTH</span></button>
+              <button class="mode-tile" id="btn-open-subterra" style="--c:#ff7a1a"><canvas data-mode="SUBTERRA" width="200" height="124"></canvas><span>SUBTERRA</span></button>
+              <button class="mode-tile" id="btn-open-drift" style="--c:#ff44ee"><canvas data-mode="DRIFT" width="200" height="124"></canvas><span>DRIFT</span></button>
             </div>
-            <div class="duo-launch-row">
-              <button class="btn-launch btn-sub-launch" id="btn-open-subterra">⛏ SUBTERRA</button>
-              <button class="btn-launch btn-dri-launch" id="btn-open-drift">🏎 DRIFT</button>
+            <button class="daily-bar" id="btn-daily"></button>
+            <div class="pedestal-showcase">
+              <canvas id="preview-canvas" width="124" height="82"></canvas>
+              <div class="showcase-meta">
+                <div class="showcase-name" id="home-ship-name">VANGUARD • MK-I INTERCEPTOR</div>
+                <div class="showcase-sub" id="home-loadout-sub">Rover: MK-I Pathfinder • Mastery Lv.1</div>
+                <div class="showcase-cos" id="home-cos-sub"></div>
+              </div>
+              <button class="btn-nav" id="btn-open-link" style="margin-left:auto;"><span id="home-link-lbl">SQUAD LINK</span></button>
             </div>
-            <button class="btn-story-bar" id="btn-open-campaign" style="border-color:#ff44ee;background:linear-gradient(90deg,#2c1042,#132752);color:#ffd447;">🌌 ECHOES OF THE PAST // CAMPAIGN &nbsp;<span id="home-camp-prog">0/38</span></button>
-            <div class="sub-nav-row two-col">
-              <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY &amp; ROVERS<span class="badge-dot" id="badge-hangar"></span></button>
-              <button class="btn-nav" id="btn-open-tree">✦ 5 SKILL WEBS (173)<span class="badge-dot" id="badge-tree"></span></button>
-              <button class="btn-nav" id="btn-open-missions">📜 BOUNTY BOARD<span class="badge-count" id="badge-missions"></span></button>
-              <button class="btn-nav" id="btn-open-codex">📖 VAULT &amp; CODEX</button>
+            <div class="sub-nav-row three-nav">
+              <button class="btn-nav" id="btn-open-hangar">🛡 ARMORY<span class="badge-dot" id="badge-hangar"></span></button>
+              <button class="btn-nav" id="btn-open-tree">✦ SKILL WEBS<span class="badge-dot" id="badge-tree"></span></button>
+              <button class="btn-nav" id="btn-open-missions">📜 BOUNTIES<span class="badge-count" id="badge-missions"></span></button>
+              <button class="btn-nav" id="btn-open-codex">📖 CODEX</button>
+              <button class="btn-nav" id="btn-open-nexus">🕹 NEXUS</button>
+              <button class="btn-nav" id="btn-open-story">🗂 LEGACY <span id="home-story-prog">0/12</span></button>
             </div>
           </div>
 
@@ -101,7 +100,7 @@
             <span>BEST: <b id="home-best">0</b></span>
             <span>TREASURES: <b id="home-tr">0/12</b></span>
             <span>RELICS: <b id="home-br">0/11</b></span>
-            <span>v9.5.0</span>
+            <span>v9.6.0</span>
           </div>
         </div>
 
@@ -262,7 +261,7 @@
           </div>
           <div class="scroll-list">
             <div class="panel-box">
-              <div class="section-label">AUDIO MIXER (31 FULL SCORES &amp; 61 SFX)</div>
+              <div class="section-label">AUDIO MIXER (31 FULL SCORES &amp; 66 SFX)</div>
               <div class="set-row"><span>Master Volume</span><input type="range" id="rng-master" min="0" max="100" value="100"><b id="lbl-master">100%</b></div>
               <div class="set-row"><span>Music (Full Scores)</span><input type="range" id="rng-bgm" min="0" max="100" value="45"><b id="lbl-bgm">45%</b></div>
               <div class="set-row"><span>Sound FX</span><input type="range" id="rng-sfx" min="0" max="100" value="85"><b id="lbl-sfx">85%</b></div>
@@ -323,6 +322,7 @@
           <div class="debrief-card">
             <div class="debrief-title" id="go-title">MISSION ENDED</div>
             <div class="debrief-stats" id="go-stats"></div>
+            <div class="go-grade" id="go-grade"></div>
             <div class="debrief-build" id="go-build"></div>
             <div class="debrief-rewards">
               <div class="reward-box"><div class="reward-lbl">STARLIGHT EARNED</div><div class="reward-val cyan" id="go-credits">+0 ✦</div></div>
@@ -344,7 +344,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ff6680">🐛 REPORT A BUG</div>
-            <span class="loadout-tag">v9.5.0</span>
+            <span class="loadout-tag">v9.6.0</span>
           </div>
           <div class="scroll-list">
             <div class="panel-box">
@@ -376,7 +376,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#00ffdd">⬇ NOVA VANGUARD UPDATER</div>
-            <span class="loadout-tag" id="upd-cur-tag">v9.5.0</span>
+            <span class="loadout-tag" id="upd-cur-tag">v9.6.0</span>
           </div>
           <div class="panel-box" style="margin-bottom:10px;">
             <div class="section-label">GITHUB RELEASES STATUS</div>
@@ -394,7 +394,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ffaa33">🕹 THE ARCADE NEXUS</div>
-            <span class="loadout-tag">v9.5 MULTIVERSE</span>
+            <span class="loadout-tag">v9.6 MULTIVERSE</span>
           </div>
           <div class="nexus-hero-box">
             <canvas id="nexus-maze-canvas" width="480" height="128"></canvas>
@@ -471,25 +471,24 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ffd447">🌌 ECHOES OF THE PAST</div>
-            <button class="btn-back" id="btn-open-story" title="Classic 12-Chapter Story">📖 LEGACY <span id="home-story-prog">0/12</span></button>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
           <div class="camp-beta-bar">
             <span id="camp-progress-txt" style="color:#00ffdd;font-size:9.8px;font-weight:bold;">CAMPAIGN BETA • 0/38</span>
-            <label style="display:flex;align-items:center;gap:5px;font-size:9.8px;color:#ffd447;cursor:pointer;">
-              <input type="checkbox" id="chk-camp-unlock-all"> UNLOCK ALL
-            </label>
+            <span class="diff-chips" id="camp-diff"><button data-diff="story">STORY</button><button data-diff="standard">STANDARD</button><button data-diff="hardcore">HARDCORE</button></span>
+            <label title="Unlock every mission" style="display:flex;align-items:center;gap:4px;font-size:9px;color:#8fa4ce;cursor:pointer;"><input type="checkbox" id="chk-camp-unlock-all"> ALL</label>
           </div>
           <button class="btn-claim-all" id="btn-camp-continue" style="margin-bottom:7px;">▶ CONTINUE CAMPAIGN</button>
-          <div class="tab-bar six-col" id="camp-tabs" style="grid-template-columns:repeat(7,1fr);">
-            <button class="tab-btn active" data-ctab="act1">ACT I</button>
-            <button class="tab-btn" data-ctab="act2">ACT II</button>
-            <button class="tab-btn" data-ctab="act3">ACT III</button>
+          <div class="tab-bar six-col" id="camp-tabs" >
+            <button class="tab-btn active" data-ctab="map">WAR MAP</button>
+            <button class="tab-btn" data-ctab="missions">LIST</button>
             <button class="tab-btn" data-ctab="bonds">BONDS</button>
             <button class="tab-btn" data-ctab="effort">EFFORT</button>
             <button class="tab-btn" data-ctab="squad">SQUAD</button>
             <button class="tab-btn" data-ctab="villains">FOES</button>
           </div>
           <div class="scroll-list" id="camp-list"></div>
+          <div class="loadout-row camp-detail" id="camp-detail"></div>
         </div>
 
         <!-- 16. PROJECT SUBTERRA & ARCADE DRIFT LAUNCHPADS -->
@@ -533,6 +532,13 @@
           <button class="btn-launch btn-dri-launch" id="btn-launch-drift" style="margin-top:8px;">🏎 HIT THE HIGHWAY</button>
         </div>
 
+        <!-- SQUAD LINK -->
+        <div id="screen-link" class="screen">
+          <div class="modal-header"><button class="btn-back" id="btn-link-back">← BACK</button><div class="modal-title">SQUAD LINK</div><span class="loadout-tag">PRESS [R]</span></div>
+          <div class="story-banner">Fight with style to fill the link gauge, then press <b>R</b> (or <b>LT</b>) and your partner jumps in. It works in all five modes, and every assist deepens the bond.</div>
+          <div class="scroll-list" id="link-list"></div>
+        </div>
+
         <!-- 16B. CONTROLS, MOD MANAGER, SAVE TRANSFER -->
         <div id="screen-controls" class="screen">
           <div class="modal-header"><button class="btn-back" id="btn-controls-back">← SETTINGS</button><div class="modal-title">🎮 CONTROLS</div><button class="btn-back" id="btn-bind-reset">↺ DEFAULTS</button></div>
@@ -541,7 +547,7 @@
               <div class="set-row"><span>Rover: Up only aims, Jump key jumps</span><input type="checkbox" id="chk-split-jump"></div></div>
             <div class="panel-box"><div class="section-label">GAMEPAD</div>
               <div class="set-row"><span>Controller enabled</span><input type="checkbox" id="chk-gamepad"></div>
-              <div class="diff-desc" style="text-align:left;line-height:1.55;"><b>Left stick / D-pad</b> move &nbsp;• <b>A</b> fire, rover jump, drift &nbsp;• <b>X / RT</b> fire (nitro in Drift)<br><b>B / LB</b> dash &nbsp;• <b>Y</b> skill, sonar, EMP &nbsp;• <b>RB</b> bomb, rocket &nbsp;• <b>Right stick</b> rover twin-stick aim<br><b>Start</b> pause &nbsp;• <b>Back</b> quit while paused &nbsp;• Menus: D-pad, <b>A</b> select, <b>B</b> back</div></div>
+              <div class="diff-desc" style="text-align:left;line-height:1.55;"><b>Left stick / D-pad</b> move &nbsp;• <b>A</b> fire, rover jump, drift &nbsp;• <b>X / RT</b> fire (nitro in Drift)<br><b>B / LB</b> dash &nbsp;• <b>Y</b> skill, sonar, EMP &nbsp;• <b>RB</b> bomb, rocket &nbsp;• <b>LT</b> Squad Link &nbsp;• <b>Right stick</b> rover twin-stick aim<br><b>Start</b> pause &nbsp;• <b>Back</b> quit while paused &nbsp;• Menus: D-pad, <b>A</b> select, <b>B</b> back</div></div>
           </div>
         </div>
         <div id="screen-mods" class="screen">
@@ -569,6 +575,7 @@
           <div class="debrief-card" style="border-color:#44ff66;">
             <div class="debrief-title" id="cv-title" style="color:#44ff66;font-size:20px;">★ CAMPAIGN BEAT CLEARED! ★</div>
             <div style="text-align:center;font-size:11.5px;color:#cfe0ff;" id="cv-sub"></div>
+            <div id="cv-grade"></div>
             <div class="panel-box" id="cv-next-box" style="border-color:#ffd447;margin:6px 0;"></div>
             <div class="debrief-btns">
               <button class="btn-launch" id="btn-cv-next">▶ LAUNCH NEXT MISSION</button>
@@ -613,6 +620,8 @@
 <script src="js/audio.js"></script>
 <script src="js/updater.js"></script>
 <script src="js/sprites.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/director.js"></script>
 <script src="js/previews.js"></script>
 <script src="js/skillweb.js"></script>
 <script src="js/cutscenes.js"></script>

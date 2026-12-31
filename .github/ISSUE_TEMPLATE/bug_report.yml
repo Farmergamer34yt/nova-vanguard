@@ -1,0 +1,48 @@
+name: Bug report
+description: Something crashed, broke or behaved oddly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Tip: pressing **F8** in the game opens the bug reporter, which collects most of these details for you."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you saw and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start mission L13\n2. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options: [Menus, Campaign or cutscenes, Orbital Assault, Planetary Descent, Project Labyrinth, Project Subterra, Arcade Drift, Installer, Website]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options: [macOS, Windows, Linux, Browser]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in the bottom right corner of the home screen.
+      placeholder: v9.6.0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: "On macOS the log is at ~/Library/Logs/NovaVanguard.log"
