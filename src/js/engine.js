@@ -14,6 +14,7 @@
   const SUB    = window.NV_SUBTERRA;
   const DRI    = window.NV_DRIFT;
   const PAD    = window.NV_GAMEPAD;
+  const TOUCH = window.NV_TOUCH;
   const FX     = window.NV_FX;
   const DIR    = window.NV_DIRECTOR;
   const CAMP   = window.NV_CAMPAIGN;
@@ -300,7 +301,7 @@
   });
   window.addEventListener('keyup', e => { const raw = e.key === 'Spacebar' ? ' ' : e.key.toLowerCase(); releaseKey(translateKey(raw)); if (raw === 'meta') for (const k in keys) keys[k] = false; });
   window.addEventListener('blur', () => {
-    for (const k in keys) keys[k] = false; justPressed.clear();
+    for (const k in keys) keys[k] = false; justPressed.clear(); touchDX = 0;
     const arc = activeArcade();
     if (arc) arc.setPaused(true); else if (inOrbit()) paused = true;
   });
@@ -1281,7 +1282,7 @@
       if (player.invuln > 0)         player.invuln         = Math.max(0, player.invuln - dt);
       if (player.droneFireCd > 0)    player.droneFireCd   -= dt;
 
-      const moving = (keys['arrowleft'] || keys['a'] || keys['arrowright'] || keys['d']);
+      const moving = (keys['arrowleft'] || keys['a'] || keys['arrowright'] || keys['d'] || Math.abs(touchDX) > 1);
       if (moving) { build.kineticCharge = Math.min(1, build.kineticCharge + dt * 0.6); build.siegeCharge = Math.max(0, build.siegeCharge - dt * 1.5); }
       else { build.siegeCharge = Math.min(1, build.siegeCharge + dt * 0.7); build.kineticCharge = Math.max(0, build.kineticCharge - dt * 1.2); }
 
@@ -1289,6 +1290,7 @@
       const margin = player.dual ? 38 : Math.round(22 * st.shipScale);
       if (keys['arrowleft'] || keys['a']) player.x -= spd * dt;
       if (keys['arrowright'] || keys['d']) player.x += spd * dt;
+      if (touchDX) { const s = Math.max(-spd * dt * 1.5, Math.min(spd * dt * 1.5, touchDX)); player.x += s; touchDX -= s; } // the ship follows the thumb, up to 1.5x its speed
       player.x = Math.max(margin, Math.min(W - margin, player.x));
       if (st.fx.mineTrail && (mineTravel += Math.abs(player.x - (mineX ?? player.x))) > 120) { mineTravel = 0; spawnBullet(player.x, player.y - 24, 0, -135, 2, 'cluster', { clusterN: 6, life: 3.4, pierce: 0 }); }
       mineX = player.x;
@@ -2108,16 +2110,19 @@
     settings: () => applySettings()
   }, debugApi);
 
-  PAD.init({
+  const inputHooks = {
     press: (k) => pressKey(k), release: (k) => releaseKey(k),
     context: () => {
       if (CS.isActive()) return 'CUTSCENE';
       if (UI.isMenuOpen() || UI.isDebugOpen()) return 'MENU';
-      const arc = activeArcade(); return arc ? arc.getHudContext().mode : (inOrbit() || state.endsWith('_INTRO') ? 'ORBITAL' : 'MENU');
+      const arc = activeArcade(); return arc ? arc.getHudContext().mode : (['MENU', 'BOOT', 'GAME_OVER'].includes(state) ? 'MENU' : 'ORBITAL');
     },
     isPaused: () => { const arc = activeArcade(); return arc ? arc.isPaused() : paused; },
-    stickAim: (a) => { if (ROVER.isActive()) ROVER.setStickAim(a); }
-  });
+    stickAim: (a) => { if (ROVER.isActive()) ROVER.setStickAim(a); },
+    aimPoint: (x, y) => ROVER.aimPoint(x, y), autoAim: () => ROVER.autoAim(), shipX: () => Math.round(player.x), drag: (dx) => { touchDX = Math.max(-260, Math.min(260, touchDX + dx)); },
+    cooldowns: () => { const arc = activeArcade(); return arc ? arc.cooldowns() : { e: player.activeCd, b: String(player.bombs) }; }
+  };
+  PAD.init(inputHooks); TOUCH.init(inputHooks, ctx);
 
   // Echoes of the Past: the enemy's nostalgic static tints campaign missions until the Miner breaks the Memory Core.
   // Slow, low-contrast drift only (no flicker), and off entirely when Screen Shake is OFF.
@@ -2129,7 +2134,7 @@
   }
 
   // Watches real frame rate in every mode and steps quality (and render scale) down before play suffers
-  let mineTravel = 0, mineX = null;
+  let touchDX = 0, mineTravel = 0, mineX = null;
   function governor(dt) {
     fpsFrames++; fpsAccum += dt;
     if (fpsAccum >= 0.5) {
@@ -2146,7 +2151,7 @@
     requestAnimationFrame(loop); // queued first: one bad frame must never freeze the whole game
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    governor(dt); PAD.poll(dt);
+    governor(dt); PAD.poll(dt); TOUCH.poll(dt);
     const ts = FX.update(dt), gdt = dt * ts, arc = activeArcade();
     if (arc) {
       if (ts > 0) { arc.update(gdt, keys, wasJustPressed); if (!arc.isPaused() && arc.isActive()) DIR.update(gdt, arc.isLow()); }

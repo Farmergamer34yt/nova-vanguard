@@ -1,4 +1,4 @@
-# Nova Vanguard — Complete Compendium (v9.7.0)
+# Nova Vanguard — Complete Compendium (v9.8.0)
 
 Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 

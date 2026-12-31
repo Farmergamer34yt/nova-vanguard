@@ -5,13 +5,13 @@
   <a href="https://github.com/Farmergamer34yt/nova-vanguard/releases"><b>Download</b></a> ·
   <a href="docs/GAMEPLAY.md"><b>How to play</b></a> ·
   <a href="docs/MODDING.md"><b>Mods</b></a> ·
-  <a href="CHANGELOG.md"><b>What's new in v9.7</b></a>
+  <a href="CHANGELOG.md"><b>What's new in v9.8</b></a>
 </p>
 
 [![Build & Release](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml/badge.svg)](https://github.com/Farmergamer34yt/nova-vanguard/actions/workflows/ci-release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38e8ff?style=flat-square)](LICENSE)
 
-**Nova Vanguard** is a free retro arcade roguelike for macOS, Windows, Linux and the browser. Five complete games share one story, one squad and one set of upgrades.
+**Nova Vanguard** is a free retro arcade roguelike for Android, macOS, Windows, Linux and the browser. Five complete games share one story, one squad and one set of upgrades.
 
 ## The campaign: Echoes of the Past
 
@@ -58,14 +58,15 @@ The armada freezes people inside the best day of their lives. It isn't here to c
 
 ## Play
 
-**Download:** get an installer from [Releases](https://github.com/Farmergamer34yt/nova-vanguard/releases): `.dmg` for macOS, `Setup.exe` for Windows, `.deb` or `.tar.gz` for Linux.
+**Download:** get an installer from [Releases](https://github.com/Farmergamer34yt/nova-vanguard/releases): `.apk` for Android (beta), `.dmg` for macOS, `Setup.exe` for Windows, `.deb` or `.tar.gz` for Linux.
 
-**In a browser:** open the [website](https://farmergamer34yt.github.io/nova-vanguard/) and choose *Play in your browser*. From a copy of this repository, run `make dev` (needs Node 22 or newer).
+**In a browser:** open the [website](https://farmergamer34yt.github.io/nova-vanguard/) and choose *Play in your browser*. It works on phones and tablets too. From a copy of this repository, run `make dev` (needs Node 22 or newer).
 
 **Build it yourself:**
 
 | Platform | Command |
 | :--- | :--- |
+| Android ([details](docs/ANDROID.md)) | `node tools/build-android.mjs` |
 | macOS | `./scripts/build-macos-dmg.sh` then `open "dist/Nova Vanguard.app"` |
 | Windows (.NET 8 SDK and Inno Setup 6) | `.\scripts\build-windows-installer.ps1` |
 | Linux | `./scripts/build-linux-deb.sh` then `sudo apt install ./dist/nova-vanguard_*_amd64.deb` |
@@ -84,6 +85,16 @@ Linux packages and other details are in [docs/BUILDING.md](docs/BUILDING.md).
 
 In every mode: `R` Squad Link, `P` or `Esc` pause, `F8` report a bug. Arrow keys also work. Keys can be changed in Settings.
 
+### Touch
+
+<table><tr>
+<td width="33%"><img src="docs/assets/shots/touch_orbital.png" alt="Orbital Assault on a phone"></td>
+<td width="33%"><img src="docs/assets/shots/touch_rover.png" alt="Planetary Descent on a phone"></td>
+<td width="33%"><img src="docs/assets/shots/touch_drift.png" alt="Arcade Drift on a phone"></td>
+</tr></table>
+
+Move with your left thumb and use the buttons on the right. In Orbital, drag anywhere to fly. Shooting is automatic, and in Rover you can touch the game screen to aim. Settings has button size, vibration, auto-fire and a left-handed layout.
+
 ## Make it yours
 
 Drop a folder into `custom/mods/` to add classes, vehicles, power-ups, sprites and music, then switch it on in the in-game Mod Manager. The [modding guide](docs/MODDING.md) has templates to copy.
@@ -96,6 +107,7 @@ The game is plain JavaScript on a 2D canvas with no build step, wrapped in a sma
 make dev     # play in a browser
 make test    # headless test that boots the game and plays the campaign (needs Chrome)
 make docs    # regenerate the website codex and docs/COMPENDIUM.md from the game's data
+make android # build the Android app (needs the Android SDK)
 make web     # build the website plus the playable browser version into site/
 ```
 

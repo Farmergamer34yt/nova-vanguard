@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova Vanguard: five arcade games, one war</title>
-<meta name="description" content="A free retro arcade roguelike for macOS, Windows, Linux and the browser. Five game modes joined by one 38-mission campaign.">
+<meta name="description" content="A free retro arcade roguelike for Android, macOS, Windows, Linux and the browser. Five game modes joined by one 38-mission campaign.">
 <meta property="og:title" content="Nova Vanguard">
 <meta property="og:description" content="Five arcade games. One war for tomorrow.">
 <meta property="og:image" content="https://farmergamer34yt.github.io/nova-vanguard/assets/hero_banner.png">
@@ -103,7 +103,7 @@ kbd { font:700 12px var(--mono); color:#fff; border:1px solid #46548a; border-bo
 .item p { font-size:14px; line-height:1.45; margin-top:4px; color:#cdd7f5; overflow-wrap:anywhere; }
 #more { margin-top:16px; }
 
-.os { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+.os { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:28px; }
 .os > div, .mods { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0; }
 .os p, .mods p { color:var(--muted); font-size:15px; margin-top:6px; }
 pre { font:13px/1.6 var(--mono); background:#040510; border:1px solid var(--line); border-radius:7px; padding:12px; overflow-x:auto; margin-top:12px; color:#cfe2ff; }
@@ -181,7 +181,7 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
   <div class="say"><div class="wrap">
     <h1>NOVA VANGUARD</h1>
     <p>Five retro arcade games joined by one war. Shoot, drive, dig, chomp and drift through a 38-mission campaign, or jump into any mode for an endless run.</p>
-    <div class="cta"><a class="btn go" id="play" href="play/">Play in your browser</a><a class="btn" href="#download">Download</a><small>Free. Needs a keyboard or gamepad.</small></div>
+    <div class="cta"><a class="btn go" id="play" href="play/">Play in your browser</a><a class="btn" href="#download">Download</a><small>Free. Works on phones and tablets too.</small></div>
   </div></div>
 </div>
 <div class="wrap"><div class="facts" id="facts"></div></div>
@@ -250,6 +250,7 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
   <h2>Download</h2>
   <p class="lead">Installers are on the <a href="https://github.com/Farmergamer34yt/nova-vanguard/releases">releases page</a>. You can also build the game yourself from a copy of the repository.</p>
   <div class="os">
+    <div><h3>Android <span style="color:var(--gold)">beta</span></h3><p>Download the <code>.apk</code>, open it, and allow installs from your browser when asked. Android 8 or newer.</p><pre>node tools/build-android.mjs</pre></div>
     <div><h3>macOS</h3><p>Open the <code>.dmg</code> and drag the app to Applications.</p><pre>./scripts/build-macos-dmg.sh</pre></div>
     <div><h3>Windows</h3><p>Run <code>Setup.exe</code>, or unzip the portable build.</p><pre>.\scripts\build-windows-installer.ps1</pre></div>
     <div><h3>Linux</h3><p>Install the <code>.deb</code>, or unpack the <code>.tar.gz</code> and run <code>install.sh</code>.</p><pre>./scripts/build-linux-deb.sh</pre></div>

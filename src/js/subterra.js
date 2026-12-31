@@ -873,6 +873,7 @@ window.NV_SUBTERRA = (() => {
     jumpToBoss: () => { if (!active || arena) return; gateOpen = true; p.c = 15; p.r = A_R0 + 1; enterArena(); },
     // Read-only view for the automated smoke test
     inspect: () => ({ p, boss, gems, quota, gateOpen, arena, bossDead, lift, drops, mobs, boulders, tile, seen, shots, echoes: boss ? echoes() : [], hp: p.hp, COLS, ROWS, T, GATE_R, GATE_C, exposed: boss ? isExposed(boss) : false }),
-    getHudContext: () => ({ mode: 'SUBTERRA', stage: depth })
+    getHudContext: () => ({ mode: 'SUBTERRA', stage: depth }),
+    cooldowns: () => ({ shift: p.dashCd, e: p.sonarCd })
   };
 })();

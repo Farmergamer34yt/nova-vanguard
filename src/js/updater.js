@@ -1,5 +1,5 @@
 window.NV_UPDATER = (() => {
-  const CURRENT_VERSION = '9.7.0';
+  const CURRENT_VERSION = '9.8.0';
   const REPO = 'Farmergamer34yt/nova-vanguard';
   const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
   const ISSUES_URL = `https://github.com/${REPO}/issues/new`;
@@ -28,6 +28,7 @@ window.NV_UPDATER = (() => {
 
   function detectOS() {
     const ua = navigator.userAgent || '';
+    if (window.__NATIVE_HOST__ === 'android' || /Android/i.test(ua)) return 'Android';
     if (window.__NATIVE_HOST__ === 'swift' || window.__NATIVE_HOST__ === 'jxa' || /Mac/i.test(ua)) return 'macOS';
     if (window.__NATIVE_HOST__ === 'windows-webview2' || /Win/i.test(ua)) return 'Windows';
     return 'Linux';
@@ -37,6 +38,7 @@ window.NV_UPDATER = (() => {
   function pickDownloadAssets(assets) {
     if (!Array.isArray(assets)) return { installer: null, autoZip: null };
     const os = detectOS();
+    if (os === 'Android') return { installer: assets.find(a => /\.apk$/i.test(a.name)) || null, autoZip: null };
     if (os === 'macOS') {
       const dmg = assets.find(a => /\.dmg$/i.test(a.name)) || null;
       const zip = assets.find(a => /macOS.*\.zip$/i.test(a.name)) || null;
@@ -78,6 +80,7 @@ window.NV_UPDATER = (() => {
   }
 
   function openExternalUrl(url) {
+    if (window.NovaAndroid) { window.NovaAndroid.openUrl(url); return; }
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeAudio) {
       try { window.webkit.messageHandlers.nativeAudio.postMessage({ cmd: 'openUrl', url }); return; } catch (_) {}
     } else if (window.__BRIDGE__ === 'http') {

@@ -613,6 +613,7 @@ window.NV_DRIFT = (() => {
     jumpToBoss: () => { if (active && phase === 'race') p.pos = raceLen; },
     // Read-only view for the automated smoke test
     inspect: () => ({ p, boss, objs, zones, shots, phase, event, collapse, convoy, timer, raceLen, PZ, LANES, shielded: boss ? shielded(boss) : false, hp: p.hp }),
-    getHudContext: () => ({ mode: 'DRIFT', stage: sector })
+    getHudContext: () => ({ mode: 'DRIFT', stage: sector }),
+    cooldowns: () => ({ e: p.emp, b: String(p.rockets) })
   };
 })();

@@ -43,6 +43,7 @@ Nova Vanguard uses a **hybrid native-shell + zero-allocation HTML5 Canvas2D core
 | `stage.js` | Acts out one line of story: backdrop, characters, effects. Also puts all chapters in order |
 | `powerlab.js` | Live demo battles for every power-up, driven by the same `fx` keys the game uses |
 | `storage.js` | Save data and migration |
+| `touch.js` | On-screen stick and buttons, phone layouts, the back gesture. Presses the same keys as the keyboard, so modes don't know about it |
 
 Each arcade mode exposes the same functions: `start`, `stop`, `update`, `draw`, `isActive`, `setPaused`, `isPaused`, `getHudContext`, `assist` and `isLow`. The engine and director only use those, so a new mode plugs in without touching the others.
 

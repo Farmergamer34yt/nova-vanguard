@@ -1022,6 +1022,10 @@ window.NV_ROVER = (() => {
     setGodMode: (g) => { godMode = !!g; },
     endRun: () => finishExpedition(false),
     killAll: () => { for (const f of foes) f.hp = 0; if (bossTriggered && surfaceBoss && !surfaceBoss.dead) surfaceBoss.hp = 0; },
-    getHudContext: () => ({ mode: 'ROVER', stage: zoneNum })
+    getHudContext: () => ({ mode: 'ROVER', stage: zoneNum }),
+    cooldowns: () => ({ shift: rov.dashCd, e: rov.artilleryCd, b: String(rov.bombs) }),
+    aimPoint: (sx, sy) => Math.atan2(sy + camY - (rov.y + 10), sx + camX - (rov.x + rov.w / 2)),
+    // Nearest threat on screen, for touch players. Null means hold fire.
+    autoAim: () => { let bd = 1e9, a = null; const ox = rov.x + rov.w / 2, oy = rov.y + 10; for (const f of [...foes, ...(surfaceBoss && !bossDefeated && surfaceBoss.hp > 0 ? [surfaceBoss] : [])]) { const fx = f.x + (f.w || 0) / 2, fy = f.y + (f.h || 0) / 2; if (fx < camX - 10 || fx > camX + W + 10 || fy < camY - 10 || fy > camY + H + 10) continue; const d = (fx - ox) ** 2 + (fy - oy) ** 2; if (d < bd) { bd = d; a = Math.atan2(fy - oy, fx - ox); } } return a; }
   };
 })();

@@ -36,9 +36,9 @@ window.NV_SKILLWEB = (() => {
 
   function screenToWorld(sx, sy) {
     const rect = canvas.getBoundingClientRect();
-    const px = (sx - rect.left) * (canvas.width / rect.width);
-    const py = (sy - rect.top) * (canvas.height / rect.height);
-    return { x: (px - canvas.width * 0.5) / zoom + camX, y: (py - canvas.height * 0.5) / zoom + camY };
+    const cxp = (sx - rect.left) * (canvas.width / rect.width);
+    const cyp = (sy - rect.top) * (canvas.height / rect.height);
+    const k = zoom * px(); return { x: (cxp - canvas.width * 0.5) / k + camX, y: (cyp - canvas.height * 0.5) / k + camY };
   }
 
   function updateInspector() {
@@ -79,7 +79,7 @@ window.NV_SKILLWEB = (() => {
     if (!screenEl || !screenEl.classList.contains('active')) return;
     animT += dt;
 
-    const w = canvas.width, h = canvas.height, d = STORE.get();
+    fit(); const w = canvas.width, h = canvas.height, d = STORE.get();
     const tree = getTreeObj(), nodes = tree.nodes || [], edges = tree.edges || [];
     const map = {}; for (let i = 0; i < nodes.length; i++) map[nodes[i].id] = nodes[i];
 
@@ -87,7 +87,7 @@ window.NV_SKILLWEB = (() => {
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
-    ctx.translate(w * 0.5, h * 0.5); ctx.scale(zoom, zoom); ctx.translate(-camX, -camY);
+    ctx.translate(w * 0.5, h * 0.5); ctx.scale(zoom * px(), zoom * px()); ctx.translate(-camX, -camY);
 
     ctx.strokeStyle = 'rgba(56,232,255,0.07)'; ctx.lineWidth = 1.5;
     for (const r of [92, 172, 250, 330, 412, 500]) { ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283185); ctx.stroke(); }
@@ -140,15 +140,20 @@ window.NV_SKILLWEB = (() => {
 
   function init(canvasEl, onChange) {
     canvas = canvasEl; ctx = canvas.getContext('2d'); onChangeCb = onChange;
-    canvas.addEventListener('mousedown', e => { dragging = true; moved = false; dragStartX = e.clientX; dragStartY = e.clientY; camStartX = camX; camStartY = camY; });
-    window.addEventListener('mousemove', e => {
+    canvas.style.touchAction = 'none'; const fingers = new Map(); let pinch = 0;
+    canvas.addEventListener('pointerdown', e => { fingers.set(e.pointerId, e); if (fingers.size > 1) { dragging = false; pinch = 0; return; } dragging = true; moved = false; dragStartX = e.clientX; dragStartY = e.clientY; camStartX = camX; camStartY = camY; });
+    window.addEventListener('pointermove', e => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, e);
+      if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) zoom = Math.max(0.40, Math.min(1.45, zoom * d / pinch)); pinch = d; return; }
       if (!dragging) return;
       const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
       if (Math.hypot(dx, dy) > 4) moved = true;
       camX = Math.max(-640, Math.min(640, camStartX - dx / zoom));
       camY = Math.max(-640, Math.min(640, camStartY - dy / zoom));
     });
-    window.addEventListener('mouseup', e => {
+    window.addEventListener('pointercancel', e => { fingers.delete(e.pointerId); dragging = false; });
+    window.addEventListener('pointerup', e => {
+      fingers.delete(e.pointerId);
       if (!dragging) return; dragging = false;
       if (!moved) {
         const pt = screenToWorld(e.clientX, e.clientY);
@@ -168,6 +173,10 @@ window.NV_SKILLWEB = (() => {
     if (bOut) bOut.onclick = () => { zoom = Math.max(0.40, zoom * 0.84); };
     if (bCtr) bCtr.onclick = () => { camX = 0; camY = 0; zoom = 0.72; };
   }
+
+  // Match the canvas to its box so the web is never stretched
+  const px = () => canvas.width / Math.max(1, canvas.clientWidth);
+  function fit() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(2, window.devicePixelRatio || 1); if (w > 40 && h > 40 && (Math.abs(canvas.width - w * k) > 2 || Math.abs(canvas.height - h * k) > 2)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); } }
 
   function open(preferredTree = null) {
     if (preferredTree) setTree(preferredTree);

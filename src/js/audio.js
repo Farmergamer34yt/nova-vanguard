@@ -11,6 +11,7 @@ window.NV_AUDIO = (() => {
   let ac = null, masterGain = null;
   const decodedCache = {};
   const inflight = {};
+  let bgmRecent = [];
   let activeBgmNode = null, activeBgmGain = null;
 
   function postSwift(payload) { try { window.webkit.messageHandlers.nativeAudio.postMessage(payload); } catch (_) {} }
@@ -118,6 +119,8 @@ window.NV_AUDIO = (() => {
     if (!ac || !AUDIO_URLS[name]) return;
     loadBuffer(name).then(buf => {
       if (!buf || !ac || currentBgm !== name) return;
+      // Decoded music is large, so keep only the last few tracks in memory
+      bgmRecent = [name, ...bgmRecent.filter(n => n !== name)]; for (const old of bgmRecent.splice(4)) delete decodedCache[old];
       const now = ac.currentTime;
       // Smooth fade-out of outgoing BGM deck
       if (activeBgmNode && activeBgmGain) {
@@ -172,7 +175,9 @@ window.NV_AUDIO = (() => {
     else location.reload();
   }
 
-  if (isHttpBridge() || window.__NATIVE_HOST__ === 'web') setTimeout(preloadAllSfx, 150);
+  if (isHttpBridge() || ['web', 'android'].includes(window.__NATIVE_HOST__)) setTimeout(preloadAllSfx, 150);
+  // Go quiet when the app is in the background
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else ac.resume().catch(() => {}); });
 
   return { syncSettings, ensureWebAudio, playSfx, playBgm, stopBgm, testAudio, openCustom, reloadAssets };
 })();

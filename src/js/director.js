@@ -100,5 +100,5 @@ window.NV_DIRECTOR = (() => {
     const modes = Object.keys(CFG.CONDITIONS || {}), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000), mode = modes[day % modes.length], list = CFG.CONDITIONS[mode];
     return { day, mode, cond: list[Math.floor(day / modes.length) % list.length], done: STORE.get().dailyDone === day, reward: 400 };
   }
-  return { begin, end, setCondition, nextFloor, has, cond: () => cond, style, hit, update, result, starsFor, assist, drawHud, LINKS, DIFF, diff, level, unlocked, bondLv, partner, daily, isRunning: () => !!run, fill: () => { gauge = 1; } };
+  return { begin, end, setCondition, nextFloor, has, cond: () => cond, style, hit, update, result, starsFor, assist, drawHud, LINKS, DIFF, diff, level, unlocked, bondLv, partner, daily, isRunning: () => !!run, linkReady: () => !!run && gauge >= 1, fill: () => { gauge = 1; } };
 })();

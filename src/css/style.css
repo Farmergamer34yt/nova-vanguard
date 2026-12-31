@@ -460,3 +460,70 @@ html, body {
 .story-row span { color: #a8b6dc; font-size: 11px; }
 
 .mini-demo.live { width: 128px; height: 80px; }
+
+/* =================== v9.8 TOUCH: phones and tablets =================== */
+.tc-pad, .tc-base, .tc-pause, .tc-paused { display: none; }
+body.touch { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; inset: 0; }
+body.touch button, body.touch canvas { touch-action: manipulation; }
+body.touch #app-shell { height: 100%; width: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body.touch #stage-wrap { padding: 0; flex-direction: column; position: relative; }
+/* Menus use the whole screen */
+body.touch #bezel { width: 100%; height: 100%; max-width: 620px; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; padding: 0; box-shadow: none; background: #02030a; }
+body.touch #game { object-fit: cover; border-radius: 0; }
+body.touch #fx-canvas { inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+body.touch #crt-overlay, body.touch .overlay, body.touch .cutscene-overlay { inset: 0; border-radius: 0; }
+/* Playing: a 3:4 game screen with the controls below it */
+body.touch-play #stage-wrap { justify-content: flex-start; }
+body.touch-play #bezel { flex: none; height: auto; width: min(100%, 860px, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px * var(--tc, 1)) * 0.75)); aspect-ratio: 540 / 720; touch-action: none; border-bottom: 2px solid #ffd447; }
+body.touch-play #game { object-fit: fill; touch-action: none; }
+body.touch-play .tc-pad { display: block; position: relative; flex: 1; width: 100%; min-height: 0; background: linear-gradient(#0b0f22, #05070f); }
+.tc-zone { position: absolute; inset: 0; touch-action: none; }
+.tc-tip { position: absolute; left: 0; right: 0; bottom: calc(100% + 34px); z-index: 4; text-align: center; background: rgba(3,5,16,.8); font-size: calc(13px * var(--tc, 1)); line-height: 1.4; padding: 7px 10px !important; color: #ffd447; opacity: 0; transition: opacity .3s; pointer-events: none; padding: 0 12px; }
+.tc-tip.on { opacity: 1; }
+.tc-zone::after { content: ''; position: absolute; left: 26px; bottom: calc(50% - 56px * var(--tc, 1)); width: calc(112px * var(--tc, 1)); height: calc(112px * var(--tc, 1)); border-radius: 50%; border: 2px dashed #33406e; }
+.tc-pad[data-mode=ORBITAL] .tc-zone::after { content: '◀  ▶'; display: grid; place-items: center; color: #46548a; font-size: 20px; width: calc(150px * var(--tc, 1)); border-radius: 60px; }
+.tc-base { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 40; pointer-events: none; }
+body.touch-play .tc-base.on { display: block; }
+.tc-base::before { content: ''; position: absolute; left: -56px; top: -56px; width: 112px; height: 112px; border-radius: 50%; background: rgba(56,232,255,.10); border: 2px solid rgba(56,232,255,.55); }
+.tc-base i { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: #38e8ff; box-shadow: 0 0 18px #38e8ff88; }
+.tc-btn { --s: calc(66px * var(--tc, 1)); position: absolute; width: var(--s); height: var(--s); border-radius: 50%; touch-action: none; font-family: inherit; color: var(--c); background: color-mix(in srgb, var(--c) 14%, #0a0e20); border: 2px solid var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tc-btn span { font-size: calc(11px * var(--tc, 1)); font-weight: 900; pointer-events: none; }
+.tc-btn em { font-style: normal; font-size: calc(13px * var(--tc, 1)); font-weight: 900; color: #fff; line-height: 1; pointer-events: none; }
+.tc-btn em:empty { display: none; }
+.tc-btn.down { background: var(--c); color: #05070f; transform: scale(.94); }
+.tc-btn.down em { color: #05070f; }
+.tc-btn.wait { opacity: .45; }
+/* Buttons sit on an arc around the right thumb */
+.tc-btn { right: calc(var(--x) * var(--tc, 1)); bottom: calc(50% + var(--y) * var(--tc, 1)); }
+.tc-btn.n0 { --s: calc(88px * var(--tc, 1)); --x: 18px; --y: -98px; }
+.tc-btn.n1 { --x: 116px; --y: -104px; }
+.tc-btn.n2 { --x: 98px; --y: -24px; }
+.tc-btn.n3 { --x: 22px; --y: 8px; }
+.tc-btn.n4 { --x: 172px; --y: -46px; }
+.tc-btn.nL { --s: calc(54px * var(--tc, 1)); --x: 94px; --y: 50px; }
+.touch-swap .tc-btn { right: auto; left: calc(var(--x) * var(--tc, 1)); }
+.touch-swap .tc-zone::after { left: auto; right: 26px; }
+body.touch-play .tc-pause { display: flex; gap: 5px; align-items: center; justify-content: center; position: absolute; left: 12px; top: 12px; width: 48px; height: 48px; z-index: 5; border-radius: 10px; background: rgba(6,10,26,.62); border: 1px solid #46548a; }
+.tc-pause i { width: 5px; height: 16px; background: #fff; border-radius: 1px; pointer-events: none; }
+body.touch-play .tc-paused.on { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: absolute; inset: 0; z-index: 31; background: rgba(3,5,16,.93); }
+.tc-paused b { font-size: 32px; color: #ffd447; } .tc-paused button { width: 230px; min-height: 52px; font-size: 15px; }
+/* Tablets, foldables and phones held sideways: controls each side of the game */
+@media (min-aspect-ratio: 1/1) {
+  body.touch-play #stage-wrap { justify-content: center; align-items: center; }
+  body.touch-play #bezel { width: auto; height: 100%; max-width: none; border: 0; z-index: 2; }
+  body.touch-play .tc-pad { position: absolute; inset: 0; }
+  body.touch-play .tc-btn { z-index: 3; }
+  .tc-tip { top: 72px; bottom: auto; left: 12px; right: auto; width: 25%; text-align: left; background: none; }
+}
+/* portrait extras */
+body.touch-play .corner-starlight { transform: translateX(-50%) scale(.68); transform-origin: 50% 0; top: 3px; }
+body.touch-card #game, body.touch-card #crt-overlay { visibility: hidden; }
+.touch-swap .tc-pause { left: auto !important; right: 12px; }
+body.touch .btn-back, body.touch .tab-btn, body.touch .item-btn, body.touch .set-select { min-height: 40px; }
+body.touch .btn-icon { width: 38px; height: 38px; font-size: 17px; }
+body.touch input[type=checkbox] { width: 24px; height: 24px; }
+body.touch input[type=text], body.touch textarea, body.touch select { font-size: 16px; }
+body.touch .home-logo .logo-main { font-size: min(34px, 8.6vw); letter-spacing: 2px; white-space: nowrap; }
+body.touch .home-logo .logo-eclipse { font-size: min(16px, 4.2vw); letter-spacing: 6px; white-space: nowrap; }
+body.touch .modal-title { font-size: 13px; letter-spacing: 1px; }
+body.host-android #btn-set-mods, body.host-android #btn-set-reload, body.host-android #btn-set-modmgr, body.host-android #btn-open-debug-top { display: none; }

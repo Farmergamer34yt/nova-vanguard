@@ -961,6 +961,7 @@ window.NV_LABYRINTH = (() => {
       pac.y = (GATE_R - 1.5) * TILE;
       AUDIO.playSfx('lab_warp', 0.8);
     },
-    getHudContext: () => ({ mode: 'LABYRINTH', stage: floorNum })
+    getHudContext: () => ({ mode: 'LABYRINTH', stage: floorNum }),
+    cooldowns: () => ({ shift: pac.dashCd, e: pac.blastCd })
   };
 })();

@@ -47,7 +47,7 @@ window.NV_FX = (() => {
   const hitStop = (sec) => { if (!reduced()) stop = Math.max(stop, sec); };
   const slowMo = (scale, sec) => { if (!reduced()) { slowScale = scale; slow = sec; } };
   const shock = (x, y, col = '#ffffff', r = 150, dur = 0.45) => { if (shocks.length > 10) shocks.shift(); shocks.push({ x, y, col, r, a: 0, dur }); };
-  const hurt = () => { hurtT = 0.5; hitStop(0.05); };
+  const hurt = () => { hurtT = 0.5; hitStop(0.05); if (window.NV_TOUCH) window.NV_TOUCH.buzz(45); };
   const setLow = (v) => { low = v ? 1 : 0; };
   function bossDown(x = W / 2, y = 220, col = '#ffd447') {
     hitStop(0.12); slowMo(0.32, 0.75); shock(x, y, '#ffffff', 420, 0.7); shock(x, y, col, 280, 0.9); confetti(x, y, col, 46);

@@ -93,7 +93,7 @@ window.NV_UI = (() => {
       [25, 'Warming Orbital, Rover, Labyrinth, Subterra & Drift engines...'],
       [55, 'Mapping 5 Skill Webs & 188 Power-Ups...'],
       [82, 'Linking the squad across 38 missions...'],
-      [100, 'NOVA VANGUARD v9.7 ONLINE!']
+      [100, 'NOVA VANGUARD v9.8 ONLINE!']
     ];
     let idx = 0;
     function step() {
@@ -275,7 +275,7 @@ window.NV_UI = (() => {
         const cv = document.createElement('canvas'); cv.className = 'mini-demo'; cv.width = 48; cv.height = 48; cv.style.borderColor = c.color;
         PREV.register(cv, 'weapon', c.startWeapon, c.color, wep.icon);
         const inf = document.createElement('div'); inf.className = 'loadout-body';
-        inf.innerHTML = `<div class="loadout-title" style="color:${c.color}">${c.name} <span class="loadout-tag">MAST LV.${mast.lv}</span></div><div class="loadout-meta"><b>Passive:</b> ${c.passive}<br><b>[E] (${c.activeCd}s):</b> ${c.activeName} — ${c.activeDesc}</div>`;
+        inf.innerHTML = `<div class="loadout-title" style="color:${c.color}">${c.name} <span class="loadout-tag">MAST LV.${mast.lv}</span></div><div class="loadout-meta"><b>Passive:</b> ${c.passive}<br><b>${window.NV_TOUCH.on ? 'SKILL' : '[E]'} (${c.activeCd}s):</b> ${c.activeName} — ${c.activeDesc}</div>`;
         const act = document.createElement('div'); act.className = 'loadout-act';
         const btn = document.createElement('button');
         if (eq) { btn.className = 'item-btn btn-equipped'; btn.textContent = '✓ ACTIVE'; btn.disabled = true; }
@@ -799,7 +799,7 @@ window.NV_UI = (() => {
     onDraftRerollCb = null; onDraftBanishCb = null; banishArmed = false;
 
     document.getElementById('draft-title').textContent = title;
-    document.getElementById('draft-sub').textContent = `Pick 1 ${skin.sub} Power-Up (Click or press [1]–[3])`;
+    document.getElementById('draft-sub').textContent = `Pick 1 ${skin.sub} Power-Up (${window.NV_TOUCH.on ? 'tap a card' : 'Click or press [1]–[3]'})`;
     document.getElementById('draft-build-bar').innerHTML = `<span class="build-pill syn">${skin.bar}</span>`;
     const wrap = document.getElementById('draft-cards'); wrap.innerHTML = '';
     draftChoices.forEach((c, idx) => {

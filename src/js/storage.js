@@ -132,6 +132,7 @@ window.NV_STORAGE = (() => {
     try { localStorage.setItem(LS_KEY, json); } catch (_) {}
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeSave) {
       try { window.webkit.messageHandlers.nativeSave.postMessage(json); } catch (_) {}
+    } else if (window.NovaAndroid) { try { window.NovaAndroid.save(json); } catch (_) {}
     } else if (isHttpBridge()) {
       try { fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json }).catch(() => {}); } catch (_) {}
     }

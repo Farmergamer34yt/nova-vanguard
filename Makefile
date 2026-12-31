@@ -1,4 +1,4 @@
-.PHONY: dev test docs web all build installer run install clean publish custom
+.PHONY: dev test docs web android all build installer run install clean publish custom
 
 all: build
 
@@ -18,13 +18,17 @@ install: build
 
 publish:
 	@chmod +x scripts/publish-github.sh
-	@./scripts/publish-github.sh v9.7.0
+	@./scripts/publish-github.sh v9.8.0
 
 dev:
 	@node tools/dev-server.mjs
 
 test:
 	@node tools/smoke-test.mjs
+	@node tools/touch-test.mjs
+
+android:
+	@node tools/build-android.mjs
 
 docs:
 	@node tools/build-docs.mjs

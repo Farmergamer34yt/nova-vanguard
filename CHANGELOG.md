@@ -1,5 +1,16 @@
 # Changelog
 
+## [9.8.0] - 2026-12-31 — POCKET VANGUARD: ANDROID BETA & TOUCH CONTROLS
+- **Nova Vanguard for Android (beta).** The whole game in one 8 MB app: all 38 missions, all five modes, every cutscene. It plays offline on Android 8 and newer.
+- **Touch controls designed for each mode.** Drag to fly in Orbital, a thumb stick for driving and digging, and buttons that show their cooldowns and ammo.
+- **Auto-fire,** with a rover turret that aims itself. Touch the game screen to aim it yourself.
+- **A layout for every screen:** controls below the game on phones, and on each side when the screen is wide. Menus use the full height of the phone.
+- **Touch settings:** auto-fire, button size, vibration and a left-handed layout.
+- **Play on your phone's browser too.** The website version has the same touch controls.
+- **The back gesture works** everywhere, and leaving the app pauses your run.
+- **Skill webs** can be dragged and pinched, and are no longer stretched on tall screens.
+- **Uses less memory:** only the last few music tracks are kept loaded, on every platform.
+
 ## [9.7.0] - 2026-12-31 — ELEVEN SECONDS: ONE STORY, 46 SCENES & THE POWER-UP LAB
 - **The campaign is now one continuous story.** All 38 missions, the interludes and the ending were rewritten around a single mystery: a lost wingman, eleven seconds of radio, and whoever called the armada to Earth.
 - **46 new animated backdrops,** painted in layers that drift for depth. They replace the old 10, and most missions now have a place of their own.
