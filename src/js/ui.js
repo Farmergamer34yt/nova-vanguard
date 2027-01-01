@@ -34,6 +34,7 @@ window.NV_UI = (() => {
     campaign: document.getElementById('screen-campaign'),
     subterra: document.getElementById('screen-subterra'),
     drift:    document.getElementById('screen-drift'),
+    crossing: document.getElementById('screen-crossing'),
     credits:  document.getElementById('screen-credits'),
     link:     document.getElementById('screen-link'),
     controls: document.getElementById('screen-controls'),
@@ -67,7 +68,7 @@ window.NV_UI = (() => {
     else if (name === 'updater') renderUpdater();
     else if (name === 'campaign') CAMP.renderHub();
     else if (name === 'subterra') renderGarage('subterra');
-    else if (name === 'drift') renderGarage('drift');
+    else if (name === 'drift' || name === 'crossing') renderGarage(name);
     else if (name === 'link') renderLink();
     else if (name === 'controls') renderControls();
     else if (name === 'mods') renderMods();
@@ -90,10 +91,10 @@ window.NV_UI = (() => {
   function runBootSequence() {
     const bar = document.getElementById('boot-bar'), st = document.getElementById('boot-status');
     const steps = [
-      [25, 'Warming Orbital, Rover, Labyrinth, Subterra & Drift engines...'],
-      [55, 'Mapping 5 Skill Webs & 188 Power-Ups...'],
+      [25, 'Warming Orbital, Rover, Labyrinth, Subterra, Drift & Crossing engines...'],
+      [55, 'Mapping 6 Skill Webs & 204 Power-Ups...'],
       [82, 'Linking the squad across 38 missions...'],
-      [100, 'NOVA VANGUARD v9.8 ONLINE!']
+      [100, 'NOVA VANGUARD v9.9 ONLINE!']
     ];
     let idx = 0;
     function step() {
@@ -497,7 +498,7 @@ window.NV_UI = (() => {
   // IN-APP BUG REPORTER
 
   // ---------------- HOME: campaign hero panel, live mode tiles, daily gauntlet ----------------
-  const MODE_META = { ORBITAL: ['🚀 ORBITAL', '#ff3355'], ROVER: ['🛞 ROVER', '#00ffdd'], LABYRINTH: ['🟡 LABYRINTH', '#ffe038'], SUBTERRA: ['⛏ SUBTERRA', '#ff7a1a'], DRIFT: ['🏎 DRIFT', '#ff44ee'] };
+  const MODE_META = { ORBITAL: ['🚀 ORBITAL', '#ff3355'], ROVER: ['🛞 ROVER', '#00ffdd'], LABYRINTH: ['🟡 LABYRINTH', '#ffe038'], SUBTERRA: ['⛏ SUBTERRA', '#ff7a1a'], DRIFT: ['🏎 DRIFT', '#ff44ee'], CROSSING: ['🚸 CROSSING', '#44ff99'] };
   function renderHomeHero() {
     const lv = CAMP.getNext(), rm = lv ? CAMP.getRoleMeta(lv.role) : null, all = CFG.CAMPAIGN_ECHOES.levels.length, done = (STORE.get().campaignEchoesDone || []).length;
     document.getElementById('hero-next').textContent = done >= all ? 'WAR WON — REPLAY FOR STARS' : (done ? 'CONTINUE' : 'BEGIN') + ': ' + (lv ? lv.title : ''); document.getElementById('hero-sub').textContent = lv ? `${rm.name} vs ${lv.bossName}` : '';
@@ -512,6 +513,7 @@ window.NV_UI = (() => {
     else if (m === 'ROVER') { g.fillStyle = '#1a0b10'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a151a'; for (let i = 0; i < 6; i++) { const x = ((i * 26 - t * 12) % 156 + 156) % 156 - 26; g.beginPath(); g.moveTo(x, 48); g.lineTo(x + 18, 24 + i % 3 * 5); g.lineTo(x + 36, 48); g.fill(); } g.fillStyle = '#ff6622'; g.fillRect(0, 48, w, 2); g.fillStyle = '#2a1014'; g.fillRect(0, 50, w, 12); S('rovers/rov_goliath', 26, 42 - Math.abs(Math.sin(t * 2.4)) * 9, 28, 18); g.fillStyle = '#ffe44d'; for (let k = 0; k < 3; k++) g.fillRect(42 + (t * 60 + k * 14) % 38, 38, 5, 2); S('rovers/boss_ignis', 86, 38 + Math.sin(t * 5), 24, 26); }
     else if (m === 'LABYRINTH') { g.fillStyle = '#040514'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2b78ff'; g.lineWidth = 2; g.strokeRect(5, 5, 90, 14); g.strokeRect(5, 43, 90, 14); const k = (t * 0.32) % 1, x = -10 + k * 125; g.fillStyle = '#ffe89a'; for (let i = 8; i < 98; i += 9) if (i > x + 4) g.fillRect(i, 30, 2.5, 2.5); g.fillStyle = '#ffe038'; const mo = 0.15 + Math.abs(Math.sin(t * 12)) * 0.55; g.beginPath(); g.moveTo(x, 31); g.arc(x, 31, 8, mo, 6.283 - mo); g.fill(); S('labyrinth/ghost_red', x - 24, 31, 15, 15); S('labyrinth/ghost_cyan', x - 41, 31, 15, 15); }
     else if (m === 'SUBTERRA') { g.fillStyle = '#4a2018'; g.fillRect(0, 0, w, h); g.fillStyle = '#3b1815'; g.fillRect(0, 34, w, 28); const x = (t * 20) % 130 - 12; g.fillStyle = '#0f0506'; g.fillRect(0, 22, Math.max(0, x), 17); [['#00ffdd', 22, 10], ['#ffd447', 58, 50], ['#ff44ee', 84, 12]].forEach(([c, a, b]) => { g.fillStyle = c; g.globalAlpha = 0.65 + 0.35 * Math.sin(t * 4 + a); g.beginPath(); g.moveTo(a, b - 5); g.lineTo(a + 4, b); g.lineTo(a, b + 5); g.lineTo(a - 4, b); g.fill(); g.globalAlpha = 1; }); S('subterra/rig_mole', x, 30 + Math.sin(t * 40) * 0.5, 22, 16); S('subterra/burrower', x - 34, 31, 13, 12); }
+    else if (m === 'CROSSING') { for (let r = 0; r < 4; r++) { g.fillStyle = r === 3 ? '#3a3458' : r === 1 ? '#163a66' : '#1a1830'; g.fillRect(0, r * 16, w, 16); } g.fillStyle = '#8a5a34'; for (let i = 0; i < 3; i++) g.fillRect((t * 14 + i * 48) % 144 - 30, 19, 30, 11); for (const [y, v, c] of [[3, -26, '#ff3b5c'], [35, 32, '#ffd447']]) for (let i = 0; i < 2; i++) { const x = ((t * v + i * 70) % 140 + 140) % 140 - 22; g.fillStyle = c; g.fillRect(x, y, 20, 10); g.fillStyle = '#bfe8ff'; g.fillRect(x + (v > 0 ? 13 : 4), y + 1, 3, 8); } const lx = 64 + Math.sin(t * 1.2) * 16; for (let i = 4; i > 0; i--) { const x = lx - i * 9, y = 55 - Math.abs(Math.sin(t * 7 + i)) * 3; g.fillStyle = ['#ff5a7a', '#38a8ff', '#ffd447', '#c070ff'][i - 1]; g.fillRect(x - 2.5, y - 2, 5, 6); g.fillStyle = '#ffd9b0'; g.fillRect(x - 2, y - 6, 4, 4); } S('crossing/kit_courier', lx, 52 - Math.abs(Math.sin(t * 7)) * 3, 14, 16); }
     else { g.fillStyle = '#3a0d5c'; g.fillRect(0, 0, w, 28); g.fillStyle = '#ffb347'; g.beginPath(); g.arc(50, 28, 13, Math.PI, 0); g.fill(); g.fillStyle = '#12082e'; g.fillRect(0, 28, w, 34); g.fillStyle = '#1a1636'; g.beginPath(); g.moveTo(46, 28); g.lineTo(54, 28); g.lineTo(92, 62); g.lineTo(8, 62); g.fill(); for (let i = 0; i < 6; i++) { const k = ((t * 1.3 + i / 6) % 1), y = 28 + k * k * 34, q = k * k; g.fillStyle = i % 2 ? '#ff2dbe' : '#00ffdd'; g.fillRect(50 - 5 - q * 38, y, 2 + q * 5, 1 + q * 4); g.fillRect(50 + 4 + q * 36, y, 2 + q * 5, 1 + q * 4); } S('drift/car_comet', 50 + Math.sin(t * 1.4) * 16, 52, 28, 17); }
   }
   let tileT = 0;
@@ -529,10 +531,11 @@ window.NV_UI = (() => {
   }
   function launchMode(modeId) { lastLaunchMode = modeId.toLowerCase(); lastStoryObj = null; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); launch[lastLaunchMode](); }
 
-  // LAUNCHPADS: one renderer for the Miner's rigs and the Driver's cars
+  // LAUNCHPADS: one renderer for rigs, cars and kits
   const GARAGE = {
     subterra: { list: () => CFG.SUBTERRA.rigs, owned: 'ownedRigs', eq: 'equippedRig', box: 'rig-list', tag: r => `HP:${r.hp} DRILL:${r.drill.toFixed(2)}` },
-    drift:    { list: () => CFG.DRIFT.cars,    owned: 'ownedCars', eq: 'equippedCar', box: 'car-list', tag: c => `HP:${c.hp} SPD:${c.speed.toFixed(2)} GRIP:${c.grip.toFixed(2)}` }
+    drift:    { list: () => CFG.DRIFT.cars,    owned: 'ownedCars', eq: 'equippedCar', box: 'car-list', tag: c => `HP:${c.hp} SPD:${c.speed.toFixed(2)} GRIP:${c.grip.toFixed(2)}` },
+    crossing: { list: () => CFG.CROSSING.kits, owned: 'ownedKits', eq: 'equippedKit', box: 'kit-list', tag: k => `HP:${k.hp} LINE:${7 + (k.fx.crLine || 0)}` }
   };
   function renderGarage(kind) {
     const G = GARAGE[kind], d = STORE.get(); syncCredits();
@@ -740,10 +743,12 @@ window.NV_UI = (() => {
       { label: '🛒 OPEN BLACK MARKET', fn: () => { toggleDebug(false); debugApi.openMerchant(); } },
       { label: '🎲 +5 RANDOM POWERS', fn: () => debugApi.grantRandomPowers(5) }
     ]);
-    addSec('SUBTERRA & DRIFT BOSSES');
+    addSec('SUBTERRA, DRIFT & CROSSING BOSSES');
     addGrid([
       { label: '⛏ LAUNCH SUBTERRA', fn: () => { toggleDebug(false); hideOverlay(); launch.subterra(); } },
       { label: '🏎 LAUNCH DRIFT', fn: () => { toggleDebug(false); hideOverlay(); launch.drift(); } },
+      { label: '🚸 LAUNCH CROSSING', fn: () => { toggleDebug(false); hideOverlay(); launch.crossing(); } },
+      ...CFG.CROSSING.bosses.map((b, i) => ({ label: `🚸 ${b.name}`, fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnCrossBoss(b.id, i + 1); } })),
       ...CFG.SUBTERRA.bosses.map((b, i) => ({ label: `⛏ ${b.name}`, fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnSubBoss(b.id, i + 1); } })),
       ...CFG.DRIFT.bosses.map((b, i) => ({ label: `🏎 ${b.name}`, fn: () => { toggleDebug(false); hideOverlay(); debugApi.spawnDriftBoss(b.id, i + 1); } }))
     ]);
@@ -788,7 +793,8 @@ window.NV_UI = (() => {
   const DRAFT_SKIN = {
     LABYRINTH: { badge: 'MAZE POWER',  sub: 'Labyrinth', bar: '🟡 PROJECT LABYRINTH // MAZE VAULT', hint: 'MAZE VAULT REWARD' },
     SUBTERRA:  { badge: 'DRILL POWER', sub: 'Subterra',  bar: '⛏ PROJECT SUBTERRA // BURIED CACHE', hint: 'EXCAVATION REWARD' },
-    DRIFT:     { badge: 'CAR MOD',     sub: 'Drift',     bar: '🏎 ARCADE DRIFT // ROADSIDE GARAGE', hint: 'HIGHWAY REWARD' }
+    DRIFT:     { badge: 'CAR MOD',     sub: 'Drift',     bar: '🏎 ARCADE DRIFT // ROADSIDE GARAGE', hint: 'HIGHWAY REWARD' },
+    CROSSING:  { badge: 'STREET SKILL', sub: 'Crossing', bar: '🚸 THE CROSSING // CORNER SHOP', hint: 'STREET REWARD' }
   };
   const showLabyrinthDraft = (title, picks, onPick) => showModeDraft('LABYRINTH', title, picks, onPick);
   function showModeDraft(modeId, title, picks, onPick) {
@@ -846,11 +852,13 @@ window.NV_UI = (() => {
   }
 
   function showGameOver(summary) {
-    if (summary.campaignLevel) { lastLaunchMode = 'campaign'; lastCampObj = summary.campaignLevel; } else if (lastLaunchMode !== 'story') lastLaunchMode = summary.isSubterra ? 'subterra' : summary.isDrift ? 'drift' : summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
-    document.getElementById('go-title').textContent = summary.victory ? (summary.isSubterra ? '★ DIG SITE CLEARED! ★' : summary.isDrift ? '★ HIGHWAY CLEARED! ★' : summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
+    if (summary.campaignLevel) { lastLaunchMode = 'campaign'; lastCampObj = summary.campaignLevel; } else if (lastLaunchMode !== 'story') lastLaunchMode = summary.isCrossing ? 'crossing' : summary.isSubterra ? 'subterra' : summary.isDrift ? 'drift' : summary.isLabyrinth ? 'labyrinth' : (summary.isRover ? 'rover' : 'orbital');
+    document.getElementById('go-title').textContent = summary.victory ? (summary.isCrossing ? '★ EVERYONE HOME! ★' : summary.isSubterra ? '★ DIG SITE CLEARED! ★' : summary.isDrift ? '★ HIGHWAY CLEARED! ★' : summary.isLabyrinth ? '★ LABYRINTH CLEARED! ★' : (summary.isRover ? '★ EXTRACTION SUCCESS! ★' : '★ ECLIPSE SHATTERED! ★')) : 'MISSION ENDED';
     document.getElementById('go-title').style.color = summary.victory ? '#44ff66' : '#ff3355';
     const stat = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
-    document.getElementById('go-stats').innerHTML = summary.isSubterra
+    document.getElementById('go-stats').innerHTML = summary.isCrossing
+      ? stat('SCORE', summary.score.toLocaleString()) + stat('DISTRICT', summary.district) + stat('PEOPLE HOME SAFE', summary.saved) + stat('LONGEST LINE', summary.bestLine)
+      : summary.isSubterra
       ? stat('SCORE', summary.score.toLocaleString()) + stat('DEPTH', summary.depth) + stat('GEMS UNEARTHED', summary.gems) + stat('BOSSES SHATTERED', summary.bossesSlain)
       : summary.isDrift
       ? stat('SCORE', summary.score.toLocaleString()) + stat('SECTOR', summary.sector) + stat('VEHICLES WRECKED', summary.wrecks) + stat('BEST DRIFT CHAIN', 'x' + summary.bestChain)
@@ -931,11 +939,11 @@ window.NV_UI = (() => {
     document.getElementById('btn-open-nexus').onclick = () => { AUDIO.playSfx('nexus_chime', 0.7); showScreen('nexus'); };
     const go = (id, screen) => { document.getElementById(id).onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen(screen); }; };
     document.getElementById('btn-open-labyrinth').onclick = () => { AUDIO.playSfx('wakka', 0.85); launchMode('LABYRINTH'); }; document.getElementById('btn-daily').onclick = () => launch.daily(); go('btn-open-link', 'link'); go('btn-link-back', 'home');
-    go('btn-open-subterra', 'subterra'); go('btn-open-drift', 'drift'); go('btn-nex-subterra', 'subterra'); go('btn-nex-drift', 'drift'); go('btn-nexus-play-cs', 'subterra');
+    go('btn-open-subterra', 'subterra'); go('btn-open-drift', 'drift'); go('btn-nex-subterra', 'subterra'); go('btn-nex-drift', 'drift'); go('btn-open-crossing', 'crossing'); go('btn-nex-crossing', 'crossing'); go('btn-nexus-play-cs', 'subterra');
     go('btn-nex-conv', 'campaign'); go('btn-story-convergence', 'campaign'); go('btn-set-controls', 'controls'); go('btn-set-savecode', 'savecode'); go('btn-set-modmgr', 'mods');
     for (const id of ['btn-controls-back', 'btn-mods-back', 'btn-savecode-back']) go(id, 'settings'); go('btn-credits-back', 'campaign');
     document.getElementById('btn-mods-folder').onclick = () => AUDIO.openCustom(); document.getElementById('btn-mods-reload').onclick = () => AUDIO.reloadAssets();
-    for (const m of ['subterra', 'drift']) document.getElementById('btn-launch-' + m).onclick = () => { lastLaunchMode = m; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); launch[m](); };
+    for (const m of ['subterra', 'drift', 'crossing']) document.getElementById('btn-launch-' + m).onclick = () => { lastLaunchMode = m; AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay(); launch[m](); };
     document.getElementById('btn-nex-space').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('play'); };
     document.getElementById('btn-nex-rover').onclick = () => { AUDIO.playSfx('coin', 0.6); showScreen('rover'); };
     document.getElementById('btn-open-rover').onclick = () => { AUDIO.playSfx('coin', 0.65); showScreen('rover'); };
@@ -963,7 +971,7 @@ window.NV_UI = (() => {
       AUDIO.ensureWebAudio(); AUDIO.playSfx('stage_start', 0.9); hideOverlay();
       if (lastLaunchMode === 'campaign' && lastCampObj) CAMP.startCampaignLevel(lastCampObj, true);
       else if (lastLaunchMode === 'story' && lastStoryObj && onLaunchStoryCb) onLaunchStoryCb(lastStoryObj);
-      else if (lastLaunchMode === 'subterra' || lastLaunchMode === 'drift') launch[lastLaunchMode]();
+      else if (['subterra', 'drift', 'crossing'].includes(lastLaunchMode)) launch[lastLaunchMode]();
       else if (lastLaunchMode === 'labyrinth' && onLaunchLabCb) onLaunchLabCb();
       else if (lastLaunchMode === 'rover' && onLaunchRoverCb) onLaunchRoverCb();
       else if (onLaunchOrbitalCb) onLaunchOrbitalCb();

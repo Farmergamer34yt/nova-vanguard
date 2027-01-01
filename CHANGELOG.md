@@ -1,5 +1,16 @@
 # Changelog
 
+## [9.9.0] - 2027-01-01 — THE CROSSING: A SIXTH GAME
+- **The Crossing, a sixth game.** Lead a line of frightened people over roads, rivers, rails and breaking ground before the static closes the route behind you. Hop too fast and the line panics. Wait too long and the way is gone.
+- **Five plaza bosses,** each with its own ground and attacks. Light three street lamps to fire the beacon. Everyone still in your line makes it stronger.
+- **Five kits, 16 street skills and a 33-node skill web** for The Crossing, plus two new music tracks. Every new skill has a live demo.
+- **Five new battlefield conditions:** Pea Soup, Street Parade, Tailwind, Sirens and Aftershocks. The Daily Gauntlet now rotates through six modes.
+- **Touch, gamepad, Squad Link and style ranks** all work in the new mode.
+- **New bounties** for Labyrinth, Subterra, Drift and The Crossing, and two new missions. You can no longer be given two bounties for the same thing.
+- **Fixed:** "First Sortie" promises a clear in any mode but only counted Orbital.
+- **Fixed:** Rover and Labyrinth bosses did not count toward boss missions, bounties or the credits, and Rover and Subterra kills did not count as enemies defeated.
+- **Fixed:** Starlight earned in a run you quit could be lost if you then closed the game.
+
 ## [9.8.0] - 2026-12-31 — POCKET VANGUARD: ANDROID BETA & TOUCH CONTROLS
 - **Nova Vanguard for Android (beta).** The whole game in one 8 MB app: all 38 missions, all five modes, every cutscene. It plays offline on Android 8 and newer.
 - **Touch controls designed for each mode.** Drag to fly in Orbital, a thumb stick for driving and digging, and buttons that show their cooldowns and ammo.

@@ -80,6 +80,15 @@ def make_sprites():
     sprite('subterra/bomber', ['...y..', '..gy..', '.gRRRR', 'gRrrrr', 'gRwkrr', 'gRkkrr', '.gRRRR', '.g.g.g'])
     sprite('labyrinth/ghost_king', ['.y..yy', '.yy.yy', '.yyyyy', '.pmmmm', 'pmmmmm', 'pmwwmm', 'pmwkmm', 'pmmmmm', 'pmmmmm', 'pmmmmm', 'pm.pmm', 'p...pm'])
     sprite('drift/patrol', ['....rrrbbb'[:10], '...GbbbbbB', '..GbBBBBBB', '.wwwwwwwww', 'wsssssssss', 'wrrsssskkk', 'wrrssskwww', 'wssssssskk', 'kkkkkGGGGG', 'kkk.......', '.kk.......'])
+    # ---------------- CROSSING ----------------
+    kit = ['..kkkk..', '.kkkkkk.', '.kffffk.', '.fkffkf.', '.ffffff.', '..ffff..', '.jjjjjj.', 'jjJjjJjj', 'fjJjjJjf', '.jjjjjj.', '.GGGGGG.', '.GG..GG.', '.ww..ww.']
+    for name, j, J, hat in [('courier', '#44ff99', '#128a50', '#0b0d1a'), ('guard', '#ffb347', '#e8eeff', '#ffd447'), ('runner', '#38a8ff', '#1b3f8f', '#1b3f8f'), ('signal', '#ff5a7a', '#8a1230', '#2f3650'), ('lantern', '#ffd447', '#a87a10', '#7a4a2a')]:
+        flat('crossing/kit_' + name, kit, swap={'j': j, 'J': J, 'f': '#e0a878', 'k': hat})
+    sprite('crossing/boss_gridlock', ['....yyrryyy', '...kkkkkkkk', '..ooooooooo', '.oObbbbOOOO', '.oObwbbOOkk', 'ooObbbbOkww', 'oOOOOOOOkwr', 'oyyOOOOOOkk', 'oyyOggggggg', 'oOOOgkskskk', 'kkkOgkkkkkk', 'kggkggggggg', 'kkkk..kkkkk'])
+    sprite('crossing/boss_conductor', ['......RRRRR', '.....Rrrrrr', '....Ryyyyyy', '....kkkkkkk', '...gsssssss', '..gssrwssss', '..gssrrsskk', '.gGsssssskk', 'gGGGsswwwww', 'gGrrGGGGGGG', 'gGrrrryyyyy', '.gGrrrrrrrr', '..kkskkskks'])
+    sprite('crossing/boss_undertow', ['..i........', '.ibi..iiiii', 'ibbi.ibbbbb', 'iBbiibBBBBB', '.iBbbBBiiBB', '..iBBBiwkBB', 'i.iBBBikkBB', 'biibBBBBBBB', 'bbBBBBwkwkw', 'iBBBBkkkkkk', '.iBBBBwkwkw', '..ibBBBBBBB', 'i..iibbbbbb', '.ii...iiiii'])
+    sprite('crossing/boss_faultline', ['.....n..nnn', '...nnNnnNNN', '..nNNNNNNNN', '.nNNyNNNyNN', 'nNNyyyNNNNN', 'nNNNkykNNNy', 'nNyNkkkNNyy', 'NNNyNNNNyNN', 'nNNNyyyyNNN', '.nNNkwkwkwk', '.NNNkkkkkkk', 'nNyNNNyNNNN', 'nNN.NNN.NNN'])
+    sprite('crossing/boss_deadsignal', ['..........y', '.......PPyy', '.....PPpppp', '....Pppkkkk', '...Ppkkkmkk', '...PpkkmwmK'.replace('K', 'k'), 'w..Ppkkkmkk', '.w.Pppkkkkk', '..wPPpppkwk', 'w.w.PPppkkk', '.w...PPpppp', '......gGGGG', '......gGGGG', '.....ggGGGG'])
     # ---------------- ORBITAL ----------------
     sprite('bosses/solar_cherub_core', ['y.........yy', 'yy..w...yyyy', 'ywy.ww.yyooo', '.ywywwyyoooo', '..ywwwyoowww', 'y.yywyoowwcc', 'yyyyyyoowccc', '..yyyyoowwcc', '...wyyyoowww', '..ww.yyyoooo', '.ww...y.yyoo', '.w...y...yyy', '....y.....yy', '...........y'], px=5)
     sprite('bosses/eclipse_carrier', ['.............kr', '....P.....PPPPP', '...PPP..PPkkkkk', '.PPPkPPPPkkrrkk', 'PPkkkkkkkkkrwrk', 'PkmmkkmmkkkkrrK'.replace('K', 'k'), 'PPkkkkkkkkkkkkk', '.PPPyPPPyPPPyPP', '..kk.PPkkkkkkkk', '..m...PPPrrPPPP', '......m..PPkkkk', '..........mPPPP', '............m..'], px=5)
@@ -219,6 +228,8 @@ def make_audio():
     song('bgm_subterra_boss', 142, [(45, mn), (45, mn), (41, mj), (44, mj)], ['bk', 'abkhs', 'labkhs', 'lpbkhs', 'abkh', 'lapbkhs'], [0, 1, 3, 5, 7, 8], {'kick': [0, 3, 6, 8, 11, 14], 'snare': [4, 12], 'bass': [0, 1, 3, 4, 6, 7, 8, 9, 11, 12, 14, 15], 'blen': .9, 'lw': 'saw', 'fast': True, 'dens': .45}, 12)
     song('bgm_drift_highway', 118, [(45, mn), (41, mj), (48, mj), (43, mj)], ['pbk', 'apbkh', 'lpbkhs', 'labkhs', 'apbh', 'lapbkhs'], [0, 2, 4, 7, 9, 11], {**four, 'oct': True, 'hat': 1, 'llen': 3.2, 'dens': .5}, 13)
     song('bgm_drift_boss', 150, [(40, mn), (43, mj), (45, mn), (47, mj)], ['bkh', 'abkhs', 'lbkhs', 'labkhs', 'pabk', 'lapbkhs'], [0, 3, 5, 6, 7, 10], {**four, 'oct': True, 'hat': 1, 'blen': .95, 'lw': 'saw', 'fast': True, 'dens': .5}, 14)
+    song('bgm_crossing', 108, [(50, mj), (47, mn), (43, mj), (45, mj)], ['pb', 'pbkh', 'lpbkhs', 'abkhs', 'lpbh', 'lapbkhs'], [0, 2, 4, 7, 9], {**four, 'arpdiv': 2, 'lw': 'tri', 'llen': 2.8, 'dens': .5}, 17)
+    song('bgm_crossing_boss', 138, [(47, mn), (43, mj), (45, mn), (42, mj)], ['bkh', 'abkhs', 'labkhs', 'lpbkhs', 'abkh', 'lapbkhs'], [0, 2, 3, 5, 7, 8], {**four, 'hat': 1, 'blen': .95, 'lw': 'saw', 'fast': True, 'dens': .45}, 18)
     song('bgm_interlude', 74, [(53, [0, 4, 7, 11]), (50, [0, 3, 7, 10]), (46, [0, 4, 7, 11]), (48, [0, 5, 7, 9])], ['p', 'pa', 'pal', 'pl'], [0, 2, 4, 7, 9], {'kick': [], 'snare': [], 'bass': [0, 8], 'arpdiv': 2, 'lw': 'sin', 'llen': 5, 'dens': .35, 'ltr': 0}, 15)
     song('bgm_credits', 126, [(48, mj), (43, mj), (45, mn), (41, mj)], ['pa', 'pabk', 'lpbkhs', 'lapbkhs', 'pal', 'lapbkhs'], [0, 2, 4, 7, 9], {**four, 'oct': True, 'llen': 3.4, 'dens': .55}, 16)
     rng = np.random.default_rng(3); nz = lambda d: rng.uniform(-1, 1, int(d*SR)); T = lambda d: np.arange(int(d*SR))/SR

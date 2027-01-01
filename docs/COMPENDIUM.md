@@ -1,4 +1,4 @@
-# Nova Vanguard — Complete Compendium (v9.8.0)
+# Nova Vanguard — Complete Compendium (v9.9.0)
 
 Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 
@@ -44,7 +44,7 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **L37 • Surface Breakout** | 19 | DRIFT | Infernal Drift Warden | Smash past Infernal Drift Warden to burst onto the surface! |
 | **L38 • ECHOES SHATTERED** | 20 | ORBITAL | Astral Eclipse // World-Eater | FINAL SHOWDOWN: Destroy the supreme flagship mastermind ASTRAL ECLIPSE // WORLD-EATER! |
 
-## 25 Battlefield Conditions
+## 30 Battlefield Conditions
 | Condition | Mode | Effect |
 | :--- | :--- | :--- |
 | **METEOR SHOWER** | Orbital Assault | Rocks hit everyone. Lure enemies under them! |
@@ -72,6 +72,11 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **RUSH HOUR** | Arcade Drift | Twice the traffic, twice the wreck bounty. |
 | **HIGHWAY PATROL** | Arcade Drift | Patrol cars weave to block you. Ram them for nitro. |
 | **SKYWAY** | Arcade Drift | Ramps everywhere. Big air pays big. |
+| **PEA SOUP** | The Crossing | You can only see a few rows ahead. Double Starlight. |
+| **STREET PARADE** | The Crossing | Twice as many people need you. |
+| **TAILWIND** | The Crossing | Nerves settle twice as fast, but traffic moves 20% quicker. |
+| **SIRENS** | The Crossing | Every few seconds, all traffic pulls over. |
+| **AFTERSHOCKS** | The Crossing | The ground keeps giving way. Leave the red tiles. |
 
 ## 11 Orbital Bosses
 | Boss | Theme | Base HP | Bounty |
@@ -132,6 +137,15 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **HIGHWAY RAVAGER** | ROCKET THE WHEELS [B], THEN RAM THE EXPOSED CHASSIS! | +700 ✦ |
 | **INFERNAL DRIFT WARDEN** | THREAD THE FIRE WALLS AND HIT IT WITH EVERYTHING! | +900 ✦ |
 
+## 5 Crossing Bosses
+| Boss | How to beat it | Bounty |
+| :--- | :--- | :--- |
+| **GRIDLOCK** | LIGHT 3 LAMPS TO FIRE THE BEACON. STEP OUT OF THE RED COLUMNS! | +420 ✦ |
+| **THE CONDUCTOR** | TRAINS RUN ALONG YOUR ROW. CHANGE ROWS WHEN IT TURNS RED! | +520 ✦ |
+| **UNDERTOW** | WAVES SWEEP IN FROM ONE SIDE. MOVE WITH THEM, NOT AGAINST! | +620 ✦ |
+| **FAULTLINE** | THE GROUND BREAKS WHERE YOU STAND. NEVER STOP FOR LONG! | +720 ✦ |
+| **DEAD SIGNAL** | STATIC HUNTS YOU DOWN. A FLARE BURNS IT ALL AWAY! | +900 ✦ |
+
 ## 17 Pilot Classes
 | Class | Cost | Passive | Active skill |
 | :--- | :--- | :--- | :--- |
@@ -153,7 +167,7 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **Mirror Twin** | 2200 ✦ | Permanent synced Hologram Clone on the opposite side copies fire! | **Tri-Mirror:** Spawns 2 extra clones for 5.5s of QUAD-SHIP firepower! |
 | **Swarm Armada** | 1800 ✦ | Fly a living MINI-FLEET of 6–12 micro-fighters! Each fighter fires & absorbs hits; +1 fighter every 10 kills. | **Armada Shift:** Cycles formation (V-Spear / Wide Wall / Orbit Ring) & warps in +4 reinforcement fighters! |
 
-## 34 Vehicles
+## 39 Vehicles
 | Vehicle | Type | Cost | Hull | Trait |
 | :--- | :--- | :--- | :--- | :--- |
 | **MK-I Interceptor** | Ship | 0 ✦ | 3 | Balanced agile fighter. +10% Weapon Fire Rate. |
@@ -190,8 +204,13 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | **Bulwark Hauler** | Car | 650 ✦ | 8 | Armored: 8 HP, +40% ram damage, keeps speed after crashes. |
 | **Mirage EV** | Car | 800 ✦ | 5 | EMP coils: -35% EMP cooldown, sensors outline mirages. |
 | **Eclipse Hypercar** | Car | 1200 ✦ | 5 | Top-end monster: +10% speed, 30% bigger nitro gains. |
+| **Teo's Jacket** | Kit | 0 ✦ | 4 | Balanced. He knows every shortcut in Old Town. |
+| **Crossing Guard** | Kit | 500 ✦ | 6 | 6 HP, and CALL recharges 25% faster. |
+| **Night Runner** | Kit | 650 ✦ | 3 | Hops cost 35% less nerve and DASH recharges 30% faster. Only 3 HP. |
+| **Signal Keeper** | Kit | 800 ✦ | 4 | Flares recharge 30% faster and last 0.8s longer. |
+| **Lantern Coat** | Kit | 1200 ✦ | 5 | Lead 3 more people. Beacons hit 25% harder. |
 
-## 188 Power-Ups
+## 204 Power-Ups
 | Power-up | Category | Rarity | Effect |
 | :--- | :--- | :--- | :--- |
 | ⚡ **Pulse Blasters** | WEAPON | COMMON | Rapid precision laser bolts. Scales bolt count & speed per level. |
@@ -382,6 +401,22 @@ Generated from `assets/data/*.json` by `make docs`. Do not edit by hand.
 | ◉ **Eyes Forward** | DRIFT | EPIC | Mirages are outlined and driving through them refuels nitro. |
 | ☠ **Pursuit Protocol** | DRIFT | EPIC | +40% damage to Drift bosses. |
 | ♥ **No Rearview** | DRIFT | EPIC | Every 6 vehicles wrecked repairs 1 HP. |
+| ◡ **Soft Shoes** | CROSSING | COMMON | Each hop costs 15% less nerve. |
+| ≈ **Deep Breaths** | CROSSING | COMMON | The line calms down 30% faster. |
+| ♪ **Loud Whistle** | CROSSING | COMMON | CALL recharges 20% faster. |
+| ✹ **Spare Flares** | CROSSING | RARE | FLARE recharges 20% faster. |
+| ☀ **Long Burn Flare** | CROSSING | RARE | Flares stop everything for 1s longer. |
+| » **Sprint Laces** | CROSSING | COMMON | DASH recharges 25% faster. |
+| ∞ **Rope Line** | CROSSING | RARE | Lead 2 more people. |
+| ↔ **Long Arms** | CROSSING | RARE | Reach people, pickups and lamps one tile further away. |
+| ▦ **Signal Jammer** | CROSSING | RARE | The static closes in 20% slower. |
+| ☼ **Brighter Bulbs** | CROSSING | EPIC | Beacons hit 30% harder. |
+| ⚭ **Hold Hands** | CROSSING | EPIC | Frightened people are 35% more likely to hold on than run. |
+| ▬ **Speed Bumps** | CROSSING | EPIC | Traffic, rafts and trains move 10% slower. |
+| ✦ **Lost and Found** | CROSSING | COMMON | +25% Starlight from crossings. |
+| ♥ **Padded Jacket** | CROSSING | RARE | +1 max HP, filled right away. |
+| + **Plasters** | CROSSING | COMMON | Restore 2 HP. |
+| ◈ **Hi-Vis Vest** | CROSSING | COMMON | +2 shields right now. |
 
 ## 28 Synergies
 | Synergy | Needs | Effect |

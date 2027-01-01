@@ -8,6 +8,10 @@ window.NV_STORAGE = (() => {
     { kind: 'bosses',   title: 'Slay Bosses',        base: 2,   reward: 300, stat: 'totalBossKills' },
     { kind: 'treasure', title: 'Loot Rover Vaults',  base: 4,   reward: 250, stat: 'treasuresCollected' },
     { kind: 'rover',    title: 'Rover Expeditions',  base: 2,   reward: 280, stat: 'roverClears' },
+    { kind: 'ghosts',   title: 'Eat Scared Ghosts',  base: 8,   reward: 220, stat: 'ghostsEaten' },
+    { kind: 'gems',     title: 'Unearth Gems',       base: 20,  reward: 200, stat: 'gemsDug' },
+    { kind: 'wrecks',   title: 'Wreck Vehicles',     base: 15,  reward: 200, stat: 'carsWrecked' },
+    { kind: 'people',   title: 'Bring People Home',  base: 6,   reward: 240, stat: 'peopleSaved' },
     { kind: 'synergy',  title: 'Forge Synergies',    base: 1,   reward: 260, stat: 'synergiesBuilt' },
     { kind: 'credits',  title: 'Harvest Starlight',  base: 450, reward: 175, stat: 'lifetimeCredits' }
   ];
@@ -37,13 +41,14 @@ window.NV_STORAGE = (() => {
       equippedRover: 'pathfinder',
       ownedRigs: ['mole'], equippedRig: 'mole',
       ownedCars: ['comet'], equippedCar: 'comet',
+      ownedKits: ['courier'], equippedKit: 'courier',
       gemVault: {},
       ownedTreasures: [],
       completedStory: [],
       campaignEchoesDone: [], campGrades: {}, campDiff: 'standard', squadLink: 'soldier', bonds: {}, dailyDone: 0, seenActs: [],
       owned: { skins: ['default', 'mk1'], lasers: ['crimson'], trails: ['amber'], explosions: ['classic'] },
       equipped: { skins: 'default', lasers: 'crimson', trails: 'amber', explosions: 'classic' },
-      skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1, core_sub: 1, core_dri: 1 },
+      skillNodes: { core_orb: 1, core_rov: 1, core_lab: 1, core_sub: 1, core_dri: 1, core_cro: 1 },
       unlockedBossRelics: [],
       seenCutscenes: [],
       discovered: { powerups: [], relics: [], synergies: [], bosses: [] },
@@ -52,7 +57,7 @@ window.NV_STORAGE = (() => {
         maxStageCleared: 0, stagesClearedTotal: 0, totalKills: 0, elitesKilled: 0,
         bestCombo: 0, totalBossKills: 0, finalBossKills: 0, bossRelicsUnlocked: 0,
         roverClears: 0, treasuresCollected: 0, storyChaptersDone: 0, labyrinthClears: 0, ghostsEaten: 0, labBossesSlain: 0,
-        subterraClears: 0, gemsDug: 0, driftClears: 0, carsWrecked: 0,
+        subterraClears: 0, gemsDug: 0, driftClears: 0, carsWrecked: 0, crossingClears: 0, peopleSaved: 0,
         aceBossClears: 0, lifetimeCredits: 250, ownedCosmetics: 0, synergiesBuilt: 0, bountiesDone: 0
       },
       claimedMissions: [],
@@ -82,7 +87,8 @@ window.NV_STORAGE = (() => {
   let data = defaultSave();
 
   function rollBounty(seed) {
-    const t = BOUNTY_TEMPLATES[Math.floor(Math.random() * BOUNTY_TEMPLATES.length)];
+    const taken = data.bounties.filter((_, i) => i !== seed).map(b => b.stat), open = BOUNTY_TEMPLATES.filter(t => !taken.includes(t.stat)); // never two contracts for the same thing
+    const t = open[Math.floor(Math.random() * open.length)];
     const scale = 1 + Math.min(7, Math.floor((data.stats.bountiesDone || 0) / 3)) * 0.35;
     const goalDelta = Math.max(1, Math.round(t.base * scale));
     const reward = Math.round(t.reward * (1 + (scale - 1) * 0.75));
@@ -109,7 +115,7 @@ window.NV_STORAGE = (() => {
     if (!raw) { try { raw = localStorage.getItem(LS_KEY) || localStorage.getItem('nova_vanguard_v8_save') || localStorage.getItem('starforge_eclipse_v7_save') || localStorage.getItem('nova_vanguard_v6_save'); } catch (_) {} }
     if (raw) { try { data = mergeDeep(defaultSave(), JSON.parse(raw)); } catch (_) {} }
     if (!data.owned.skins.includes('default')) data.owned.skins.unshift('default');
-    data.skillNodes.core_orb = 1; data.skillNodes.core_rov = 1; data.skillNodes.core_lab = 1; data.skillNodes.core_sub = 1; data.skillNodes.core_dri = 1;
+    data.skillNodes.core_orb = 1; data.skillNodes.core_rov = 1; data.skillNodes.core_lab = 1; data.skillNodes.core_sub = 1; data.skillNodes.core_dri = 1; data.skillNodes.core_cro = 1;
     ensureBounties();
     recomputeDerived();
     return data;
@@ -123,6 +129,8 @@ window.NV_STORAGE = (() => {
       Math.max(0, data.owned.explosions.length - 1);
     data.stats.bossRelicsUnlocked = data.unlockedBossRelics.length;
     data.stats.storyChaptersDone = data.completedStory.length;
+    // "First Sortie" promises any mode, but only Orbital has numbered stages
+    if (!data.stats.maxStageCleared && ['roverClears', 'labyrinthClears', 'subterraClears', 'driftClears', 'crossingClears'].some(k => data.stats[k] > 0)) data.stats.maxStageCleared = 1;
     data.stats.lifetimeCredits = Math.max(data.stats.lifetimeCredits || 0, data.lifetimeCredits || 0);
   }
 
@@ -177,6 +185,7 @@ window.NV_STORAGE = (() => {
     data.ownedRovers = C.ROVERS.map(r => r.id);
     data.ownedRigs = C.SUBTERRA.rigs.map(r => r.id);
     data.ownedCars = C.DRIFT.cars.map(c => c.id);
+    data.ownedKits = C.CROSSING.kits.map(k => k.id);
     data.unlockedBossRelics = C.BOSS_RELICS.map(b => b.id);
     data.ownedTreasures = C.TREASURES.map(t => t.id);
     for (const cat of ['skins', 'lasers', 'trails', 'explosions']) data.owned[cat] = C.COSMETICS[cat].map(i => i.id);
@@ -238,7 +247,7 @@ window.NV_STORAGE = (() => {
     return { count, reward };
   }
 
-  // Aggregates bonuses from the selected mode's dedicated Skill Web ('orbital' | 'rover' | 'labyrinth' | 'subterra' | 'drift') + cross-mode Treasures!
+  // Aggregates bonuses from the selected mode's dedicated Skill Web ('orbital' | 'rover' | 'labyrinth' | 'subterra' | 'drift' | 'crossing') + cross-mode Treasures!
   function getSkillTreeBonuses(treeKey = 'orbital') {
     const out = {};
     if (data.pureMode) return out;
@@ -260,7 +269,7 @@ window.NV_STORAGE = (() => {
         }
       }
     }
-    // Permanent Ancient Treasures Museum Buffs apply across ALL 5 modes!
+    // Permanent Ancient Treasures Museum Buffs apply across every mode!
     for (const trId of (data.ownedTreasures || [])) {
       const tr = (window.NV_CONFIG.TREASURES || []).find(x => x.id === trId);
       if (tr && tr.fx) for (const [k, v] of Object.entries(tr.fx)) out[k] = (out[k] || 0) + v;

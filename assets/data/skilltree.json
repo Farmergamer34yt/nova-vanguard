@@ -4416,5 +4416,846 @@
         "da5"
       ]
     ]
+  },
+  "crossing": {
+    "coreId": "core_cro",
+    "branches": [
+      {
+        "id": "streets",
+        "name": "STREETWISE",
+        "color": "#44ff99",
+        "deg": -90.0
+      },
+      {
+        "id": "calm",
+        "name": "STEADY NERVES",
+        "color": "#38a8ff",
+        "deg": 0.0
+      },
+      {
+        "id": "light",
+        "name": "LIGHT & SIGNAL",
+        "color": "#ffd447",
+        "deg": 90.0
+      },
+      {
+        "id": "care",
+        "name": "CARE",
+        "color": "#ff8ad8",
+        "deg": 180.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "core_cro",
+        "branch": "core",
+        "name": "CROSSING NEXUS CORE",
+        "max": 1,
+        "cost": 0,
+        "x": 0,
+        "y": 0,
+        "req": [],
+        "color": "#ffffff",
+        "keystone": true,
+        "desc": "Origin of the Crossing web. Hops cost 3% less nerve.",
+        "fx": {
+          "crNerve": 0.03
+        }
+      },
+      {
+        "id": "xa1",
+        "branch": "streets",
+        "name": "Light Feet",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": -92,
+        "req": [
+          "core_cro"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "Hops cost 4% less nerve.",
+        "fx": {
+          "crNerve": 0.04
+        }
+      },
+      {
+        "id": "xa2",
+        "branch": "streets",
+        "name": "Quick Laces",
+        "max": 3,
+        "cost": 230,
+        "x": 0,
+        "y": -172,
+        "req": [
+          "xa1",
+          "xd3"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "DASH recharges 7% faster.",
+        "fx": {
+          "crDash": 0.07
+        }
+      },
+      {
+        "id": "xa3",
+        "branch": "streets",
+        "name": "Green Light",
+        "max": 2,
+        "cost": 320,
+        "x": -56,
+        "y": -250,
+        "req": [
+          "xa2"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "Traffic moves 3% slower.",
+        "fx": {
+          "crSlow": 0.03
+        }
+      },
+      {
+        "id": "xa4",
+        "branch": "streets",
+        "name": "Back Alleys",
+        "max": 2,
+        "cost": 440,
+        "x": 56,
+        "y": -250,
+        "req": [
+          "xa2"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "The static closes in 6% slower.",
+        "fx": {
+          "crWall": 0.06
+        }
+      },
+      {
+        "id": "xa5",
+        "branch": "streets",
+        "name": "Local Knowledge",
+        "max": 2,
+        "cost": 560,
+        "x": 0,
+        "y": -330,
+        "req": [
+          "xa3",
+          "xa4",
+          "xd6"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "DASH recharges 8% faster and the static is 5% slower.",
+        "fx": {
+          "crDash": 0.08,
+          "crWall": 0.05
+        }
+      },
+      {
+        "id": "xa6",
+        "branch": "streets",
+        "name": "Right of Way",
+        "max": 1,
+        "cost": 680,
+        "x": -56,
+        "y": -412,
+        "req": [
+          "xa5"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "Traffic moves 6% slower.",
+        "fx": {
+          "crSlow": 0.06
+        }
+      },
+      {
+        "id": "xa7",
+        "branch": "streets",
+        "name": "Ahead of It",
+        "max": 1,
+        "cost": 820,
+        "x": 56,
+        "y": -412,
+        "req": [
+          "xa5"
+        ],
+        "color": "#44ff99",
+        "keystone": false,
+        "desc": "The static closes in 12% slower.",
+        "fx": {
+          "crWall": 0.12
+        }
+      },
+      {
+        "id": "xa8",
+        "branch": "streets",
+        "name": "KEYSTONE: CITY KID",
+        "max": 1,
+        "cost": 1300,
+        "x": 0,
+        "y": -500,
+        "req": [
+          "xa6",
+          "xa7"
+        ],
+        "color": "#44ff99",
+        "keystone": true,
+        "desc": "Traffic 8% slower, static 15% slower, DASH 15% faster!",
+        "fx": {
+          "crSlow": 0.08,
+          "crWall": 0.15,
+          "crDash": 0.15
+        }
+      },
+      {
+        "id": "xb1",
+        "branch": "calm",
+        "name": "Steady Voice",
+        "max": 3,
+        "cost": 150,
+        "x": 92,
+        "y": 0,
+        "req": [
+          "core_cro"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "The line calms 8% faster.",
+        "fx": {
+          "crCalm": 0.08
+        }
+      },
+      {
+        "id": "xb2",
+        "branch": "calm",
+        "name": "Clear Call",
+        "max": 3,
+        "cost": 230,
+        "x": 172,
+        "y": 0,
+        "req": [
+          "xb1",
+          "xa3"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "CALL recharges 6% faster.",
+        "fx": {
+          "crWhistle": 0.06
+        }
+      },
+      {
+        "id": "xb3",
+        "branch": "calm",
+        "name": "Small Steps",
+        "max": 2,
+        "cost": 330,
+        "x": 250,
+        "y": -56,
+        "req": [
+          "xb2"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "Hops cost 5% less nerve.",
+        "fx": {
+          "crNerve": 0.05
+        }
+      },
+      {
+        "id": "xb4",
+        "branch": "calm",
+        "name": "Buddy System",
+        "max": 2,
+        "cost": 430,
+        "x": 250,
+        "y": 56,
+        "req": [
+          "xb2"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "Frightened people are 8% more likely to hold on.",
+        "fx": {
+          "crGuard": 0.08
+        }
+      },
+      {
+        "id": "xb5",
+        "branch": "calm",
+        "name": "One More",
+        "max": 2,
+        "cost": 550,
+        "x": 330,
+        "y": 0,
+        "req": [
+          "xb3",
+          "xb4",
+          "xa6"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "Lead 1 more person.",
+        "fx": {
+          "crLine": 1
+        }
+      },
+      {
+        "id": "xb6",
+        "branch": "calm",
+        "name": "Carry a Tune",
+        "max": 1,
+        "cost": 680,
+        "x": 412,
+        "y": -56,
+        "req": [
+          "xb5"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "CALL recharges 12% faster.",
+        "fx": {
+          "crWhistle": 0.12
+        }
+      },
+      {
+        "id": "xb7",
+        "branch": "calm",
+        "name": "Nobody Left",
+        "max": 1,
+        "cost": 820,
+        "x": 412,
+        "y": 56,
+        "req": [
+          "xb5"
+        ],
+        "color": "#38a8ff",
+        "keystone": false,
+        "desc": "Frightened people are 12% more likely to hold on.",
+        "fx": {
+          "crGuard": 0.12
+        }
+      },
+      {
+        "id": "xb8",
+        "branch": "calm",
+        "name": "KEYSTONE: PIED PIPER",
+        "max": 1,
+        "cost": 1300,
+        "x": 500,
+        "y": 0,
+        "req": [
+          "xb6",
+          "xb7"
+        ],
+        "color": "#38a8ff",
+        "keystone": true,
+        "desc": "Lead 2 more people, and they calm 25% faster!",
+        "fx": {
+          "crLine": 2,
+          "crCalm": 0.25
+        }
+      },
+      {
+        "id": "xc1",
+        "branch": "light",
+        "name": "New Bulbs",
+        "max": 3,
+        "cost": 150,
+        "x": 0,
+        "y": 92,
+        "req": [
+          "core_cro"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Beacons hit 7% harder.",
+        "fx": {
+          "crBeacon": 0.07
+        }
+      },
+      {
+        "id": "xc2",
+        "branch": "light",
+        "name": "Flare Pouch",
+        "max": 2,
+        "cost": 240,
+        "x": 0,
+        "y": 172,
+        "req": [
+          "xc1",
+          "xb3"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "FLARE recharges 7% faster.",
+        "fx": {
+          "crFlare": 0.07
+        }
+      },
+      {
+        "id": "xc3",
+        "branch": "light",
+        "name": "Slow Fuse",
+        "max": 3,
+        "cost": 340,
+        "x": 56,
+        "y": 250,
+        "req": [
+          "xc2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Flares last 0.3s longer.",
+        "fx": {
+          "crFlareDur": 0.3
+        }
+      },
+      {
+        "id": "xc4",
+        "branch": "light",
+        "name": "Polished Lens",
+        "max": 2,
+        "cost": 450,
+        "x": -56,
+        "y": 250,
+        "req": [
+          "xc2"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Beacons hit 9% harder.",
+        "fx": {
+          "crBeacon": 0.09
+        }
+      },
+      {
+        "id": "xc5",
+        "branch": "light",
+        "name": "Night Shift",
+        "max": 2,
+        "cost": 570,
+        "x": 0,
+        "y": 330,
+        "req": [
+          "xc3",
+          "xc4",
+          "xb6"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Beacons hit 8% harder and FLARE recharges 5% faster.",
+        "fx": {
+          "crBeacon": 0.08,
+          "crFlare": 0.05
+        }
+      },
+      {
+        "id": "xc6",
+        "branch": "light",
+        "name": "Magnesium",
+        "max": 1,
+        "cost": 700,
+        "x": 56,
+        "y": 412,
+        "req": [
+          "xc5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Flares last 0.8s longer.",
+        "fx": {
+          "crFlareDur": 0.8
+        }
+      },
+      {
+        "id": "xc7",
+        "branch": "light",
+        "name": "High Beam",
+        "max": 1,
+        "cost": 860,
+        "x": -56,
+        "y": 412,
+        "req": [
+          "xc5"
+        ],
+        "color": "#ffd447",
+        "keystone": false,
+        "desc": "Beacons hit 15% harder.",
+        "fx": {
+          "crBeacon": 0.15
+        }
+      },
+      {
+        "id": "xc8",
+        "branch": "light",
+        "name": "KEYSTONE: LIGHTHOUSE",
+        "max": 1,
+        "cost": 1350,
+        "x": 0,
+        "y": 500,
+        "req": [
+          "xc6",
+          "xc7"
+        ],
+        "color": "#ffd447",
+        "keystone": true,
+        "desc": "Beacons hit 30% harder and FLARE recharges 15% faster!",
+        "fx": {
+          "crBeacon": 0.3,
+          "crFlare": 0.15
+        }
+      },
+      {
+        "id": "xd1",
+        "branch": "care",
+        "name": "Thick Coat",
+        "max": 2,
+        "cost": 150,
+        "x": -92,
+        "y": 0,
+        "req": [
+          "core_cro"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "+1 max HP.",
+        "fx": {
+          "crHp": 1
+        }
+      },
+      {
+        "id": "xd2",
+        "branch": "care",
+        "name": "Reflective Tape",
+        "max": 2,
+        "cost": 240,
+        "x": -172,
+        "y": 0,
+        "req": [
+          "xd1",
+          "xc3"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "Start with +1 shield.",
+        "fx": {
+          "crShield": 1
+        }
+      },
+      {
+        "id": "xd3",
+        "branch": "care",
+        "name": "Good Deeds",
+        "max": 2,
+        "cost": 340,
+        "x": -250,
+        "y": 56,
+        "req": [
+          "xd2"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "+10% Starlight from crossings.",
+        "fx": {
+          "crLoot": 0.1
+        }
+      },
+      {
+        "id": "xd4",
+        "branch": "care",
+        "name": "Thank-You Notes",
+        "max": 3,
+        "cost": 460,
+        "x": -250,
+        "y": -56,
+        "req": [
+          "xd2"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "+12% Starlight from crossings.",
+        "fx": {
+          "crLoot": 0.12
+        }
+      },
+      {
+        "id": "xd5",
+        "branch": "care",
+        "name": "Helping Hand",
+        "max": 1,
+        "cost": 580,
+        "x": -330,
+        "y": 0,
+        "req": [
+          "xd3",
+          "xd4",
+          "xc6"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "Reach people, pickups and lamps one tile further away.",
+        "fx": {
+          "crMagnet": 1
+        }
+      },
+      {
+        "id": "xd6",
+        "branch": "care",
+        "name": "First Aid",
+        "max": 1,
+        "cost": 700,
+        "x": -412,
+        "y": 56,
+        "req": [
+          "xd5"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "+1 max HP.",
+        "fx": {
+          "crHp": 1
+        }
+      },
+      {
+        "id": "xd7",
+        "branch": "care",
+        "name": "Packed Lunch",
+        "max": 1,
+        "cost": 860,
+        "x": -412,
+        "y": -56,
+        "req": [
+          "xd5"
+        ],
+        "color": "#ff8ad8",
+        "keystone": false,
+        "desc": "Begin free-play runs with a draft.",
+        "fx": {
+          "crStartDraft": 1
+        }
+      },
+      {
+        "id": "xd8",
+        "branch": "care",
+        "name": "KEYSTONE: EVERYONE HOME",
+        "max": 1,
+        "cost": 1350,
+        "x": -500,
+        "y": 0,
+        "req": [
+          "xd6",
+          "xd7"
+        ],
+        "color": "#ff8ad8",
+        "keystone": true,
+        "desc": "+2 HP, +1 shield, +35% Starlight!",
+        "fx": {
+          "crHp": 2,
+          "crShield": 1,
+          "crLoot": 0.35
+        }
+      }
+    ],
+    "edges": [
+      [
+        "core_cro",
+        "xa1"
+      ],
+      [
+        "xa1",
+        "xa2"
+      ],
+      [
+        "xa2",
+        "xa3"
+      ],
+      [
+        "xa2",
+        "xa4"
+      ],
+      [
+        "xa3",
+        "xa5"
+      ],
+      [
+        "xa4",
+        "xa5"
+      ],
+      [
+        "xa5",
+        "xa6"
+      ],
+      [
+        "xa5",
+        "xa7"
+      ],
+      [
+        "xa6",
+        "xa8"
+      ],
+      [
+        "xa7",
+        "xa8"
+      ],
+      [
+        "core_cro",
+        "xb1"
+      ],
+      [
+        "xb1",
+        "xb2"
+      ],
+      [
+        "xb2",
+        "xb3"
+      ],
+      [
+        "xb2",
+        "xb4"
+      ],
+      [
+        "xb3",
+        "xb5"
+      ],
+      [
+        "xb4",
+        "xb5"
+      ],
+      [
+        "xb5",
+        "xb6"
+      ],
+      [
+        "xb5",
+        "xb7"
+      ],
+      [
+        "xb6",
+        "xb8"
+      ],
+      [
+        "xb7",
+        "xb8"
+      ],
+      [
+        "core_cro",
+        "xc1"
+      ],
+      [
+        "xc1",
+        "xc2"
+      ],
+      [
+        "xc2",
+        "xc3"
+      ],
+      [
+        "xc2",
+        "xc4"
+      ],
+      [
+        "xc3",
+        "xc5"
+      ],
+      [
+        "xc4",
+        "xc5"
+      ],
+      [
+        "xc5",
+        "xc6"
+      ],
+      [
+        "xc5",
+        "xc7"
+      ],
+      [
+        "xc6",
+        "xc8"
+      ],
+      [
+        "xc7",
+        "xc8"
+      ],
+      [
+        "core_cro",
+        "xd1"
+      ],
+      [
+        "xd1",
+        "xd2"
+      ],
+      [
+        "xd2",
+        "xd3"
+      ],
+      [
+        "xd2",
+        "xd4"
+      ],
+      [
+        "xd3",
+        "xd5"
+      ],
+      [
+        "xd4",
+        "xd5"
+      ],
+      [
+        "xd5",
+        "xd6"
+      ],
+      [
+        "xd5",
+        "xd7"
+      ],
+      [
+        "xd6",
+        "xd8"
+      ],
+      [
+        "xd7",
+        "xd8"
+      ],
+      [
+        "xa3",
+        "xb2"
+      ],
+      [
+        "xb3",
+        "xc2"
+      ],
+      [
+        "xc3",
+        "xd2"
+      ],
+      [
+        "xd3",
+        "xa2"
+      ],
+      [
+        "xa6",
+        "xb5"
+      ],
+      [
+        "xb6",
+        "xc5"
+      ],
+      [
+        "xc6",
+        "xd5"
+      ],
+      [
+        "xd6",
+        "xa5"
+      ]
+    ]
   }
 }

@@ -153,10 +153,10 @@ Check **Settings (`⚙`)** to see all currently active Mod Packs, then press **`
 ## Subterra and Drift content (v9.5+)
 
 Mod packs can add or override entries in the two newest modes. Entries use the same shape as
-`assets/data/subterra.json` and `assets/data/drift.json`, and match on `id`:
+`assets/data/subterra.json`, `assets/data/drift.json` and `assets/data/crossing.json`, and match on `id`:
 
 ```json
-{ "add": { "subterra": { "rigs": [], "powerups": [], "bosses": [] }, "drift": { "cars": [], "powerups": [], "bosses": [] } } }
+{ "add": { "subterra": { "rigs": [], "powerups": [], "bosses": [] }, "drift": { "cars": [], "powerups": [], "bosses": [] }, "crossing": { "kits": [], "powerups": [], "bosses": [] } } }
 ```
 
 Players can switch packs off in **Settings → Mod Manager** without editing `mod.json`.

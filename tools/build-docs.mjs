@@ -19,7 +19,7 @@ const releases = rd('CHANGELOG.md').split(/^## /m).slice(1).map(b => {
   const [head, ...rest] = b.trim().split('\n'), m = head.match(/^\[([^\]]+)\]\s*-\s*(\S+)(?:\s*—\s*(.*))?$/) || [, head, '', ''];
   return { ver: m[1], date: m[2], title: m[3] || '', changes: rest.filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, '')) };
 });
-const camp = J('campaign_echoes'), lab = J('labyrinth'), sub = J('subterra'), dri = J('drift'), webs = J('skilltree');
+const camp = J('campaign_echoes'), lab = J('labyrinth'), sub = J('subterra'), dri = J('drift'), cro = J('crossing'), webs = J('skilltree');
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
 const warden = (l) => l.bossSprite || 'rovers/surface_boss', seen = new Set(), roverBosses = camp.levels.filter(l => l.mode === 'ROVER' && !seen.has(warden(l)) && seen.add(warden(l))).map(l => ({ name: l.bossName, sprite: warden(l), challenge: l.objective }));
 const nodes = Object.fromEntries(Object.entries(webs).map(([k, w]) => [k, Object.keys(w.nodes).length]));
@@ -28,10 +28,10 @@ const DB = {
   acts: camp.acts, squad: camp.squad, interludes: camp.interludes.length,
   levels: camp.levels.map(l => pick(l, ['id', 'act', 'beat', 'role', 'mode', 'title', 'bossName', 'objective'])),
   conditions: J('conditions'), roverBosses,
-  bosses: J('bosses').map(b => pick(b, ['index', 'name', 'subtitle', 'sprite', 'baseHp', 'bounty'])), labBosses: lab.bosses, subBosses: sub.bosses, driBosses: dri.bosses,
-  powerups: [...J('powerups'), ...lab.powerups.map(p => ({ ...p, category: 'LABYRINTH' })), ...sub.powerups.map(p => ({ ...p, category: 'SUBTERRA' })), ...dri.powerups.map(p => ({ ...p, category: 'DRIFT' }))].map(p => pick(p, ['name', 'category', 'rarity', 'icon', 'color', 'desc', 'id', 'fx'])),
+  bosses: J('bosses').map(b => pick(b, ['index', 'name', 'subtitle', 'sprite', 'baseHp', 'bounty'])), labBosses: lab.bosses, subBosses: sub.bosses, driBosses: dri.bosses, croBosses: cro.bosses,
+  powerups: [...J('powerups'), ...lab.powerups.map(p => ({ ...p, category: 'LABYRINTH' })), ...sub.powerups.map(p => ({ ...p, category: 'SUBTERRA' })), ...dri.powerups.map(p => ({ ...p, category: 'DRIFT' })), ...cro.powerups.map(p => ({ ...p, category: 'CROSSING' }))].map(p => pick(p, ['name', 'category', 'rarity', 'icon', 'color', 'desc', 'id', 'fx'])),
   classes: J('classes').map(c => pick(c, ['name', 'cost', 'color', 'passive', 'activeName', 'activeDesc'])),
-  vehicles: [...J('vehicles').map(v => ({ ...v, kind: 'Ship' })), ...J('rovers').map(v => ({ ...v, kind: 'Rover' })), ...sub.rigs.map(v => ({ ...v, kind: 'Rig' })), ...dri.cars.map(v => ({ ...v, kind: 'Car' }))].map(v => pick(v, ['name', 'kind', 'cost', 'sprite', 'hp', 'color', 'trait'])),
+  vehicles: [...J('vehicles').map(v => ({ ...v, kind: 'Ship' })), ...J('rovers').map(v => ({ ...v, kind: 'Rover' })), ...sub.rigs.map(v => ({ ...v, kind: 'Rig' })), ...dri.cars.map(v => ({ ...v, kind: 'Car' })), ...cro.kits.map(v => ({ ...v, kind: 'Kit' }))].map(v => pick(v, ['name', 'kind', 'cost', 'sprite', 'hp', 'color', 'trait'])),
   relics: J('relics').map(r => pick(r, ['name', 'rarity', 'color', 'desc'])), synergies: J('synergies').map(s => pick(s, ['name', 'req', 'color', 'desc'])),
   treasures: J('treasures').map(t => pick(t, ['name', 'galaxy', 'color', 'bonus'])), galaxies: J('galaxies').map(g => pick(g, ['name', 'subtitle', 'accent'])),
   story: { squad: camp.squad.map(q => pick(q, ['id', 'name', 'color'])), interludes: camp.interludes, levels: camp.levels.map(l => ({ ...pick(l, ['id', 'act', 'role', 'title', 'bossName', 'backdrop', 'intro', 'outro']), sprite: l.mode === 'ORBITAL' ? (l.bossSprite || J('bosses')[l.orbitalBossIdx || 0].sprite) : l.mode === 'LABYRINTH' ? (l.bossSprite || lab.bosses[((l.labFloor || 1) - 1) % lab.bosses.length].sprite) : warden(l) })) },
@@ -43,14 +43,14 @@ for (const f of ['scenes', 'stage', 'powerlab']) put(`docs/${f}.js`, `// Copied 
 
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const table = (title, heads, rows) => `## ${rows.length} ${title}\n| ${heads.join(' | ')} |\n|${heads.map(() => ' :--- |').join('')}\n${rows.map(r => `| ${r.map(cell).join(' | ')} |`).join('\n')}\n`;
-const MODES = [['ORBITAL', 'Orbital Assault'], ['ROVER', 'Planetary Descent'], ['LABYRINTH', 'Project Labyrinth'], ['SUBTERRA', 'Project Subterra'], ['DRIFT', 'Arcade Drift']];
+const MODES = [['ORBITAL', 'Orbital Assault'], ['ROVER', 'Planetary Descent'], ['LABYRINTH', 'Project Labyrinth'], ['SUBTERRA', 'Project Subterra'], ['DRIFT', 'Arcade Drift'], ['CROSSING', 'The Crossing']];
 put('docs/COMPENDIUM.md', [
   `# Nova Vanguard — Complete Compendium (v${version})\n\nGenerated from \`assets/data/*.json\` by \`make docs\`. Do not edit by hand.\n`,
   table('Campaign Missions', ['Mission', 'Beat', 'Mode', 'Boss', 'Objective'], DB.levels.map(l => [`**${l.title}**`, l.beat, l.mode, l.bossName, l.objective])),
   table('Battlefield Conditions', ['Condition', 'Mode', 'Effect'], MODES.flatMap(([k, n]) => DB.conditions[k].map(c => [`**${c.name}**`, n, c.desc]))),
   table('Orbital Bosses', ['Boss', 'Theme', 'Base HP', 'Bounty'], DB.bosses.map(b => [`**${b.name}**`, b.subtitle, b.baseHp, `+${b.bounty} ✦`])),
   table('Rover Bosses', ['Boss', 'Mission'], DB.roverBosses.map(b => [`**${b.name}**`, b.challenge])),
-  ...[['Labyrinth', DB.labBosses], ['Subterra', DB.subBosses], ['Drift', DB.driBosses]].map(([n, l]) => table(`${n} Bosses`, ['Boss', 'How to beat it', 'Bounty'], l.map(b => [`**${b.name}**`, b.challenge, `+${b.bounty} ✦`]))),
+  ...[['Labyrinth', DB.labBosses], ['Subterra', DB.subBosses], ['Drift', DB.driBosses], ['Crossing', DB.croBosses]].map(([n, l]) => table(`${n} Bosses`, ['Boss', 'How to beat it', 'Bounty'], l.map(b => [`**${b.name}**`, b.challenge, `+${b.bounty} ✦`]))),
   table('Pilot Classes', ['Class', 'Cost', 'Passive', 'Active skill'], DB.classes.map(c => [`**${c.name}**`, `${c.cost} ✦`, c.passive, `**${c.activeName}:** ${c.activeDesc}`])),
   table('Vehicles', ['Vehicle', 'Type', 'Cost', 'Hull', 'Trait'], DB.vehicles.map(v => [`**${v.name}**`, v.kind, `${v.cost} ✦`, v.hp, v.trait])),
   table('Power-Ups', ['Power-up', 'Category', 'Rarity', 'Effect'], DB.powerups.map(p => [`${p.icon} **${p.name}**`, p.category, p.rarity, p.desc])),
@@ -61,4 +61,4 @@ put('docs/COMPENDIUM.md', [
 
 if (!check) fs.cpSync(path.join(ROOT, 'assets/sprites'), path.join(ROOT, 'docs/assets/sprites'), { recursive: true });
 if (stale) { console.error('Run "make docs" and commit the result.'); process.exit(1); }
-console.log(`Docs match v${version}: ${DB.levels.length} missions, ${DB.powerups.length} power-ups, ${DB.bosses.length + roverBosses.length + 21} bosses, ${Object.values(nodes).reduce((a, b) => a + b)} skill nodes, ${DB.vehicles.length} vehicles, ${DB.music} scores, ${DB.sfx} SFX.`);
+console.log(`Docs match v${version}: ${DB.levels.length} missions, ${DB.powerups.length} power-ups, ${DB.bosses.length + roverBosses.length + 26} bosses, ${Object.values(nodes).reduce((a, b) => a + b)} skill nodes, ${DB.vehicles.length} vehicles, ${DB.music} scores, ${DB.sfx} SFX.`);

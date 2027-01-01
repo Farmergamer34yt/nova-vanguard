@@ -5,7 +5,7 @@ $Out  = Join-Path $Root "dist\NovaVanguard-Windows-x64"
 $Zip  = Join-Path $Root "dist\NovaVanguard-Windows-x64.zip"
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  Building NOVA VANGUARD v9.8.0 — Windows Native Installer" -ForegroundColor Cyan
+Write-Host "  Building NOVA VANGUARD v9.9.0 — Windows Native Installer" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 # Clean stale older Windows installers & zips first

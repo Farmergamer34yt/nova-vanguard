@@ -123,7 +123,7 @@ window.NV_SPRITES = (() => {
     const img = new Image();
     img.onload = () => {
       entry.img = img; entry.ready = true; loadedDone++;
-      if (key.startsWith('bosses/') || key.startsWith('subterra/boss_') || key.startsWith('drift/boss_') || key.startsWith('rovers/boss_') || key === 'rovers/surface_boss') flashCache[key] = makeWhiteFlash(img);
+      if (key.startsWith('bosses/') || key.startsWith('subterra/boss_') || key.startsWith('drift/boss_') || key.startsWith('crossing/boss_') || key.startsWith('rovers/boss_') || key === 'rovers/surface_boss') flashCache[key] = makeWhiteFlash(img);
     };
     img.onerror = () => { loadedDone++; };
     img.src = ASSET_URLS[key] || `../assets/sprites/${key}.png`;
@@ -138,7 +138,7 @@ window.NV_SPRITES = (() => {
   for (const b of CFG.BOSSES) preloadKey(b.sprite);
   for (const extra of ['enemies/bonus_prism', 'enemies/drone', 'enemies/turret_ally', 'enemies/ghost_ally', 'bosses/turret', 'bosses/pylon', 'bosses/astral_eclipse', 'enemies/swarm_unit', 'ships/veh_swarm', 'items/rover_teaser', 'items/arcade_token', 'items/subterra_drill', 'portraits/pilot', 'portraits/soldier', 'portraits/hacker', 'portraits/miner', 'portraits/driver', 'portraits/squad', 'labyrinth/ghost_red', 'labyrinth/ghost_pink', 'labyrinth/ghost_cyan', 'labyrinth/ghost_amber', 'labyrinth/ghost_scared', 'labyrinth/boss_warden', 'labyrinth/boss_hydra', 'labyrinth/boss_cryo', 'labyrinth/boss_spider', 'labyrinth/boss_void', 'labyrinth/boss_chrono', 'labyrinth/boss_architect', 'rovers/rov_pathfinder', 'rovers/rov_goliath', 'rovers/rov_hopper', 'rovers/rov_crawler', 'rovers/rov_drillrig', 'rovers/rov_apex', 'rovers/chest', 'rovers/relic_orb', 'rovers/weapon_pod', 'rovers/walker', 'rovers/bunker', 'rovers/surface_boss']) preloadKey(extra);
   for (const l of ((CFG.CAMPAIGN_ECHOES && CFG.CAMPAIGN_ECHOES.levels) || [])) if (l.bossSprite) preloadKey(l.bossSprite);
-  for (const list of [CFG.SUBTERRA.rigs, CFG.SUBTERRA.bosses, CFG.DRIFT.cars, CFG.DRIFT.bosses]) for (const o of list) preloadKey(o.sprite);
+  for (const list of [CFG.SUBTERRA.rigs, CFG.SUBTERRA.bosses, CFG.DRIFT.cars, CFG.DRIFT.bosses, CFG.CROSSING.kits, CFG.CROSSING.bosses]) for (const o of list) preloadKey(o.sprite);
   for (const k of ['subterra/bomber', 'labyrinth/ghost_king', 'drift/patrol', ...['pilot', 'soldier', 'hacker', 'miner', 'driver'].flatMap(h => ['', '_talk', '_blink', '_happy', '_angry', '_shock', '_sad'].map(e => 'portraits/' + h + e)), 'subterra/burrower', 'subterra/wraith', 'subterra/spitter', 'subterra/boulder', 'subterra/leviathan_seg', 'drift/traffic_a', 'drift/traffic_b', 'drift/phantom_racer', 'drift/apc', 'ships/x2_fighter']) preloadKey(k);
   for (const k of Object.keys(ASSET_URLS)) preloadKey(k);
 

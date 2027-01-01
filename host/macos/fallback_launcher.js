@@ -34,7 +34,7 @@ function run(argv) {
       });
     });
     ['sprites', 'custom/sprites'].forEach(function(sr) {
-      ['ships', 'enemies', 'bosses', 'rovers', 'items', 'labyrinth', 'portraits', 'busts', 'subterra', 'drift'].forEach(function(sc) {
+      ['ships', 'enemies', 'bosses', 'rovers', 'items', 'labyrinth', 'portraits', 'busts', 'subterra', 'drift', 'crossing'].forEach(function(sc) {
         var sd = rt + '/' + sr + '/' + sc;
         listFiles(sd).forEach(function(fn) {
           var dot = fn.lastIndexOf('.');

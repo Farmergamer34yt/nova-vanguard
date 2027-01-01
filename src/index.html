@@ -30,7 +30,7 @@
             <div class="boot-crest">❖ ✦ ❖</div>
             <div class="logo-main">NOVA VANGUARD</div>
             <div class="logo-eclipse">ARCADE MULTIVERSE</div>
-            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.8</div>
+            <div class="logo-sub">GALACTIC ROGUELIKE &amp; ROVER ASSAULT // v9.9</div>
             <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
             <div class="boot-status" id="boot-status">Initializing Orbital &amp; Surface Engines...</div>
           </div>
@@ -75,6 +75,7 @@
               <button class="mode-tile" id="btn-open-labyrinth" style="--c:#ffe038"><canvas data-mode="LABYRINTH" width="200" height="124"></canvas><span>LABYRINTH</span></button>
               <button class="mode-tile" id="btn-open-subterra" style="--c:#ff7a1a"><canvas data-mode="SUBTERRA" width="200" height="124"></canvas><span>SUBTERRA</span></button>
               <button class="mode-tile" id="btn-open-drift" style="--c:#ff44ee"><canvas data-mode="DRIFT" width="200" height="124"></canvas><span>DRIFT</span></button>
+              <button class="mode-tile" id="btn-open-crossing" style="--c:#44ff99"><canvas data-mode="CROSSING" width="200" height="124"></canvas><span>CROSSING</span></button>
             </div>
             <button class="daily-bar" id="btn-daily"></button>
             <div class="pedestal-showcase">
@@ -100,7 +101,7 @@
             <span>BEST: <b id="home-best">0</b></span>
             <span>TREASURES: <b id="home-tr">0/12</b></span>
             <span>RELICS: <b id="home-br">0/11</b></span>
-            <span>v9.8.0</span>
+            <span>v9.9.0</span>
           </div>
         </div>
 
@@ -165,7 +166,7 @@
             <div class="item-swatch" style="border-color:#ffd447;font-size:19px;">🌌</div>
             <div class="nexus-meta">
               <div class="nexus-tag" style="color:#ffd447;">🌌 THE FULL WAR: ECHOES OF THE PAST</div>
-              <div class="nexus-desc">38 missions linking <b>all five modes</b> into one story. Open the campaign →</div>
+              <div class="nexus-desc">38 missions linking <b>all five heroes</b> into one story. Open the campaign →</div>
             </div>
           </button>
           <div class="scroll-list" id="story-list"></div>
@@ -195,12 +196,13 @@
             <div class="modal-title">✦ 5 CONSTELLATION WEBS (173)</div>
             <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
           </div>
-          <div class="tab-bar five-col" id="skillweb-tabs">
+          <div class="tab-bar six-col" id="skillweb-tabs">
             <button class="tab-btn active" data-stree="orbital">🚀 ORBITAL</button>
             <button class="tab-btn" data-stree="rover">🛞 ROVER</button>
             <button class="tab-btn" data-stree="labyrinth">🟡 MAZE</button>
             <button class="tab-btn" data-stree="subterra">⛏ DIG</button>
             <button class="tab-btn" data-stree="drift">🏎 DRIFT</button>
+            <button class="tab-btn" data-stree="crossing">🚸 CROSS</button>
           </div>
           <div class="web-stage">
             <canvas id="skillweb-canvas" width="500" height="445"></canvas>
@@ -351,7 +353,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ff6680">🐛 REPORT A BUG</div>
-            <span class="loadout-tag">v9.8.0</span>
+            <span class="loadout-tag">v9.9.0</span>
           </div>
           <div class="scroll-list">
             <div class="panel-box">
@@ -383,7 +385,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#00ffdd">⬇ NOVA VANGUARD UPDATER</div>
-            <span class="loadout-tag" id="upd-cur-tag">v9.8.0</span>
+            <span class="loadout-tag" id="upd-cur-tag">v9.9.0</span>
           </div>
           <div class="panel-box" style="margin-bottom:10px;">
             <div class="section-label">GITHUB RELEASES STATUS</div>
@@ -401,7 +403,7 @@
           <div class="modal-header">
             <button class="btn-back" data-back>← BACK</button>
             <div class="modal-title" style="color:#ffaa33">🕹 THE ARCADE NEXUS</div>
-            <span class="loadout-tag">v9.8 MULTIVERSE</span>
+            <span class="loadout-tag">v9.9 MULTIVERSE</span>
           </div>
           <div class="nexus-hero-box">
             <canvas id="nexus-maze-canvas" width="480" height="128"></canvas>
@@ -418,7 +420,7 @@
               <div class="item-swatch" style="border-color:#ffd447;font-size:19px;">🌌</div>
               <div class="loadout-body">
                 <div class="loadout-title" style="color:#ffd447">ECHOES OF THE PAST <span class="loadout-tag">CAMPAIGN • 38 MISSIONS</span></div>
-                <div class="loadout-meta">One war across <b>all five modes</b>. Victories on one front unlock War Effort effects on the others!</div>
+                <div class="loadout-meta">One war across <b>five modes</b>. Victories on one front unlock War Effort effects on the others!</div>
               </div>
               <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-conv">OPEN →</button></div>
             </div>
@@ -462,10 +464,18 @@
               </div>
               <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-drift">PLAY →</button></div>
             </div>
+            <div class="loadout-row equipped">
+              <div class="item-swatch" style="border-color:#44ff99;font-size:19px;">🚸</div>
+              <div class="loadout-body">
+                <div class="loadout-title" style="color:#44ff99">ARCADE 06: THE CROSSING <span class="loadout-tag">FROGGER • NEW!</span></div>
+                <div class="loadout-meta">Lead a line of frightened people over roads, rivers and rails before the static closes in. Light the lamps to beat 5 bosses!</div>
+              </div>
+              <div class="loadout-act"><button class="item-btn btn-claim" id="btn-nex-crossing">PLAY →</button></div>
+            </div>
             <div class="loadout-row" style="opacity:0.72;">
               <div class="item-swatch" style="border-color:#a855ff;font-size:18px;">🧱</div>
               <div class="loadout-body">
-                <div class="loadout-title" style="color:#a855ff">ARCADE 06: PROJECT SHATTER <span class="loadout-tag">[CLASSIFIED]</span></div>
+                <div class="loadout-title" style="color:#a855ff">ARCADE 07: PROJECT SHATTER <span class="loadout-tag">[CLASSIFIED]</span></div>
                 <div class="loadout-meta">Encrypted signal... Orbital Brick-Breaker &amp; Multi-Ball Boss Siege detected in deep sector.</div>
               </div>
               <div class="loadout-act"><button class="item-btn btn-locked" disabled>SOON</button></div>
@@ -539,10 +549,30 @@
           <button class="btn-launch btn-dri-launch" id="btn-launch-drift" style="margin-top:8px;">🏎 HIT THE HIGHWAY</button>
         </div>
 
+        <div id="screen-crossing" class="screen">
+          <div class="modal-header">
+            <button class="btn-back" data-back>← BACK</button>
+            <div class="modal-title" style="color:#44ff99">🚸 THE CROSSING</div>
+            <div class="currency-pill"><span class="star-icon">✦</span><span class="js-credits">0</span></div>
+          </div>
+          <div class="scroll-list">
+            <div class="panel-box"><div class="section-label">SELECT KIT</div><div id="kit-list"></div></div>
+            <div class="panel-box"><div class="section-label">HOW TO CROSS</div>
+              <div class="diff-desc" data-touch="• Slide your <b>left thumb</b> to hop. Walk up to people on the pavement and they join your line.<br>• Every hop costs the line some <b>nerve</b>. Sprint too far and half of them run. Wait too long and the <b>static</b> takes the route.<br>• <b>CALL</b> brings the whole line to your side. <b>DASH</b> jumps two tiles. <b>FLARE</b> stops all traffic.<br>• In the plaza, light <b>3 lamps</b> to fire the beacon. Every person still in your line makes it stronger." style="text-align:left;line-height:1.55;">
+                • <b>WASD / Arrows</b> hop. Walk up to people on the pavement and they join your line.<br>
+                • Every hop costs the line some <b>nerve</b>. Sprint too far and half of them run. Wait too long and the <b>static</b> takes the route.<br>
+                • <b>SPACE</b> calls the whole line to your side &nbsp;• <b>SHIFT</b> dashes two tiles &nbsp;• <b>E</b> flare stops all traffic<br>
+                • In the plaza, light <b>3 lamps</b> to fire the beacon. Every person still in your line makes it stronger.
+              </div>
+            </div>
+          </div>
+          <button class="btn-launch btn-cro-launch" id="btn-launch-crossing" style="margin-top:8px;">🚸 LEAD THE WAY</button>
+        </div>
+
         <!-- SQUAD LINK -->
         <div id="screen-link" class="screen">
           <div class="modal-header"><button class="btn-back" id="btn-link-back">← BACK</button><div class="modal-title">SQUAD LINK</div><span class="loadout-tag" data-touch="LINK BUTTON">PRESS [R]</span></div>
-          <div class="story-banner" data-touch="Fight with style to fill the link gauge, then tap <b>LINK</b> and your partner jumps in. It works in all five modes, and every assist deepens the bond.">Fight with style to fill the link gauge, then press <b>R</b> (or <b>LT</b>) and your partner jumps in. It works in all five modes, and every assist deepens the bond.</div>
+          <div class="story-banner" data-touch="Fight with style to fill the link gauge, then tap <b>LINK</b> and your partner jumps in. It works in every mode, and every assist deepens the bond.">Fight with style to fill the link gauge, then press <b>R</b> (or <b>LT</b>) and your partner jumps in. It works in every mode, and every assist deepens the bond.</div>
           <div class="scroll-list" id="link-list"></div>
         </div>
 
@@ -641,6 +671,7 @@
 <script src="js/labyrinth.js"></script>
 <script src="js/subterra.js"></script>
 <script src="js/drift.js"></script>
+<script src="js/crossing.js"></script>
 <script src="js/gamepad.js"></script>
 <script src="js/touch.js"></script>
 <script src="js/campaign.js"></script>

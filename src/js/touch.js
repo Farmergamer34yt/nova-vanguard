@@ -16,7 +16,8 @@ window.NV_TOUCH = (() => {
     ROVER:     { stick: 'move', fire: 'aim', tip: 'Left thumb drives. Tap the game to aim', btn: [['k', 'JUMP', '#00ffdd'], ['shift', 'DASH', '#ff9a3a'], ['e', 'STRIKE', '#38e8ff'], ['b', 'MORTAR', '#ff5a7a'], LINK] },
     LABYRINTH: { stick: 'four', tip: 'Slide your left thumb to turn', btn: [['e', 'CHOMP', '#ffe038'], ['shift', 'DASH', '#00ffdd'], LINK] },
     SUBTERRA:  { stick: 'four', tip: 'Slide your left thumb to dig', btn: [[' ', 'WAVE', '#66f0ff'], ['shift', 'DASH', '#ff7a1a'], ['e', 'SONAR', '#00ffdd'], LINK] },
-    DRIFT:     { stick: 'steer', tip: 'Left thumb steers. Hold DRIFT in corners', btn: [[' ', 'DRIFT', '#ff44ee'], ['shift', 'NITRO', '#00ffdd'], ['e', 'EMP', '#38e8ff'], ['b', 'ROCKET', '#ff9a3a'], LINK] }
+    DRIFT:     { stick: 'steer', tip: 'Left thumb steers. Hold DRIFT in corners', btn: [[' ', 'DRIFT', '#ff44ee'], ['shift', 'NITRO', '#00ffdd'], ['e', 'EMP', '#38e8ff'], ['b', 'ROCKET', '#ff9a3a'], LINK] },
+    CROSSING:  { stick: 'four', tip: 'Flick to hop. Hold to keep going', btn: [[' ', 'CALL', '#44ff66'], ['shift', 'DASH', '#00ffdd'], ['e', 'FLARE', '#ffb347'], LINK] }
   };
   let hooks = null, pad, zone, knob, base, pausePanel, tip, held = new Set(), mode = '', layout = '', stick = null, drag = null, aim = null, btns = [], tipT = 0, busy = false;
 

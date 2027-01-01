@@ -33,5 +33,12 @@
     { "id": "rushhour", "name": "RUSH HOUR", "icon": "▤", "color": "#ffd447", "desc": "Twice the traffic, twice the wreck bounty." },
     { "id": "patrol", "name": "HIGHWAY PATROL", "icon": "★", "color": "#ff3355", "desc": "Patrol cars weave to block you. Ram them for nitro." },
     { "id": "skyway", "name": "SKYWAY", "icon": "↟", "color": "#00ffdd", "desc": "Ramps everywhere. Big air pays big." }
+  ],
+  "CROSSING": [
+    { "id": "fog", "name": "PEA SOUP", "icon": "☁", "color": "#b0bed6", "desc": "You can only see a few rows ahead. Double Starlight." },
+    { "id": "parade", "name": "STREET PARADE", "icon": "⚑", "color": "#ff8ad8", "desc": "Twice as many people need you." },
+    { "id": "tailwind", "name": "TAILWIND", "icon": "≋", "color": "#44ff99", "desc": "Nerves settle twice as fast, but traffic moves 20% quicker." },
+    { "id": "sirens", "name": "SIRENS", "icon": "✚", "color": "#ff3355", "desc": "Every few seconds, all traffic pulls over." },
+    { "id": "aftershocks", "name": "AFTERSHOCKS", "icon": "ϟ", "color": "#ff9a3a", "desc": "The ground keeps giving way. Leave the red tiles." }
   ]
 }

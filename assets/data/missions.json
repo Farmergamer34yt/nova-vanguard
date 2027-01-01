@@ -198,5 +198,7 @@
     "goal": 75,
     "stat": "carsWrecked",
     "reward": 600
-  }
+  },
+  {"id": "cross_1", "title": "Look Both Ways", "desc": "Clear a district in The Crossing.", "goal": 1, "stat": "crossingClears", "reward": 300},
+  {"id": "saved_50", "title": "Everyone Home", "desc": "Bring 50 people home safe in The Crossing.", "goal": 50, "stat": "peopleSaved", "reward": 900}
 ]

@@ -6,7 +6,7 @@ Nova Vanguard uses a **hybrid native-shell + zero-allocation HTML5 Canvas2D core
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                    SHARED GAME ENGINE (src/ + assets/)                  │
 │  Canvas2D Zero-Alloc Engine • Spatial Hash Grid (6×8) • Deferred Deaths │
-│  5 modes • Director • FX • Campaign • Cutscenes • 188 Power-Ups         │
+│  6 modes • Director • FX • Campaign • Cutscenes • 204 Power-Ups         │
 └───────────────┬──────────────────────┬───────────────────────┬──────────┘
                 │                      │                       │
      ┌──────────▼──────────┐ ┌─────────▼──────────┐ ┌──────────▼──────────┐
@@ -28,14 +28,14 @@ Nova Vanguard uses a **hybrid native-shell + zero-allocation HTML5 Canvas2D core
 4. **Batched Additive GPU Glows:** All glows push into flat `Float32Array` buffers and flush in **one single `lighter` composite pass** per frame.
 5. **Pre-Converted Fixed-Format Audio:** On macOS, `AVAudioConverter` pre-converts all SFX into the hardware mixer's exact format at startup so audio nodes are never disconnected mid-combat. On Windows & Linux, `AudioContext.decodeAudioData()` pre-decodes all SFX into RAM buffers over localhost with zero CORS restrictions.
 6. **Zero-Leak Preview Canvases:** Animated draft/hangar preview canvases explicitly zero their backing stores (`width = 0; height = 0`) on screen transitions to prevent WebKit VRAM accumulation.
-7. **4-Tier Auto-FPS Scaling:** `AUTO` mode monitors rolling FPS in all five modes and steps through `ULTRA GPU → HIGH → MED → TOASTER` to maintain 60+ FPS on any machine.
+7. **4-Tier Auto-FPS Scaling:** `AUTO` mode monitors rolling FPS in every mode and steps through `ULTRA GPU → HIGH → MED → TOASTER` to maintain 60+ FPS on any machine.
 
 ## Modules
 
 | File | Owns |
 | :--- | :--- |
 | `engine.js` | Orbital mode, the main loop, frame timing and the quality governor |
-| `rover.js`, `labyrinth.js`, `subterra.js`, `drift.js` | One arcade mode each |
+| `rover.js`, `labyrinth.js`, `subterra.js`, `drift.js`, `crossing.js` | One arcade mode each |
 | `director.js` | What every mode shares: conditions, style ranks, Squad Link, difficulty, stars, the Daily Gauntlet and the shared HUD |
 | `fx.js` | The double-resolution canvas and screen effects: boss cards, cut-ins, wipes, banners, hit-stop, slow motion |
 | `campaign.js`, `cutscenes.js` | War Map, mission flow, Story tab, dialogue box |

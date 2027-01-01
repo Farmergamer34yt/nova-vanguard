@@ -1,0 +1,34 @@
+{
+  "kits": [
+    {"id": "courier", "name": "Teo's Jacket", "cost": 0, "sprite": "crossing/kit_courier", "color": "#44ff99", "hp": 4, "trait": "Balanced. He knows every shortcut in Old Town.", "fx": {}},
+    {"id": "guard", "name": "Crossing Guard", "cost": 500, "sprite": "crossing/kit_guard", "color": "#ffb347", "hp": 6, "trait": "6 HP, and CALL recharges 25% faster.", "fx": {"crWhistle": 0.25}},
+    {"id": "runner", "name": "Night Runner", "cost": 650, "sprite": "crossing/kit_runner", "color": "#38a8ff", "hp": 3, "trait": "Hops cost 35% less nerve and DASH recharges 30% faster. Only 3 HP.", "fx": {"crNerve": 0.35, "crDash": 0.3}},
+    {"id": "signal", "name": "Signal Keeper", "cost": 800, "sprite": "crossing/kit_signal", "color": "#ff5a7a", "hp": 4, "trait": "Flares recharge 30% faster and last 0.8s longer.", "fx": {"crFlare": 0.3, "crFlareDur": 0.8}},
+    {"id": "lantern", "name": "Lantern Coat", "cost": 1200, "sprite": "crossing/kit_lantern", "color": "#ffd447", "hp": 5, "trait": "Lead 3 more people. Beacons hit 25% harder.", "fx": {"crLine": 3, "crBeacon": 0.25}}
+  ],
+  "powerups": [
+    {"id": "cp_calm", "name": "Soft Shoes", "icon": "◡", "color": "#9deaff", "rarity": "COMMON", "desc": "Each hop costs 15% less nerve.", "fx": {"crNerve": 0.15}},
+    {"id": "cp_breath", "name": "Deep Breaths", "icon": "≈", "color": "#38a8ff", "rarity": "COMMON", "desc": "The line calms down 30% faster.", "fx": {"crCalm": 0.3}},
+    {"id": "cp_call", "name": "Loud Whistle", "icon": "♪", "color": "#44ff66", "rarity": "COMMON", "desc": "CALL recharges 20% faster.", "fx": {"crWhistle": 0.2}},
+    {"id": "cp_flare", "name": "Spare Flares", "icon": "✹", "color": "#ffb347", "rarity": "RARE", "desc": "FLARE recharges 20% faster.", "fx": {"crFlare": 0.2}},
+    {"id": "cp_burn", "name": "Long Burn Flare", "icon": "☀", "color": "#ff9a3a", "rarity": "RARE", "desc": "Flares stop everything for 1s longer.", "fx": {"crFlareDur": 1}},
+    {"id": "cp_dash", "name": "Sprint Laces", "icon": "»", "color": "#00ffdd", "rarity": "COMMON", "desc": "DASH recharges 25% faster.", "fx": {"crDash": 0.25}},
+    {"id": "cp_line", "name": "Rope Line", "icon": "∞", "color": "#44ff99", "rarity": "RARE", "desc": "Lead 2 more people.", "fx": {"crLine": 2}},
+    {"id": "cp_reach", "name": "Long Arms", "icon": "↔", "color": "#c8f6ff", "rarity": "RARE", "desc": "Reach people, pickups and lamps one tile further away.", "fx": {"crMagnet": 1}},
+    {"id": "cp_wall", "name": "Signal Jammer", "icon": "▦", "color": "#a855ff", "rarity": "RARE", "desc": "The static closes in 20% slower.", "fx": {"crWall": 0.2}},
+    {"id": "cp_beacon", "name": "Brighter Bulbs", "icon": "☼", "color": "#ffd447", "rarity": "EPIC", "desc": "Beacons hit 30% harder.", "fx": {"crBeacon": 0.3}},
+    {"id": "cp_grip", "name": "Hold Hands", "icon": "⚭", "color": "#ff8ad8", "rarity": "EPIC", "desc": "Frightened people are 35% more likely to hold on than run.", "fx": {"crGuard": 0.35}},
+    {"id": "cp_slow", "name": "Speed Bumps", "icon": "▬", "color": "#8fa4ce", "rarity": "EPIC", "desc": "Traffic, rafts and trains move 10% slower.", "fx": {"crSlow": 0.1}},
+    {"id": "cp_loot", "name": "Lost and Found", "icon": "✦", "color": "#ffe44d", "rarity": "COMMON", "desc": "+25% Starlight from crossings.", "fx": {"crLoot": 0.25}},
+    {"id": "cp_hp", "name": "Padded Jacket", "icon": "♥", "color": "#ff5a7a", "rarity": "RARE", "desc": "+1 max HP, filled right away.", "fx": {"crHp": 1}},
+    {"id": "cp_heal", "name": "Plasters", "icon": "+", "color": "#44ff66", "rarity": "COMMON", "desc": "Restore 2 HP.", "fx": {"addHeal": 2}},
+    {"id": "cp_shield", "name": "Hi-Vis Vest", "icon": "◈", "color": "#38e8ff", "rarity": "COMMON", "desc": "+2 shields right now.", "fx": {"addShieldNow": 2}}
+  ],
+  "bosses": [
+    {"id": "gridlock", "name": "GRIDLOCK", "sprite": "crossing/boss_gridlock", "color": "#ff7a1a", "hp": 84, "bounty": 420, "ground": "road", "challenge": "LIGHT 3 LAMPS TO FIRE THE BEACON. STEP OUT OF THE RED COLUMNS!"},
+    {"id": "conductor", "name": "THE CONDUCTOR", "sprite": "crossing/boss_conductor", "color": "#ff3355", "hp": 96, "bounty": 520, "ground": "rail", "challenge": "TRAINS RUN ALONG YOUR ROW. CHANGE ROWS WHEN IT TURNS RED!"},
+    {"id": "undertow", "name": "UNDERTOW", "sprite": "crossing/boss_undertow", "color": "#38a8ff", "hp": 108, "bounty": 620, "ground": "water", "challenge": "WAVES SWEEP IN FROM ONE SIDE. MOVE WITH THEM, NOT AGAINST!"},
+    {"id": "faultline", "name": "FAULTLINE", "sprite": "crossing/boss_faultline", "color": "#ffd447", "hp": 120, "bounty": 720, "ground": "crack", "challenge": "THE GROUND BREAKS WHERE YOU STAND. NEVER STOP FOR LONG!"},
+    {"id": "deadsignal", "name": "DEAD SIGNAL", "sprite": "crossing/boss_deadsignal", "color": "#c070ff", "hp": 135, "bounty": 900, "ground": "water", "challenge": "STATIC HUNTS YOU DOWN. A FLARE BURNS IT ALL AWAY!"}
+  ]
+}

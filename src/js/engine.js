@@ -13,6 +13,7 @@
   const LAB    = window.NV_LABYRINTH;
   const SUB    = window.NV_SUBTERRA;
   const DRI    = window.NV_DRIFT;
+  const CRO    = window.NV_CROSSING;
   const PAD    = window.NV_GAMEPAD;
   const TOUCH = window.NV_TOUCH;
   const FX     = window.NV_FX;
@@ -239,11 +240,12 @@
   const keys = {}, justPressed = new Set();
   const wasJustPressed = (k) => justPressed.has(k);
   // Self-contained arcade engines share one contract: start/stop/update/draw/isActive/setPaused
-  const ARCADES = [ROVER, LAB, SUB, DRI];
+  const ARCADES = [ROVER, LAB, SUB, DRI, CRO];
   const activeArcade = () => ARCADES.find(m => m.isActive()) || null;
   const stopArcades = () => { for (const m of ARCADES) m.stop(); };
   const inOrbit = () => state === 'PLAYING' || state === 'BONUS_PLAY' || state === 'BOSS_PLAY';
   function abortToHome() {
+    STORE.save(); // Starlight and kills earned so far are kept even if the app is closed next
     stopArcades(); DIR.end(); FX.reset(); FX.wipe('#38e8ff'); paused = false; CAMP.clearActiveLevel(); csWrap.classList.add('hidden'); state = 'MENU'; UI.showScreen('home');
   }
 
@@ -641,7 +643,7 @@
   // Every run, in every mode, opens and closes through these two calls
   let pendingCond = null, dailyRun = false;
   function openRun(modeId, campaign, api, hud = true) {
-    dailyRun = !!pendingCond; FX.wipe({ ORBITAL: '#ff3355', ROVER: '#00ffdd', LABYRINTH: '#ffe038', SUBTERRA: '#ff7a1a', DRIFT: '#ff44ee' }[modeId], true);
+    dailyRun = !!pendingCond; FX.wipe({ ORBITAL: '#ff3355', ROVER: '#00ffdd', LABYRINTH: '#ffe038', SUBTERRA: '#ff7a1a', DRIFT: '#ff44ee', CROSSING: '#44ff99' }[modeId], true);
     DIR.begin({ mode: modeId, campaign, api, condition: campaign ? (campaign.condition || 'none') : (pendingCond || undefined) }); pendingCond = null;
   }
   function closeRun() {
@@ -1955,7 +1957,7 @@
     });
   }
 
-  // Shared launcher for the Miner and Driver engines, used by free play and the campaign
+  // Shared launcher for the Miner, Driver and Crossing engines, used by free play and the campaign
   function launchArcade(name, engine, o, campaignLevel = null) {
     stopArcades(); openRun(name, campaignLevel, engine.assist); state = name; paused = false; activeStoryMission = null;
     csValEl.textContent = STORE.get().credits.toLocaleString(); csDeltaEl.textContent = ''; csWrap.classList.remove('hidden');
@@ -1972,6 +1974,7 @@
   }
   const launchSubterra = () => launchArcade('SUBTERRA', SUB, { depth: 1 });
   const launchDrift = () => launchArcade('DRIFT', DRI, { sector: 1 });
+  const launchCrossing = () => launchArcade('CROSSING', CRO, { district: 1 });
 
   function launchStoryChapter(m) {
     if (m.mode === 'ROVER') {
@@ -2005,7 +2008,8 @@
     jumpGalaxy: (idx) => { if (!build) startNewRun(); UI.hideOverlay(); selectGalaxyByIdx(idx); startCombatStage(false); },
     spawnBoss: (idx) => { stopArcades(); if (!build) startNewRun(); UI.hideOverlay(); bossCounter = idx; startBossStage(idx); },
     spawnLabBoss: (fl) => { if (!LAB.isActive()) launchLabyrinthRun(); LAB.jumpToBossFloor(fl); },
-    launchSubterra, launchDrift,
+    launchSubterra, launchDrift, launchCrossing,
+    spawnCrossBoss: (id, n) => { launchArcade('CROSSING', CRO, { district: n, bossId: id, single: true }); CRO.jumpToBoss(); },
     spawnSubBoss: (id, n) => { launchArcade('SUBTERRA', SUB, { depth: n, bossId: id, single: true }); SUB.jumpToBoss(); },
     spawnDriftBoss: (id, n) => { launchArcade('DRIFT', DRI, { sector: n, bossId: id, single: true, event: id === 'spectre' ? 'convoy' : (id === 'ravager' ? 'bridge' : null) }); DRI.jumpToBoss(); }
   };
@@ -2105,6 +2109,7 @@
     labyrinth: () => { CAMP.clearActiveLevel(); stopArcades(); launchLabyrinthRun(); },
     subterra: () => { CAMP.clearActiveLevel(); launchSubterra(); },
     drift: () => { CAMP.clearActiveLevel(); launchDrift(); },
+    crossing: () => { CAMP.clearActiveLevel(); launchCrossing(); },
     story: (m) => { CAMP.clearActiveLevel(); stopArcades(); launchStoryChapter(m); },
     daily: () => { const dy = DIR.daily(); CAMP.clearActiveLevel(); pendingCond = dy.cond.id; UI.launchMode(dy.mode); },
     settings: () => applySettings()

@@ -232,7 +232,7 @@ window.NV_SUBTERRA = (() => {
 
   function killMob(m, how) {
     if (m.dead) return;
-    m.dead = true; kills++; regenCnt++; DIR.style(how === 'crush' ? 62 : (how === 'boom' ? 40 : 26));
+    m.dead = true; kills++; { const d = STORE.get(); d.stats.totalKills = (d.stats.totalKills || 0) + 1; } regenCnt++; DIR.style(how === 'crush' ? 62 : (how === 'boom' ? 40 : 26));
     const pts = how === 'crush' ? 1200 : 350;
     score += pts; earn(how === 'crush' ? 14 : 6);
     AUDIO.playSfx('kill', 0.7); burst(m.x, m.y, ['#ff3355', '#a855ff', '#ffd447'], 14);

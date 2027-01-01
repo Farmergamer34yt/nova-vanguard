@@ -55,6 +55,7 @@ window.NV_CONFIG = (() => {
     SYNERGIES:      cloneArr(D.synergies),
     SUBTERRA:       D.subterra || { rigs: [], powerups: [], bosses: [] },
     DRIFT:          D.drift || { cars: [], powerups: [], bosses: [] },
+    CROSSING:       D.crossing || { kits: [], powerups: [], bosses: [] },
     CONDITIONS:     D.conditions || {},
     LABYRINTH:      D.labyrinth || { powerups: [], bosses: [] },
     SKILL_TREE:     D.skilltree || { orbital: { nodes: [], edges: [], branches: [] }, rover: { nodes: [], edges: [], branches: [] }, labyrinth: { nodes: [], edges: [], branches: [] } },
@@ -119,7 +120,7 @@ window.NV_CONFIG = (() => {
     if (add.labyrinth_powerups && cfg.LABYRINTH && Array.isArray(cfg.LABYRINTH.powerups)) {
       mergeArray(cfg.LABYRINTH.powerups, add.labyrinth_powerups);
     }
-    for (const [key, node] of [['subterra', cfg.SUBTERRA], ['drift', cfg.DRIFT]]) {
+    for (const [key, node] of [['subterra', cfg.SUBTERRA], ['drift', cfg.DRIFT], ['crossing', cfg.CROSSING]]) {
       const extra = add[key]; if (!extra) continue;
       for (const list of Object.keys(extra)) if (Array.isArray(node[list])) mergeArray(node[list], extra[list]);
     }

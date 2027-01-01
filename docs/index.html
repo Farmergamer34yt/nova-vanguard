@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Vanguard: five arcade games, one war</title>
-<meta name="description" content="A free retro arcade roguelike for Android, macOS, Windows, Linux and the browser. Five game modes joined by one 38-mission campaign.">
+<title>Nova Vanguard: six arcade games, one war</title>
+<meta name="description" content="A free retro arcade roguelike for Android, macOS, Windows, Linux and the browser. Six game modes and a 38-mission campaign.">
 <meta property="og:title" content="Nova Vanguard">
-<meta property="og:description" content="Five arcade games. One war for tomorrow.">
+<meta property="og:description" content="Six arcade games. One war for tomorrow.">
 <meta property="og:image" content="https://farmergamer34yt.github.io/nova-vanguard/assets/hero_banner.png">
 <link rel="icon" href="assets/sprites/ships/veh_interceptor.png">
 <style>
-:root { --bg:#05060f; --panel:#0b0f22; --line:#232c52; --text:#eaf0ff; --muted:#98a6cf; --gold:#ffd447; --orbital:#ff3355; --rover:#00ffdd; --labyrinth:#ffe038; --subterra:#ff7a1a; --drift:#ff44ee; --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace; --c:var(--gold); }
+:root { --bg:#05060f; --panel:#0b0f22; --line:#232c52; --text:#eaf0ff; --muted:#98a6cf; --gold:#ffd447; --orbital:#ff3355; --rover:#00ffdd; --labyrinth:#ffe038; --subterra:#ff7a1a; --drift:#ff44ee; --crossing:#44ff99; --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace; --c:var(--gold); }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; scroll-padding-top:72px; background:var(--bg); }
 body { background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
@@ -180,7 +180,7 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
   <div class="fade"></div>
   <div class="say"><div class="wrap">
     <h1>NOVA VANGUARD</h1>
-    <p>Five retro arcade games joined by one war. Shoot, drive, dig, chomp and drift through a 38-mission campaign, or jump into any mode for an endless run.</p>
+    <p>Six retro arcade games joined by one war. Shoot, drive, dig, chomp and drift through a 38-mission campaign, lead people home in The Crossing, or jump into any mode for an endless run.</p>
     <div class="cta"><a class="btn go" id="play" href="play/">Play in your browser</a><a class="btn" href="#download">Download</a><small>Free. Works on phones and tablets too.</small></div>
   </div></div>
 </div>
@@ -209,7 +209,7 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
 </div></section>
 
 <section id="modes"><div class="wrap">
-  <h2>Five complete games</h2>
+  <h2>Six complete games</h2>
   <p class="lead">Each mode has its own bosses, vehicles, upgrades and skill web. Battlefield conditions change the rules from run to run.</p>
   <div class="tabs" id="mode-tabs" role="tablist" aria-label="Game modes"></div>
   <div class="mode" id="mode" role="tabpanel"></div>
@@ -220,7 +220,7 @@ footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 44px;
   <div class="links">
     <div><div class="ranks" id="ranks" aria-hidden="true"></div><h3>Style ranks</h3><p>Play well and your rank climbs from D to SS in any mode. Getting hit drops it. Every run ends with a graded results screen.</p></div>
     <div><h3>Squad Link</h3><p>Fill the gauge, press <kbd>R</kbd> and another hero jumps into your game: a strafing run, covering fire, extra plating, a burst of speed or slowed time. Use them often and the bond grows stronger.</p></div>
-    <div><h3>Daily Gauntlet</h3><p>One mode and one condition, chosen by the date and the same for everyone. Reach rank B to collect 400 Starlight, which you spend on ships, rovers, rigs, cars and skills.</p></div>
+    <div><h3>Daily Gauntlet</h3><p>One mode and one condition, chosen by the date and the same for everyone. Reach rank B to collect 400 Starlight, which you spend on ships, rovers, rigs, cars, kits and skills.</p></div>
   </div>
 </div></section>
 
@@ -281,7 +281,8 @@ const MODES = [
   { id: 'ROVER', key: 'rover', name: 'Planetary Descent', tag: 'Drive', x: '96%', y: '100%', foes: D.roverBosses, text: 'Run and gun across alien worlds three layers deep, from floating islands to buried caverns. Hunt twelve ancient treasures that boost you permanently.', keys: [['A D', 'drive'], ['W', 'jump'], ['Space', 'fire'], ['Shift', 'dash'], ['E', 'orbital strike'], ['B', 'mortar']] },
   { id: 'LABYRINTH', key: 'labyrinth', name: 'Project Labyrinth', tag: 'Chomp', x: '55%', y: '26%', foes: D.labBosses, text: 'A huge scrolling maze in the dark. Eat enough pellets to open the boss chamber, then trip its switches while something clever tries to stop you.', keys: [['W A S D', 'move'], ['Shift', 'phase dash'], ['E', 'plasma chomp']] },
   { id: 'SUBTERRA', key: 'subterra', name: 'Project Subterra', tag: 'Dig', x: '52%', y: '62%', strip: 'dig', foes: D.subBosses, text: 'Carve your own tunnels, manage drill heat, ping for gems with sonar and drop boulders on whatever is chasing you.', keys: [['W A S D', 'dig'], ['Space', 'pressure wave'], ['Shift', 'overclock'], ['E', 'sonar']] },
-  { id: 'DRIFT', key: 'drift', name: 'Arcade Drift', tag: 'Drift', x: '58%', y: '84%', foes: D.driBosses, text: 'A sunset highway chase. Chain drifts to charge nitro, draft behind trucks, take the ramps and ram the boss off the road.', keys: [['A D', 'steer'], ['Space', 'hold to drift'], ['Shift', 'nitro'], ['E', 'EMP'], ['B', 'rocket']] }
+  { id: 'DRIFT', key: 'drift', name: 'Arcade Drift', tag: 'Drift', x: '58%', y: '84%', foes: D.driBosses, text: 'A sunset highway chase. Chain drifts to charge nitro, draft behind trucks, take the ramps and ram the boss off the road.', keys: [['A D', 'steer'], ['Space', 'hold to drift'], ['Shift', 'nitro'], ['E', 'EMP'], ['B', 'rocket']] },
+  { id: 'CROSSING', key: 'crossing', name: 'The Crossing', tag: 'Cross', x: '50%', y: '55%', foes: D.croBosses, text: 'Lead a line of frightened people over roads, rivers, rails and breaking ground. Rush and they panic. Wait and the static takes the route. In the plaza, light three lamps to fire a beacon that grows with every person you kept.', keys: [['W A S D', 'hop'], ['Space', 'call the line in'], ['Shift', 'dash'], ['E', 'flare']] }
 ];
 const color = (k) => `--c:var(--${k})`;
 
@@ -371,7 +372,7 @@ function tickStory(dt) {
 }
 
 // ---------- Power-up lab ----------
-const KINDS = [['', 'All'], ['WEAPON', 'Weapons'], ['MUTATION', 'Mutations'], ['CURSED', 'Cursed'], ['AURA', 'Auras'], ['PERK', 'Perks'], ['STAT', 'Stats'], ['ROVER', 'Rover'], ['LABYRINTH', 'Labyrinth'], ['SUBTERRA', 'Subterra'], ['DRIFT', 'Drift']].map(([id, name]) => ({ id, name }));
+const KINDS = [['', 'All'], ['WEAPON', 'Weapons'], ['MUTATION', 'Mutations'], ['CURSED', 'Cursed'], ['AURA', 'Auras'], ['PERK', 'Perks'], ['STAT', 'Stats'], ['ROVER', 'Rover'], ['LABYRINTH', 'Labyrinth'], ['SUBTERRA', 'Subterra'], ['DRIFT', 'Drift'], ['CROSSING', 'Crossing']].map(([id, name]) => ({ id, name }));
 let pw = D.powerups[0], demoA = null, demoB = null, kind = '';
 const pool = () => { const q = $('lab-q').value.trim().toLowerCase(); return D.powerups.filter((p) => (!kind || p.category === kind || (kind === 'ROVER' && p.category === 'HYBRID')) && (!q || `${p.name} ${p.desc} ${p.category} ${p.rarity}`.toLowerCase().includes(q))); };
 function test(p) { pw = p; demoA = NV_POWERLAB.create($('lab-off'), p); demoA.setOn(false); demoB = NV_POWERLAB.create($('lab-on'), p); $('lab').style.setProperty('--c', p.color); $('lab-name').textContent = `${p.icon} ${p.name}`; $('lab-name').style.color = p.color; $('lab-kind').textContent = title(`${p.rarity} ${p.category}`); $('lab-desc').textContent = p.desc; $('lab-with').textContent = p.name; for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.id === p.id); }

@@ -15,7 +15,8 @@ window.NV_POWERLAB = (() => {
     'rovSpread rovJump rovAirJump rovDashRam rovLoot rovAutoAA rovDmg rovBunker rovHp ' +
     'labSpd labFrenzy labMagnet labWallPhase labCannonDmg labSlowAura labChainEat addLabShield labPowerStun labDecoy labLoot labBossDmg labPelletShd labEatExt labDashCdr labSkillCdr labFullMap ' +
     'subDrill subSpd subHeat subWave subWaveRange subSonar subSonarR subMagnet subHp addHeal addShieldNow subBoulder subBoulderSafe subDashCdr subTwin subBossDmg subLight subLoot subRegen ' +
-    'drSpd drGrip drDrift drNitro drNitroEff drRam drEmpCdr drEmpStun drRocket drRocketDmg drHp drMagnet drSlip drMirage drMirageNitro drBossDmg drRegen').split(' '));
+    'drSpd drGrip drDrift drNitro drNitroEff drRam drEmpCdr drEmpStun drRocket drRocketDmg drHp drMagnet drSlip drMirage drMirageNitro drBossDmg drRegen ' +
+    'crNerve crCalm crWhistle crFlare crFlareDur crDash crLine crMagnet crWall crBeacon crGuard crSlow crLoot crHp').split(' '));
   const spr = (g, k, x, y, w, a = 1, rot = 0) => { const im = sprite(k), iw = im && (im.naturalWidth || im.width); if (!iw) { g.globalAlpha = a; g.fillStyle = '#ff5a6e'; g.fillRect(x - w / 2, y - w / 3, w, w * .66); g.globalAlpha = 1; return; } const h = w * (im.naturalHeight || im.height) / iw; g.save(); g.globalAlpha = a; g.translate(x, y); if (rot) g.rotate(rot); g.imageSmoothingEnabled = false; g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); };
   const ring = (g, x, y, r, c, w = 2, a = 1) => { g.globalAlpha = Math.max(0, a); g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.stroke(); g.globalAlpha = 1; };
   const disc = (g, x, y, r, c, a = 1) => { g.globalAlpha = Math.max(0, a); g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill(); g.globalAlpha = 1; };
@@ -225,6 +226,37 @@ window.NV_POWERLAB = (() => {
     return { step, draw, set: (on) => { fx = on ? P.fx : {}; shd = has('addShieldNow') ? Math.max(1, num('addShieldNow')) : 0; hp = (K.addHeal || K.subRegen ? 2 : 4) + num('addHeal'); kills = 0; cash = 0; heat = 0; hot = 0; fresh(); } };
   }
 
+  // ================= CROSSING =================
+  function crossing(P) {
+    const S = world(), K = P.fx || {}, TY = [12, 34, 56, 78, 100, 122], COL = ['#ff5a7a', '#38a8ff', '#ffd447', '#44ff66', '#c070ff', '#ff9a3a'], boss = 'crBeacon' in K, wide = 'crMagnet' in K; let fx = {}, r = 5, x = 120, line = [], nerve = 1, cd = .5, hp = 4, shd = 0, cash = 0, flare = 2, stop = 0, call = 1.6, dash = 1, wall = 170, bhp = 12, lamps = 0, wait = [], inv = 0, flash = 0;
+    const num = (k) => (typeof fx[k] === 'number' ? fx[k] : (fx[k] ? 1 : 0)), cars = [1, 2, 3, 4].map((k) => ({ k, x: rnd(0, W), v: (k % 2 ? 1 : -1) * rnd(38, 56), c: COL[k] })), cap = () => ('crLine' in K ? 2 : 3) + num('crLine');
+    const fill = () => { line = []; wait = []; for (let i = 0; i < cap(); i++) line.push({ r: 5, x: 120, c: COL[i % 6], dx: 120, dy: TY[5] }); if (wide) wait = [{ x: 120 + 34, r: 2 }]; };
+    const hop = () => { for (let i = line.length - 1; i > 0; i--) { line[i].r = line[i - 1].r; line[i].x = line[i - 1].x; } if (line[0]) { line[0].r = r; line[0].x = x; } r--; nerve -= .3 * Math.max(.3, 1 - num('crNerve')); };
+    const run = (f, s) => { if (Math.random() < num('crGuard') * ('crGuard' in K ? 2 : 1)) { S.pop('HELD ON', f.dx, f.dy - 14, '#ff8ad8', 9); f.inv = 1; return; } line.splice(line.indexOf(f), 1); S.pop(s, f.dx, f.dy - 14, '#ff9a3a', 8); S.burst(f.dx, f.dy, f.c, 7); };
+    function step(dt) {
+      S.tick(dt); stop -= dt; inv -= dt; flash -= dt; nerve = Math.min(1, nerve + dt * .26 * (1 + num('crCalm'))); const sp = stop > 0 ? 0 : 1 - num('crSlow') * 2.5; for (const c of cars) { c.x += c.v * dt * sp; if (c.x > W + 24) c.x = -24; if (c.x < -24) c.x = W + 24; }
+      if ('crFlare' in K || 'crFlareDur' in K) { flare -= dt / (1 - num('crFlare')); if (flare <= 0) { flare = 3.2; stop = .9 + num('crFlareDur'); S.ring(x, TY[r], 120, '#ffb347'); S.pop(`STOP ${stop.toFixed(1)}s`, x, TY[r] - 16, '#ffb347', 11); } }
+      if ('crWhistle' in K) { call -= dt / (1 - num('crWhistle') * 1.6); if (call <= 0) { call = 2.6; for (const f of line) { f.r = r; f.x = x; f.inv = .8; } S.ring(x, TY[r], 46, '#44ff66'); S.pop('CALL', x, TY[r] - 16, '#44ff66', 11); } }
+      if ('crWall' in K) { wall -= dt * 13 * (1 - num('crWall') * 2); if (wall < TY[r] + 18) { S.pop('CAUGHT!', x, TY[r] - 16, '#ff44ee', 11); wall = 170; r = 5; fill(); } }
+      cd -= dt; dash -= dt / (1 - num('crDash') * 1.5); const ahead = cars.find((c) => c.k === r - 1), clear = !ahead || Math.abs(ahead.x + ahead.v * .2 * sp - x) > 32;
+      if (r === 0) { if (cd <= 0) { const n = line.length; cash += Math.round(n * 10 * (1 + num('crLoot'))); if (boss) { if (++lamps % 1 === 0) { const d = 3 * (1 + num('crBeacon')); bhp -= d; flash = .25; S.pop(`BEACON ${Math.round(d * 10)}`, 120, 30, '#ffd447', 13); if (bhp <= 0) { bhp = 12; S.burst(206, 18, '#ff7a1a', 26, 110); } } } else S.pop(`${n} SAFE  +${Math.round(n * 10 * (1 + num('crLoot')))}✦`, 120, 30, '#44ff66', 11); r = 5; nerve = 1; wall = 170; fill(); cd = .5; } }
+      else if (cd <= 0 && clear) { if ('crDash' in K && dash <= 0 && r > 1) { dash = 2; hop(); r = Math.max(0, r - 1); inv = .5; S.pop('DASH', x, TY[r] - 12, '#00ffdd', 10); } else hop(); cd = 'crNerve' in K || 'crCalm' in K ? .38 : .55; if (nerve <= 0) { nerve = .5; S.pop('PANIC!', x, TY[Math.max(0, r)] - 18, '#ff3355', 12); const f = line[line.length - 1]; if (f) { line.pop(); S.burst(f.dx, f.dy, f.c, 9); } } if (r === 0) cd = .9; }
+      const me = cars.find((c) => c.k === r); if (me && inv <= 0 && Math.abs(me.x - x) < 17) { inv = 1; if (shd > 0) { shd--; S.ring(x, TY[r], 26, '#66f0ff'); S.pop('BLOCKED', x, TY[r] - 14, '#66f0ff'); } else { hp--; S.pop('-1 HP', x, TY[r] - 14, '#ff5a6e', 11); if (hp <= 0) hp = 4 + num('crHp'); } }
+      for (const f of [...line]) { f.inv = (f.inv || 0) - dt; f.dx += (f.x - f.dx) * Math.min(1, dt * 14); f.dy += (TY[f.r] - f.dy) * Math.min(1, dt * 14); const c = cars.find((q) => q.k === f.r); if (c && f.inv <= 0 && Math.abs(c.x - f.x) < 15) run(f, 'RAN OFF'); }
+      for (const q of wait) if (!q.got && q.r === r && Math.abs(q.x - x) < 20 + num('crMagnet') * 24) { q.got = 1; line.push({ r, x, c: '#fff', dx: q.x, dy: TY[q.r] }); S.pop('+1 PERSON', q.x, TY[q.r] - 14, '#44ff66', 10); }
+    }
+    const man = (g, mx, my, c, s = 1) => { g.fillStyle = c; g.fillRect(mx - 4 * s, my - 2, 8 * s, 8 * s); g.fillStyle = '#ffd9b0'; g.fillRect(mx - 3 * s, my - 8 * s, 6 * s, 6 * s); g.fillStyle = '#20182a'; g.fillRect(mx - 3 * s, my - 9 * s, 6 * s, 2); };
+    function draw(g) {
+      for (let i = 0; i < 6; i++) { g.fillStyle = i === 0 || i === 5 ? '#3a3458' : '#1a1830'; g.fillRect(0, i * 22 + 1, W, 22); if (i > 0 && i < 5) { g.fillStyle = 'rgba(255,179,71,.35)'; for (let k = 0; k < 9; k++) g.fillRect(k * 28 + 6, i * 22 + 1, 12, 1); } } g.fillStyle = '#0b0d1a'; g.fillRect(0, 133, W, 17);
+      if (boss) { spr(g, 'crossing/boss_gridlock', 206, 18, 34); g.fillStyle = '#26304e'; g.fillRect(186, 36, 40, 4); g.fillStyle = '#ff7a1a'; g.fillRect(186, 36, 40 * bhp / 12, 4); if (flash > 0) { g.strokeStyle = '#fff0aa'; g.lineWidth = 6; g.beginPath(); g.moveTo(120, 14); g.lineTo(206, 18); g.stroke(); } }
+      for (const q of wait) if (!q.got) man(g, q.x, TY[q.r], '#fff'); for (const f of line) man(g, f.dx, f.dy, f.c); man(g, x, TY[r], P.color || '#44ff99', 1.25); if (shd > 0) ring(g, x, TY[r], 13, '#66f0ff', 2);
+      for (const c of cars) { const y = TY[c.k]; g.fillStyle = c.c; g.fillRect(c.x - 14, y - 7, 28, 14); g.fillStyle = '#bfe8ff'; g.fillRect(c.x + (c.v > 0 ? 5 : -8), y - 5, 3, 10); g.fillStyle = stop > 0 ? '#ff2a4a' : '#fff6b8'; g.fillRect(c.x + (c.v > 0 ? 12 : -14), y - 6, 2, 12); }
+      if ('crWall' in K) { g.fillStyle = 'rgba(40,10,70,.85)'; g.fillRect(0, wall, W, H); g.fillStyle = '#ff44ee'; for (let i = 0; i < 16; i++) g.fillRect(Math.random() * W, wall + Math.random() * 14, 12, 1.5); }
+      bar(g, 8, H - 8, 62, nerve, nerve < .3 ? '#ff3355' : '#38a8ff', 'NERVE'); if ('crHp' in K || 'addHeal' in K) { const n = 4 + num('crHp'); pips(g, 84, H - 9, n, hp, '#44ff66'); } text(g, `LINE ${line.length}`, W - 66, H - 4, '#44ff99', 9, 'right'); text(g, `${cash}✦`, W - 8, H - 4, '#ffd447', 10, 'right'); S.over(g);
+    }
+    return { step, draw, set: (on) => { fx = on ? P.fx : {}; shd = num('addShieldNow'); hp = (K.addHeal ? 2 : 4) + num('addHeal') + num('crHp'); cash = 0; r = 5; nerve = 1; wall = 170; fill(); } };
+  }
+
   // ================= DRIFT =================
   function drift(P) {
     const S = world(), K = P.fx || {}; let fx = {}, x = 0, dir = 1, z = 0, nit = 0, boost = 0, cars = [], ecd = 1.4, rcd = 1.1, rk = null, hp = 4, shd = 0, cash = 0, bhp = 12, slip = 0, wr = 0, emp = 0, coins = [], mph = 0; const has = (k) => !!fx[k], num = (k) => (typeof fx[k] === 'number' ? fx[k] : (fx[k] ? 1 : 0)), HZ = 52, boss = 'drBossDmg' in K || 'drRam' in K;
@@ -252,7 +284,7 @@ window.NV_POWERLAB = (() => {
   }
 
   function create(canvas, P) {
-    const k = Object.keys(P.fx || {}), g = canvas.getContext('2d'), sim = (P.category === 'SUBTERRA' || k.some(x => /^sub/.test(x)) ? dig : P.category === 'DRIFT' || k.some(x => /^dr[A-Z]/.test(x)) ? drift : P.category === 'LABYRINTH' || k.some(x => /^(lab|addLab)/.test(x)) ? maze : P.category === 'ROVER' || k.some(x => /^rov/.test(x) && !k.includes('rof')) ? rover : orbital)(P);
+    const k = Object.keys(P.fx || {}), g = canvas.getContext('2d'), sim = (P.category === 'SUBTERRA' || k.some(x => /^sub/.test(x)) ? dig : P.category === 'CROSSING' || k.some(x => /^cr[A-Z]/.test(x)) ? crossing : P.category === 'DRIFT' || k.some(x => /^dr[A-Z]/.test(x)) ? drift : P.category === 'LABYRINTH' || k.some(x => /^(lab|addLab)/.test(x)) ? maze : P.category === 'ROVER' || k.some(x => /^rov/.test(x) && !k.includes('rof')) ? rover : orbital)(P);
     let on = true; sim.set(true); for (let i = 0; i < 20; i++) sim.step(.05);
     const draw = () => { g.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); sim.draw(g); g.setTransform(1, 0, 0, 1, 0, 0); };
     draw();

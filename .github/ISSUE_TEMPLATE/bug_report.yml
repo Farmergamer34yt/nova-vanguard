@@ -23,7 +23,7 @@ body:
     id: mode
     attributes:
       label: Where did it happen?
-      options: [Menus, Campaign or cutscenes, Orbital Assault, Planetary Descent, Project Labyrinth, Project Subterra, Arcade Drift, Installer, Website]
+      options: [Menus, Campaign or cutscenes, Orbital Assault, Planetary Descent, Project Labyrinth, Project Subterra, Arcade Drift, The Crossing, Installer, Website]
     validations:
       required: true
   - type: dropdown
@@ -38,7 +38,7 @@ body:
     attributes:
       label: Version
       description: Shown in the bottom right corner of the home screen.
-      placeholder: v9.8.0
+      placeholder: v9.9.0
     validations:
       required: true
   - type: textarea

@@ -676,7 +676,7 @@ window.NV_LABYRINTH = (() => {
           if (boss.hp <= 0) {
             bossDefeated = true; bossesDefeatedRun++; DIR.style(160); FX.bossDown(boss.x - camX, boss.y - camY, boss.spec.color);
             const d = STORE.get();
-            d.stats.labBossesSlain = (d.stats.labBossesSlain || 0) + 1;
+            d.stats.labBossesSlain = (d.stats.labBossesSlain || 0) + 1; d.stats.totalBossKills = (d.stats.totalBossKills || 0) + 1;
             d.stats.labyrinthClears = (d.stats.labyrinthClears || 0) + 1;
             runScore += 8000 + floorNum * 3000;
             earnStar(boss.spec.bounty);

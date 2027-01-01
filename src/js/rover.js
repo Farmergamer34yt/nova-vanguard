@@ -691,7 +691,7 @@ window.NV_ROVER = (() => {
     for (let i = foes.length - 1; i >= 0; i--) {
       const f = foes[i];
       if (f.hp <= 0) {
-        DIR.style(f.kind === 'bunker' ? 26 : 15); runKills++; runScore += f.pts; earnStar(f.star);
+        DIR.style(f.kind === 'bunker' ? 26 : 15); runKills++; { const d = STORE.get(); d.stats.totalKills = (d.stats.totalKills || 0) + 1; } runScore += f.pts; earnStar(f.star);
         if (bonuses.rovHealKills && ++rov.healKillCnt >= 15) { rov.healKillCnt = 0; rov.hp = Math.min(rov.maxHp, rov.hp + 1); addPop(rov.x, rov.y - 20, '+1 HP FIELD REPAIR!', '#44ff66'); }
         AUDIO.playSfx(f.kind === 'bunker' ? 'bunker_break' : 'kill', 0.7);
         spawnPt(f.x + f.w / 2, f.y + f.h / 2, ['#ff3355', '#ffe44d', biome.top], 14, 190);
@@ -722,7 +722,7 @@ window.NV_ROVER = (() => {
       if ((sb.mortarCd -= dt) <= 0) { sb.mortarCd = sb.phase === 2 ? 2.1 : 3.0; for (let k = 0; k < 3; k++) spawnEB(sb.x + 40, sb.y + 12, -160 - k * 85, -360 - k * 45, 7); }
       }
       if (sb.hp <= 0) {
-        sb.dead = true; bossDefeated = true; bossFx = []; DIR.style(160); FX.bossDown(sb.x + sb.w / 2 - camX, sb.y + sb.h / 2 - camY, biome.top); shakeT = 0.7; AUDIO.playSfx('boss_boom', 1.0);
+        sb.dead = true; bossDefeated = true; { const d = STORE.get(); d.stats.totalBossKills = (d.stats.totalBossKills || 0) + 1; } bossFx = []; DIR.style(160); FX.bossDown(sb.x + sb.w / 2 - camX, sb.y + sb.h / 2 - camY, biome.top); shakeT = 0.7; AUDIO.playSfx('boss_boom', 1.0);
         spawnPt(sb.x + sb.w / 2, sb.y + sb.h / 2, ['#ff1a3c', '#ffd447', '#00ffdd', '#fff'], 45, 280);
         runScore += 10000; earnStar(260 + zoneNum * 60);
         addPop(sb.x, sb.y, `${bossNameOverride || 'SURFACE WARDEN'} DESTROYED! ENTER EXTRACTION POD →`, '#44ff66');

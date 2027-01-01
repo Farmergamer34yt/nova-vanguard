@@ -14,7 +14,8 @@ window.NV_GAMEPAD = (() => {
     ROVER:     { ...BASE, 0: 'k' },
     LABYRINTH: { ...BASE, 0: 'shift', 2: 'e', 7: 'e' },
     SUBTERRA:  BASE,
-    DRIFT:     { ...BASE, 2: 'b', 7: 'shift' }
+    DRIFT:     { ...BASE, 2: 'b', 7: 'shift' },
+    CROSSING:  BASE
   };
 
   function init(h) { hooks = h; }
